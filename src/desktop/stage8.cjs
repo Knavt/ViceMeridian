@@ -36,7 +36,9 @@ module.exports=function stage(html){
  edit('function updateProgressUI() { pinVersion++;', 'function updateProgressUI() { pinVersion++;tripUi?.progress();');
  edit('function saveMarkers() {','function saveMarkers() { tripUi?.custom();');
  edit('place(p,sourcePoints.get(p.id),edit);','place(p,sourcePoints.get(p.id),edit);tripUi?.edited();');
- edit('<button class="ic-btn" id="lm-capture">','<button class="ic-btn" id="vm-add-trip"></button><button class="ic-btn" id="lm-capture">');
+ edit('<button class="ic-btn" id="lm-capture">','<button class="ic-btn" id="vm-add-trip"></button><div id="vm-gps-tools" hidden><button class="ic-btn" id="lm-capture">');
+ edit("T('Guardar posición','Save position')}</button>", "T('Guardar posición','Save position')}</button></div>");
+ edit("T('Usar posición del jugador','Use player position')","tripText('Move pin to my position','Перенести метку к игроку','移至玩家位置','Mover a mi posición')");
  edit('  positionControls(poi);','  positionControls(poi);tripCard(poi);');
  edit('function renderLivePlayer(W, H, dist, now) {',read('draw-trip.js')+'\nfunction renderLivePlayer(W, H, dist, now) {');
  edit('  renderLivePlayer(W, H, dist, now);','  drawTrip(W,H);\n  renderLivePlayer(W, H, dist, now);');

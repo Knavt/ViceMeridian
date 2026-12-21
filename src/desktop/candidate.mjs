@@ -1,3 +1,4 @@
+import geometry from './geometry.cjs';
 // Generate a candidate for editorial review from audit-map.mjs output. Never publishes.
 import fs from 'node:fs';
 import {surfaceAt} from './heights.mjs';
@@ -6,7 +7,7 @@ const report=JSON.parse(fs.readFileSync(dir+'/report.json'));
 const t=JSON.parse(fs.readFileSync(data+'/manifest.json')),cache=new Map();
 function load(tile){
  if(!cache.has(tile.file)){
-   const b=fs.readFileSync(data+'/'+tile.file),n=b.readUInt32LE(4);
+   const b=geometry.decode(fs.readFileSync(data+'/'+tile.file)),n=b.readUInt32LE(4);
    cache.set(tile.file,[new Float32Array(b.buffer,b.byteOffset+16,n*3),new Uint32Array(b.buffer,b.byteOffset+16+n*24,b.readUInt32LE(8))]);
  }
  return cache.get(tile.file);

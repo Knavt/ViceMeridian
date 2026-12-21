@@ -9,6 +9,7 @@ path = "main.rs"
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 [dependencies]
+brotli-decompressor = "6.4.2"
 tauri = { version = "2", features = ["custom-protocol"] }
 tauri-plugin-global-shortcut = "2"
 serde = { version = "1", features = ["derive"] }

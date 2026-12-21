@@ -23,9 +23,10 @@ function positionControls(p){
   const reset=document.getElementById('lm-reset');
   const msg=document.getElementById('lm-position-msg');
   const accept=document.getElementById('lm-accept');
+  setPositionControls();
   reset.hidden=!corrections.has(p.id);
   async function apply(edit){
-    if(selectedPoi!==p||!capture.isConnected)return;
+    if(!disk.editPosition||selectedPoi!==p||!capture.isConnected)return;
     const next=new Map(corrections);
     if(edit)next.set(p.id,edit);else next.delete(p.id);
     accept.disabled=reset.disabled=capture.disabled=true;
@@ -35,11 +36,13 @@ function positionControls(p){
     catch(e){disk.positionEditsV1=previous;msg.textContent=String(e);accept.disabled=reset.disabled=capture.disabled=false;return;}
     if(edit)corrections.set(p.id,edit);else corrections.delete(p.id);
     place(p,sourcePoints.get(p.id),edit);
+    refreshCheckSettings();
     if(selectedPoi===p)openPoiCard(p);
     markRenderDirty();
   }
   reset.onclick=()=>apply(null);
   capture.onclick=async()=>{
+    if(!disk.editPosition)return;
     capture.disabled=true;accept.hidden=true;
     try{
       const data=sample(await invoke('get_live_state'));
@@ -47,6 +50,7 @@ function positionControls(p){
       const mapZ=await surfaceAt(data.x,data.y,manifest.base.concat(manifest.bld),loadSurface);
       if(mapZ===null)throw Error(T('Sin superficie','No map surface'));
       msg.textContent='Δ '+Math.hypot(data.x-p.x,data.y-p.y).toFixed(1)+' m · X '+data.x+' · Y '+data.y+' · mapZ '+mapZ+' · gameZ '+data.gameZ+' · '+(data.headingRad*180/Math.PI).toFixed(1)+'°';
+      if(!disk.editPosition||!capture.isConnected||selectedPoi!==p)return;
       accept.hidden=false;
       accept.onclick=async()=>{
         const live=sample(await invoke('get_live_state'));

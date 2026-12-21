@@ -41,6 +41,7 @@ replace('</head>','<style>#lm-accept[hidden],#lm-reset[hidden]{display:none!impo
 // Keep one centered subtitle across languages.
 fs.writeFileSync(path.join(output,'coast.svg'),require('./coast.cjs')());
 const loadJSON=file=>JSON.parse(fs.readFileSync(file,'utf8'));
+fs.copyFileSync(path.join(root,'data/descriptions.json'),path.join(output,'descriptions.json'));
 const layer=loadJSON(path.join(root,'data/open-map.json'));
 const tracker=loadJSON(path.join(__dirname,'tracker/ids.json'));
 tracker.safes=loadJSON(path.join(__dirname,'safes.json'));
@@ -50,7 +51,13 @@ delete revision.audit;
 const media=new Set(fs.readdirSync(path.join(source,'refs')));
 for(const p of [...layer.items,...revision.items])if(p.img&&!media.has(p.img))delete p.img;
 const patch=loadJSON(path.join(root,'updates/catalog-v2.json'));
-fs.writeFileSync(path.join(output,'catalog.json'),JSON.stringify({layer,tracker,revision,patch}));
+const itemLabels=Object.fromEntries(fs.readFileSync(path.join(__dirname,'item-labels.txt'),'utf8').trim().split(/\r?\n/).map(line=>{
+ const [es,en,ru,zh]=line.split('|');
+ if(!es||!en||!ru||!zh)throw Error('Invalid item label '+line);
+ return [es,[en,ru,zh,es]];
+}));
+const titles=loadJSON(path.join(root,'data/game-names.json'));
+fs.writeFileSync(path.join(output,'catalog.json'),JSON.stringify({layer,tracker,revision,patch,titles,itemLabels}));
 fs.copyFileSync(path.join(__dirname,'packs.mjs'),path.join(output,'packs.js'));
 fs.copyFileSync(path.join(__dirname,'sync.mjs'),path.join(output,'sync.js'));
 fs.copyFileSync(path.join(__dirname,'collections.mjs'),path.join(output,'collections.js'));

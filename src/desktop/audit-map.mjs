@@ -1,3 +1,4 @@
+import geometry from './geometry.cjs';
 // Run from the repository root with a local copy of the public sources and the map directory.
 import fs from 'node:fs';
 import {surfaceAt} from './heights.mjs';
@@ -15,7 +16,7 @@ const lookup={...tracker.lookup,...rev.lookup};
 const tiles=read(data+'/manifest.json'), meshes=new Map();
 function load(tile){
  if(!meshes.has(tile.file)){
-   const b=fs.readFileSync(data+'/'+tile.file),n=b.readUInt32LE(4);
+   const b=geometry.decode(fs.readFileSync(data+'/'+tile.file)),n=b.readUInt32LE(4);
    meshes.set(tile.file,[new Float32Array(b.buffer,b.byteOffset+16,n*3),new Uint32Array(b.buffer,b.byteOffset+16+n*24,b.readUInt32LE(8))]);
  }
  return meshes.get(tile.file);

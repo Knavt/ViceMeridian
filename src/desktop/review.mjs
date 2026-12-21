@@ -1,3 +1,4 @@
+import geometry from './geometry.cjs';
 import fs from 'node:fs';
 import {surfaceAt} from './heights.mjs';
 import {merge,applyRevision} from './collections.mjs';
@@ -14,7 +15,7 @@ installPack(db,pack,new Set());
 const tiles=read(data+'/manifest.json'),cache=new Map();
 function load(tile){
  if(!cache.has(tile.file)){
-   const b=fs.readFileSync(data+'/'+tile.file),n=b.readUInt32LE(4);
+   const b=geometry.decode(fs.readFileSync(data+'/'+tile.file)),n=b.readUInt32LE(4);
    cache.set(tile.file,[new Float32Array(b.buffer,b.byteOffset+16,n*3),new Uint32Array(b.buffer,b.byteOffset+16+n*24,b.readUInt32LE(8))]);
  }
  return cache.get(tile.file);

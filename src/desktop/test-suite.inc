@@ -22,7 +22,7 @@
  ok(vmSearch('lummxo').some(m=>m.name.includes('Lummox')),'typo');ok(vmSearch('ак').length,'alias');
  const code=poiItems.find(p=>p.code&&/^\d+$/.test(p.code));ok(code&&vmSearch(String(code.code))[0].tag===String(code.code),'code');
  const p=poiItems.find(p=>p.c==='og6_card'&&!foundSet.has(p.id))||poiItems[0];
- enabledCats.add(p.c);openPoiCard(p);ok(el('vmx-card'),'card');el('vmx-card').querySelector('button').click();
+ enabledCats.add(p.c);openPoiCard(p);ok(el('vmx-card'),'card');el('vmx-card').querySelector(':scope > button').click();
  vmCriteria={fav:'1'};vmRefresh();ok(filterAllows(p)&&!filterAllows(poiItems.find(a=>a!==p&&a.c===p.c)),'fav');
  vmCriteria={};vmRefresh();vmEntrance(p);vmDlg.close();vmReport(p);vmDlg.close();
  const root={found:['foo'],notes:{a:'bar'},markers:[],entrances:{test:1}};

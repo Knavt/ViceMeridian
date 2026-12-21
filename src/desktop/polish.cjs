@@ -31,10 +31,7 @@ module.exports=function polish(html,read){
  edit("liveTxt.textContent = T('ESPERANDO JUEGO', 'WAITING FOR GAME');\n  }","liveTxt.textContent = T('ESPERANDO JUEGO', 'WAITING FOR GAME');\n  }\n  liveTxt.title=liveTxt.textContent;");
  edit('catalogSettings();initTrips();','catalogSettings();initTrips();initLocalHelp();');
  edit("else if (k === 'l') toggleFilterDrawer();","else if (k === 'r') tripUi?.toggle();\n  else if (k === 'l') toggleFilterDrawer();");
- edit('function chapterText(value){',`function chapterText(value){
-   if(value==='Prólogo')return tripText('Prologue','Пролог','序章','Prólogo');
-   const ch=/^(?:Cap|Ch)\\.\\s*(\\d+)$/i.exec(value);
-   if(ch)return tripText('Chapter '+ch[1],'Глава '+ch[1],'第'+ch[1]+'章','Capítulo '+ch[1]);`);
+ cut('function chapterText(value){','function filterAllows(p){','function chapterText(value){return itemText(value)}\n');
  edit("T('PERDIBLE', 'MISSABLE')","tripText('May become unavailable','Можно упустить навсегда','可能永久错过','Se puede perder para siempre')");
  edit('function saveFound() {','function saveFound(fromTracker=false) { if(!fromTracker)progressSync?.manual(foundSet);');
  edit('  hideFound = !!on;', '  hideFound = !!on;tripUi?.progress();');

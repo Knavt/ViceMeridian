@@ -4,6 +4,10 @@
 
 ![Маршрут по Вайс-Сити](screens/route.png)
 
+## Проверка мест и поиск в текущей сборке
+
+Название предмета можно искать на любом из четырёх языков. Поиск по имени персонажа также найдёт связанные предметы. «Тут» и «Не тут» помогают проверить место. Нажмите выбранный ответ повторно, чтобы его снять. Для переноса метки к игроку включите «Правка координат по GPS» в настройках. [Список названий и результаты проверки](localization.md).
+
 ## Начало работы
 
 [Setup](https://github.com/Knavt/ViceMeridian/releases/download/v2.0.0/ViceMeridian-2.0.0-Setup.exe) · [Portable](https://github.com/Knavt/ViceMeridian/releases/download/v2.0.0/ViceMeridian-2.0.0-Portable.zip) · [SHA-256](https://github.com/Knavt/ViceMeridian/releases/download/v2.0.0/SHA256SUMS.txt)

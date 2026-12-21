@@ -1,0 +1,92 @@
+Galería de Tiro|Shooting range|Тир|靶场
+Armería · Ammu-Nation|Gun shop · Ammu-Nation|Оружейный магазин · Амму-Нация|武器店 · 武装国度
+Taller de Autos (Mod Shop)|Mod shop|Автомастерская|汽车改装店
+Taller de Motos|Motorcycle shop|Мотомастерская|摩托车改装店
+Pay 'n' Spray|Pay 'n' Spray|Pay 'n' Spray|Pay 'n' Spray
+Tienda / Minisúper|Convenience store|Магазин у дома|便利店
+Barbería y Peluquería|Barber|Парикмахерская|理发店
+Ropa Vintage / Ofertas|Vintage clothing|Магазин винтажной одежды|复古服装店
+Comida y Bebida|Food and drink|Еда и напитки|餐饮
+Armería y Equipo de Pesca|Guns and fishing gear|Оружие и рыболовные снасти|武器与渔具
+Tienda de Recuerdos|Gift shop|Магазин сувениров|纪念品店
+Lentes y Accesorios|Eyewear and accessories|Очки и аксессуары|眼镜与配饰
+Moda Urbana|Streetwear|Уличная мода|街头服饰
+Bar|Bar|Бар|酒吧
+Zapatería|Shoe shop|Обувной магазин|鞋店
+Armería · Ropa y Pesca|Guns, clothing and fishing|Оружие, одежда и рыбалка|武器、服装与渔具
+Bar de Champaña|Champagne bar|Шампанский бар|香槟酒吧
+Armería y Casa de Empeños|Pawn and gun shop|Ломбард и оружейный магазин|当铺与武器店
+Tienda de Ropa|Clothing store|Магазин одежды|服装店
+Armería y Caza|Guns and hunting|Оружие и охота|武器与狩猎
+Gimnasio|Gym|Спортзал|健身房
+Cafetería|Café|Кафе|咖啡馆
+Estudio de Tatuajes|Tattoo parlor|Тату-салон|纹身店
+Casa de Empeños|Pawn shop|Ломбард|当铺
+Joyería|Jewelry store|Ювелирный магазин|珠宝店
+Casa de Préstamos|Loan office|Кредитная контора|贷款公司
+Sucursal Bancaria|Bank branch|Отделение банка|银行分行
+Bar en la Azotea|Rooftop bar|Бар на крыше|屋顶酒吧
+Ropa Deportiva|Sportswear|Спортивная одежда|运动服
+Licorería|Liquor store|Магазин алкоголя|酒类商店
+Puesto de Snacks / Jugos|Snacks and juice|Закуски и соки|小吃与果汁摊
+Estación de Servicio|Gas station|Заправка|加油站
+Burger Shot|Burger Shot|Burger Shot|吃得饱汉堡
+Comida Rápida|Fast food|Фастфуд|快餐
+Heladería / Postres|Ice cream and desserts|Мороженое и десерты|冰淇淋与甜品
+Autoservicio (Drive-Thru)|Drive-thru|Автокафе|得来速
+Boutique de Alta Gama|High-end boutique|Бутик|精品店
+Autolavado|Car wash|Автомойка|洗车店
+Pollo Diablo|Pollo Diablo|Pollo Diablo|恶魔鸡鸡
+Taco Bomb|Taco Bomb|Taco Bomb|卷饼大王
+Tienda de Electrónica|Electronics store|Магазин электроники|电子产品店
+Minigolf|Mini golf|Мини-гольф|迷你高尔夫
+Cabaret / Club|Cabaret and club|Кабаре и клуб|歌舞俱乐部
+Club Nocturno|Nightclub|Ночной клуб|夜总会
+Cargador Eléctrico (EV)|EV charger|Зарядка для электромобилей|电动车充电桩
+Depósito Policial|Police impound|Штрафстоянка|警局扣车场
+Rompecabezas Snapmatic · 1010|Snapmatic puzzle · 1010|Головоломка Snapmatic · 1010|Snapmatic 谜题 · 1010
+Secreto Oculto · Contenedor|Secret · Container|Секрет · Контейнер|秘密 · 货箱
+Acertijo Oculto · Cayos|Hidden puzzle · Keys|Загадка · Леонида-Кис|隐藏谜题 · 雷奥奈达礁岛群
+Zona de Caza · Fauna y Legendarios|Hunting grounds · Wildlife and legendary animals|Охотничьи угодья · Обычные и легендарные животные|狩猎区 · 野生与传说动物
+Arma Única|Unique weapon|Уникальное оружие|独特武器
+Vehículo Único|Unique vehicle|Уникальный транспорт|独特载具
+Misiones Secundarias|Side missions|Побочные задания|支线任务
+Misión y Vehículo|Mission and vehicle|Задание и транспорт|任务与载具
+⚠️ Muy Perdible|⚠️ Easy to miss|⚠️ Легко упустить навсегда|⚠️ 极易错过
+Vehículos Únicos|Unique vehicles|Уникальный транспорт|独特载具
+Aviso del Juego|Game notice|Предупреждение игры|游戏提示
+Guarida|Hideout|Убежище|藏身处
+Secreto|Secret|Секрет|秘密
+Submarina|Underwater|Под водой|水下
+Armería|Gun shop|Оружейный магазин|武器店
+Galería|Shooting range|Тир|靶场
+Acertijo Ambiental Oculto|Environmental puzzle|Загадка на местности|环境谜题
+Tesoro Submarino · Naufragio|Underwater treasure · Shipwreck|Подводное сокровище · Место крушения|水下宝藏 · 沉船
+Tesoro Submarino · Kenton|Underwater treasure · Kenton|Подводное сокровище · Кентон|水下宝藏 · 肯顿
+👑 Animal Legendario (1 de 8) · 🔎 Hábitat|Legendary animal (1 of 8) · Habitat|Легендарное животное (1 из 8) · Ареал|传说动物（8 种之一）· 栖息地
+🔒 Garaje / Punto Fijo|Garage or fixed spawn|Гараж или постоянное место|车库或固定地点
+🏁 Misión / Recompensa|Mission reward|Награда за задание|任务奖励
+🔵 Evento / Encuentro|Event or encounter|Событие или встреча|事件或邂逅
+🟡 Guarida Enemiga|Enemy hideout|Логово врага|敌人藏身处
+📦 Contenedor SCOOP|SCOOP container|Контейнер SCOOP|SCOOP 货箱
+🔑 Caja fuerte con teclado|Keypad safe|Сейф с кодовым замком|密码保险箱
+🔑 Caja fuerte de banco|Bank safe|Банковский сейф|银行保险箱
+🔑 Caja fuerte de joyería|Jewelry store safe|Сейф в ювелирном магазине|珠宝店保险箱
+🔑 Caja fuerte de empeño|Pawn shop safe|Сейф в ломбарде|当铺保险箱
+🔑 Caja fuerte (Centro Comercial)|Mall safe|Сейф в торговом центре|购物中心保险箱
+🔑 Caja fuerte trasera (2 cajas)|Back room safes (2)|Сейфы в подсобке (2)|后室保险箱（2 个）
+🔑 Puerta de almacén (Brian)|Warehouse door (Brian)|Дверь склада Брайана|布莱恩的仓库门
+🔑 Puerta de escondite (V12)|Hideout door (V12)|Дверь убежища (V12)|藏身处大门（V12）
+🔑 Puerta de estacionamiento policial|Police garage door|Дверь полицейской стоянки|警局停车场大门
+🔑 Puerta de almacén (Auto Único)|Warehouse door (unique car)|Дверь склада с уникальной машиной|仓库门（独特车辆）
+🔑 Puerta de almacén (Recompensa 1010)|Warehouse door (1010 reward)|Дверь склада с наградой 1010|仓库门（1010 奖励）
+🔑 Clave secreta ("No le jales")|Secret code (“Don't pull”)|Секретный код («Не тяни»)|密码（“别拉”）
+🔑 Puerta de garaje (Auto Único)|Garage door (unique car)|Дверь гаража с уникальной машиной|车库门（独特车辆）
+🔑 Caja fuerte (Burg Industries)|Safe (Burg Industries)|Сейф (Burg Industries)|保险箱（Burg Industries）
+🔑 Caja fuerte del muelle (Rhett)|Dock safe (Rhett)|Сейф на причале (Ретт)|码头保险箱（雷特）
+🔑 Caja fuerte con códigos del muelle|Safe with dock codes|Сейф с кодами от причала|装有码头密码的保险箱
+ESTÁNDAR|Standard|Стандартный|标准
+ESPECIALIZADO|Specialized|Специализированный|专用
+MOTOS|Motorcycles|Мотоциклы|摩托车
+ECONÓMICA|Budget|Бюджетный|经济型
+ALTA GAMA|High-end|Премиум|高端

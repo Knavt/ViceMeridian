@@ -1,3 +1,4 @@
+import geometry from './geometry.cjs';
 import {sample,surfaceAt,place} from './heights.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -15,7 +16,7 @@ const dir=process.argv[2];
 if(dir){
  const m=JSON.parse(fs.readFileSync(dir+'/manifest.json'));
  const z=await surfaceAt(-4763.9,5973.4,[...m.base,...m.bld],t=>{
-  const b=fs.readFileSync(dir+'/'+t.file),n=b.readUInt32LE(4);
+  const b=geometry.decode(fs.readFileSync(dir+'/'+t.file)),n=b.readUInt32LE(4);
   return [new Float32Array(b.buffer,b.byteOffset+16,3*n),new Uint32Array(b.buffer,b.byteOffset+16+24*n,b.readUInt32LE(8))];
  });
  assert.equal(z,251.163);console.log('Roof',z);

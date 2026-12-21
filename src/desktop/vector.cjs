@@ -1,5 +1,10 @@
 module.exports=function vector(html,read){
  function edit(a,b){if(!html.includes(a))throw Error('Missing '+a);html=html.replace(a,()=>b)}
+ // A narrow Windows window still uses desktop rendering quality.
+ edit('antialias: !IS_MOBILE_UI','antialias: true');
+ edit('IS_MOBILE_UI ? (mobileFastMode ? 1.0 : 1.18) : 2','2');
+ edit('IS_MOBILE_UI ? (mobileFastMode ? 1.0 : 1.25) : 2','2');
+ edit('const bldRadius = IS_MOBILE_UI','const bldRadius = IS_ANDROID');
  edit('let flatActive=false;', 'let flatActive=false;\n'+read('plan.js'));
  // Exactly zero pitch collapses the yaw vector during a flight and can
  // reverse the view through floating point rounding in orbit controls.
@@ -32,6 +37,11 @@ module.exports=function vector(html,read){
  edit('if (dist < l.minD * 0.7', "const minD=flatActive&&l.cls==='lbl-city'?2200:l.minD;\n      if (dist < minD * 0.7");
  edit('(dist - l.minD * 0.7) / (l.minD *', '(dist - minD * 0.7) / (minD *');
  edit('if (projV.z > 1 || projV.x < -1.15', 'if ((flatActive && (projV.y > 1-112/H || Math.abs(projV.x)>1-40/W)) || projV.z > 1 || projV.x < -1.15');
+ // A stationary desktop with no live animations doesn't need to redraw
+ // every refresh. Keep rendering on input, loading, movement and GPS updates.
+ edit('if (IS_MOBILE_UI) {\n    const camKey =','{\n    const camKey =');
+ edit('const isMoving = !!anim', 'const isMoving = player.live || wpGroup.visible || !!hoveredPoi || !!anim');
+ edit('function markRenderDirty(ms = 900) {', "window.addEventListener('keydown',()=>markRenderDirty());\nwindow.addEventListener('resize',()=>markRenderDirty());\nfunction markRenderDirty(ms = 900) {");
  edit('const modeStr = pitchDeg > 82', 'const modeStr = flatActive');
  html=html.replaceAll('.project(camera)', '.project(mapProjection)')
           .replaceAll('batchVP.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)',

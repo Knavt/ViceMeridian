@@ -1,3 +1,4 @@
+import geometry from './geometry.cjs';
 // Maintainer-only tool. No network, no automatic approval, no changes to the source catalog.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -28,7 +29,7 @@ if(q.issue==='position'&&q.position){
    if(q.base!==pack.version||meters>100)throw Error('Review against current data first');
    const m=JSON.parse(fs.readFileSync(path.join(assets,'manifest.json')));
    const z=await surfaceAt(x,y,[...m.base,...m.bld],t=>{
-     const b=fs.readFileSync(path.join(assets,t.file)),n=b.readUInt32LE(4);
+     const b=geometry.decode(fs.readFileSync(path.join(assets,t.file))),n=b.readUInt32LE(4);
      return [new Float32Array(b.buffer,b.byteOffset+16,3*n),new Uint32Array(b.buffer,b.byteOffset+16+24*n,b.readUInt32LE(8))];
    });
    if(!Number.isFinite(z))throw Error('No map surface');

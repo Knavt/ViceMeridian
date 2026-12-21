@@ -1,5 +1,6 @@
 // Display strings are keyed by game text ID in districts.txt and streets.txt.
 // Local spellings and legacy map names remain searchable in all languages.
+function markInGame(){return tripText('Mark in game','Поставить метку в игре','在游戏中标记','Marcar en el juego')}
 const districtNames=new Map(),districtRows=new Map();
 const normPlace=s=>String(s??'').toLowerCase().replaceAll('ё','е').normalize('NFD')
  .replace(/[\u0300-\u036f]/g,'').replace(/[\s'".,·«»()‐–—_\-]/g,'');
@@ -110,7 +111,7 @@ function initLocalHelp(){
     ['H',t('Hide found','Скрыть найденное','隐藏已找到','Ocultar encontrados')],
     ['M',t('Add personal pin','Поставить свою метку','添加个人标记','Añadir marcador')],
     ['R',t('Route planner','Планировщик маршрута','路线规划','Planificador de ruta')],
-    ['F',t('Set one waypoint in GTA','Поставить одну метку в GTA','在 GTA 中设置一个目标点','Marcar un destino en GTA')],
+    ['F',markInGame()],
     ['Shift + F',t('Clear waypoint','Снять метку GPS','清除目标点','Borrar destino')],
     ['T',t('Player trail','След игрока','玩家轨迹','Rastro del jugador')]
    ];

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Added [in-game names and multilingual search](docs/localization.md) for mission markers, inventory, vehicles and character references. Original names remain searchable after a merge.
+- Added private Here / Not here checks and JSON export. GPS position editing is opt-in. The waypoint button now reads “Mark in game”.
+- Packed map geometry losslessly, from 143.2 MB to 41.3 MB. The viewer reads both VMG1 and legacy GM3D. Kept all reference images at their original quality.
+- Reused previously searched descriptions and reduced idle rendering while keeping camera, GPS and input updates active.
+
 - The 2D view now draws local geometry at every scale. It shares a projection with route lines and marker hit targets. Removed the day/night raster archives and their layer switch.
 - Centered the county menu between the live status and route controls. Long GPS updates fit the available space.
 - Matched 136 distinct place names and 391 streets across English, Russian, Simplified Chinese and Spanish using game text IDs. Fixed Russian place names in map hints and the county menu.

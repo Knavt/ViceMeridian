@@ -87,7 +87,7 @@ function vmReport(p){
  vx(main,'strong',placeTitle(p)+' · '+p.id);
  const kind=vmSelect(main,vt('Issue|Проблема|问题|Problema'),[
  ['position','Wrong position|Сдвинута точка|位置错误|Posición incorrecta'],['missing','Missing object|Объекта нет|物品不存在|No existe'],['code','Safe code|Код сейфа|保险箱密码|Código'],['duplicate','Duplicate|Дубликат|重复|Duplicado'],['text','Text|Текст|文字|Texto'],['photo','Photo|Фото|照片|Foto']
- ].map(([k,v])=>[k,vt(v)])) ;kind.selectedIndex=0;
+ ].map(([k,v])=>[k,vt(v)])) ;kind.value=currentCheck(p)===false?'missing':'position';
  const note=vx(main,'textarea');note.placeholder=vt('Suggested correction|Что изменить|修改建议|Cambio sugerido');note.maxLength=1200;note.rows=3;
  const file=vx(main,'input');file.type='file';file.accept='image/jpeg';
  let pos=null;const at=vb(main,vt('Attach current GPS|Приложить координаты GPS|附加 GPS|Añadir GPS'),async()=>{

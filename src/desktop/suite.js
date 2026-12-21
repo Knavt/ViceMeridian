@@ -92,8 +92,10 @@ function vmLevels(dist,now){
 }
 function suiteCard(p){
  document.getElementById('vmx-card')?.remove();
- const box=vx(null,'div');box.id='vmx-card';document.getElementById('lm-capture').parentElement.after(box);
- const line=vx(box,'small',vt(vmQualities[vmQuality(p)])+'   ');vx(line,'b',vmDelta(p)).id='vmx-delta';
+ const box=vx(null,'div');box.id='vmx-card';document.getElementById('vm-gps-tools').parentElement.after(box);
+ const status=vx(box,'div','','vm-place-status');
+ const line=vx(status,'small',vt(vmQualities[vmQuality(p)])+'   ');vx(line,'b',vmDelta(p)).id='vmx-delta';
+ locationButtons(status,p);
  vb(box,vt(vmNames.fav)+(vmFav.has(p.id)?' ✓':''),()=>{
    if(!vmFav.delete(p.id))vmFav.add(p.id);disk.favorites=[...vmFav];suiteCard(p);vmRefresh();
  },vmFav.has(p.id)?'vmx-link accent':'vmx-link');
@@ -109,7 +111,7 @@ function vmEntrance(p){
    vx(main,'strong',[at.x,at.y,at.gameZ].map(n=>n.toFixed(1)).join(' / '));
    const row=vr(main);
    vb(row,vt('Show|Показать|显示|Mostrar'),()=>{vmDlg.close();tripUi.visit(at)});
-   vb(row,vt('Set waypoint|Метка в GTA|设置导航点|Enviar a GTA'),()=>{vmDlg.close();return setGameWaypoint(at.x,at.y,at.gameZ,placeTitle(p))});
+   vb(row,markInGame(),()=>{vmDlg.close();return setGameWaypoint(at.x,at.y,at.gameZ,placeTitle(p))});
    vb(row,vt(vmNames.remove),()=>save(null));
  }
  vb(main,vt('Save current GPS position|Записать позицию GPS|保存当前 GPS|Guardar GPS actual'),async()=>{
@@ -216,12 +218,19 @@ let vmWords;
 function vmSearch(q){
  const matches=[...districtSearch(q),...streetSearch(q)].sort((a,b)=>a.score-b.score),numeric=/^\d+$/.test(q),alias=vmAliases.find(a=>a.includes(q));
  if(numeric)for(const p of poiItems)if(p.code!=null&&normPlace(p.code)===q)matches.unshift({name:placeTitle(p),tag:String(p.code),poi:p,x:p.x,y:p.y,dist:700});
+ const names=catalogSearch(q,alias);
+ const taken=new Set(matches.map(m=>m.poi));
+ const fresh=names.filter(hit=>!taken.has(hit.poi));
+ // Exact item names should survive a long list of partial street matches.
+ if(!numeric && fresh.length && catalogKey(fresh[0].name)===catalogKey(q))matches.unshift(...fresh);
+ else matches.push(...fresh);
+ if(matches.length>=16)return matches;
  if(!numeric&&q.length>=4)for(const l of labelObjs){
    const row=districtRows.get(l.nameEn);
    if(row?.index?.some(w=>vmTypo(q,w))&&!matches.some(m=>m.x===l.x&&m.y===l.y))
      matches.push({name:districtName(l.name),tag:tripText('AREA','РАЙОН','地区','ZONA'),x:l.x,y:l.y,dist:1800});
  }
- if(!alias&&(numeric||q.length<4||matches.length))return matches;
+ if(numeric||q.length<4||matches.length)return matches;
  vmWords??=poiItems.map(p=>({p,words:[...new Set([placeTitle(p),p.n,p.alt?.n,vmI.catName(catById.get(p.c))].filter(Boolean).flatMap(s=>[s,...s.split(/[^\p{L}\d]+/u)]).map(normPlace).filter(w=>w.length>=2))]}));
  const fuzzy=[];
  for(const {p,words} of vmWords){
@@ -238,6 +247,7 @@ function vmCaption(){
  for(const el of document.querySelectorAll('[data-vmx]'))el.textContent=vt(vmTabs[el.dataset.vmx]);
 }
 function initSuite(){
+ checkSettings();
  vmPoints=new Map(poiItems.map(p=>[p.id,p]));for(const id of disk.favorites||[])vmFav.add(canonical(id));if(vmHasFilter){pinVersion++;markRenderDirty()}vmPrevious=new Set(foundSet);
  const f=vb(null,'',()=>vmOpen('filters'),'vmx-link');f.id='vmx-filter';document.getElementById('fd-close').before(f);
  const stats=document.querySelector('.fd-prog-row');stats.setAttribute('role','button');stats.tabIndex=0;

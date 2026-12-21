@@ -13,3 +13,4 @@
 #labels-layer.plan .lbl-state {letter-spacing:.35em}
 #labels-layer.plan .lbl-county {letter-spacing:.1em}
 #labels-layer.plan :is(.lbl-water,.lbl-ocean) {color:#dcf4ff}
+#ic-title,#poi-tooltip .tt-name {text-transform:none;white-space:normal;overflow-wrap:anywhere;letter-spacing:normal}

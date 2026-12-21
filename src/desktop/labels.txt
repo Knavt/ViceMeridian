@@ -60,9 +60,9 @@ Legendary Animal|Легендарное животное|传说动物
 ✓ Found|✓ Найдено|✓ 已找到
 ✓ Mark as found|✓ Отметить найденным|✓ 标为已找到
 ✕ Clear waypoint|✕ Убрать метку GPS|✕ 清除目标点
-⌖ Set in GTA VI|⌖ Поставить метку в GTA|⌖ 在 GTA 中设置标记
+⌖ Mark in game|⌖ Поставить метку в игре|⌖ 在游戏中标记
 View in 3D|Открыть в 3D|三维查看
-Use player position|Взять позицию игрока|使用玩家位置
+Move pin to my position|Перенести метку к игроку|移至玩家位置
 Restore original|Вернуть исходную|恢复原位置
 Save position|Сохранить позицию|保存位置
 Reference & my screenshot|Фото и мой снимок|参考图与截图
@@ -86,7 +86,7 @@ LAST|ПОСЛ.|上次
 WAITING FOR GAME|ОЖИДАНИЕ ИГРЫ|等待游戏
 NEARBY|РЯДОМ|附近
 Mark as found|Отметить найденным|标为已找到
-Set GTA VI waypoint|Поставить метку в GTA|设置游戏导航
+Mark in game|Поставить метку в игре|在游戏中标记
 View on map|На карте|在地图查看
 View|Открыть|查看
 Unmute|Включить звук|开启声音
@@ -185,8 +185,8 @@ EV|Электрозарядки|充电站
 Docks|Причалы|码头
 Impounds|Штрафстоянки|扣车场
 Collection flag|Авто · коллекция|自动 · 收藏品
-Activity stat|Авто · статистика VISE|自动 · VISE 统计
-Inventory check|Инвентарь VISE · владение|VISE 背包 · 已拥有
+Activity stat|Авто · по статистике|自动 · 活动进度
+Inventory check|Авто · по наличию оружия|自动 · 已拥有的武器
 Pickup event only|Только при подборе|仅拾取时
 Manual check|Вручную|手动
 No tracking|Без отслеживания|不跟踪

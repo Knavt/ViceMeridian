@@ -2263,6 +2263,7 @@ fn preview() -> bool { std::env::current_exe().ok().and_then(|p| p.parent().map(
 #[tauri::command]
 fn is_marker_preview() -> bool { preview() }
 
+mod geometry;
 mod marker_feed;
 include!("screens.inc");
 fn main() {
@@ -2317,14 +2318,6 @@ fn main() {
         .register_uri_scheme_protocol("mapdata", move |_ctx, req| {
             let uri_path = req.uri().path();
             let decoded = uri_path.replace("%20", " ");
-            if decoded == "/vm-descriptions.json" {
-                return tauri::http::Response::builder()
-                    .status(200)
-                    .header("Content-Type", "application/json; charset=utf-8")
-                    .header("Access-Control-Allow-Origin", "*")
-                    .body(include_bytes!("../../data/descriptions.json").to_vec())
-                    .unwrap();
-            }
             // Serve user-attached reference photos from %APPDATA%\ViceMeridian\photos\
             if let Some(rest) = decoded.strip_prefix("/user_photos/") {
                 if let Some(full) = safe_join(&photos_dir_for_proto, rest) {
@@ -2339,7 +2332,7 @@ fn main() {
                     }
                 }
             } else if let Some(full) = safe_join(&data_dir_for_proto, &decoded) {
-                if let Ok(bytes) = fs::read(&full) {
+                if let Ok(bytes) = geometry::read(&full) {
                     return tauri::http::Response::builder()
                         .status(200)
                         .header("Content-Type", mime_for_path(&full))

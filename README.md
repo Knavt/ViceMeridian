@@ -70,7 +70,7 @@ Portable stores your data in `profile` next to the executable. Setup uses `%APPD
 
 **Settings → Updates** checks the catalog on demand. Translations and reference photos have separate previews and rollbacks. Private GitHub checks require an authorized GitHub CLI. You can also import local JSON files. **Report** on a location card exports a proposal for review. It does not upload your profile.
 
-[Update formats](docs/components.md) · [Marker review](docs/marker-updates.md) · [Build guide and testing](ROADMAP-2.0.md) · [Changes](CHANGELOG.md)
+[Localization audit](docs/localization.md) · [Update formats](docs/components.md) · [Marker review](docs/marker-updates.md) · [Build guide and testing](ROADMAP-2.0.md) · [Changes](CHANGELOG.md)
 
 <details>
 <summary><strong>Build the Windows app</strong></summary>

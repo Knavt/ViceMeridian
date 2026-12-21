@@ -5,7 +5,7 @@ async function submitDestination(wp,label='',liveOnly=false){
  clearTimeout(wpTimeout);pendingWpAck=null;lastLocalWpSendAt=Date.now();
  applyLocalWaypoint(wp);
  const failed=t('Could not send waypoint. Check VISE.','Не удалось передать точку. Проверьте VISE.','无法发送目标点，请检查 VISE。','No se pudo enviar el destino. Revisa VISE.');
- showWpToast(t('Sending to GTA…','Отправка в GTA…','正在发送到 GTA…','Enviando a GTA…'));
+ showWpToast(t('Marking in game…','Установка метки в игре…','正在游戏中标记…','Marcando en el juego…'));
  try{
    const res=await invoke('set_waypoint',wp?{...wp,name:label,clear:false,liveOnly}:{clear:true});
    if(index!==wpRequest)return;
@@ -27,7 +27,7 @@ function onLiveData(d) {
    const t=tripText;
    clearTimeout(wpTimeout);
    if(d.wpAckMode==='ERR')showWpToast(t('VISE failed to set the destination','VISE не выполнил команду GPS','VISE 无法执行导航命令','VISE no pudo cambiar el destino'),'err');
-   else if(pendingWpAck.mode==='clear')showWpToast(t('GTA destination cleared','Точка в GTA удалена','GTA 目标已清除','Destino eliminado en GTA'),'ok');
-   else showWpToast(t('GTA waypoint set','Точка в GTA установлена','已在 GTA 设置目标','Destino marcado en GTA')+(pendingWpAck.label?' · '+pendingWpAck.label:''),'ok');
+   else if(pendingWpAck.mode==='clear')showWpToast(t('In-game marker removed','Метка в игре удалена','已移除游戏内标记','Marcador eliminado del juego'),'ok');
+   else showWpToast(t('Marked in game','Метка в игре установлена','已在游戏中标记','Marcado en el juego')+(pendingWpAck.label?' · '+pendingWpAck.label:''),'ok');
    pendingWpAck=null;
  }

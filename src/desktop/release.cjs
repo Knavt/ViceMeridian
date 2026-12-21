@@ -5,7 +5,9 @@ module.exports=(html,read)=>{
  const flagged=[...new Set(review.flatMap(([reason,a,b])=>reason==='height'?[]:[a,b]).filter(id=>id&&id!=='-'))];
  edit('</head>','<style>'+read('suite.css')+'</style></head>');
  edit('function initTrips(){','const vmReview=new Set('+JSON.stringify(flagged)+');\n'+
-   ['suite.js','journal.js','components.js'].map(read).join('\n')+'\nfunction initTrips(){');
+   ['suite.js','location-checks.js','journal.js','components.js'].map(read).join('\n')+'\nfunction initTrips(){');
+ html=html.replaceAll("T('⌖ Fijar en GTA VI', '⌖ Set in GTA VI')","'⌖ '+markInGame()")
+          .replaceAll("T('Fijar destino en GTA VI', 'Set GTA VI waypoint')","markInGame()");
  edit('initTrips();initLocalHelp();','initTrips();initLocalHelp();initSuite();');
  edit('positionControls(poi);tripCard(poi);','positionControls(poi);tripCard(poi);suiteCard(poi);');
  edit('const hit = hitTestPoi(e.clientX, e.clientY);','const hit = hitTestPoi(e.clientX, e.clientY);vmHover(hit,e);');
@@ -13,7 +15,8 @@ module.exports=(html,read)=>{
  edit('function filterAllows(p){','function filterAllows(p){if(!vmAllows(p))return false;');
  html=html.replaceAll('if (!visibleInGroup(it)) continue;', 'if (!vmAllows(it)||!visibleInGroup(it)) continue;');
  edit('const matches=districtSearch(term);','const matches=vmSearch(term);');
- edit('if (matches.length >= 24) break;', 'if (matches.length >= 24) break;if(matches.some(m=>m.poi===p))continue;');
+ edit('if (matches.length >= 24) break;', 'if(matches.length>=16)break;if(shown.has(p))continue;');
+ edit('const matches=vmSearch(term);','const matches=vmSearch(term),shown=new Set(matches.map(m=>m.poi));');
  edit('(p.code && p.code.toLowerCase()', '(p.code && String(p.code).toLowerCase()');
  edit('searchEl.value = m.name;','searchEl.value = m.name;vmRemember(q);');
  edit('function saveFound(fromTracker=false) {','function saveFound(fromTracker=false) {vmLog(fromTracker);');
@@ -21,14 +24,31 @@ module.exports=(html,read)=>{
  edit('  foundSet.clear();\n  saveFound();','  if(!await vmCheckpoint())return;\n  foundSet.clear();\n  saveFound();');
  edit('const result=progressSync.apply(s);','if(vmGuard(s,status))return;const result=progressSync.apply(s);');
  edit("if(!readyToSave)return Promise.reject", "if(vmSwitching||!readyToSave)return Promise.reject");
- edit("const raw=T_POI(p.n);","const raw=vmTranslation(p,'title')||vmItemTitle(T_POI(p.n));");
+ edit('function placeTitle(p){',read('game-names.js')+'\nfunction placeTitle(p){\n const name=catalogName(p);if(name)return name;');
+ edit("const name=p.n||markerIndex.get(p.id)?.n||p.id;", "const name=catalogName(p)||p.n||markerIndex.get(p.id)?.n||p.id;");
+ html=html.replaceAll('T_POI(poi.tier)','itemText(poi.tier)')
+   .replaceAll("T('PERDIBLE', 'MISSABLE')","tripText('May become unavailable','Можно упустить навсегда','可能永久错过','Se puede perder para siempre')")
+   .replaceAll("T_POI(descTxt)","namedText(T_POI(descTxt))")
+   .replaceAll("${poi.n} · ${poi.r || 'Leonida'}","${placeTitle(poi)} · ${districtName(poi.r || 'Leonida')}")
+   .replaceAll('${poi.n} marcado encontrado',"${placeTitle(poi)} · ${tripText('Found','Найдено','已找到','Encontrado')}");
+ edit('const raw=T_POI(p.n);','const raw=vmItemTitle(T_POI(p.n));');
  edit("const s=p?.[field];","if(field==='d'&&vmTranslation(p,'description'))return vmTranslation(p,'description');const s=p?.[field];");
  edit('availableIds=new Set([...db.items','await vmLoadComponents(db.items);availableIds=new Set([...db.items');
  edit('if (onlyCat) {\n      if (it.c', 'if(!vmAllows(it))continue;\n    if (onlyCat) {\n      if (it.c');
  edit('[...activeSubFilters],hideFound])','[...activeSubFilters],hideFound,vmCriteria,vmCriteria.fav?[...vmFav]:null])');
  edit('src="${REF_BASE}${poi.img}"','src="${vmImage(poi)}"');
  edit('poi.img ? (REF_BASE + poi.img) : null','poi.img ? vmImage(poi) : null');
- edit('escHtml(poi.alt.n)','escHtml(vmItemTitle(poi.alt.n))');
+ edit('escHtml(poi.alt.n)','escHtml(placeTitle(poi.alt))');
+ edit('poi.alt ? '+String.fromCharCode(96)+'<div class="ic-desc">','poi.alt && placeTitle(poi.alt)!==poiNameLoc ? '+String.fromCharCode(96)+'<div class="ic-desc">');
+ html=html.replaceAll('escHtml(poi.n)','escHtml(placeTitle(poi))').replaceAll('?? 10, poi.n);','?? 10, placeTitle(poi));')
+   .replaceAll('${placeTitle(poi)}${miniCode(poi)}','${labelHtml(placeTitle(poi))}${miniCode(poi)}');
+ // Sixteen rows fit the results panel. Reuse the canonical name index
+ // and keep the fallback text index lazy and limited to the active locale.
+ const start=html.indexOf('    const pN = placeTitle(p);',html.indexOf('const matches=vmSearch(term)'));
+ const stop=html.indexOf('      const cat = catById.get(p.c);',start);
+ if(start<0||stop<0)throw Error('POI search');
+ html=html.slice(0,start)+
+   '    if(categoryHits.has(p.c)||categoryHits.has(p.extraCat)||districtHit(p,term)||catalogDetails(p,q)){\n      const pN=placeTitle(p);\n'+html.slice(stop);
  edit('if(!s.playing||s.baseline||result.removed.size)',"if(vmDlg.open&&['stats','history'].includes(vmPage)&&result.changed)vmOpen(vmPage);if(!s.playing||s.baseline||result.removed.size)");
  if(process.env.VM_SUITE_TEST==='1')edit(' readyToSave=true;',' readyToSave=true;\n'+read('test-suite.inc'));
  if(process.env.VM_JOURNEY_TEST==='1')edit(' readyToSave=true;',' readyToSave=true;\n'+read('test-journey.inc'));

@@ -1,8 +1,8 @@
-portal|Подстанции Vice City|罪城变电站
+portal|Подстанции Вайс-Сити|罪恶城变电站
 perdibles|Можно упустить навсегда|可能永久错过|Missable during the story|Se puede perder para siempre
 armas_unicas|Уникальное оружие|独特武器
-saltos|Каскадёрские прыжки|特技跳跃
-vuelo|Пролёты под мостами и на ребре|穿桥与侧飞
+saltos|Каскадерские прыжки|特技跳跃
+vuelo|Пролеты под мостами и «на ноже»|穿桥与侧飞
 saltos_base|Прыжки с парашютом|跳伞
 secretos|Секреты и пасхалки|秘密与彩蛋
 submarino|Подводные тайны и затонувшие суда|水下秘密与沉船
@@ -58,7 +58,7 @@ og6_race||比赛|Races|Carreras
 og6_arcade||街机、台球与迷你高尔夫|Arcades, pool & mini golf|Arcade, billar y minigolf
 og6_spawn||载具刷新点|Vehicle spawns|Aparición de vehículos
 og6_pickup||武器拾取点|Weapon pickups|Armas en el mapa
-og6_stunt||特技跳跃|Stunts & jumps|Saltos acrobáticos
+og6_stunt|Каскадерские прыжки|特技跳跃|Stunts & jumps|Saltos acrobáticos
 og6_easteregg||彩蛋|Easter eggs|Secretos
 og6_bottle||漂流瓶|Messages in bottles|Mensajes en botellas
 og6_clothing||服装|Clothing|Ropa
@@ -70,14 +70,14 @@ og6_hoop||篮球框|Basketball hoops|Aros de baloncesto
 og6_bookswap||图书交换|Book swaps|Intercambio de libros
 og6_drone||无人机计时赛|Drone time trials|Contrarreloj de drones
 og6_fishing||钓鱼点|Fishing spots|Pesca
-og6_knife||侧飞|Knife flights|Vuelos a cuchillo
+og6_knife|Пролеты «на ноже»|侧飞|Knife flights|Vuelos a cuchillo
 og6_magazine||杂志、书籍与漫画|Magazines, books & comics|Revistas, libros y cómics
 og6_mural||1010 壁画|1010 murals|Murales 1010
 og6_playlist||独特歌单|Unique playlists|Listas de música
 og6_range||射击场|Shooting ranges|Campos de tiro
 og6_special||特殊载具|Special vehicles|Vehículos especiales
 og6_towatm||可拖走的取款机|Towable ATMs|Cajeros remolcables
-og6_bridge||穿桥飞行|Under the bridge|Bajo el puente
+og6_bridge|Пролеты под мостами|穿桥飞行|Under the bridge|Bajo el puente
 og6_request||载具订单|Vehicle requests|Pedidos de vehículos
 og6_waink||WAiNK 扫描|WAiNK scans|Escaneos WAiNK
 og6_flamingo||可卡因火烈鸟|Cocaine flamingos|Flamencos de cocaína
@@ -86,7 +86,7 @@ og6_other||其他|Other|Otros
 og6_loot||黄色战利品箱|Yellow loot crates|Cajas amarillas
 og6_meditation||冥想地点|Meditation spots|Meditación
 og6_streetart||Ahol 街头艺术|Ahol street art|Arte urbano de Ahol
-og6_watch||名表|Luxury watches|Relojes de lujo
+og6_watch|Эксклюзивные часы|名表|Luxury watches|Relojes de lujo
 og6_unique||独特武器|Unique weapons|Armas únicas
 og6_scoop||SCOOP 集装箱|SCOOP containers|Contenedores SCOOP
 og6_doubloon||金币|Doubloons|Doblones

@@ -18,3 +18,19 @@
 #vmx-fan button{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);width:34px;height:34px;border:2px solid #10101e;border-radius:50%;color:#13121b;font-weight:bold;cursor:pointer}
 #vmx-fan button:hover{border-color:white;scale:1.04}#vmx-fan img{width:20px;height:20px;object-fit:contain;filter:brightness(.15)}#vmx-levels span{position:absolute;font:bold 11px "Segoe UI";color:white;background:#080b1df2;border-radius:5px;padding:2px 4px;box-shadow:0 0 0 1px #ffffff38}
 @media(max-width:550px),(max-height:480px){.vmx nav,.vmx header,.vmx main{padding:8px 12px}.vmx button{padding:5px 7px}.vmx h2{font-size:17px}.vmx .metric{font-size:18px}}
+
+#vm-gps-tools[hidden],#vm-gps-tools [hidden]{display:none!important}
+#vm-gps-tools{display:flex;flex-wrap:wrap;gap:6px;flex:1 0 100%}
+#vm-gps-tools small{width:100%;color:#96ecd7;overflow-wrap:anywhere}
+#vm-gps-tools small:empty{display:none}
+#vmx-card .vm-place-status{display:flex;align-items:center;gap:6px;width:100%;justify-content:space-between}
+#vmx-card .vm-place-status small{min-width:0;width:auto}
+#vmx-card .vm-place{display:flex;gap:3px;flex-shrink:0}
+#vmx-card .vm-place button{padding:3px 7px;font-size:11px;line-height:1.28;white-space:nowrap}
+#vm-here[aria-pressed=true]{color:#102f29;background:#7ce6cb}
+#vm-away[aria-pressed=true]{color:#380f1f;background:#ff92ac}
+.vm-place-panel{display:grid;gap:8px;margin:6px 0 12px}
+.vm-place-panel small{color:#bdbcca;line-height:1.4}
+.vm-place-panel button{justify-self:start}
+.vm-place-panel button:disabled{opacity:.55;cursor:default}
+#ic-set-wp{white-space:normal;line-height:1.25;min-width:0;overflow-wrap:anywhere}

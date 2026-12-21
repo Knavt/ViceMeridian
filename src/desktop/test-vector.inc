@@ -77,6 +77,57 @@
  ok(Math.abs(pin.sx-innerWidth*(1+above.x)/2)<.01&&Math.abs(pin.sy+pin.offset-innerHeight*(1-above.y)/2)<.01,'projection');
  ok(hitTestPoi(pin.sx,pin.sy),'hit grid');
  out.pins=visibleScreenPois.length;
+ const searches=[
+   ['ru','Резервный пилот','Последняя миля'],['ru','Пилот Пит','Последняя миля'],['ru','Серена серебряная','Серена'],['ru','Багги Dominator 1967 года Уаймана','Уаймана'],['ru','KZ-59 Пита','KZ-59 Пита'],['ru','болотная приманка','Akulus «Болотная приманка»'],
+   ['ru','Маркиз Бернар','Маркиз Бернар'],['ru','Пит Возняк','Пита'],
+   ['ru','Услуга для Ширли','Услуга для Ширли'],['ru','Мозес Уоткинс','Мозес'],
+   ['en','KZ-59 Пита',"Pete's KZ-59"],['zh','KZ-59 Пита','皮特的KZ-59'],['es','KZ-59 Пита','KZ-59 de Pete']
+ ];
+ out.missing=[];
+ for(const [lang,word,expected] of searches){
+   vmI.setLang(lang);searchEl.value=word;searchEl.dispatchEvent(new Event('input'));
+   const labels=Array.from(searchRes.querySelectorAll('.sr-item span:first-child'),item=>item.textContent);
+   if(!labels.some(s=>s.includes(expected)))out.missing.push([word,labels.slice(0,2)]);
+ }
+ const missingIds=poiItems.filter(p=>!catalogEntry(p));
+ out.missingIds=missingIds.map(x=>x.id).slice(0,6);out.catalog=poiItems.length;out.missingCount=missingIds.length;ok(!missingIds.length,'catalog coverage');
+ for(const lang of ['en','ru','zh','es']){
+   vmI.setLang(lang);
+   const chapter=chapterText('Arma Única · Cap. 3');
+   ok(chapter===({en:'Unique weapon · Chapter 3',ru:'Уникальное оружие · Глава 3',zh:'独特武器 · 第3章',es:'Arma Única · Capítulo 3'})[lang],'chapter '+lang+' '+chapter);
+ }
+ vmI.setLang('ru');searchEl.value='';searchRes.style.display='none';
+ const weapon=poiItems.find(p=>p.id==='miss_cap3_pete_rifle');
+ enabledCats.clear();enabledCats.add(weapon.c);buildFilterDrawer();updateProgressUI();
+ force2D=true;flyTo(weapon.x,weapon.y,1120,0,0,300);openPoiCard(weapon);
+ for(const lang of ['en','es','zh','ru']){
+   vmI.setLang(lang);openPoiCard(weapon);
+   const pin=el('ic-set-wp'),votes=el('vmx-card');
+   ok(pin.textContent.includes(({en:'Mark in game',ru:'Поставить метку в игре',zh:'在游戏中标记',es:'Marcar en el juego'})[lang]),'pin '+lang);
+   ok(pin.scrollWidth<=pin.clientWidth+1&&votes.scrollWidth<=votes.clientWidth+1,'card layout '+lang);
+ }
+ const prior=new Set(foundSet),before=[weapon.x,weapon.y,weapon.mapZ].join();
+ const toggle=el('vm-edit-position');
+ ok(!toggle.checked&&el('vm-gps-tools').hidden,'GPS default');
+ toggle.checked=true;await toggle.onchange();ok(!el('vm-gps-tools').hidden,'GPS edit');
+ toggle.checked=false;await toggle.onchange();ok(el('vm-gps-tools').hidden,'GPS hidden');
+ await el('vm-here').onclick();
+ ok(currentCheck(weapon)===true&&el('vm-here').getAttribute('aria-pressed')==='true','here');
+ await el('vm-away').onclick();
+ ok(currentCheck(weapon)===false&&locationReport().items.length===1,'away');
+ ok(currentCheck({...weapon,x:weapon.x+5})===null,'moved');
+ vmReport(weapon);ok(vmDlg.querySelector('select').value==='missing','proposal');vmDlg.close();
+ await el('vm-away').onclick();
+ ok(currentCheck(weapon)===null&&!locationReport().items.length,'undo');
+ ok(before===[weapon.x,weapon.y,weapon.mapZ].join()&&foundSet.size===prior.size&&[...prior].every(x=>foundSet.has(x)),'isolated');
+ const button=el('ic-set-wp');
+ ok(button.textContent.includes('Поставить метку в игре')&&!el('vmx-card').parentElement.textContent.includes('VISE'),'labels');
+ ok(button.scrollWidth<=button.clientWidth+1,'waypoint overflow');
+ ok(el('vmx-card').parentElement.textContent.includes('Последняя миля'),'mission hint');
+ out.checks=true;
+ await sleep(1200);await invoke('capture_demo',{index:8});await sleep(450);
+ out.title=el('ic-title').textContent;ok(out.title==="KZ-59 Пита",'open weapon');
+ ok(!out.missing.length,'searches');
  out.test='passed';
  }catch(e){out.error=String(e);out.stack=e.stack?.slice(0,500)}
  await invoke('preview_status',{details:JSON.stringify(out)});return;

@@ -2,7 +2,7 @@ import {makeProgressSync} from './sync.js';
 import {merge,applyRevision,collect,resolveFound} from './collections.js';
 const [bundle,translations]=await Promise.all([
  fetch('./catalog.json').then(r=>r.json()),
- fetch('http://mapdata.localhost/vm-descriptions.json').then(r=>r.json())
+ fetch('./descriptions.json').then(r=>r.json())
 ]);
 const tables=bundle.tracker;
 const useRevision2=disk.mapRevision!==1;
@@ -12,13 +12,28 @@ if(useRevision2){
  Object.assign(tables.known,revision.known);
 }
 const languageIndex={en:0,ru:1,zh:2,es:3};
+// An installed translation pack requires a reload. Cache only the current
+// locale so that a search never translates the whole catalogue twice.
+let descriptionsLang,descriptionCache;
 function descriptionFor(p,field='d'){
+ if(!p)return '';
+ if(descriptionsLang!==window.LEONIDA_I18N.lang){
+   descriptionCache=new WeakMap();descriptionsLang=window.LEONIDA_I18N.lang;
+ }
+ let cache=descriptionCache.get(p);
+ if(!cache){cache={};descriptionCache.set(p,cache)}
+ return cache[field]??=resolveText(p,field);
+}
+function resolveText(p,field){
  const s=p?.[field];
  if(!s)return '';
  const id=p.alt&&s===p.alt[field]?p.alt.id:p.id;
+ if(field==='h'&&bundle.titles.hints[id])return bundle.titles.hints[id][languageIndex[window.LEONIDA_I18N.lang]];
+ if(field==='d'&&window.LEONIDA_I18N.lang==='ru'&&bundle.titles.russianNotes[id])return bundle.titles.russianNotes[id];
+ if(field==='d'&&bundle.titles.notes[id])return bundle.titles.notes[id][languageIndex[window.LEONIDA_I18N.lang]];
  const key=translations.textIndex[id]?.[field==='d'?0:1];
  const text=translations.descriptions[key]?.[languageIndex[window.LEONIDA_I18N.lang]];
- return text||T_POI(s);
+ return namedText(text||T_POI(s));
 }
 function catalogSettings(){
  markerPanel();
@@ -59,8 +74,8 @@ async function integrate(db){
    installMarkers(db,personal,result.aliases);
    for(const p of db.items){
      if(p.miss && p.alt && revision.links[p.alt.id]===p.id && p.alt.d?.length>25){
+       // Keep the original marker's collection hint alongside the new description.
        p.d=p.alt.d;
-       delete p.h;
      }
    }
  }

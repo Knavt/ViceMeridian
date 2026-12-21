@@ -1,6 +1,7 @@
 // Run from the desktop source tree after cargo build --release.
 const fs=require('node:fs'),path=require('node:path');
 const [source,out]=process.argv.slice(2).map(p=>path.resolve(p));
+const geometry=require('./geometry.cjs');
 const dest=path.join(out,'payload');
 if(fs.existsSync(dest))throw Error('Use a clean output folder');
 fs.mkdirSync(dest,{recursive:true});
@@ -8,7 +9,8 @@ const write=(p,s)=>fs.writeFileSync(path.join(out,p),s);
 const copy=(from,to)=>{
  const file=path.join(dest,to);
  fs.mkdirSync(path.dirname(file),{recursive:true});
- fs.copyFileSync(from,file);
+ if(/^data[\\\\/](base|bld)[\\\\/].+\.bin$/i.test(to))fs.writeFileSync(file,geometry.encode(fs.readFileSync(from)));
+ else fs.copyFileSync(from,file);
 };
 copy('target/release/leonida-knavt.exe','ViceMeridian.exe');
 for(const f of ['leonida_stats.luau','leonida_tracker.luau'])copy('../../mod/'+f,'Tracker/'+f);
@@ -19,7 +21,7 @@ write('payload/NOTICE.txt',['ViceMeridian 2.0.0 | Windows x64 | WebView2 require
 'Map and reference media redistribution pending clearance.',
 'Additional marker data from Open GTA 6 Map (fbritoferreira) https://github.com/fbritoferreira/gta6',
 'CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ - Marker reconciliation and coordinate adjustments.',
-'Place and street names: https://github.com/psviethoa/gta6-text-lang (Xbox 1.0.2.1, dump by CyberLeek).',
+'Game labels for places, streets, characters and inventory: https://github.com/psviethoa/gta6-text-lang (Xbox 1.0.2.1, dump by CyberLeek).',
 text('COLLECTIONS.md'),text('tracker/LICENSE'),text('tracker/THIRD_PARTY_NOTICES.md'),
 'Safe hints: https://jeanropke.github.io/GTAVIMap/locales/en.json and Open GTA 6 Map'].join('\r\n'));
 const install=[],remove=[],dirs=new Set();

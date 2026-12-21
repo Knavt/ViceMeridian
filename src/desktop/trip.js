@@ -125,7 +125,7 @@ function initTrips(){
    only.nextElementSibling.textContent=t('Unfound only','Только ненайденные','仅未找到的地点','Solo pendientes');
    only.disabled=!mine&&hideFound;
    only.checked=only.disabled||disk.tripUnfound!==false;
-   auto.nextElementSibling.textContent=t('Next GPS pin after pickup','Следующая метка в GTA после подбора','拾取后发送下个目标点','Siguiente destino al recoger');
+   auto.nextElementSibling.textContent=t('Next GPS pin after pickup','Следующая метка в игре после подбора','拾取后发送下个目标点','Siguiente destino al recoger');
    ui('route-tip').textContent=auto.checked?
      t('Waits for the tracker and the hidden pin.','Только после подтверждения трекера и скрытия значка.','等待追踪器确认且图标消失。','Espera la confirmación y que se oculte el marcador.'):
      mine?t('Add places from their cards.','Добавляйте точки из карточек.','在地点卡片中添加。','Añade lugares desde sus fichas.'):

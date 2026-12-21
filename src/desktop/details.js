@@ -11,8 +11,14 @@ function trackingMode(p){
 }
 function trackingBadge(p){
  const mode=trackingMode(p);
- const es={'Collection flag':'Automático · colección','Activity stat':'Automático · actividad VISE','Inventory check':'Inventario VISE · posesión','Pickup event only':'Solo al recoger','Manual check':'Manual'};
- const label=mode==='Manual check'&&!isTracked(p)?T('Sin seguimiento','No tracking'):T(es[mode],mode);
+ const labels={
+  'Collection flag':['Auto · collection','Авто · по коллекции','自动 · 收藏进度','Auto · colección'],
+  'Activity stat':['Auto · activity progress','Авто · по статистике','自动 · 活动进度','Auto · estadísticas'],
+  'Inventory check':['Auto · weapon ownership','Авто · по наличию оружия','自动 · 已拥有的武器','Auto · posesión del arma'],
+  'Pickup event only':['On pickup only','Только при подборе','仅拾取时','Solo al recoger'],
+  'Manual check':['Manual','Вручную','手动','Manual']
+ };
+ const label=mode==='Manual check'&&!isTracked(p)?T('Sin seguimiento','No tracking'):tripText(...labels[mode]);
  const detail=String(p.code||'').includes(' / ')?' · '+T('Variantes','Possible codes'):'';
  return '<div class="vm-status">'+label+detail+'</div>';
 }
