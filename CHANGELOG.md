@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Removed the tracking method line from marker cards. Automatic checks still run, and safe code alternatives are labeled in the code box.
+
 - Added [in-game names and multilingual search](docs/localization.md) for mission markers, inventory, vehicles and character references. Original names remain searchable after a merge.
 - Added private Here / Not here checks and JSON export. GPS position editing is opt-in. The waypoint button now reads “Mark in game”.
 - Packed map geometry losslessly, from 143.2 MB to 41.3 MB. The viewer reads both VMG1 and legacy GM3D. Kept all reference images at their original quality.

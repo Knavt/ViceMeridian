@@ -97,11 +97,16 @@
    ok(chapter===({en:'Unique weapon · Chapter 3',ru:'Уникальное оружие · Глава 3',zh:'独特武器 · 第3章',es:'Arma Única · Capítulo 3'})[lang],'chapter '+lang+' '+chapter);
  }
  vmI.setLang('ru');searchEl.value='';searchRes.style.display='none';
+ const safe=poiItems.find(p=>String(p.code).includes(' / '));
+ openPoiCard(safe);
+ ok(document.querySelector('.ic-code-val').textContent===safe.code&&!document.querySelector('.vm-status'),'safe variants');
  const weapon=poiItems.find(p=>p.id==='miss_cap3_pete_rifle');
  enabledCats.clear();enabledCats.add(weapon.c);buildFilterDrawer();updateProgressUI();
  force2D=true;flyTo(weapon.x,weapon.y,1120,0,0,300);openPoiCard(weapon);
  for(const lang of ['en','es','zh','ru']){
    vmI.setLang(lang);openPoiCard(weapon);
+   ok(!document.querySelector('.vm-status'),'no tracker line in '+lang);
+   ok(trackingMode(weapon)==='Inventory check','weapon detection '+lang);
    const pin=el('ic-set-wp'),votes=el('vmx-card');
    ok(pin.textContent.includes(({en:'Mark in game',ru:'Поставить метку в игре',zh:'在游戏中标记',es:'Marcar en el juego'})[lang]),'pin '+lang);
    ok(pin.scrollWidth<=pin.clientWidth+1&&votes.scrollWidth<=votes.clientWidth+1,'card layout '+lang);

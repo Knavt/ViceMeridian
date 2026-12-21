@@ -7,7 +7,6 @@
 .fd-group-acts{flex-shrink:0;align-items:center}
 .fd-group-head{gap:4px;flex-wrap:wrap}
 #sync-pill,#sm-check,#sm-update,#mob-update-toast{display:none!important}
-.vm-status{font-size:12px;line-height:1.5;color:#8ce4cf;margin:6px 0}
 .ic-code-val,.pr-name{white-space:normal;overflow-wrap:anywhere;letter-spacing:normal}
 
 .fd-group.folded > .fd-cat{display:none!important}

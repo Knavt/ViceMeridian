@@ -87,7 +87,7 @@ replace('    ${gtaviRowsHtml}', '    ${poi.d && poiDescLoc !== poi.d ? `<details
 html=html.replaceAll('Leonida Interactive Map','ViceMeridian').replaceAll('Leonida Map','ViceMeridian');
 replace('async function integrate(db){',fs.readFileSync(path.join(__dirname,'details.js'),'utf8')+'\nasync function integrate(db){');
 replace('aliasMap=result.aliases;', 'applyCodes(db.items);aliasMap=result.aliases;');
-replace('    ${missBanner}', '    ${trackingBadge(poi)}\n    ${missBanner}');
+replace("<span class=\"ic-code-lbl\">${T('Clave / Código', 'Key / Code')}", "<span class=\"ic-code-lbl\">${String(poi.code).includes(' / ')?T('Variantes','Possible codes'):T('Clave / Código', 'Key / Code')}");
 replace('${T_POI(poi.n)}${extraTags}', '${T_POI(poi.n)}${miniCode(poi)}${extraTags}');
 replace('class="pr-name">${T_POI(poi.n)}','class="pr-name">${T_POI(poi.n)}${miniCode(poi)}');
 

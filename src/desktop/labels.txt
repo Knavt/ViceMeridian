@@ -184,11 +184,5 @@ Gas|Бензин|汽油
 EV|Электрозарядки|充电站
 Docks|Причалы|码头
 Impounds|Штрафстоянки|扣车场
-Collection flag|Авто · коллекция|自动 · 收藏品
-Activity stat|Авто · по статистике|自动 · 活动进度
-Inventory check|Авто · по наличию оружия|自动 · 已拥有的武器
-Pickup event only|Только при подборе|仅拾取时
-Manual check|Вручную|手动
-No tracking|Без отслеживания|不跟踪
 Possible codes|Возможные коды|可能的密码
 Original text|Исходный текст|原文
