@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ViceMeridian",
+  "version": "2.0.0",
+  "identifier": "com.knavt.vicemeridian",
+  "build": {
+    "frontendDist": "ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "ViceMeridian",
+        "width": 1380,
+        "height": 840,
+        "minWidth": 280,
+        "minHeight": 220,
+        "center": true,
+        "resizable": true,
+        "decorations": true,
+        "shadow": true
+      }
+    ],
+    "security": {
+      "csp": null,"capabilities":[{"identifier":"local-map","windows":["main"],"permissions":["core:event:allow-listen","core:event:allow-unlisten"]}]
+    }
+  },
+  "bundle": {
+    "active": false,
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/icon.ico",
+      "icons/icon.png"
+    ]
+  }
+}
+
+
+

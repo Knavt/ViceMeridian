@@ -1,0 +1,32 @@
+#photo-lightbox.open{z-index:2147483646;background:#070611f7;overflow:hidden;cursor:default}
+#photo-lightbox.open img{width:100vw;height:calc(100dvh - 94px);max-width:none;max-height:none;object-fit:contain;touch-action:none;border:0;box-shadow:none}
+#photo-lightbox .plb-cap,.lm-view-tools{position:relative;background:#141121ed;border-radius:12px;padding:5px 12px;max-width:95vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lm-view-tools button{color:white;background:#ffffff14;border:1px solid #ffffff24;border-radius:8px;cursor:pointer;padding:5px 10px;margin:0 2px}
+.lm-view-tools button:hover{background:#ad3265}
+.fd-group-name,.fd-cname,#settings-modal .set-lang-btn b{white-space:normal;overflow-wrap:anywhere;min-width:0;line-height:1.3}
+.fd-group-acts{flex-shrink:0;align-items:center}
+.fd-group-head{gap:4px;flex-wrap:wrap}
+#sync-pill,#sm-check,#sm-update,#mob-update-toast{display:none!important}
+.vm-status{font-size:12px;line-height:1.5;color:#8ce4cf;margin:6px 0}
+.ic-code-val,.pr-name{white-space:normal;overflow-wrap:anywhere;letter-spacing:normal}
+
+.fd-group.folded > .fd-cat{display:none!important}
+.fd-group-head{cursor:pointer}
+.fd-group-head .fd-group-name{flex:1;cursor:pointer}
+.fd-group-name::before{content:"";display:inline-block;width:5px;height:5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:0 9px 3px 2px}
+.folded .fd-group-name::before{transform:rotate(-45deg);margin-bottom:1px}
+.fd-group-name:focus-visible{outline:1px solid currentColor}
+
+.vm-catalog,.vm-original{font-size:12px;line-height:1.5;color:#d4cee9;margin:10px 0}
+.vm-catalog summary,.vm-original summary{cursor:pointer;color:#8ce4cf}
+
+#settings-modal #set-tab-upd{font:500 14px/1.5 "Segoe UI",sans-serif}
+#settings-modal #set-tab-upd p{margin:10px 0;color:#d9d4e4}
+.vm-pack-row{display:flex;flex-wrap:wrap;gap:8px}
+.vm-pack-row[hidden],#vm-pack-apply[hidden],.vm-changes[hidden]{display:none}
+.vm-pack-row button,#vm-pack-apply{border-radius:8px;background:#ffffff0d;color:#eee;border:1px solid #ffffff33;padding:9px 12px;font:600 13px "Segoe UI",sans-serif;cursor:pointer}
+.vm-pack-row button:hover{border-color:#65ead1}
+#vm-pack-apply,#vm-pack-check{color:#102826;background:#7aefd6}
+#settings-modal #set-tab-upd button:disabled{opacity:.5;cursor:progress}
+.vm-changes{text-align:left;overflow:auto;max-height:24vh;margin:12px 0;padding-left:28px;font-size:12px}
+.vm-changes li{margin:6px 0}

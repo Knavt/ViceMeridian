@@ -1,0 +1,13 @@
+node_modules/
+*.keystore
+cloud_config.json
+cloud_update.json
+*.exe
+*.apk
+*.tmp
+
+.build/
+src/desktop/target/
+src/desktop/ui/
+src/desktop/gen/
+

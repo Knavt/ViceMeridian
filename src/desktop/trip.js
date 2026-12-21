@@ -1,0 +1,231 @@
+// The user's planned stops, custom map pins and collection progress are separate.
+let routeRoads=[],tripUi=null,trip=null,tripWorker=null,tripRev=0;
+const tripPins=new Set();
+const tripText=(...words)=>words[languageIndex[window.LEONIDA_I18N.lang]];
+function tripName(p){return p.id?placeTitle(p):p.name}
+function tripCard(p){
+ const button=document.getElementById('vm-add-trip');
+ const render=()=>button.textContent=tripPins.has(p.id)?
+   tripText('− Remove from list','− Убрать из списка','− 移出列表','− Quitar de la lista'):
+   tripText('+ Add to route list','+ В список маршрута','+ 加入路线列表','+ Añadir a la lista');
+ button.onclick=()=>{
+   if(!tripPins.delete(p.id))tripPins.add(p.id);
+   disk.tripList=[...tripPins];writeProgress();render();tripUi?.listChanged();
+ };
+ render();
+}
+function freshStart(){
+ if(player.hasPos&&player.live&&Date.now()-player.updatedAt<=2500)return {x:player.x,y:player.y,gps:true};
+ return {x:controls.target.x,y:-controls.target.z,gps:false};
+}
+function initWindowPin(){
+ const sound=document.getElementById('vm-sound').parentElement;
+ const row=sound.cloneNode(false),box=document.createElement('input'),label=document.createElement('span');
+ box.type='checkbox';box.id='vm-on-top';box.checked=disk.pinWindow===true;
+ row.append(box,label);sound.after(row);
+ const translate=()=>label.textContent=tripText('Always on top','Поверх других окон','窗口置顶','Siempre visible');
+ window.LEONIDA_I18N.onChange(translate);translate();
+ box.onchange=async()=>{
+   box.disabled=true;
+   try{
+     box.checked=disk.pinWindow=await invoke('set_always_on_top',{on:box.checked});
+     writeProgress();
+   }catch(e){box.checked=disk.pinWindow===true;console.error(e)}
+   finally{box.disabled=false}
+ };
+ if(box.checked)box.onchange();
+}
+let tripPaint=0;
+function initTrips(){
+ initWindowPin();
+ for(const id of Array.isArray(disk.tripList)?disk.tripList:[])tripPins.add(canonical(id));
+ const t=tripText,byId=new Map(poiItems.map(p=>[p.id,p]));
+ const panel=document.createElement('aside'),toggle=document.createElement('button');
+ panel.id='vm-trip';panel.hidden=true;
+ toggle.id='vm-route';toggle.type='button';toggle.setAttribute('aria-controls',panel.id);
+ document.querySelector('.search-wrap').before(toggle);
+ document.body.append(panel);
+ panel.innerHTML=`
+   <header><strong></strong><button id="vm-close-trip" type="button">×</button></header>
+   <div class="vm-trip-tabs"><button id="vm-map"></button><button id="vm-mine"></button></div>
+   <label id="vm-personal"><input type="checkbox" id="vm-with-pins"><span></span></label>
+   <label><input id="vm-unfound" type="checkbox"><span></span></label>
+   <label><input id="vm-auto-wp" type="checkbox"><span></span></label>
+   <p id="vm-route-tip"></p>
+   <div class="vm-trip-tools"><button id="vm-plan"></button><button id="vm-stop"></button></div>
+   <p role="status" id="vm-trip-info"></p>
+   <div id="vm-next"><button id="vm-leg"></button><button id="vm-skip-leg"></button></div>
+   <div id="vm-itinerary"></div>`;
+ const ui=id=>panel.querySelector('#vm-'+id);
+ const build=ui('plan'),reset=ui('stop'),only=ui('unfound'),withPins=ui('with-pins'),auto=ui('auto-wp');
+ const info=ui('trip-info'),next=ui('leg'),items=ui('itinerary'),skip=ui('skip-leg');
+ let mine=false,busy=false,running=false,message='',generation=0,paintTicket=0,prior=[],lastSource='';
+ const skipped=new Set();
+ only.checked=disk.tripUnfound!==false;withPins.checked=disk.tripCustom!==false;
+ function entries(){
+   if(!mine)return poiItems.filter(filterAllows);
+   const list=[...tripPins].map(id=>byId.get(id)).filter(Boolean);
+   if(withPins.checked)for(const p of customMarkers)if(Number.isFinite(p.x)&&Number.isFinite(p.y))list.push(p);
+   return list;
+ }
+ function eligible(){return entries().filter(p=>!p.id||!(only.checked||(!mine&&hideFound))||!foundSet.has(p.id))}
+ function visit(p){
+   if(!p)return;
+   setFollow(false);force2D=true;flyTo(p.x,p.y,950,0,0,520);
+   if(p.id)openPoiCard(p);
+ }
+ function invalidateGPS(){paintTicket++}
+ function cancel(){
+   generation++;tripWorker?.terminate();tripWorker=null;busy=false;
+   trip=null;tripRev++;message='';markRenderDirty();
+ }
+ function stop(){
+   cancel();invalidateGPS();skipped.clear();running=false;auto.checked=false;prior=[];
+ }
+ function renderList(list){
+   items.replaceChildren();
+   let index=0;
+   const page=()=>{
+     const frag=document.createDocumentFragment(),end=Math.min(index+70,list.length);
+     for(;index<end;index++){
+       const p=list[index],row=document.createElement('div'),b=document.createElement('button');
+       b.textContent=(index+1)+'. '+tripName(p);b.onclick=()=>visit(p);
+       row.append(b);
+       if(mine&&p.id){
+         const remove=document.createElement('button');remove.textContent='×';
+         remove.setAttribute('aria-label',t('Remove','Убрать','移除','Quitar')+' '+tripName(p));
+         remove.onclick=()=>{tripPins.delete(p.id);disk.tripList=[...tripPins];writeProgress();tripUi.listChanged()};
+         row.append(remove);
+       }
+       frag.append(row);
+     }
+     if(index<list.length){
+       const more=document.createElement('button');
+       more.textContent=t('Show more','Показать ещё','显示更多','Ver más')+' · '+(list.length-index);
+       more.onclick=()=>{more.remove();page()};frag.append(more);
+     }
+     items.append(frag);
+   };
+   page();items.scrollTop=0;
+ }
+ function update(){
+   const title=t('Route','Маршрут','路线','Ruta');
+   toggle.textContent=title+(trip?' · '+trip.legs.length:'');
+   toggle.setAttribute('aria-expanded',String(!panel.hidden));
+   if(panel.hidden)return;
+   const pending=eligible();
+   panel.querySelector('strong').textContent=title;
+   ui('close-trip').setAttribute('aria-label',t('Close','Закрыть','关闭','Cerrar'));
+   ui('map').textContent=t('On the map','На карте','地图上','En el mapa');
+   ui('mine').textContent=t('My route','Мой маршрут','我的路线','Mi ruta');
+   for(const [id,on] of [['map',!mine],['mine',mine]])ui(id).setAttribute('aria-pressed',String(on));
+   ui('personal').hidden=!mine;
+   withPins.nextElementSibling.textContent=t('Include personal pins','Добавить свои метки','包含个人标记','Incluir mis marcadores')+' [M] · '+customMarkers.length;
+   only.nextElementSibling.textContent=t('Unfound only','Только ненайденные','仅未找到的地点','Solo pendientes');
+   only.disabled=!mine&&hideFound;
+   only.checked=only.disabled||disk.tripUnfound!==false;
+   auto.nextElementSibling.textContent=t('Next GPS pin after pickup','Следующая метка в GTA после подбора','拾取后发送下个目标点','Siguiente destino al recoger');
+   ui('route-tip').textContent=auto.checked?
+     t('Waits for the tracker and the hidden pin.','Только после подтверждения трекера и скрытия значка.','等待追踪器确认且图标消失。','Espera la confirmación y que se oculte el marcador.'):
+     mine?t('Add places from their cards.','Добавляйте точки из карточек.','在地点卡片中添加。','Añade lugares desde sus fichas.'):
+     t('Uses active filters and subfilters.','Учитываются включённые категории и подфильтры.','使用已启用的类别和筛选条件。','Usa las categorías y los filtros activos.');
+   build.textContent=busy?t('Calculating…','Расчёт…','计算中…','Calculando…'):
+     (trip?t('Rebuild','Перестроить','重新规划','Recalcular'):t('Plan route','Построить','规划路线','Calcular'))+' · '+pending.length;
+   build.disabled=busy||!pending.length;
+   reset.hidden=!running;reset.textContent=t('Stop','Сбросить','停止','Detener');
+   info.textContent=message||t('Starts at GPS or map centre.','Старт от GPS или центра карты.','从定位或地图中心出发。','Desde GPS o centro del mapa.');
+   ui('next').hidden=!trip;
+   if(trip){
+     const first=trip.legs[0];
+     const exact=trip.exact?t('Shortest','Кратчайший','最短','Más corta'):t('Optimized','Оптимизирован','优化','Optimizada');
+     info.textContent=(trip.start.gps?'GPS':t('Map centre','Центр карты','地图中心','Centro del mapa'))+' · '+exact+' · '+(trip.total/1000).toFixed(1)+t(' km',' км',' 公里',' km')+
+       '\n'+t('Dashed = off road','Пунктир — вне дорог','虚线为非道路路段','Discontinua = sin carretera');
+     next.textContent='① '+tripName(first.stop)+' · '+Math.round(first.meters)+t(' m',' м',' 米',' m');
+     skip.textContent=t('Skip','Пропустить','跳过','Omitir');
+   }
+   renderList(trip?trip.legs.map(l=>l.stop):mine?entries():[]);
+ }
+ function setMode(personal){
+   stop();mine=personal;only.checked=(!mine&&hideFound)||disk.tripUnfound!==false;update();
+ }
+ function show(){
+   if(infoCard.style.display==='block'){hideInfoCard();panel.hidden=false}
+   else panel.hidden=!panel.hidden;update();
+ }
+ function planTrip(stops,permit=null){
+   cancel();running=true;prior=stops;lastSource=sourceKey();
+   if(!stops.length){message=t('Route complete','Маршрут завершён','路线完成','Ruta terminada');update();return}
+   const start=freshStart();busy=true;update();
+   const id=generation;
+   const fail=()=>{if(id!==generation)return;stop();message=t('Route unavailable','Ошибка расчёта','路线不可用','Ruta no disponible');update()};
+   try{
+     const worker=tripWorker=new Worker('./road-worker.js',{type:'module'});
+     worker.onmessage=({data})=>{
+       if(worker!==tripWorker||id!==generation)return;
+       if(data.error)return fail();
+       worker.terminate();tripWorker=null;busy=false;
+       for(const leg of data.legs)leg.stop=stops[leg.index];
+       trip={...data,start};tripRev++;update();markRenderDirty();
+       if(permit)afterPickup(permit,id).catch(console.error);
+     };
+     worker.onerror=fail;
+     worker.postMessage({start,stops:stops.map(({x,y})=>({x,y})),roads:routeRoads});
+   }catch{fail()}
+ }
+ async function afterPickup(proof,id){
+   await proof.saved;
+   // Wait for an actual paint without the collected icon or its numbered stop.
+   const frame=tripPaint;
+   for(let i=0;i<6&&tripPaint===frame;i++){markRenderDirty();await new Promise(r=>requestAnimationFrame(r))}
+   await new Promise(r=>requestAnimationFrame(r));
+   if(id!==generation||proof.ticket!==paintTicket||!trip||!auto.checked||!hideFound||
+      !freshStart().gps||!foundSet.has(proof.id)||tripPaint===frame||wpRequest!==proof.wp||
+      visibleScreenPois.some(h=>h.poi?.id===proof.id)||trip.legs.some(l=>l.stop.id===proof.id))return;
+   const p=trip.legs[0].stop;
+   if(p.id&&foundSet.has(p.id))return;
+   await setGameWaypoint(p.x,p.y,p.gameZ??p.mapZ??p.z??10,tripName(p),true);
+ }
+ function sourceKey(){return mine?'mine':JSON.stringify([[...enabledCats].sort(),[...activeSubFilters],hideFound])}
+ function progress(permit=null){
+   if(!hideFound&&auto.checked){auto.checked=false;invalidateGPS()}
+   only.checked=(!mine&&hideFound)||disk.tripUnfound!==false;
+   if(running){
+     const stops=eligible().filter(p=>!skipped.has(p));
+     const filtersChanged=lastSource!==sourceKey();
+     if(filtersChanged||prior.length!==stops.length||stops.some((p,i)=>p!==prior[i])){
+       if(filtersChanged)invalidateGPS();
+       planTrip(stops,filtersChanged?null:permit);return;
+     }
+   }
+   if(!panel.hidden)update();
+ }
+ toggle.onclick=show;ui('close-trip').onclick=show;
+ ui('map').onclick=()=>{if(mine)setMode(false)};
+ ui('mine').onclick=()=>{if(!mine)setMode(true)};
+ withPins.onchange=()=>{disk.tripCustom=withPins.checked;writeProgress();progress()};
+ only.onchange=()=>{disk.tripUnfound=only.checked;writeProgress();if(!only.checked){auto.checked=false;invalidateGPS()}progress()};
+ auto.onchange=()=>{
+   invalidateGPS();
+   if(auto.checked){
+     disk.tripUnfound=true;
+     if(!hideFound)setHideFound(true,false);
+     writeProgress();
+   }
+   progress();
+ };
+ build.onclick=()=>{skipped.clear();planTrip(eligible())};
+ reset.onclick=()=>{stop();update()};
+ next.onclick=()=>visit(trip?.legs[0].stop);
+ skip.onclick=()=>{if(trip){invalidateGPS();skipped.add(trip.legs[0].stop);progress()}};
+ tripUi={visit,toggle:show,invalidateGPS,
+   pickup(result,saved){
+     const id=trip?.legs[0]?.stop?.id;
+     const permit=id&&auto.checked&&hideFound&&only.checked&&freshStart().gps&&result.picked.has(id)&&filterAllows(byId.get(id))?
+       {id,saved,ticket:++paintTicket,wp:wpRequest}:null;
+     progress(permit);
+   },
+   listChanged(){if(!running&&!mine&&tripPins.size)setMode(true);else progress()},
+   progress,custom(){if(mine)progress()},edited(){if(running)planTrip(eligible().filter(p=>!skipped.has(p)))}
+ };
+ window.LEONIDA_I18N.onChange(update);update();
+}

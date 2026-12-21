@@ -1,0 +1,194 @@
+Settings|Настройки|设置
+Language|Язык|语言
+Updates|Обновления|更新
+Phone|Телефон|手机
+Choose the language|Выбранный язык сохраняется автоматически.|语言设置会自动保存。
+When opening|При запуске|启动时
+Animated logo|Анимация логотипа|动态标志
+Plays the Leonida|Показывать заставку при загрузке карты|加载地图时播放动画
+Map layers|Слои карты|地图图层
+3D buildings|Здания в 3D|三维建筑
+Streets and highways|Улицы и шоссе|街道和公路
+Place names|Названия мест|地名
+County borders|Границы округов|县界
+Search area|Поиск мест, улиц и секретов…|搜索地区、街道或秘密…
+Secrets & Shops|Фильтры карты|地图筛选
+My Progress|Мой прогресс|我的进度
+Hide found|Скрыть найденное|隐藏已找到
+Import|Импорт|导入
+Export|Экспорт|导出
+Reset|Сброс|重置
+Nearest unfound|Ближайшее ненайденное|最近的未找到物品
+Loading 3D|Загрузка карты Леониды…|正在加载莱昂尼达地图…
+CENTER|Центрировать|居中
+ADD MARKER|ПОСТАВИТЬ МЕТКУ|添加标记
+SET WAYPOINT|МАРШРУТ|设置导航
+No fresh GPS position|Нет свежих данных GPS|暂无最新定位
+No map surface|Нет данных о рельефе|无地形数据
+Capture your position again|Получите позицию ещё раз|请重新定位
+Game access denied|Нет доступа к игре|无法访问游戏
+Waiting for game|Ожидание игры|等待游戏
+Sync|Синхронизация|同步
+No VISE stats|Нет статистики VISE|暂无 VISE 统计
+WAYPOINT|ПУТЕВАЯ ТОЧКА|导航点
+Clear waypoint|Убрать метку GPS|清除目标点
+Delete marker|Удалить метку|删除标记
+✓ Copied|✓ Скопировано|✓ 已复制
+Copy|Копировать|复制
+Disable|Отключить|禁用
+All|Все|全选
+Showing|Показано|显示
+None|Снять|全不选
+Has subfilters|Есть подкатегории|含子分类
+Invalid progress file|Некорректный файл прогресса|进度文件无效
+Reference photo saved|Фото сохранено|照片已保存
+Could not save|Не удалось сохранить фото|保存失败
+You already found|Все видимые предметы найдены|已找到所有显示的物品
+Nearest|Ближайшее|最近
+How not to miss it|Как не пропустить|避免错过
+Story|Сюжет|剧情
+How to get it|Как получить|获取方式
+What you can do here|Чем здесь заняться|这里可以做什么
+What to do|Что делать|操作说明
+MISSABLE|МОЖНО УПУСТИТЬ НАВСЕГДА|可能永久错过
+STORY|СЮЖЕТ|剧情
+Key / Code|Ключ или код|钥匙或密码
+INVENTORY|ИНВЕНТАРЬ|物品栏
+INCLUDES|СОДЕРЖИМОЕ|内容
+Unique Vehicle|Редкий транспорт|稀有载具
+Legendary Animal|Легендарное животное|传说动物
+✓ Found|✓ Найдено|✓ 已找到
+✓ Mark as found|✓ Отметить найденным|✓ 标为已找到
+✕ Clear waypoint|✕ Убрать метку GPS|✕ 清除目标点
+⌖ Set in GTA VI|⌖ Поставить метку в GTA|⌖ 在 GTA 中设置标记
+View in 3D|Открыть в 3D|三维查看
+Use player position|Взять позицию игрока|使用玩家位置
+Restore original|Вернуть исходную|恢复原位置
+Save position|Сохранить позицию|保存位置
+Reference & my screenshot|Фото и мой снимок|参考图与截图
+Reference photo & note|Фото и заметка|照片与笔记
+↻ Change photo|↻ Заменить|↻ 更换
++ My photo|+ Моё фото|+ 我的照片
+Attach|Прикрепить|添加
+Reference photo|Фото|参考照片
+Attach a screenshot|Прикрепите снимок или вставьте его через Ctrl+V.|添加截图或按 Ctrl+V 粘贴。
+Write a personal|Ваша заметка, например код или вход на крышу…|添加笔记，如密码或屋顶入口…
+Code|Код|密码
+copied|скопировано|已复制
+Tap <b>Attach|Добавьте снимок|添加截图
+Reference|Оригинал|参考图
+(My screenshot)|(Мой снимок)|（我的截图）
+(Reference photo)|(Фото)|（参考图）
+Photo removed|Фото удалено|照片已删除
+LIVE|В ИГРЕ|实时
+LAST POS.|ПОСЛ. ПОЗИЦИЯ|上次位置
+LAST|ПОСЛ.|上次
+WAITING FOR GAME|ОЖИДАНИЕ ИГРЫ|等待游戏
+NEARBY|РЯДОМ|附近
+Mark as found|Отметить найденным|标为已找到
+Set GTA VI waypoint|Поставить метку в GTA|设置游戏导航
+View on map|На карте|在地图查看
+View|Открыть|查看
+Unmute|Включить звук|开启声音
+Mute|Без звука|静音
+Dismiss|Закрыть|关闭
+AREA|РАЙОН|区域
+STREET|УЛИЦА|街道
+DAY|ДЕНЬ|白天
+NIGHT|НОЧЬ|夜晚
+LOCATION|МЕСТО|地点
+Quick guide|Краткое руководство|快速指南
+Features|Справка|帮助
+Gestures|Управление|操作
+2D and 3D map|Карта в 2D и 3D|二维与三维地图
+Pinch to zoom|Используйте колесо мыши для масштабирования и перехода в 3D.|滚动鼠标滚轮缩放并切换到三维视图。
+Live GPS|Позиция игрока|实时定位
+Connect to your PC|Запустите игру с модом VISE для синхронизации GPS.|使用 VISE 模组启动游戏以同步定位。
+Filters, photos|Фильтры, фото и заметки|筛选、照片与笔记
+Open the filters with|Нажмите L, чтобы открыть фильтры. Выберите метку для просмотра фото.|按 L 打开筛选，选择标记查看照片。
+To close anything|Нажмите Escape, чтобы закрыть фото.|按 Esc 关闭照片。
+Move the map|Движение карты|移动地图
+Drag with one|Перетаскивание|拖动
+Zoom, switches|Масштаб|缩放
+Pinch with two|Колесо мыши|鼠标滚轮
+Rotate and tilt|Вращение и наклон|旋转和倾斜
+Open the filters|Открыть фильтры|打开筛选
+Close the filters|Закрыть фильтры|关闭筛选
+Close cards|Закрыть окно|关闭窗口
+Go back|Назад|返回
+Groups|Группы|分组
+Show all groups|Показать все группы|显示全部分组
+Hide group|Скрыть группу|隐藏分组
+Close|Закрыть|关闭
+Fit|Вписать|适应窗口
+Filters|Фильтры|筛选
+Map|Карта|地图
+Filters, Secrets & Shops [L]|Фильтры карты [L]|地图筛选 [L]
+Full view|Вся карта|全图
+3D Buildings|Здания в 3D|三维建筑
+Streets & Highways|Улицы и шоссе|街道和公路
+Map labels|Названия на карте|地图标签
+County Borders|Границы округов|县界
+My Markers|Мои метки|我的标记
+Follow player live [G]|Следовать за игроком [G]|跟随玩家 [G]
+Player trail|След игрока [T] · Shift + щелчок для очистки|玩家轨迹 [T] · Shift 加点击清除
+Live Proximity|Радар ближайших предметов|附近物品雷达
+Align North|Север сверху [N]|朝北 [N]
+Settings: language|Настройки [,]|设置 [,]
+Quick Guide|Справка [?]|帮助 [?]
+Hide panel|Скрыть панель [L]|隐藏面板 [L]
+Hide or show|Показать или скрыть найденное [H]|切换已找到物品 [H]
+Import JSON|Импорт прогресса из JSON|导入 JSON 进度
+Export JSON|Экспорт прогресса в JSON|导出 JSON 进度
+Reset progress|Сбросить прогресс|重置进度
+Finds the nearest|Показать ближайшую ненайденную точку|显示最近未找到的地点
+Prologue|Пролог|序章
+Ch. 1|Гл. 1|第1章
+Ch. 2|Гл. 2|第2章
+Ch. 3|Гл. 3|第3章
+Ch. 4|Гл. 4|第4章
+Ch. 5|Гл. 5|第5章
+Hideout|Убежище|藏身处
+Gun Shop|Оружейный магазин|武器店
+Secret|Секрет|秘密
+Underwater|Под водой|水下
+Shipwrecks|Затонувшие суда|沉船
+Creatures|Существа|生物
+Ruins/Labs|Руины и лаборатории|废墟与实验室
+Meteorites|Метеориты|陨石
+Riddles|Загадки|谜题
+Stashes/Cartels|Тайники и картели|藏匿点与贩毒集团
+With Code|С кодом|需要密码
+Large Safes|Большие сейфы|大型保险箱
+Chests|Сундуки|宝箱
+Garage|Гараж|车库
+Zone|Зона|区域
+Mission|Миссия|任务
+SCOOP Container|Контейнер SCOOP|SCOOP 集装箱
+Fishing|Рыбалка|钓鱼
+Hunting Zones|Охотничьи угодья|狩猎区
+8 Legendary|8 легендарных|8 种传说动物
+Jewelry|Ювелирные|珠宝店
+Pawn Shops|Ломбарды|当铺
+Mod Shops|Тюнинг|改装店
+Bikes|Мотоциклы|摩托车
+Car Wash|Мойки|洗车
+Clothing|Одежда|服装
+Shoes|Обувь|鞋子
+Food|Еда|食物
+Bars|Бары|酒吧
+Café/Sweets|Кафе и сладости|咖啡与甜点
+Fast Food|Фастфуд|快餐
+Liquor|Алкоголь|酒类
+Gas|Бензин|汽油
+EV|Электрозарядки|充电站
+Docks|Причалы|码头
+Impounds|Штрафстоянки|扣车场
+Collection flag|Авто · коллекция|自动 · 收藏品
+Activity stat|Авто · статистика VISE|自动 · VISE 统计
+Inventory check|Инвентарь VISE · владение|VISE 背包 · 已拥有
+Pickup event only|Только при подборе|仅拾取时
+Manual check|Вручную|手动
+No tracking|Без отслеживания|不跟踪
+Possible codes|Возможные коды|可能的密码
+Original text|Исходный текст|原文

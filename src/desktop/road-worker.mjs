@@ -1,0 +1,155 @@
+// Shortest open path from a fixed start. Roads are undirected in streets.json.
+const gap=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+export function orderStops(n,cost){
+ // Held-Karp over subsets with no return leg.
+ if(n<=14){
+   const full=(1<<n)-1,d=new Float64Array((full+1)*n).fill(Infinity),prev=new Int8Array(d.length).fill(-1);
+   for(let j=0;j<n;j++)d[(1<<j)*n+j]=cost(0,j+1);
+   for(let mask=1;mask<full;mask++){
+     for(let j=0;j<n;j++)if(mask&(1<<j)){
+       const v=d[mask*n+j];
+       for(let k=0;k<n;k++)if(!(mask&(1<<k))){
+         const x=(mask|(1<<k))*n+k,c=v+cost(j+1,k+1);
+         if(c<d[x]){d[x]=c;prev[x]=j}
+       }
+     }
+   }
+   let end=0;
+   for(let j=1;j<n;j++)if(d[full*n+j]<d[full*n+end])end=j;
+   const path=[];
+   for(let m=full;m;){
+     path.push(end+1);
+     const last=end;
+     end=prev[m*n+last];m^=1<<last;
+   }
+   return path.reverse();
+ }
+ // Nearest neighbour then reverse crossed or wasteful subpaths.
+ const path=[0],left=new Set(Array.from({length:n},(_,i)=>i+1));
+ while(left.size){
+   let best=Infinity,at=-1;
+   for(const i of left){const d=cost(path.at(-1),i);if(d<best){at=i;best=d}}
+   left.delete(at);path.push(at);
+ }
+ for(let pass=0;pass<(n>600?4:14);pass++){
+   let changed=false;
+   for(let i=1;i<n;i++)for(let j=i+1;j<=n;j++){
+     const a=path[i-1],b=path[i],c=path[j],e=path[j+1];
+     if(cost(a,c)+(e?cost(b,e):0)+.001>=cost(a,b)+(e?cost(c,e):0))continue;
+     for(let k=i,l=j;k<l;k++,l--)[path[k],path[l]]=[path[l],path[k]];
+     changed=true;
+   }
+   if(!changed)break;
+ }
+ return path.slice(1);
+}
+function makeRoads(segs,points){
+ const graph=[],lookup=new Map(),cuts=new Map();
+ function vertex(x,y){
+   const k=x+','+y;
+   if(!lookup.has(k)){lookup.set(k,graph.length);graph.push({x,y,edges:[]})}
+   return lookup.get(k);
+ }
+ function edge(a,b){
+   if(a===b)return;
+   const w=gap(graph[a],graph[b]);
+   graph[a].edges.push([b,w]);graph[b].edges.push([a,w]);
+ }
+ const links=points.map(p=>{
+   let best=350**2,index=-1,f=0,x=0,y=0;
+   for(let i=0;i<segs.length;i++){
+     const s=segs[i],dx=s[2]-s[0],dy=s[3]-s[1],a=p.x-s[0],b=p.y-s[1];
+     const t=Math.max(0,Math.min(1,(a*dx+b*dy)/(dx*dx+dy*dy||1)));
+     const d=(a-t*dx)**2+(b-t*dy)**2;
+     if(d<best){best=d;index=i;f=t;x=s[0]+t*dx;y=s[1]+t*dy}
+   }
+   if(index===-1)return null;
+   const id=vertex(x,y);
+   if(!cuts.has(index))cuts.set(index,[]);
+   cuts.get(index).push({f,id});
+   return {id,walk:Math.sqrt(best)};
+ });
+ segs.forEach(([x,y,u,v],i)=>{
+   let a=vertex(x,y);
+   if(cuts.has(i))for(const cut of cuts.get(i).sort((a,b)=>a.f-b.f)){edge(a,cut.id);a=cut.id}
+   edge(a,vertex(u,v));
+ });
+ const dist=new Float64Array(graph.length),prev=new Int32Array(graph.length);
+ const heap=new Int32Array(graph.length),place=new Int32Array(graph.length);
+ function search(start,end=-1){
+   dist.fill(Infinity);place.fill(-1);dist[start]=0;
+   let size=0;
+   function up(id){
+     let i=place[id]<0?size++:place[id];
+     while(i){
+       const j=(i-1)>>1;
+       if(dist[heap[j]]<=dist[id])break;
+       heap[i]=heap[j];place[heap[i]]=i;i=j;
+     }
+     place[id]=i;heap[i]=id;
+   }
+   up(start);
+   while(size){
+     const u=heap[0];if(u===end)break;
+     const last=heap[--size];place[u]=-1;
+     if(size){
+       let i=0;
+       while(i*2+1<size){
+         let j=i*2+1;
+         if(j+1<size&&dist[heap[j+1]]<dist[heap[j]])j++;
+         if(dist[last]<=dist[heap[j]])break;
+         heap[i]=heap[j];place[heap[i]]=i;i=j;
+       }
+       heap[i]=last;place[last]=i;
+     }
+     for(const [v,w] of graph[u].edges){
+       const d=dist[u]+w;
+       if(d<dist[v]){prev[v]=u;dist[v]=d;up(v)}
+     }
+   }
+ }
+ return {dist,prev,links,graph,search};
+}
+export function plan(start,stops,segs=[]){
+ const points=[start,...stops],n=stops.length;
+ if(!n||!points.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)))throw Error('Missing coordinates');
+ const roads=segs.length?makeRoads(segs,points):null;
+ const matrix=n<=120&&roads?Array.from(points,()=>new Float64Array(n+1)):null;
+ const cost=(a,b)=>matrix?matrix[a][b]:gap(points[a],points[b]);
+ if(matrix)for(let i=0;i<n;i++){
+   const a=roads.links[i];
+   if(a)roads.search(a.id);
+   for(let j=i+1;j<=n;j++){
+     const b=roads.links[j];
+     const d=a&&b&&Number.isFinite(roads.dist[b.id])?a.walk+roads.dist[b.id]+b.walk:gap(points[i],points[j]);
+     matrix[i][j]=matrix[j][i]=d;
+   }
+ }
+ const order=orderStops(n,cost),legs=[];
+ let from=0,total=0;
+ for(const i of order){
+   const a=roads?.links[from],b=roads?.links[i];
+   let meters=gap(points[from],points[i]),path=[];
+   if(a&&b){
+     roads.search(a.id,b.id);
+     if(Number.isFinite(roads.dist[b.id])){
+       meters=a.walk+roads.dist[b.id]+b.walk;
+       let u=b.id;
+       for(;;){
+         path.push(roads.graph[u].y,roads.graph[u].x);
+         if(u===a.id)break;
+         u=roads.prev[u];
+       }
+       path.reverse();
+     }
+   }
+   total+=meters;
+   legs.push({index:i-1,meters,path});from=i;
+ }
+ return {legs,total,exact:n<=14,network:!!matrix};
+}
+if(typeof self!=='undefined'&&typeof document==='undefined'){
+ self.onmessage=({data:{start,stops,roads}})=>{
+   try{self.postMessage(plan(start,stops,roads))}catch(e){self.postMessage({error:String(e)})}
+ };
+}

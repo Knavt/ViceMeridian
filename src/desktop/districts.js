@@ -1,0 +1,113 @@
+// Spanish and English are the base map's own display strings. Other names and
+// common spellings are indexed together, independent of the current UI language.
+const districtNames=new Map(),districtRows=new Map();
+const normPlace=s=>String(s??'').toLowerCase().replaceAll('ё','е').normalize('NFD')
+ .replace(/[\u0300-\u036f]/g,'').replace(/[\s'".,·«»()‐–—_\-]/g,'');
+const areaData=/* VM_AREAS */;
+for(const [en,ru,zh,aliases=''] of areaData){
+ const row={en,ru,zh,es:en,aliases:aliases.split(',').filter(Boolean)};
+ districtRows.set(en,row);
+ for(const key of [en,ru,zh,...row.aliases])districtNames.set(normPlace(key),row);
+}
+for(const [key,name] of Object.entries({
+ 'Vice City (Centro Metro)':'Vice City','Centro (Downtown)':'Downtown','Aeropuerto de Vice City (VCIA)':'VCIA',
+ 'Peacock Bay / Estates':'Peacock Bay','Monte Kalaga (Reserva Natural)':'Mount Kalaga National Park',
+ 'Tallaloko / Lago Tallaloko':'Tallaloko','Mount Hailes Country Club':'Mount Hailes Club',
+ 'Parque Richard Barebone':'Richard Barebone State Park','Key Lento (Leonida Keys)':'Key Lento',
+ 'Grassrivers (Humedales)':'Grassrivers',kalaga:'Mount Kalaga National Park',keys:'Key Lento',
+ vice:'Vice City',lummox:'Lummox County',kelly:'Kelly County',mariana:'Mariana County',leonard:'Leonard County'
+}))districtNames.set(normPlace(key),districtRows.get(name));
+const districtTags=Object.fromEntries([
+ 'Ciudad|Город|城市','Barrio|Район|街区','Playa|Пляж|海滩','Aeropuerto|Аэропорт|机场','Puerto|Порт|港口',
+ 'Isla|Остров|岛屿','Islas|Острова|群岛','Golf|Гольф|高尔夫','Mansiones|Особняки|豪宅','Circuito|Трасса|赛道',
+ 'Prisión|Тюрьма|监狱','Isla / Muelles|Причалы|码头','Aeródromo|Аэродром|机场','Pueblo|Посёлок|小镇',
+ 'Zona|Местность|地区','Cañón|Каньон|峡谷','Pantano|Болото|沼泽','Costa|Побережье|海岸','Lago|Озеро|湖泊',
+ 'Parque|Парк|公园','Sierra|Горы|山区','Resort|Курорт|度假村','Represa|Плотина|水坝','Mina|Шахта|矿井',
+ 'Club|Клуб|俱乐部','Río|Река|河流','Cayos|Острова|群岛','Pantanos|Болота|湿地','Cantera|Карьер|采石场',
+ 'Valle|Долина|山谷','Base Aérea|Авиабаза|空军基地'
+].map(x=>{const [key,ru,zh]=x.split('|');return [key,{ru,zh}]}));
+function districtTag(tag){return districtTags[tag]?.[window.LEONIDA_I18N.lang]||T_POI(tag)}
+let embeddedPlaces;
+function placeTitle(p){
+ const raw=T_POI(p.n);
+ if(!embeddedPlaces||!raw)return raw;
+ return raw.replace(embeddedPlaces,key=>districtName(key));
+}
+function registerDistricts(labels){
+ for(const l of labels){
+   const row=districtRows.get(l.en||l.name);if(!row)continue;
+   row.es=l.name;
+   districtNames.set(normPlace(l.name),row);
+   row.index=[row.en,row.es,row.ru,row.zh,...row.aliases].map(normPlace);
+ }
+ const original=[...new Set(labels.flatMap(l=>[l.en,l.name]))].filter(Boolean).sort((a,b)=>b.length-a.length);
+ embeddedPlaces=new RegExp(String.raw`(?<![a-zA-Z])(?:`+original.map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,ch=>'\\'+ch)).join('|')+String.raw`)(?![a-zA-Z])`,'gi');
+}
+function districtName(value){
+ if(value==='Moreau · Monte Kalaga')return districtName('Moreau')+' · '+districtName('Mount Kalaga National Park');
+ const row=districtNames.get(normPlace(value));
+ return row?.[window.LEONIDA_I18N.lang]||T_POI(value);
+}
+function countyShort(co){
+ return districtName(co.name).replace(/^(округ |condado de )| county$|县$/ig,'').toUpperCase();
+}
+function districtSearch(q){
+ const used=new Set(),matches=[];
+ for(const l of labelObjs){
+   const row=districtRows.get(l.nameEn);
+   const forms=row?.index||[l.name,l.nameEn].map(normPlace);
+   const score=forms.includes(q)?0:forms.some(v=>v.startsWith(q))?1:forms.some(v=>v.includes(q))?2:3;
+   if(score===3||used.has(l.nameEn))continue;
+   used.add(l.nameEn);
+   matches.push({name:districtName(l.name),tag:T('ZONA','AREA'),score,x:l.x,y:l.y,dist:l.cls==='lbl-county'?5000:1200});
+ }
+ return matches.sort((a,b)=>a.score-b.score);
+}
+const poiDistrictIndex=new WeakMap();
+function districtHit(p,q){
+ let names=poiDistrictIndex.get(p);
+ if(!names){
+   names=[p.r,p.alt?.r].filter(Boolean).flatMap(r=>districtNames.get(normPlace(r))?.index||[normPlace(r)]);
+   poiDistrictIndex.set(p,names);
+ }
+ return names.some(n=>n.includes(q));
+}
+function initLocalHelp(){
+ const t=tripText,I=window.LEONIDA_I18N;
+ const help=document.getElementById('help-modal');
+ const title=help.querySelector('.lm-h1'),sub=help.querySelector('.lm-sub');
+ for(const el of [title,sub]){el.removeAttribute('data-lm-en');el.removeAttribute('data-lm-es')}
+ const keys=help.querySelector('button[data-hp="keys"]'),credits=help.querySelector('button[data-hp="credits"]');
+ const pane=help.querySelector('.lm-pane[data-hp="keys"]'),authors=help.querySelector('.lm-pane[data-hp="credits"]');
+ const update=()=>{
+   title.textContent='ViceMeridian';
+   sub.textContent=t('Map help','Справка по карте','地图帮助','Ayuda del mapa');
+   keys.textContent=t('Controls','Управление','操作','Controles');
+   credits.textContent=t('Sources and licences','Источники и лицензии','来源和许可','Fuentes y licencias');
+   pane.replaceChildren();
+   const bindings=[
+    ['C',t('Centre map','Центрировать','居中','Centrar')],
+    ['G',t('Follow player','Следовать за игроком','跟随玩家','Seguir al jugador')],
+    ['Space','2D / 3D'],['L',t('Filters','Фильтры','筛选','Filtros')],
+    ['H',t('Hide found','Скрыть найденное','隐藏已找到','Ocultar encontrados')],
+    ['M',t('Add personal pin','Поставить свою метку','添加个人标记','Añadir marcador')],
+    ['R',t('Route planner','Планировщик маршрута','路线规划','Planificador de ruta')],
+    ['F',t('Set one waypoint in GTA','Поставить одну метку в GTA','在 GTA 中设置一个目标点','Marcar un destino en GTA')],
+    ['Shift + F',t('Clear waypoint','Снять метку GPS','清除目标点','Borrar destino')],
+    ['T',t('Player trail','След игрока','玩家轨迹','Rastro del jugador')]
+   ];
+   for(const [code,caption] of bindings){
+     const key=document.createElement('kbd'),desc=document.createElement('span');
+     key.textContent=code;desc.textContent=caption;pane.append(key,desc);
+   }
+   authors.replaceChildren();
+   const notice=document.createElement('p');
+   notice.textContent=t('Third-party licences','Лицензии компонентов','第三方许可','Licencias de terceros')+' · NOTICE.txt';
+   authors.append(notice);
+   window.lmPlacePills?.();
+   const input=document.getElementById('search');
+   input.placeholder=t('Search places, streets, items…','Места, улицы, предметы…','搜索地点、街道、物品…','Buscar lugares, calles y objetos…');
+   if(document.getElementById('search-results').style.display==='block')input.dispatchEvent(new Event('input'));
+ };
+ I.onChange(update);update();
+}

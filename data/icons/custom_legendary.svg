@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <!-- Crown above beast paw (GTA VI dark-ink silhouette style) -->
+  <path fill="#161822" d="M13 15 L15.5 7 L20.5 11.5 L24 6 L27.5 11.5 L32.5 7 L35 15 Z"/>
+  <ellipse fill="#161822" cx="13.5" cy="24.5" rx="3.4" ry="4.6" transform="rotate(-18 13.5 24.5)"/>
+  <ellipse fill="#161822" cx="20.2" cy="20.5" rx="3.4" ry="4.8" transform="rotate(-6 20.2 20.5)"/>
+  <ellipse fill="#161822" cx="27.8" cy="20.5" rx="3.4" ry="4.8" transform="rotate(6 27.8 20.5)"/>
+  <ellipse fill="#161822" cx="34.5" cy="24.5" rx="3.4" ry="4.6" transform="rotate(18 34.5 24.5)"/>
+  <path fill="#161822" d="M24 26.5 C17.2 26.5 13.5 31.8 14.5 36.6 C15.2 39.8 18.2 41 21 40.3 C22.5 39.9 23.2 39.4 24 39.4 C24.8 39.4 25.5 39.9 27 40.3 C29.8 41 32.8 39.8 33.5 36.6 C34.5 31.8 30.8 26.5 24 26.5 Z"/>
+</svg>

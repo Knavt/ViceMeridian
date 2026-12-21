@@ -1,0 +1,120 @@
+// One instanced quad draw per overview frame. All markers stay independently pickable.
+const batchScene=new THREE.Scene(),batchVP=new THREE.Matrix4();
+const batchAtlas=document.createElement('canvas'),cell=64,columns=32;
+batchAtlas.width=batchAtlas.height=cell*columns;
+const batchTex=new THREE.CanvasTexture(batchAtlas);
+batchTex.flipY=false;batchTex.generateMipmaps=false;batchTex.minFilter=THREE.LinearFilter;
+const batchMat=new THREE.ShaderMaterial({
+ uniforms:{atlas:{value:batchTex},viewport:{value:new THREE.Vector2()}},
+ transparent:true,depthTest:false,depthWrite:false,
+ vertexShader:`
+  uniform vec2 viewport;
+  attribute vec4 pin;
+  varying vec2 tex;
+  varying float opacity;
+  void main(){
+    vec2 corner=vec2(position.x,-position.y);
+    vec2 pixel=pin.xy+corner*40.;
+    gl_Position=vec4(pixel/viewport*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);
+    tex=(vec2(mod(pin.z,32.),floor(pin.z/32.)) + corner+.5)/32.;
+    opacity=pin.w;
+  }`,
+ fragmentShader:`
+  uniform sampler2D atlas;
+  varying vec2 tex;
+  varying float opacity;
+  void main(){
+    vec4 c=texture2D(atlas,tex);
+    gl_FragColor=vec4(c.rgb,c.a*opacity);
+  }`
+});
+const batchQuad=new THREE.PlaneGeometry(1,1);
+const batchGeo=new THREE.InstancedBufferGeometry();
+batchGeo.setAttribute('position',batchQuad.attributes.position);batchGeo.setIndex(batchQuad.index);
+const pinMesh=new THREE.Mesh(batchGeo,batchMat);
+pinMesh.frustumCulled=false;batchScene.add(pinMesh);
+let batchData,batchKey='',batchList=[],batchFull=false,hitGrid=new Map(),batchOn=false;
+const batchHits=[];
+function buildBatch(dist){
+ const level=dist>6200?2:dist>2600?1:0;
+ const key=[level,poiItems.length,pinVersion,hideFound,foundSet.size,...enabledCats,...activeSubFilters].join('|');
+ if(key===batchKey)return;
+ batchKey=key;batchFull=false;batchList=[];
+ if(!batchData||batchData.count<poiItems.length){
+   batchData=new THREE.InstancedBufferAttribute(new Float32Array((poiItems.length+64)*4),4);
+   batchData.setUsage(THREE.DynamicDrawUsage);batchGeo.setAttribute('pin',batchData);
+ }
+ const atlas=new Map(),ctx=batchAtlas.getContext('2d');
+ ctx.clearRect(0,0,batchAtlas.width,batchAtlas.height);
+ for(const it of poiItems){
+   if(!filterAllows(it))continue;
+   const isFound=foundSet.has(it.id);
+   if(hideFound&&isFound)continue;
+   const cat=catById.get(it.c),isPortal=it.c==='portal';
+   const dense=it.c==='cajas_fuertes'||it.c==='lugares'||it.c==='bares_comida'||it.c==='atms';
+   const sz=isPortal?(level===2?20:25):level===2?(dense?8:16):level?(dense?16:21):25;
+   const fill=pinFillForItem(it,cat?.color||'#f5f6fa');
+   const icon=it.ic||cat?.icon;
+   const id=[sz,fill,icon,isFound,isPortal?it.step:''].join('|');
+   const isFullPin=sz>=14,ptrH=isFullPin?Math.round(sz*.24):0;
+   const offset=isFullPin?ptrH+sz*.5:0;
+   if(!atlas.has(id)){
+     const slot=atlas.size;
+     if(slot>=columns*columns){batchFull=true;return}
+     atlas.set(id,slot);
+     const boxW=sz+2,boxH=sz,isHov=false,isSel=false;
+     ctx.save();ctx.translate(slot%columns*cell,Math.floor(slot/columns)*cell);
+     ctx.beginPath();ctx.rect(0,0,cell,cell);ctx.clip();ctx.scale(cell/40,cell/40);
+     paintPin(ctx,20,20+offset,20+offset,20);ctx.restore();
+     /* VM_PAINT */
+   }
+   batchList.push({poi:it,sx:0,sy:0,r:Math.max(sz*.62,11),offset,slot:atlas.get(id),opacity:isFound?.62:1});
+ }
+ batchTex.needsUpdate=true;
+}
+function drawBatch(W,H,dist,now){
+ buildBatch(dist);
+ if(batchFull)return false;
+ batchOn=true;
+ batchVP.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
+ const m=batchVP.elements,data=batchData.array;
+ hitGrid.clear();batchHits.length=0;
+ let count=0;
+ for(let i=0;i<batchList.length;i++){
+   const h=batchList[i],it=h.poi;
+   if(it===selectedPoi||it===hoveredPoi)continue;
+   const x=it.x,y=flatActive?0:(it.mapZ??it.z??1.5),z=-it.y;
+   const w=m[3]*x+m[7]*y+m[11]*z+m[15];
+   if(w<=0)continue;
+   const nx=(m[0]*x+m[4]*y+m[8]*z+m[12])/w;
+   const ny=(m[1]*x+m[5]*y+m[9]*z+m[13])/w;
+   if(nx < -1.06||nx>1.06||ny < -1.06||ny>1.06)continue;
+   const sx=(nx+1)*W*.5,sy=(1-ny)*H*.5-h.offset;
+   h.sx=sx;h.sy=sy;
+   data[count++]=sx;data[count++]=sy;data[count++]=h.slot;data[count++]=h.opacity;
+   batchHits.push(h);
+ }
+ batchGeo.instanceCount=count/4;
+ if(count){
+   batchData.needsUpdate=true;batchMat.uniforms.viewport.value.set(W,H);
+   renderer.autoClear=false;
+   try{renderer.render(batchScene,camera)}finally{renderer.autoClear=true}
+ }
+ drawPins(W,H,dist,now,poiCtx,true);
+ batchHits.push(...visibleScreenPois);visibleScreenPois=batchHits;
+ for(let i=0;i<batchHits.length;i++){
+   const hit=batchHits[i],k=(hit.sx>>5)+4096*(hit.sy>>5);
+   hit.next=hitGrid.get(k);hitGrid.set(k,hit);
+ }
+ return true;
+}
+function pickBatch(mx,my){
+ let best=null,dd=Infinity;
+ for(let i=(mx>>5)-1;i<=(mx>>5)+1;i++)for(let j=(my>>5)-1;j<=(my>>5)+1;j++){
+   for(let h=hitGrid.get(i+j*4096);h;h=h.next){
+     const d=(mx-h.sx)**2+(my-h.sy)**2;
+     if(d<=h.r*h.r&&d<dd){best=h;dd=d}
+   }
+ }
+ return best;
+}

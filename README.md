@@ -1,0 +1,96 @@
+<div align="center">
+  <img src="src/desktop/icons/meridian.svg" width="92" alt="ViceMeridian compass">
+  <h1>ViceMeridian</h1>
+  <p><strong>A second screen for exploring Leonida in GTA VI.</strong><br>
+  Plan a run, follow your position and see what you still need to collect.</p>
+  <p><strong>2.0.0</strong> &nbsp;·&nbsp; Windows x64 &nbsp;·&nbsp; Setup &amp; Portable &nbsp;·&nbsp; English / Русский / 简体中文 / Español</p>
+  <p><a href="https://github.com/Knavt/ViceMeridian/releases/tag/v2.0.0"><strong>Download 2.0.0</strong></a> &nbsp; / &nbsp; <a href="#get-started">Get started</a> &nbsp; / &nbsp; <a href="#map-tools">Map tools</a> &nbsp; / &nbsp; <a href="#gallery">Gallery</a> &nbsp; / &nbsp; <a href="docs/start-ru.md">На русском</a></p>
+</div>
+
+![A nine-stop trading card route through Vice City, with the itinerary on the right](docs/screens/route.png)
+
+**Pick the stops. Let the map keep track.** Turn on the categories you want or add individual places to a list. ViceMeridian orders the stops, draws the route and keeps the next destination on the right. With a compatible live tracker, a confirmed pickup can advance the in-game waypoint after the collected pin disappears from the map.
+
+| 13,526 locations | 87 categories | 2 map views | 4 languages |
+| --- | --- | --- | --- |
+| Included in catalog v2.1 | From trading cards to stunt jumps | Offline day and night tiles, plus 3D terrain | English, Russian, Simplified Chinese and Spanish |
+
+## Get started
+
+[Setup](https://github.com/Knavt/ViceMeridian/releases/download/v2.0.0/ViceMeridian-2.0.0-Setup.exe) · [Portable](https://github.com/Knavt/ViceMeridian/releases/download/v2.0.0/ViceMeridian-2.0.0-Portable.zip) · [SHA-256](https://github.com/Knavt/ViceMeridian/releases/download/v2.0.0/SHA256SUMS.txt)
+
+1. **Install** with `ViceMeridian-2.0.0-Setup.exe` or extract the entire Portable ZIP to a writable folder and run `ViceMeridian.exe`. The app uses [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
+2. **Choose a language** and open the map. Browse offline, search for places, add personal pins and build a route without launching the game.
+3. **Connect GPS if you want live tracking.** Open **Settings → Setup**, select the VISE folder and check GPS, statistics and Luau watch. Install or repair the two scripts when prompted. Existing files are backed up in `ViceMeridian-backups` inside the selected folder.
+4. **Choose a profile** for your playthrough. Click **My progress → Profiles** before changing saves. The tracker pauses when a large loss of confirmed items suggests a rollback.
+
+> **Windows x64** · Choose one of the two packages above. Both include the offline map. The binaries are unsigned. The source archives omit the large map assets.
+
+## Map tools
+
+| When you want to… | Try this |
+| --- | --- |
+| Finish a district | Open **More**. Combine a county, district, chapter, tracking method or favorite status with your current categories. Save the view for later. |
+| Find an entrance | Hover over crowded pins when zoomed in. Read the height difference near your GPS position. An **≈** marks an estimate from the map. Save the door separately from the collectible. |
+| Visit a personal list | Add locations from their cards, then choose **Route → My route**. Include custom pins if needed. Dashed sections show gaps in the road network. |
+| Track a collection | Hide found items and keep collecting. Supported items can update in hidden categories without a notification. Each card explains its tracking method. |
+| Remember a clue | Copy a safe code, open a reference photo full screen, attach your own screenshot or leave a note. |
+| Check a save | Review automatic and manual marks by county or category. Undo a recent change or restore a local backup. |
+| Plan for 100% | Use a separate manual checklist for 35 objectives based on the [PowerPyx completion guide](https://www.powerpyx.com/gta-6-100-completion-checklist-guide/). A single card and a complete set count differently. |
+
+### How live navigation works
+
+The itinerary stays in ViceMeridian. Only **one waypoint at a time** can go to the game. With **Next GPS pin after pickup** enabled, the next pin requires fresh GPS, a confirmed pickup of the current target, a saved progress change and removal of the pin from the rendered map. Driving past a target, marking it manually or skipping it does not send the next pin.
+
+Automatic tracking depends on available game events and statistics. Some items require manual confirmation. Profile selection is manual. [Route details](docs/routes.md) · [Tracking coverage](src/desktop/COLLECTIONS.md)
+
+## Gallery
+
+| Explore Vice City | Inspect a safe |
+| --- | --- |
+| [![Offline map with several categories](docs/screens/map.png)](docs/screens/map.png) | [![Location card with a safe code and reference image](docs/screens/location.png)](docs/screens/location.png) |
+| **Save a set of filters** | **Review progress** |
+| [![Advanced filters and saved views](docs/screens/filters.png)](docs/screens/filters.png) | [![Category totals and counts by tracking method](docs/screens/progress.png)](docs/screens/progress.png) |
+
+Screens captured in the Windows app with an isolated demo profile. Select an image to open it at full size.
+
+## Controls
+
+| Key | Action |
+| --- | --- |
+| **C** | Center on the player |
+| **Space** | Switch to the overhead view |
+| **M** | Add a personal marker |
+| **F** | Set a waypoint |
+| **L** | Show or hide the filter drawer |
+
+## Keep your data
+
+Portable stores your data in `profile` next to the executable. Setup uses `%APPDATA%\ViceMeridian`. Close the app before copying the entire profile folder. Back up the destination first. The most recent 16 progress snapshots are kept locally. Photos and installed data packs live outside those snapshots.
+
+**Settings → Updates** checks the catalog on demand. Translations and reference photos have separate previews and rollbacks. Private GitHub checks require an authorized GitHub CLI. You can also import local JSON files. **Report** on a location card exports a proposal for review. It does not upload your profile.
+
+[Update formats](docs/components.md) · [Marker review](docs/marker-updates.md) · [Build guide and testing](ROADMAP-2.0.md) · [Changes](CHANGELOG.md)
+
+<details>
+<summary><strong>Build the Windows app</strong></summary>
+
+Use Rust MSVC, Visual Studio C++ Build Tools, Node.js, WebView2 and NSIS. The external data directory must include the map meshes, vendor files, icons, reference images and offline atlas. It is not stored in Git.
+
+```powershell
+Set-Location src/desktop
+node prepare.cjs $env:DATA
+node test-sync.mjs
+node test-revision.mjs
+node test-heights.mjs $env:DATA
+cargo test --release --locked
+cargo build --release --locked
+node package.cjs $env:DATA ../../.build/package
+makensis ../../.build/package/setup.nsi
+```
+
+Use a new packaging directory for every build. The optional documentation capture feature is disabled in production.
+
+</details>
+
+ViceMeridian is an independent fan project. Third-party terms and credits are included in `NOTICE.txt` with the Windows build. See [data notices](docs/NOTICE.md) for source and license information.

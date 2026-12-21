@@ -1,0 +1,63 @@
+const fs=require('node:fs'),path=require('node:path');
+module.exports=function stage(html){
+ const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8').replaceAll('\r\n','\n');
+ function edit(a,b){if(!html.includes(a))throw Error('Missing '+a);html=html.replace(a,()=>b)}
+ const start=html.indexOf('    function paintPin(poiCtx,'),end=html.indexOf('\n    poiCtx.restore();\n  }\n}',start);
+ if(start<0||end<0||end-start>4600)throw Error('pin template');
+ const gpu=read('batch.js').replace('/* VM_PAINT */',()=>html.slice(start,end));
+ edit('function renderPoiCanvas(W,H,dist,now){',gpu+`
+ let flatActive=false;
+ function renderPoiCanvas(W,H,dist,now){
+   batchOn=false;
+   if(poiItems.length&&dist>2600&&(camera.position.y-controls.target.y)>dist*.993&&drawBatch(W,H,dist,now)){
+     frameKey='';return;
+   }`);
+ edit('function drawPins(W,H,dist,now,poiCtx){','function drawPins(W,H,dist,now,poiCtx,overlay=false){');
+ edit(`  const drawList = [];
+  for (let i = 0; i < poiItems.length; i++) {
+    const it = poiItems[i];`,`  const drawList = [];
+  const drawn=overlay?(selectedPoi===hoveredPoi?[selectedPoi]:[hoveredPoi,selectedPoi]).filter(Boolean):poiItems;
+  for (let i = 0; i < drawn.length; i++) {
+    const it = drawn[i];`);
+ edit('function hitTestPoi(mx, my) {','function hitTestPoi(mx, my) { if(batchOn)return pickBatch(mx,my);');
+ edit('renderer.render(scene, camera);',`camera.updateMatrixWorld();
+  flatActive=chooseAtlas(dist,isDayCls,innerWidth,innerHeight);
+  renderer.render(flatActive?flatScene:scene, camera);`);
+ edit('let flatActive=false;', 'let flatActive=false;\n'+read('offline.js'));
+ edit(' catalogSettings();',' catalogSettings();initAtlas();');
+ edit('const py = it.mapZ ?? it.z ?? 1.5;', 'const py = flatActive?0:(it.mapZ ?? it.z ?? 1.5);');
+ edit('projV.set(bx, bz || 8, -by)','projV.set(bx,flatActive?0:(bz||8),-by)');
+ edit('projV.set(m.x, 12, -m.y)','projV.set(m.x,flatActive?0:12,-m.y)');
+ edit('projV.set(p[0], Math.max(2, p[2]) + 1.5, -p[1])','projV.set(p[0],flatActive?0:Math.max(2,p[2])+1.5,-p[1])');
+ edit('const py = Math.max(2, player.dispZ);','const py = flatActive?-2:Math.max(2,player.dispZ);');
+ edit('projV.copy(l.pos3).project(camera);','projV.copy(l.pos3);if(flatActive)projV.y=0;projV.project(camera);');
+ edit('projV.set(p.x, (p.mapZ ?? p.z ?? 2) + 1.5, -p.y)','projV.set(p.x,flatActive?0:(p.mapZ??p.z??2)+1.5,-p.y)');
+ edit('if(poiItems.length&&dist>2600','if(poiItems.length&&(dist>2600||flatActive)');
+ edit('player.z = Math.max(1.5, d.z || 2);','player.z = Number.isFinite(d.z)?d.z:2;');
+ fs.copyFileSync(path.join(__dirname,'road-worker.mjs'),path.join(__dirname,'ui/road-worker.js'));
+ edit('</head>','<style>'+read('trip.css')+'</style></head>');
+ edit('function initStreets(data) {',read('trip.js')+'\nfunction initStreets(data) { routeRoads=data.segs;');
+ edit(' catalogSettings();initAtlas();',' catalogSettings();initAtlas();initTrips();');
+ edit('function updateProgressUI() { pinVersion++;', 'function updateProgressUI() { pinVersion++;tripUi?.progress();');
+ edit('function saveMarkers() {','function saveMarkers() { tripUi?.custom();');
+ edit('place(p,sourcePoints.get(p.id),edit);','place(p,sourcePoints.get(p.id),edit);tripUi?.edited();');
+ edit('<button class="ic-btn" id="lm-capture">','<button class="ic-btn" id="vm-add-trip"></button><button class="ic-btn" id="lm-capture">');
+ edit('  positionControls(poi);','  positionControls(poi);tripCard(poi);');
+ edit('function renderLivePlayer(W, H, dist, now) {',read('draw-trip.js')+'\nfunction renderLivePlayer(W, H, dist, now) {');
+ edit('  renderLivePlayer(W, H, dist, now);','  drawTrip(W,H);\n  renderLivePlayer(W, H, dist, now);');
+ edit("  if (hit) {\n    openPoiCard(hit.poi);",`  if(!hit&&trip){
+    const h=tripHotspots.find(t=>(t.x-e.clientX)**2+(t.y+12-e.clientY)**2<144);
+    if(h)tripUi.visit(h.stop);
+  }
+  if (hit) {
+    openPoiCard(hit.poi);`);
+ const wp=html.indexOf('async function setGameWaypoint('),sync=html.indexOf('  // 2) Mirror GTA',wp);
+ if(wp<0||sync<0||sync-wp>4000)throw Error('Waypoint template');
+ html=html.slice(0,wp)+read('waypoint.js')+'\n'+html.slice(sync);
+ html=require('./polish.cjs')(html,read);
+ html=require('./release.cjs')(html,read);
+ if(process.env.VM_DRIVE_TEST==='1'){
+   edit(" readyToSave=true;",read('test-drive.inc')+'\n readyToSave=true;');
+ }
+ return html;
+};

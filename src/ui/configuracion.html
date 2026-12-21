@@ -1,0 +1,42 @@
+<!-- Unified Settings Modal -->
+<div id="settings-modal-bg">
+  <div id="settings-modal" class="lm-win">
+    <div class="lm-head">
+      <span class="lm-ico">{{ICONO}}</span>
+      <div>
+        <div class="lm-h1" id="set-title" data-lm-en="Settings">Configuración</div>
+        <small class="lm-sub" data-lm-en="Leonida Map · Interactive Map">Leonida Map · Mapa Interactivo</small>
+      </div>
+      <button class="lm-x" id="set-close" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="set-tabs lm-seg">
+      <span class="lm-pill"></span>
+      <button class="set-tab active" data-tab="lang" id="set-tab-btn-lang">{{I:globe}}<span data-lm-en="Language">Idioma</span></button>
+      <button class="set-tab" data-tab="upd" id="set-tab-btn-upd">{{I:upd}}<span data-lm-en="Updates">Actualizaciones</span></button>
+      <button class="set-tab" data-tab="host" id="set-tab-btn-host">{{I:phone}}<span data-lm-en="Phone">Celular</span></button>
+    </div>
+    <div class="set-body">
+      <div class="set-panel active" id="set-tab-lang">
+        <p class="lm-lead" id="set-lang-desc" data-lm-en="Choose the language of the whole app. It is saved automatically.">Elegí el idioma de toda la aplicación. Se guarda solo.</p>
+        <div class="set-lang-grid">
+          <button class="set-lang-btn" id="set-lang-es"><span class="lm-mono">ES</span><b>Español</b><span class="lm-tick"></span></button>
+          <button class="set-lang-btn" id="set-lang-en"><span class="lm-mono">EN</span><b>English</b><span class="lm-tick"></span></button>
+        </div>
+        <div class="lm-lbl" data-lm-en="When opening">Al abrir</div>
+        <div class="lm-rows">
+          <div class="lm-row">
+            <span class="lm-tx"><b data-lm-en="Animated logo">Logo animado</b><small data-lm-en="Plays the Leonida Map intro while the map loads">Muestra la intro de Leonida Map mientras carga el mapa</small></span>
+            <button class="lm-toggle on" id="set-splash-toggle" aria-label="Logo animado"></button>
+          </div>
+        </div>
+      </div>
+      <div class="set-panel" id="set-tab-upd">
+        <p class="lm-lead" id="set-upd-placeholder" data-lm-en="Available in the Windows and Android apps to update the map, photos and the program straight from GitHub.">Disponible en las apps de Windows y Android para actualizar el mapa, las fotos y el programa directo desde GitHub.</p>
+      </div>
+      <div class="set-panel" id="set-tab-host">
+        <p class="lm-lead" id="set-host-placeholder" data-lm-en="Available in the Windows app to share the map, live GPS and your progress with your phone over Wi-Fi.">Disponible en la app de Windows para compartir el mapa, el GPS en vivo y tu progreso con el celular por Wi-Fi.</p>
+      </div>
+    </div>
+
+  </div>
+</div>

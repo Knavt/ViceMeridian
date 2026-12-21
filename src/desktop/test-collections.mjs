@@ -1,0 +1,36 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {merge,collect,resolveFound} from './collections.mjs';
+const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
+const base=()=>read('../../data/pois.json');
+const layer=read('../../data/open-map.json');
+const weapons=read('tracker/weapons.json');
+const db=base();
+const {aliases,merged,ambiguous}=merge(db,layer,weapons);
+const ids=new Set(db.items.map(i=>i.id));
+assert.equal(ids.size,db.total);
+assert.equal(ids.size+aliases.size,base().items.length+layer.items.length);
+for(const i of [...base().items,...layer.items])assert(ids.has(aliases.get(i.id)||i.id));
+const [a,b]=merged[0];
+assert.deepEqual(resolveFound([a,b],aliases),new Set([a]));
+assert(!merge(base(),layer,weapons,new Set([b])).aliases.has(b));
+const tables={lookup:{7:a},stat:{15:b},weapons:{w:['aa','bb']},known:{x:['card',1,2]},multi:{}};
+const run=(found={},done=[],events=[],playing=true)=>collect({playing,found,done,events},tables,new Set([a,b,'w','x']));
+assert.equal(run({7:1},[],[],false).size,0);
+assert.deepEqual(run({7:1},['f','aa']),new Set([a,b]));
+assert(run({},['aa','bb']).has('w'));
+const event=[[8,1,2,['card']]];
+assert.equal(run({},[],event).size,0);
+assert(run({8:1},[],event).has('x'));
+tables.known.y=['card',1,2];
+assert.equal(collect({playing:true,found:{8:1},events:event},tables,new Set(['x','y'])).size,0);
+console.log({unique:ids.size,merged:merged.length,pending:ambiguous.length});
+if(process.argv[2]){
+ const old=new Set(JSON.parse(readFileSync(process.argv[2],'utf8')).found);
+ const current=resolveFound(old,aliases);
+ const duplicates=merged.filter(([a,b])=>old.has(a)&&old.has(b)).length;
+ assert.equal(current.size+duplicates,old.size);
+ for(const id of current)assert(ids.has(id));
+ console.log({old:old.size,current:current.size,duplicates});
+}
+if(process.argv[3])writeFileSync(process.argv[3],JSON.stringify({merged,ambiguous},null,2));

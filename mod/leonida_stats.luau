@@ -1,0 +1,253 @@
+--!strict
+-- GTAVIMap sync for VISE v0.4.x (GTA VI 1.0.2.1). Read-only: it only reads game stats.
+-- Reads the per-location completion stats for robberies, stunt jumps / knife flights /
+-- under-the-bridge flights and gang operations, and which unique weapons the player owns
+-- (inventory queries, as LootGoblinTracker does), and stores the ids that are done in
+-- scripts/.data/leonida_stats.json ("done_json"). GTAVIMap maps each id to its pin.
+-- Ids: robberies and gang operations from NotHGM/gta6-hash-database (MIT); stunt ids from
+-- jeanropke's GTAVIMap native data. Stat id layout verified live: { u32 base, u32 item, u32 scope }.
+
+local READS_PER_TICK = 8
+local STORY = 0x5B5EEFFE -- story000
+local STAT_ROBBED = 0x3CC7FBB1 -- robbed.<location>/story000
+local STAT_COMPLETION = 0x9164BFEF -- completionstate.<stunt>/story000
+local STAT_GANG_CLEARED = 0x7B9F9321 -- ganglocationcleared/<owner>
+
+local ROBBERIES: { number } = {
+    0x0179139D, 0x02AC6134, 0x03040242, 0x03AA7058, 0x07B6E194, 0x09A89ABC, 0x0BAB32CE, 0x0C2F516B,
+    0x0F8EECB0, 0x155ACC78, 0x1566072A, 0x16703B0B, 0x16942E4A, 0x16AC21B3, 0x1A6EE210, 0x1BBCB6F3,
+    0x1D4EB308, 0x1DCAC6D7, 0x20D8B5DB, 0x21D99007, 0x22A6E5A1, 0x22C7CE5A, 0x242B298C, 0x2B180578,
+    0x2B79E9B6, 0x2B95ADF0, 0x2D638F9A, 0x2E364EAA, 0x31211E9A, 0x32EBEC61, 0x37E744CA, 0x3AB1FF72,
+    0x3F25767F, 0x3F25A897, 0x40133175, 0x428C8127, 0x440C291E, 0x45BB24F9, 0x4647837B, 0x4694FACC,
+    0x47CC4C94, 0x4B7F9792, 0x4CB2501F, 0x4CE53748, 0x4D08ABBC, 0x4E0EF11D, 0x58CF004B, 0x590F5F17,
+    0x59124834, 0x59E0DB98, 0x59E19801, 0x5DBC7382, 0x5FF9FCD3, 0x623F0093, 0x63149819, 0x6376511E,
+    0x65689E79, 0x66766CDB, 0x66A032CD, 0x677722E1, 0x685C3489, 0x69F05D99, 0x69FDDB54, 0x6A9EF610,
+    0x6B1D9C99, 0x6F11C9D9, 0x6F2E2636, 0x6F955EDD, 0x73D254B9, 0x74B5F13B, 0x75489175, 0x7563E914,
+    0x76E8AA7A, 0x76EC4459, 0x7766A407, 0x779F8D42, 0x77F44C32, 0x7927FC97, 0x79ECA914, 0x7CE0AADE,
+    0x7E8E1A62, 0x7F6F79AD, 0x827F773C, 0x83FED7A1, 0x863E76C7, 0x89602855, 0x8C147A96, 0x90C3765C,
+    0x91475D35, 0x973C2C49, 0x975D27C5, 0x9ADFDA57, 0x9B0E2588, 0x9B4C698D, 0x9D630954, 0x9DA91DEA,
+    0x9DAAA2F6, 0xA1EAC464, 0xA392952E, 0xA6BC8C2F, 0xA8F78A48, 0xA973392D, 0xAA24DF40, 0xAA369FCC,
+    0xADA38D42, 0xAEE411C4, 0xB0246BC1, 0xB11F8471, 0xB1B87B00, 0xB23735CD, 0xB250C982, 0xB2660DD9,
+    0xB2D46CFC, 0xB349F375, 0xB36C8845, 0xB4138891, 0xB489BB73, 0xB57115FE, 0xB6F080E3, 0xBA991F38,
+    0xBC291D78, 0xBC9492C2, 0xBECB39D8, 0xBF67D280, 0xC3119F9E, 0xC36B9E22, 0xC55CCA6C, 0xC6160D96,
+    0xC79987F5, 0xC7ABE44A, 0xCAA6518E, 0xCB1A5297, 0xCBAC4A98, 0xCBCF59DD, 0xCF3FA435, 0xD146B65B,
+    0xD1C33C01, 0xD28CD5FA, 0xD4764CC9, 0xD51CEFAA, 0xD55BACCD, 0xD5B94534, 0xD6034104, 0xD6237945,
+    0xD62EC2CE, 0xD8D1E843, 0xD8E7CB0B, 0xD9E40FE7, 0xDEAF37BA, 0xDF2DB5C7, 0xDFB782A4, 0xE5454BEE,
+    0xE5CA5FC6, 0xE60A0B3D, 0xE84C867E, 0xE88CE2B2, 0xE94367CE, 0xE9F95DF9, 0xEBDE8FCE, 0xEC919F83,
+    0xED282625, 0xED362A35, 0xEDDE6D45, 0xEF5C3BD1, 0xF11A988D, 0xF2F92FFF, 0xF3C726B7, 0xF81DA5ED,
+    0xF96C2437, 0xF9DBBF07, 0xFAEC63B5, 0xFEA7BB55, 0xFFB6D4A4, 0xFFB926CB, 0xFFE1C6CE,
+}
+local STUNTS: { number } = {
+    0x15270395, 0x83151425,
+    0x00F581FB, 0x011EE08F, 0x01A33DA4, 0x020B4D28, 0x0213B8A7, 0x025A1674, 0x0344BFEB, 0x0357A8E5,
+    0x05DD9CAC, 0x0809C20F, 0x08C932BB, 0x08D436C0, 0x09231BD7, 0x0A47B971, 0x0AC4D013, 0x0AF2FA79,
+    0x0C13A8FF, 0x0C502675, 0x0C900C07, 0x0D96FAF7, 0x0E21E0EB, 0x0EBA434B, 0x0F70A7E9, 0x105E920C,
+    0x1129F71F, 0x123BAE9F, 0x125302BE, 0x13C25F39, 0x16E21F8C, 0x1723B89C, 0x17CEB165, 0x183096FE,
+    0x18823E2F, 0x18B1A6F8, 0x1974A595, 0x19F5F481, 0x1B88834A, 0x1C725B4B, 0x1CB803C7, 0x1CE0EB61,
+    0x1FCC27AA, 0x202D6E43, 0x22EEFDD9, 0x23D52189, 0x24382AD2, 0x24F5AE57, 0x25019E77, 0x25E2D344,
+    0x2665216D, 0x26C6218D, 0x27B52345, 0x28FD9EBD, 0x2A284189, 0x2AAA084E, 0x2AB0C6A8, 0x2BD33B2F,
+    0x2CBC5B37, 0x2D47C46F, 0x2D4DB59C, 0x2DCDACA9, 0x2DF1C30E, 0x2EDBC51F, 0x2FBC25BC, 0x2FF538AB,
+    0x30F0E1B9, 0x317EF7CE, 0x320734E0, 0x32417154, 0x332FF582, 0x337847BD, 0x341A3C1A, 0x3504D25D,
+    0x35B31DF8, 0x373D542F, 0x377E2232, 0x3849DD79, 0x38568A26, 0x39221922, 0x39B184A6, 0x3C75F6CC,
+    0x3CFDCE23, 0x3DC7522B, 0x3F2BA53A, 0x3F8F1B57, 0x3F95D755, 0x3FF345A5, 0x40825258, 0x4166C660,
+    0x41E1993B, 0x41E70B9B, 0x41ED8B56, 0x44757DAC, 0x44DD4183, 0x46F27850, 0x471D5527, 0x47206146,
+    0x47D83D92, 0x48821FC4, 0x48C74474, 0x4A80CE4D, 0x4AE5035F, 0x4B79E561, 0x4B9C7FD5, 0x4D933CB0,
+    0x4F1173E1, 0x50100729, 0x5116B407, 0x5116B582, 0x51657300, 0x51F1DA72, 0x523D21A6, 0x52EB6F34,
+    0x53647E29, 0x539F8131, 0x54AA62BE, 0x551D3097, 0x559C7F38, 0x55D2C2B4, 0x5694F1B2, 0x5816EA87,
+    0x58A4C853, 0x58CF2623, 0x593D7116, 0x59595AE4, 0x59950D80, 0x59BCA626, 0x59D4DDB1, 0x5A422DD7,
+    0x5B7A79E4, 0x5C31E538, 0x5C64AB57, 0x5E401A88, 0x5E763118, 0x5E98869C, 0x5F9821B1, 0x601D27C0,
+    0x60B335D5, 0x62850ABD, 0x6290D1BC, 0x630C692B, 0x6394C1A8, 0x63B6CBDA, 0x643C81E5, 0x657EBFD1,
+    0x686D7D0F, 0x691B8672, 0x69CFD0D0, 0x69D07A10, 0x6BAB5A75, 0x6BCD32E7, 0x6BFB171D, 0x6D387E11,
+    0x6D56F11B, 0x6E327D08, 0x7118F4A5, 0x7320D769, 0x73F064AF, 0x742B8E43, 0x744D5D3E, 0x7467D053,
+    0x7495D600, 0x74DE4E70, 0x752A6268, 0x75B418F5, 0x76148139, 0x767B1717, 0x76905C13, 0x77A71568,
+    0x77B08BF5, 0x78204B07, 0x788CB89D, 0x78DD4C11, 0x79BBBACB, 0x7AC3DFF0, 0x7AEF4D19, 0x7B0242D6,
+    0x7B8DE296, 0x7BDC57CA, 0x7BE59364, 0x7C030329, 0x7C7D34C6, 0x7D8B886B, 0x7D9CBDB3, 0x7DECAF49,
+    0x7E56E367, 0x7E808A37, 0x7F0BA314, 0x7FE2862F, 0x815CE5C6, 0x81E91DB5, 0x82BA768A, 0x82E4F979,
+    0x838385B4, 0x83F4EC0B, 0x84D429AC, 0x85D18B51, 0x866A9E0C, 0x868114D4, 0x88330501, 0x89B295D6,
+    0x8A9336AC, 0x8D977EBB, 0x8E053B2A, 0x8E0D0BD2, 0x8E6916F5, 0x8ED57340, 0x9040AE2E, 0x9091783D,
+    0x912B3D8F, 0x92EC799F, 0x93B474D6, 0x93D47BC9, 0x944B917C, 0x958EA035, 0x95953E01, 0x95AE3114,
+    0x96CEEBCE, 0x973CC978, 0x976EA50D, 0x98100555, 0x984D3E15, 0x9A614FF8, 0x9C63A76D, 0x9D4D1A7F,
+    0x9E2D607E, 0x9E5CF14B, 0xA17A84C9, 0xA1D16713, 0xA2EE4924, 0xA3A46531, 0xA4C5CB84, 0xA5AEF8D8,
+    0xA63C9CBE, 0xA90176A3, 0xA91D7C20, 0xA9D97C52, 0xAB20F637, 0xABAEB24C, 0xABBC1708, 0xAC9D92D1,
+    0xADFA3106, 0xAEC7C278, 0xAEFB8BA2, 0xAF1C78CE, 0xAF5144F5, 0xB0196546, 0xB027188A, 0xB02E1560,
+    0xB099E9CB, 0xB0B9812D, 0xB0BF6723, 0xB18664DC, 0xB214522D, 0xB2D352B0, 0xB31668B1, 0xB3B0BAB3,
+    0xB4266550, 0xB4636C65, 0xB5435CAE, 0xB60120EF, 0xB626D016, 0xB65ABCDC, 0xB7A66C81, 0xB7BC87CE,
+    0xB7C3D411, 0xB7C47A8A, 0xB85FD62E, 0xB8CCA887, 0xBA78A15F, 0xBADB3347, 0xBB95D6DB, 0xBC221E68,
+    0xBCE8B8D8, 0xBD702C0A, 0xBD923A5B, 0xBE559D13, 0xBE5C031B, 0xBE61AC82, 0xBEC111CB, 0xBF96C584,
+    0xBFF78E0C, 0xC02D017C, 0xC257F96F, 0xC275CC10, 0xC4FAEEC7, 0xC5D926C6, 0xC66FC8A4, 0xC670813C,
+    0xC6DB2963, 0xC7D2F575, 0xC8DC08FD, 0xC96A728E, 0xCA79E01F, 0xCAF0B658, 0xCB0CDADE, 0xCB262FB4,
+    0xCCAC12A8, 0xCCB3C3D9, 0xCD300831, 0xCD74A2D4, 0xCF0E1445, 0xCF5FC9C5, 0xCF858236, 0xD093870D,
+    0xD1047324, 0xD14B81AB, 0xD192446B, 0xD1F3FAB5, 0xD1F68892, 0xD22A3A86, 0xD37218A0, 0xD4124E89,
+    0xD482FD85, 0xD4F5105D, 0xD56DBB7D, 0xD5CF9D99, 0xD62E9F2A, 0xD6B6DF87, 0xD70A17ED, 0xD75E295D,
+    0xD8E4C177, 0xD92038C4, 0xD935CB32, 0xD93A081B, 0xD9864CCE, 0xDC573B3E, 0xDCBCC23E, 0xDCC2B4EF,
+    0xDD33FA48, 0xDD7A21BF, 0xDD92B1C5, 0xDE759E4A, 0xDE99B389, 0xDF13D6AC, 0xDFED72CA, 0xE16E9528,
+    0xE2244E3D, 0xE24BA0D2, 0xE3842FF1, 0xE3C3B1DB, 0xE41C3216, 0xE7B926B1, 0xE98E410C, 0xEB2EFA41,
+    0xEB670059, 0xEBC5EC72, 0xEE50908E, 0xEF0AEDEC, 0xEF6C7C1E, 0xEF89C2AF, 0xF04E0F5C, 0xF1E8FAA4,
+    0xF2756387, 0xF3F80730, 0xF426F69E, 0xF4402009, 0xF5BB8E22, 0xF6D0E96E, 0xF6DD8917, 0xF6E4D4BE,
+    0xF7BC6981, 0xF97F47CA, 0xF9F87031, 0xFA0EDE68, 0xFA30B568, 0xFA3FF29B, 0xFA94D6C5, 0xFC00ABCE,
+    0xFCCF9242, 0xFE2BD295, 0xFEEF3372, 0xFFA456E0,
+}
+local GANGS: { number } = {
+    0x0043448F, 0x0199CF00, 0x06F093E8, 0x0C5EAB74, 0x0CD52291, 0x2163727E, 0x28173BC2, 0x2C2805FA,
+    0x2E7A0F25, 0x3953CCE8, 0x4058221E, 0x43CBEA22, 0x4A01380E, 0x4B3CABC3, 0x4F0275F5, 0x56E1500E,
+    0x5FE3C3EA, 0x67370147, 0x70E97B95, 0x7BDF2CA6, 0x7FC09FAC, 0x865FF13B, 0x889F3695, 0x8D415898,
+    0x8E304CE4, 0x9571600D, 0x96C8A5C5, 0xAAC2BAFB, 0xAB25EE93, 0xAE6567C4, 0xAE66D898, 0xC41C3DEF,
+    0xC6168629, 0xCA5C31E9, 0xCBC14F15, 0xD07A0139, 0xD8E66F3B, 0xDFBBA237, 0xE1BE0096, 0xE6902700,
+    0xF7CAB3C1, 0xFB08EB6E,
+}
+-- Unique weapon kit hashes (LootGoblinTracker weaponkit_map.json, from Save Garage itemcatalog).
+local WEAPON_KITS: { number } = { 0x6267136C,
+    0x0094BE96, 0x00E292B5, 0x017F9FED, 0x02679E44, 0x026F10C5, 0x0369E5C7, 0x0616263A, 0x0A9F3C6B,
+    0x0BFAB262, 0x0CB1AC53, 0x0D6F81AE, 0x0DCC553C, 0x0EB9AEDE, 0x11A1B24A, 0x1CDB2CBB, 0x1D0118BB,
+    0x1EAC0CE3, 0x1FFF4D15, 0x20F85842, 0x21C5830F, 0x24708D4A, 0x2734929A, 0x2C65966E, 0x2D4B3165,
+    0x2F1C94E7, 0x3761EB13, 0x38065D83, 0x3A6BBCFC, 0x4024A027, 0x4B76ED28, 0x4B9FC780, 0x4C727943,
+    0x4CD636AC, 0x4E1CCD51, 0x50B817D4, 0x50F88A6E, 0x51D3A2E9, 0x520E3438, 0x53371ED1, 0x555E2464,
+    0x56D31B70, 0x599A84FE, 0x5A297B68, 0x5E50E4E2, 0x5F754AA1, 0x60DAF863, 0x619A96E0, 0x62DD0D81,
+    0x639CA278, 0x64572C77, 0x64C5A615, 0x65761B58, 0x6856D78E, 0x6980D289, 0x6DBBEA37, 0x6E8770BA,
+    0x6FF3DB61, 0x70C4D65D, 0x71500633, 0x71CE2F14, 0x73196453, 0x7334A196, 0x79E5735B, 0x7AC01354,
+    0x80CDCB78, 0x811509A3, 0x818F19BC, 0x83C4ECC5, 0x879291FC, 0x8AF6ECB7, 0x8BE3AA44, 0x8D73E454,
+    0x92AC39DC, 0x95587C52, 0x95CE7B6C, 0x97E22C2F, 0x9B775A81, 0x9BA43839, 0x9C1BF672, 0x9D09B5D0,
+    0x9D587F85, 0x9DA186B7, 0x9E7557A0, 0x9F65ABB0, 0xA0BB0FA6, 0xA634A68B, 0xA8151FF9, 0xA9D4522F,
+    0xAB657CD9, 0xB042CA80, 0xB1AC303B, 0xB45B016E, 0xB8C92E0F, 0xC40F3EC4, 0xC487DB86, 0xC8DB537A,
+    0xCFE4614A, 0xD127A8DF, 0xD1F59B29, 0xD6587A06, 0xD6856F41, 0xD7979F08, 0xD93F5080, 0xDA248785,
+    0xDAE3171D, 0xDB02C2BC, 0xDBCADD80, 0xDD6A1FB3, 0xE0FB4976, 0xE2D331AF, 0xE2E00556, 0xE467D276,
+    0xE4E24E72, 0xE60B1C1F, 0xE6E3A4E2, 0xE7A27CDF, 0xE96513DC, 0xEC0BDC6A, 0xEC552A26, 0xF1652289,
+    0xF2ABAE5D, 0xF71DD6DE, 0xF7D3F9B2, 0xF80BFC1E, 0xF823D5F4, 0xFA45F3CF, 0xFC3C459D, 0xFE7650AC,
+    0xFFB3151D,
+}
+-- { base, item, scope, id reported to GTAVIMap }; base 0 = weapon kit, item = kit hash
+local WATCH: { { number } } = {}
+for _, id in ROBBERIES do table.insert(WATCH, { STAT_ROBBED, id, STORY, id }) end
+for _, id in STUNTS do table.insert(WATCH, { STAT_COMPLETION, id, STORY, id }) end
+for _, id in GANGS do table.insert(WATCH, { STAT_GANG_CLEARED, 0, id, id }) end
+for _, id in WEAPON_KITS do table.insert(WATCH, { 0, id, 0, id }) end
+
+local sid = buffer.create(12)
+local out = buffer.create(8)
+local cursor = 1
+local sweep: { [number]: boolean } = {}
+local last_json = nil
+local last_verified = nil
+local previous_read = nil
+local checked: { [number]: boolean } = {}
+local function restart()
+    cursor, sweep, checked = 1, {}, {}
+    previous_read, last_json, last_verified = nil, nil, nil
+end
+
+local inventories: { number } = {}
+
+-- Active ped plus the per-character inventories (Jason / Lucia), refreshed each sweep.
+local function refresh_inventories(ped: string)
+    inventories = {}
+    local function push(ok: boolean, id: any)
+        -- Ids are unsigned handles (the player's is 0xC0000002); 0 and 0xFFFFFFFF mean none.
+        if ok and type(id) == "number" and id ~= 0 and id ~= 0xFFFFFFFF and not table.find(inventories, id) then
+            table.insert(inventories, id)
+        end
+    end
+    push(pcall(vise.native.call, "INVENTORY::_INVENTORY_GET_INVENTORY_ID_FROM_PED", "h->u32", ped))
+    for ch = 0, 2 do
+        push(pcall(vise.native.call, "INVENTORY::_INVENTORY_GET_CHARACTER_INVENTORY_ID", "i32->u32", ch))
+    end
+end
+
+local function owns_kit(ped: string, kit: number): boolean?
+    local reliable = #inventories > 0
+    for _, inv in inventories do
+        local ok, n = pcall(vise.native.call, "INVENTORY::_INVENTORY_GET_ITEM_QUANTITY_WITH_ITEMID", "u32,u32,i32->i32", inv, kit, 0)
+        if not ok or type(n) ~= "number" then reliable = false end
+        if ok and type(n) == "number" and n > 0 then
+            return true
+        end
+    end
+    local ok, has = pcall(vise.native.call, "WEAPON::HAS_PED_GOT_WEAPON", "h,u32,i32,i32->b", ped, kit, 0, 0)
+    if ok and has == true then return true end
+    if reliable and ok and has == false then return false end
+    return nil
+end
+
+local function read_done(w: { number }): boolean?
+    buffer.writeu32(sid, 0, w[1])
+    buffer.writeu32(sid, 4, w[2])
+    buffer.writeu32(sid, 8, w[3])
+    buffer.writeu32(out, 0, 0)
+    local ok, got = pcall(vise.native.call, "STATS::STAT_ID_GET_INT", "buf,buf->b", sid, out)
+    if not ok or got ~= true then
+        return nil
+    end
+    return buffer.readi32(out, 0) ~= 0
+end
+
+local function encode(values)
+    local ids = {}
+    for id in values do
+        table.insert(ids, id)
+    end
+    table.sort(ids)
+    local parts = table.create(#ids)
+    for i, id in ids do
+        parts[i] = string.format('"%08x"', id)
+    end
+    return "[" .. table.concat(parts, ",") .. "]"
+end
+
+local function finish_sweep()
+    local json = encode(sweep)
+    local pair = "[" .. json .. "," .. encode(checked) .. "]"
+    -- A negative is authoritative only after two matching completed sweeps.
+    -- Unreadable stat IDs and unavailable inventories never count as zero.
+    local verified = if previous_read == pair then pair else "[]"
+    previous_read = pair
+    if verified ~= last_verified then
+        last_verified = verified
+        vise.storage.set("verified_json", verified)
+    end
+    if json ~= last_json then
+        last_json = json
+        vise.storage.set("done_json", json)
+        vise.log("ViceMeridian: refreshed stats and inventory")
+    end
+    sweep, checked = {}, {}
+end
+local sweep_ok = true
+local reported = false
+vise.on_tick(function(dt)
+    if not vise.native.available() then
+        restart()
+        return
+    end
+    local ok, ped = pcall(vise.native.call, "PLAYER::PLAYER_PED_ID", "->h")
+    if not ok or type(ped) ~= "string" or ped == "" or ped == "0" then
+        restart()
+        return
+    end
+    if cursor == 1 then
+        sweep_ok = true
+        refresh_inventories(ped)
+    end
+    for _ = 1, READS_PER_TICK do
+        local w = WATCH[cursor]
+        local done
+        if w[1] == 0 then
+            done = owns_kit(ped, w[2])
+        else
+            done = read_done(w)
+        end
+        if done ~= nil then
+            checked[w[4]] = true
+            if done then sweep[w[4]] = true end
+        else
+            sweep_ok = false
+        end
+        cursor += 1
+        if cursor > #WATCH then
+            cursor = 1
+            if not reported then vise.log("Leonida stats full sweep: " .. tostring(sweep_ok)) reported = true end
+            if next(checked) ~= nil then finish_sweep() else restart() end
+            return
+        end
+    end
+end)
+
+vise.log(string.format("leonida_stats: loaded, watching %d stats/weapons", #WATCH))

@@ -1,0 +1,153 @@
+const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[^a-z0-9а-я]/gi,'');
+const types={
+  haircut:'barberias',tattoo:'tatuajes',clothing:'ropa','vehicle-mod-shop':'talleres',
+  'ammu-nation':'armerias',gym:'gimnasios',atm:'atms',nightclub:'clubes',
+  'food-and-drink':'bares_comida',bar:'bares_comida','cafe-takeout':'bares_comida',
+  'gas-station':'combustible',marina:'botes','convenience-store':'comercios',
+};
+const groups={og6_bank:'bancos',og6_safehouse:'propiedades',og6_fence:'empeno',og6_gang:'guaridas',
+  og6_loot:'cajas_fuertes',og6_safe:'cajas_fuertes',og6_stunt:'saltos',og6_basejump:'saltos_base',
+  og6_arcade:'arcades',og6_special:'veh_raros',og6_fishing:'pesca_caza',og6_underwater:'submarino',
+  og6_easteregg:'secretos'};
+const tight=new Set(['og6_gang','og6_basejump','og6_stunt','og6_safehouse','og6_bank','og6_fence']);
+const uniqueType=new Set(['tattoo','haircut','gym','ammu-nation','gas-station','vehicle-mod-shop','marina','atm']);
+function candidate(a,b,type,d){
+ if(b.c==='og6_loot'&&a.sf!=='cofres')return;
+ if(b.c==='og6_safe'&&a.sf!=='grandes')return;
+ const n=norm(a.n),m=norm(b.n);
+ if(d<=18 && n.length>=5 && m.length>=5 && (m===n||m.startsWith(n)||n.startsWith(m)))return 'name';
+ if(b.c==='og6_special'){
+   const model=a.id.split('_')[1];
+   if(d<=8&&model?.length>=5&&m.includes(model))return 'vehicle';
+   return;
+ }
+ if((tight.has(b.c)||uniqueType.has(type))&&d<=8)return 'type';
+ if(['og6_loot','og6_safe'].includes(b.c)&&d<=4&&Math.abs(a.z-b.z)<=6)return 'container';
+}
+export function merge(db,layer,weapons,protectedIds=new Set()){
+ const byId=new Map(db.items.map(i=>[i.id,i]));
+ const bases=db.items.filter(i=>!i.id.startsWith('og6_'));
+ const extra=layer.items.map(p=>byId.get(p.id)??{...p});
+ const cats=new Map(db.categories.map(c=>[c.id,c]));
+ for(const c of layer.categories)if(!cats.has(c.id))cats.set(c.id,{...c});
+ for(const g of layer.groups)if(!db.groups.some(x=>x.id===g.id))db.groups.push(g);
+ const source=new Map(),kits=new Map(),pairs=[],ambiguous=[];
+ for(const a of bases){
+   if(!source.has(a.c))source.set(a.c,[]);
+   source.get(a.c).push(a);
+   if(weapons[a.id]?.length===1)kits.set(weapons[a.id][0],a);
+ }
+ for(const b of extra){
+   const type=b.id.slice(4).replace(/-\d+$/,'');
+   const kit=weapons[b.id];
+   if(kit?.length===1&&kits.has(kit[0])){
+     const a=kits.get(kit[0]),d=distance(a,b);
+     if(d<=100)pairs.push({a,b,d,reason:'kit'});
+     else ambiguous.push([a.id,b.id,Math.round(d),'kit-distance']);
+     continue;
+   }
+   const pool=source.get(types[type]||groups[b.c])||[];
+   // Reject distant points before creating candidates. Preserve input order for ties.
+   const near=[];
+   for(const a of pool){
+     if(Math.abs(a.x-b.x)>18||Math.abs(a.y-b.y)>18)continue;
+     const d=distance(a,b);
+     if(d<=18)near.push({a,b,d});
+   }
+   near.sort((left,right)=>left.d-right.d);
+   if(!near.length)continue;
+   const hit=near[0], reason=candidate(hit.a,b,type,hit.d);
+   if(!reason||near[1]?.d<=hit.d+3){ambiguous.push([hit.a.id,b.id,+hit.d.toFixed(2),'review']);continue}
+   pairs.push({...hit,reason});
+ }
+ const counts=new Map();
+ for(const {a} of pairs)counts.set(a.id,(counts.get(a.id)||0)+1);
+ const aliases=new Map(),merged=[];
+ for(const {a,b,d,reason} of pairs){
+   if(counts.get(a.id)!==1||protectedIds.has(b.id)){
+     ambiguous.push([a.id,b.id,+d.toFixed(2),'conflict']);continue;
+   }
+   aliases.set(b.id,a.id);
+   a.alt=b;
+   a.extraCat=b.c;
+   if(!a.img&&b.img)a.img=b.img;
+   if(!a.d&&b.d)a.d=b.d;
+   merged.push([a.id,b.id,+d.toFixed(2),reason]);
+ }
+ db.items=[...db.items,...extra.filter(i=>!byId.has(i.id))].filter(i=>!aliases.has(i.id));
+ db.total=db.items.length;
+ db.categories=[...cats.values()];
+ for(const c of db.categories)c.count=0;
+ for(const i of db.items){
+   cats.get(i.c).count++;
+   if(i.extraCat)cats.get(i.extraCat).count++;
+ }
+ return {aliases,merged,ambiguous};
+}
+export function resolveFound(ids,aliases){
+ return new Set([...ids].map(id=>aliases.get(id)||id));
+}
+export function collect(packet,tables,available){
+ const out=new Set();
+ if(!packet.playing)return out;
+ const {lookup,stat,multi,known,weapons}=tables;
+ const add=id=>{if(available.has(id))out.add(id)};
+ for(const [h,n] of Object.entries(packet.found))if(n>0)add(lookup[h]);
+ const done=new Set(packet.done||[]);
+ for(const h of done){
+   const id=stat[parseInt(h,16)];
+   if(id&&!/^og6_(unique-weapon|weapon-spawn)-/.test(id))add(id);
+ }
+ for(const [id,kits] of Object.entries(weapons))if(kits.length&&kits.every(h=>done.has(h)))add(id);
+ for(const [h,x,y,types] of packet.events){
+   if(!(packet.found[h]>0)||lookup[h]||!types.length)continue;
+   const hits=(multi[h]||Object.keys(known)).filter(id=>{
+     const k=known[id];return available.has(id)&&k&&types.includes(k[0])&&Math.hypot(x-k[1],y-k[2])<=15;
+   });
+   if(hits.length===1)add(hits[0]);
+ }
+ return out;
+}
+
+// Apply reviewed pairs after the original matching pass so new rows cannot
+// silently change the decisions of revision 1.
+export function applyRevision(db,result,rev,personal=new Set()){
+ const points=new Map(db.items.map(p=>[p.id,p]));
+ const cats=new Map(db.categories.map(c=>[c.id,c]));
+ for(const p of rev.items){
+   if(points.has(p.id))continue;
+   const item={...p};
+   points.set(p.id,item);
+   db.items.push(item);
+   cats.get(item.c).count++;
+ }
+ for(const [id,coord] of Object.entries(rev.positions)){
+   const p=points.get(id);
+   if(p&&!personal.has(id))Object.assign(p,coord,{mapZ:coord.z});
+ }
+ for(const [id,primary] of Object.entries(rev.links)){
+   const a=points.get(primary),b=points.get(id);
+   if(!a||!b||a.alt||personal.has(id)||personal.has(primary))continue;
+   result.aliases.set(id,primary);
+   a.alt=b;a.extraCat=b.c;
+   if(!a.img&&b.img)a.img=b.img;
+   if(!a.d&&b.d)a.d=b.d;
+   result.merged.push([primary,id,Math.round(distance(a,b)),'reviewed']);
+ }
+ // Collapse only byte-identical public service rows. Do not lose data tied to either ID.
+ const signatures=new Map();
+ for(const p of db.items){
+   if(personal.has(p.id)||result.aliases.has(p.id)||p.alt||cats.get(p.c).trackable||
+      !['bares_comida','comercios','combustible'].includes(p.c))continue;
+   const {id,...fields}=p,key=JSON.stringify(fields),first=signatures.get(key);
+   if(!first){signatures.set(key,id);continue}
+   result.aliases.set(id,first);
+   result.merged.push([first,id,0,'identical']);
+   cats.get(p.c).count--;
+ }
+ result.ambiguous=result.ambiguous.filter(([,id])=>!result.aliases.has(id));
+ db.items=db.items.filter(p=>!result.aliases.has(p.id));
+ db.total=db.items.length;
+ return result;
+}

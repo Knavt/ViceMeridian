@@ -1,0 +1,95 @@
+portal|Подстанции Vice City|罪城变电站
+perdibles|Можно упустить навсегда|可能永久错过|Missable during the story|Se puede perder para siempre
+armas_unicas|Уникальное оружие|独特武器
+saltos|Каскадёрские прыжки|特技跳跃
+vuelo|Пролёты под мостами и на ребре|穿桥与侧飞
+saltos_base|Прыжки с парашютом|跳伞
+secretos|Секреты и пасхалки|秘密与彩蛋
+submarino|Подводные тайны и затонувшие суда|水下秘密与沉船
+pistas|Улики, метеориты и события|线索、陨石与事件
+cajas_fuertes|Сейфы, коды и двери|保险箱、密码与门
+guaridas|Базы банд|帮派据点
+veh_raros|Редкий транспорт|稀有载具
+pesca_caza|Рыбалка и охота|钓鱼与狩猎
+atms|Банкоматы|自动取款机
+arcades|Игровые автоматы|街机
+armerias|Оружейные магазины|武器店
+bancos|Банки|银行
+empeno|Ломбарды и ювелирные|当铺与珠宝店
+talleres|Мастерские и Pay 'n' Spray|改装与喷漆店
+propiedades|Недвижимость и убежища|房产与安全屋
+ropa|Магазины одежды|服装店
+barberias|Парикмахерские|理发店
+tatuajes|Тату-салоны|纹身店
+gimnasios|Спортзалы|健身房
+bares_comida|Бары и еда|酒吧与餐饮
+comercios|Магазины|商店
+combustible|Заправки и зарядки|加油站与充电站
+botes|Порты и причалы|港口与码头
+clubes|Клубы и криминал|夜店与犯罪活动
+misiones|Сюжет и задания|剧情任务
+lugares|Места и здания|地点与建筑
+zonas_poi|Районы|区域
+locales|Магазины и услуги|商店与服务
+mundo|Миссии и исследование|任务与探索
+og6g0|Предметы коллекций|收藏品|Collectibles|Coleccionables
+og6g1|Секреты, события и транспорт|秘密、事件与载具|Secrets, events & vehicles|Secretos, eventos y vehículos
+og6g2|Занятия|活动|Activities|Actividades
+og6g3|Криминал|犯罪|Crime|Crimen
+og6g4|Места|地点|Places|Lugares
+og6g5|Прочее|其他|Other|Otros
+og6_shop||商店与服务|Shops & services|Tiendas y servicios
+og6_safehouse||安全屋|Safehouses|Refugios
+og6_food||餐饮与夜店|Food & nightlife|Comida y vida nocturna
+og6_building||建筑与地标|Landmarks|Monumentos
+og6_transport||交通|Transport|Transporte
+og6_leisure||休闲运动|Recreation|Ocio
+og6_civic||公共设施|Public services|Servicios públicos
+og6_bank||银行与金库|Banks & vaults|Bancos y bóvedas
+og6_store||可抢劫商店|Robbable shops|Tiendas para robar
+og6_fence||销赃与喷漆|Fences & resprays|Peristas y pintura
+og6_card||收藏卡|Trading cards|Cartas coleccionables
+og6_package||隐藏包裹|Hidden packages|Paquetes ocultos
+og6_event||随机事件|Random events|Eventos aleatorios
+og6_gang||帮派行动|Gang operations|Operaciones de bandas
+og6_payday||小额贷款|Payday loans|Préstamos
+og6_smash||砸抢|Smash & grab|Robos rápidos
+og6_race||比赛|Races|Carreras
+og6_arcade||街机、台球与迷你高尔夫|Arcades, pool & mini golf|Arcade, billar y minigolf
+og6_spawn||载具刷新点|Vehicle spawns|Aparición de vehículos
+og6_pickup||武器拾取点|Weapon pickups|Armas en el mapa
+og6_stunt||特技跳跃|Stunts & jumps|Saltos acrobáticos
+og6_easteregg||彩蛋|Easter eggs|Secretos
+og6_bottle||漂流瓶|Messages in bottles|Mensajes en botellas
+og6_clothing||服装|Clothing|Ropa
+og6_safe||保险箱|Safes|Cajas fuertes
+og6_meteorite||陨石|Meteorites|Meteoritos
+og6_treasure||宝藏|Treasure|Tesoros
+og6_basejump||定点跳伞|BASE jumps|Saltos BASE
+og6_hoop||篮球框|Basketball hoops|Aros de baloncesto
+og6_bookswap||图书交换|Book swaps|Intercambio de libros
+og6_drone||无人机计时赛|Drone time trials|Contrarreloj de drones
+og6_fishing||钓鱼点|Fishing spots|Pesca
+og6_knife||侧飞|Knife flights|Vuelos a cuchillo
+og6_magazine||杂志、书籍与漫画|Magazines, books & comics|Revistas, libros y cómics
+og6_mural||1010 壁画|1010 murals|Murales 1010
+og6_playlist||独特歌单|Unique playlists|Listas de música
+og6_range||射击场|Shooting ranges|Campos de tiro
+og6_special||特殊载具|Special vehicles|Vehículos especiales
+og6_towatm||可拖走的取款机|Towable ATMs|Cajeros remolcables
+og6_bridge||穿桥飞行|Under the bridge|Bajo el puente
+og6_request||载具订单|Vehicle requests|Pedidos de vehículos
+og6_waink||WAiNK 扫描|WAiNK scans|Escaneos WAiNK
+og6_flamingo||可卡因火烈鸟|Cocaine flamingos|Flamencos de cocaína
+og6_hunting||狩猎|Hunting|Caza
+og6_other||其他|Other|Otros
+og6_loot||黄色战利品箱|Yellow loot crates|Cajas amarillas
+og6_meditation||冥想地点|Meditation spots|Meditación
+og6_streetart||Ahol 街头艺术|Ahol street art|Arte urbano de Ahol
+og6_watch||名表|Luxury watches|Relojes de lujo
+og6_unique||独特武器|Unique weapons|Armas únicas
+og6_scoop||SCOOP 集装箱|SCOOP containers|Contenedores SCOOP
+og6_doubloon||金币|Doubloons|Doblones
+og6_underwater||水下发现|Underwater finds|Hallazgos submarinos
+og6_kittylab||Kitty Litter 实验室|Kitty Litter labs|Laboratorios Kitty Litter
+og6_bret||Bret 靶场|Bret targets|Blancos de Bret

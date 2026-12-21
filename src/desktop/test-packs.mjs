@@ -1,0 +1,38 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {validatePack,installPack,previewPack,loadPacks,empty} from './packs.mjs';
+import {merge,applyRevision} from './collections.mjs';
+const read=f=>JSON.parse(readFileSync(new URL(f,import.meta.url)));
+const db=read('../../data/pois.json'),pack=read('../../updates/catalog-v2.json');
+const result=merge(db,read('../../data/open-map.json'),read('tracker/weapons.json'));
+applyRevision(db,result,read('../../data/revision2.json'));
+const index=new Map(db.items.map(p=>[p.id,{...p}]));
+const change=fn=>{const p=structuredClone(pack);fn(p);return p};
+assert.equal(previewPack(pack,empty,index).length,pack.moves.length+pack.add.length);
+for(const bad of [
+ p=>p.base='old',p=>p.moves[0].x=NaN,p=>p.moves[0].x+=125,
+ p=>p.moves.push(p.moves[0]),p=>p.moves[0].id='missing',p=>delete p.moves[0].z,
+ p=>p.add[0].id=index.keys().next().value,p=>p.add[0].n='<b>bad</b>',
+ p=>p.add[0].c='bogus',p=>p.add[0].gameZ=5,p=>p.add[0].z=-100,
+ p=>p.add[0].id='../file',p=>p.extra=true,p=>p.version=-1
+])assert.throws(()=>validatePack(change(bad),index));
+const next=change(p=>{p.version++;p.moves[1].x+=1});
+assert.throws(()=>previewPack(pack,pack,index));
+assert.throws(()=>previewPack(change(p=>{p.version++;p.add.pop()}),pack,index));
+assert.equal(previewPack(next,pack,index).length,1);
+for(const [active,previous] of [[next,pack],[pack,next],[empty,pack]]){
+ const saved=JSON.stringify({active,previous});
+ assert.deepEqual(loadPacks(saved,pack,index),{active,previous});
+ assert(loadPacks(saved.slice(0,-2),pack,index).recovered);
+}
+const mismatch=new Map(index);
+mismatch.delete(pack.moves[0].id);
+assert.equal(loadPacks(null,pack,mismatch).active.version,0);
+const protectedId=pack.moves[0].id;
+const kept=installPack(db,pack,new Set([protectedId]));
+assert.equal(kept,1);
+assert.deepEqual(db.items.find(p=>p.id===protectedId),index.get(protectedId));
+assert.equal(db.total,13497+pack.add.length);
+assert.equal(new Set(db.items.map(p=>p.id)).size,db.total);
+for(const c of db.categories)assert.equal(c.count,db.items.filter(i=>i.c===c.id||i.extraCat===c.id).length);
+console.log('PASS marker pack, preview, corrupted data, rollback, protected positions',db.total);

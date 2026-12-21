@@ -1,0 +1,92 @@
+const fs=require("node:fs"),path=require("node:path");
+const root=path.resolve(__dirname,"../.."), source=path.resolve(process.argv[2]||"E:/ViceMeridian/data");
+const output=path.join(__dirname,"ui");
+fs.mkdirSync(output,{recursive:true});
+for(const f of ["vendor","base","bld","pois.json","manifest.json","icons","refs"])if(!fs.existsSync(path.join(source,f)))throw Error("Missing "+f);
+fs.cpSync(path.join(source,"vendor"),path.join(output,"vendor"),{recursive:true});
+let html=fs.readFileSync(path.join(root,"data/mobile_ui.html"),"utf8").replaceAll("\r\n","\n");
+function replace(a,b){if(!html.includes(a))throw Error("Cannot locate "+a);html=html.replace(a,()=>b)}
+replace('<title>Leonida Map - Android</title>','<title>Leonida Map 2.0.0</title>');
+replace('const IS_ANDROID =',fs.readFileSync(path.join(__dirname,"progress.js"),"utf8")+'\nconst IS_ANDROID =');
+replace("const DATA_BASE = IS_ANDROID ? 'https://appassets.androidplatform.net/data/' : '/data/';","const DATA_BASE = 'http://mapdata.localhost/';");
+replace('href="/data/icons/leonida_logo.png"','href="data:image/png;base64,'+fs.readFileSync(path.join(__dirname,'icons/32x32.png')).toString('base64')+'"');
+replace("lanPostJson('/api/waypoint', { x, y, z, name: label })","invoke('set_waypoint',{x,y,z,name:label,clear:false})");
+replace("lanPostJson('/api/waypoint', { clear: true })","invoke('set_waypoint',{clear:true})");
+replace("\nconnectLiveFeed();","\n// Native live events are attached after boot.");
+replace("\nboot();","\nboot().then(startNativeSync).catch(err=>{invoke('preview_status',{details:String(err.stack||err)});document.body.textContent=String(err);console.error(err)});");
+replace("function connectLiveFeed() {","function connectLiveFeed() { if(window.__TAURI__)return;");
+fs.copyFileSync(path.join(__dirname,'heights.mjs'),path.join(output,'heights.js'));
+replace('const IS_ANDROID =',fs.readFileSync(path.join(__dirname,'positions.js'),'utf8').replace('./heights.mjs','./heights.js')+'\nconst IS_ANDROID =');
+replace('poiItems = pRes.items;', 'poiItems = pRes.items; registerPositions(poiItems);');
+replace('const py = Math.max(1.5, it.z || 1.5);','const py = it.mapZ ?? it.z ?? 1.5;');
+replace('Math.max(2, p.z || 2) + 1.5','(p.mapZ ?? p.z ?? 2) + 1.5');
+replace('best.z || 10','best.gameZ ?? best.mapZ ?? best.z ?? 10');
+html=html.replaceAll('poi.z || 10','poi.gameZ ?? poi.mapZ ?? poi.z ?? 10').replaceAll('wp.z || 10','wp.z ?? 10');
+replace('Z: ${Math.round(poi.z || 0)}','mapZ: ${poi.mapZ ?? "—"} · gameZ: ${poi.gameZ ?? "—"}');
+replace('    ${portalNav}',`    <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">
+      <button class="ic-btn" id="lm-capture">\${T('Usar posición del jugador','Use player position')}</button>
+      <button class="ic-btn" id="lm-reset" hidden>\${T('Restaurar original','Restore original')}</button>
+      <small id="lm-position-msg" aria-live="polite"></small>
+      <button class="ic-btn primary" id="lm-accept" hidden>\${T('Guardar posición','Save position')}</button>
+    </div>
+    \${portalNav}`);
+// The generic note/waypoint card has no POI. Bind GPS controls only on real POI cards.
+const noteHandler=html.indexOf("  const copyCodeBtn =",html.indexOf("function showInfoCard("));
+const noteEnd=html.indexOf("\n}\nfunction hideInfoCard",noteHandler);
+if(noteHandler<0||noteEnd<0||noteEnd-noteHandler>750)throw Error('Card template');
+html=html.slice(0,noteHandler)+"  selectedPoi=null;"+html.slice(noteEnd);
+replace('  const copyCodeBtn =', '  positionControls(poi);\n  const copyCodeBtn =');
+replace('</head>','<style>#lm-accept[hidden],#lm-reset[hidden]{display:none!important}</style></head>');
+
+// Keep one centered subtitle across languages.
+fs.writeFileSync(path.join(output,'coast.svg'),require('./coast.cjs')());
+const loadJSON=file=>JSON.parse(fs.readFileSync(file,'utf8'));
+const layer=loadJSON(path.join(root,'data/open-map.json'));
+const tracker=loadJSON(path.join(__dirname,'tracker/ids.json'));
+tracker.safes=loadJSON(path.join(__dirname,'safes.json'));
+tracker.weapons=loadJSON(path.join(__dirname,'tracker/weapons.json'));
+const revision=loadJSON(path.join(root,'data/revision2.json'));
+delete revision.audit;
+const media=new Set(fs.readdirSync(path.join(source,'refs')));
+for(const p of [...layer.items,...revision.items])if(p.img&&!media.has(p.img))delete p.img;
+const patch=loadJSON(path.join(root,'updates/catalog-v2.json'));
+fs.writeFileSync(path.join(output,'catalog.json'),JSON.stringify({layer,tracker,revision,patch}));
+fs.copyFileSync(path.join(__dirname,'packs.mjs'),path.join(output,'packs.js'));
+fs.copyFileSync(path.join(__dirname,'sync.mjs'),path.join(output,'sync.js'));
+fs.copyFileSync(path.join(__dirname,'collections.mjs'),path.join(output,'collections.js'));
+replace('const IS_ANDROID =',fs.readFileSync(path.join(__dirname,'collection-ui.js'),'utf8')+'\nconst IS_ANDROID =');
+replace('function catalogSettings(){',fs.readFileSync(path.join(__dirname,'updates.js'),'utf8')+'\nfunction catalogSettings(){');
+replace('poiData = pRes;','await integrate(pRes); poiData = pRes;');
+replace('if (cat && cat.trackable) {','if (isTracked(it)) {');
+replace('catFoundCounts[it.c] =','if(it.extraCat)catFoundCounts[it.extraCat]=(catFoundCounts[it.extraCat]||0)+1;\n        catFoundCounts[it.c] =');
+
+replace('  filtersBadge.textContent = activeCount','  activeCount=poiItems.filter(p=>visibleInGroup(p)&&(!activeSubFilters.get(p.c)||activeSubFilters.get(p.c)==="all"||p.sf===activeSubFilters.get(p.c)||enabledCats.has(p.extraCat))).length;\n  filtersBadge.textContent = activeCount');
+html=html.replaceAll('enabledCats.has(it.c)','visibleInGroup(it)').replaceAll('enabledCats.has(p.c) && (!sf','visibleInGroup(p) && (!sf')
+ .replaceAll('!cat || !cat.trackable','!cat || !isTracked(it)')
+ .replaceAll('if (it.c !== onlyCat)','if (it.c !== onlyCat && it.extraCat !== onlyCat)')
+ .replaceAll("if (sfActive && sfActive !== 'all' && it.sf !== sfActive","if (!enabledCats.has(it.extraCat) && sfActive && sfActive !== 'all' && it.sf !== sfActive");
+replace('p.n.toLowerCase().includes(q) || pN','p.alt?.n.toLowerCase().includes(q) || p.alt?.d?.toLowerCase().includes(q) || p.n.toLowerCase().includes(q) || pN');
+replace('    ${missBanner}', '    ${poi.alt ? `<div class="ic-desc">${escHtml(poi.alt.n)}</div>` : ""}\n    ${missBanner}');
+replace('for (const id of data.found) {','for (const oldId of data.found) {const id=canonical(oldId);');
+replace('userNotes[k] = v.trim();','userNotes[canonical(k)] = v.trim();');
+
+html=require("./stage3.cjs")(html);
+replace('const poiDescLoc = T_POI(poi.d);',"const poiDescLoc = descriptionFor(poi);");
+replace("const howTxt = T_POI(poi.h || cat.guide || '');","const howTxt = poi.h ? descriptionFor(poi,'h') : descriptionFor(cat,'guide');");
+replace("const pD = p.d ? T_POI(p.d) : '';","const pD = descriptionFor(p);");
+replace('T_POI(descTxt)','poi.d ? descriptionFor(poi) : T_POI(descTxt)');
+replace('    ${gtaviRowsHtml}', '    ${poi.d && poiDescLoc !== poi.d ? `<details class="vm-original"><summary>${T("Original","Original text")}</summary><p class="ic-desc">${escHtml(poi.d)}</p></details>` : ""}\n    ${gtaviRowsHtml}');
+
+html=html.replaceAll('Leonida Interactive Map','ViceMeridian').replaceAll('Leonida Map','ViceMeridian');
+replace('async function integrate(db){',fs.readFileSync(path.join(__dirname,'details.js'),'utf8')+'\nasync function integrate(db){');
+replace('aliasMap=result.aliases;', 'applyCodes(db.items);aliasMap=result.aliases;');
+replace('    ${missBanner}', '    ${trackingBadge(poi)}\n    ${missBanner}');
+replace('${T_POI(poi.n)}${extraTags}', '${T_POI(poi.n)}${miniCode(poi)}${extraTags}');
+replace('class="pr-name">${T_POI(poi.n)}','class="pr-name">${T_POI(poi.n)}${miniCode(poi)}');
+
+html=require("./refinements.cjs")(html.replaceAll("\r\n","\n"));
+html=require("./stage8.cjs")(html);
+fs.writeFileSync(path.join(output,"index.html"),html);
+const db=JSON.parse(fs.readFileSync(path.join(source,"pois.json")));
+if(db.total!==db.items.length||new Set(db.items.map(i=>i.id)).size!==db.total)throw Error('POI integrity');
+console.log(db.total,'markers',db.categories.length,'categories');

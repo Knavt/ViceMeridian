@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leonida Map — Intro Animada v2</title>
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #0d0b1e;
+    font-family: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+    color: #fff;
+    user-select: none;
+  }
+
+  /* ---------- Medidas principales (cambiá --w para agrandar/achicar todo) ---------- */
+  :root {
+    --w: min(46vmin, 40vw, 400px);      /* tamaño del ícono */
+    --tuck: calc(var(--w) * 0.38);      /* cuánto se mete el texto detrás del pin */
+    --stub: calc(var(--w) * 0.08);      /* ancho visible antes de abrir (oculto tras el pin) */
+    --open: calc(var(--w) * 0.28 + var(--text-w));  /* ancho del texto ya abierto */
+    --text-w: calc(var(--w) * 1.85);    /* ancho de las letras (relación letras / pin) */
+  }
+
+  .stage {
+    position: relative; width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 48%, #180d33 0%, #0d0b1e 56%, #070512 100%);
+    overflow: hidden;
+  }
+
+  #particles { position: absolute; inset: 0; pointer-events: none; opacity: 0.55; }
+
+  /* ---------- Conjunto ícono + texto ---------- */
+  .lockup {
+    position: relative;
+    display: flex; align-items: center;
+    /* con el texto cerrado, esto deja el pin justo en el centro */
+    transform: translateX(calc((var(--tuck) - var(--stub)) / -2));
+  }
+  /* al salir el texto, el conjunto se corre un poco para quedar centrado a la vista */
+  .stage.play .lockup {
+    animation: lockupShift 1.25s cubic-bezier(0.65, 0, 0.25, 1) 2.0s forwards;
+  }
+  @keyframes lockupShift {
+    to { transform: translateX(calc(var(--w) * -0.105)); }
+  }
+
+  /* ---------- Ícono (igual que la v1) ---------- */
+  .emblem-wrap {
+    position: relative;
+    z-index: 3;                         /* por encima del texto: el texto sale de atrás */
+    flex: none;
+    width: var(--w); height: var(--w);
+    opacity: 0;
+    transform: scale(1.52);
+    filter: blur(16px);
+  }
+  .stage.play .emblem-wrap {
+    animation: emblemReveal 2.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes emblemReveal {
+    0%   { opacity: 0.08; transform: scale(1.54); filter: blur(18px); }
+    22%  { opacity: 0.88; transform: scale(1.26); filter: blur(7px); }
+    62%  { opacity: 1;    transform: scale(1.0);  filter: blur(0px); }
+    100% { opacity: 1;    transform: scale(1.0);  filter: blur(0px); }
+  }
+
+  svg.ambient-glow {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    overflow: visible; pointer-events: none;
+    opacity: 0; transform: scale(0.85); transform-origin: 50% 50%;
+  }
+  .ambient-glow path {
+    fill: none; stroke: url(#glowGrad); stroke-width: 26; stroke-linejoin: round;
+    filter: url(#softGlow);
+  }
+  .stage.play .ambient-glow { animation: ambientBloom 6.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  @keyframes ambientBloom {
+    0%   { opacity: 0; transform: scale(0.85); }
+    18%  { opacity: 0.35; transform: scale(0.97); }
+    34%  { opacity: 0.95; transform: scale(1.06); }
+    55%  { opacity: 0.7; transform: scale(1.0); }
+    100% { opacity: 0.6; transform: scale(1.01); }
+  }
+
+  .logo-img {
+    position: absolute; left: -6%; top: -6%;
+    width: 112%; height: 112%; max-width: none;
+    object-fit: contain;
+    /* sin mix-blend: el pin tiene que tapar el texto que sale de atrás */
+    -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    opacity: 0;
+  }
+  .stage.play .logo-img { animation: logoFadeIn 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  @keyframes logoFadeIn {
+    0%   { opacity: 0; filter: brightness(1.4) saturate(1.25); }
+    34%  { opacity: 0.06; }
+    62%  { opacity: 1; filter: brightness(1.32) saturate(1.18); }
+    100% { opacity: 1; filter: brightness(1.06) saturate(1.05); }
+  }
+
+  svg.sweep-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .pin-sweep {
+    fill: none; stroke: url(#neonSweepGrad); stroke-width: 5;
+    stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 1000; stroke-dashoffset: 1000;
+    opacity: 0; filter: url(#heavyGlow);
+  }
+  .stage.play .pin-sweep { animation: sweepStroke 2.3s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+  @keyframes sweepStroke {
+    0%   { stroke-dashoffset: 1000; opacity: 0.95; }
+    52%  { stroke-dashoffset: 0;    opacity: 1; }
+    78%  { stroke-dashoffset: 0;    opacity: 0.7; }
+    100% { stroke-dashoffset: 0;    opacity: 0; }
+  }
+
+  /* ---------- Texto: sale de atrás del pin hacia la derecha (sin fondo) ---------- */
+  .reveal {
+    position: relative;
+    z-index: 1;                                   /* debajo del pin */
+    flex: none;
+    margin-left: calc(var(--tuck) * -1);          /* arranca escondido detrás del pin */
+    top: 0;                                       /* centrado en altura con el pin */
+    width: var(--stub);                           /* cerrado */
+    height: calc(var(--w) * 0.62);
+    overflow: hidden;
+    visibility: hidden;                           /* oculto mientras el pin todavía es transparente */
+  }
+  .stage.play .reveal {
+    animation: revealOpen 1.25s cubic-bezier(0.65, 0, 0.25, 1) 2.0s forwards;
+  }
+  @keyframes revealOpen {
+    from { visibility: visible; }
+    to   { visibility: visible; width: var(--open); }
+  }
+
+  .wm {
+    position: absolute; top: 50%;
+    left: calc(var(--w) * 0.22);                  /* deja libre el lado derecho del pin */
+    transform: translate(calc(var(--w) * -0.55), -50%);   /* empieza metido detrás del pin */
+  }
+  .stage.play .wm {
+    animation: wmSlide 1.25s cubic-bezier(0.65, 0, 0.25, 1) 2.0s forwards;
+  }
+  @keyframes wmSlide {
+    to { transform: translate(0, -50%); }
+  }
+
+  /* Letras en SVG (img/L-Esp.svg / img/L-Eng.svg) */
+  .wm-svg {
+    display: block;
+    width: var(--text-w);
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 2px 0 rgba(31, 10, 56, 0.8)) drop-shadow(0 0 12px rgba(255, 79, 154, 0.4));
+  }
+  .wm-leonida { fill: #ffffff; }
+  .wm-map     { fill: url(#mapGrad); }
+  .wm-sub     { fill: rgba(244, 236, 255, 0.92); }
+
+  /* idioma del subtítulo */
+  .wm-sub-en { display: none; }
+  .stage.lang-en .wm-sub-es { display: none; }
+  .stage.lang-en .wm-sub-en { display: inline; }
+
+  /* animación de MAP y del subtítulo (unidades del SVG) */
+  .wm-map, .wm-sub { transform-box: fill-box; }
+  .wm-map { opacity: 0; transform: scale(0.6); transform-origin: 100% 50%; }
+  .wm-sub { opacity: 0; transform: translateX(-24px); }
+  .stage.play .wm-map { animation: mapIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 2.7s forwards; }
+  .stage.play .wm-sub { animation: subIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) 2.85s forwards; }
+  @keyframes mapIn { to { opacity: 1; transform: scale(1); } }
+  @keyframes subIn { to { opacity: 1; transform: translateX(0); } }
+
+  /* ---------- Controles ---------- */
+  .hud-controls {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+    z-index: 20; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center;
+    opacity: 0; transition: opacity 0.35s ease;
+  }
+  .hud-controls.visible, body:hover .hud-controls { opacity: 1; }
+  .hud-btn {
+    padding: 9px 15px; border-radius: 99px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(14, 9, 30, 0.84); backdrop-filter: blur(8px);
+    color: #f4f6ff; font-family: 'Montserrat', sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+    cursor: pointer; text-decoration: none; white-space: nowrap;
+    transition: transform 0.15s, border-color 0.15s, background 0.15s;
+  }
+  .hud-btn:hover { transform: translateY(-1px); border-color: #ff69b4; background: rgba(34, 18, 66, 0.92); }
+  .skip-btn { position: fixed; right: 22px; bottom: 22px; z-index: 20; transition: opacity 0.4s, transform 0.15s, border-color 0.15s, background 0.15s; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <canvas id="particles"></canvas>
+
+  <div class="lockup">
+    <div class="emblem-wrap">
+      <svg class="ambient-glow" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="glowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%"   stop-color="#a855f7"/>
+            <stop offset="55%"  stop-color="#ff4f9a"/>
+            <stop offset="100%" stop-color="#ffa64d"/>
+          </linearGradient>
+          <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="22"/>
+          </filter>
+        </defs>
+        <g transform="translate(256 256) scale(1.12) translate(-256 -256)">
+          <path class="pin-outline"/>
+        </g>
+      </svg>
+
+      <img class="logo-img" src="img/logo.png" alt="Leonida Map">
+
+      <svg class="sweep-svg" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="neonSweepGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%"   stop-color="#ffcf56"/>
+            <stop offset="45%"  stop-color="#ff4f9a"/>
+            <stop offset="100%" stop-color="#9333ea"/>
+          </linearGradient>
+          <filter id="heavyGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="8" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <g transform="translate(256 256) scale(1.12) translate(-256 -256)">
+          <path class="pin-sweep pin-outline" pathLength="1000"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="reveal">
+      <div class="wm">
+        <!-- Letras: img/L-Esp.svg e img/L-Eng.svg -->
+        <svg class="wm-svg" viewBox="0 0 425.26 99.64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Leonida Map">
+          <defs>
+            <linearGradient id="mapGrad" gradientUnits="userSpaceOnUse" x1="311" y1="0" x2="425.26" y2="0">
+              <stop offset="0%" stop-color="#ffe299"/>
+              <stop offset="50%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#ffb3d9"/>
+            </linearGradient>
+          </defs>
+          <g class="wm-leonida">
+          <path d="M0,1.39h20.43v44.76h27.36v15.84H0V1.39Z"/>
+          <path d="M103.81,46.58v15.41h-50.39V1.39h49.27v15.41h-29.18v7.1h25.63v14.71h-25.63v7.97H103.81Z"/>
+          <path d="M109.27,31.69c0-18.36,14.46-31.69,34.2-31.69s34.2,13.33,34.2,31.69-14.46,31.69-34.2,31.69S109.27,50.04,109.27,31.69ZM157.06,31.69c0-9.44-6.06-15.15-13.59-15.15s-13.6,5.71-13.6,15.15,6.06,15.15,13.6,15.15S157.06,41.12,157.06,31.69Z"/>
+          <path d="M244.85,1.39v60.6h-16.79l-23.03-27.53v27.53h-19.91V1.39h16.79l23.03,27.53V1.39H244.85Z"/>
+          <path d="M254.73,1.39h20.43v60.6h-20.43V1.39Z"/>
+          <path d="M285.03,1.39h29.87c20.26,0,34.2,11.51,34.2,30.3s-13.94,30.3-34.2,30.3h-29.87V1.39ZM314.04,46.06c8.57,0,14.46-5.11,14.46-14.37s-5.89-14.37-14.46-14.37h-8.57v28.74H314.04Z"/>
+          <path d="M396.98,51.43h-23.03l-4.06,10.56h-20.78L375.6,1.39h20.09l26.49,60.6h-21.13L396.98,51.43ZM391.36,36.71l-5.89-15.24-5.89,15.24H391.36Z"/>
+          </g>
+          <g class="wm-map">
+          <path d="M340.83,99.64l-.09-15.04-7.16,12.07h-4.91l-7.16-11.55v14.52h-10.13v-32.99h9.14l10.75,17.58,10.46-17.58h9.14l.1,32.99H340.83Z"/>
+          <path d="M378.83,93.89h-12.54l-2.21,5.75h-11.31l14.42-32.99h10.93l14.43,32.99h-11.5L378.83,93.89ZM375.77,85.88l-3.21-8.3-3.2,8.3H375.77Z"/>
+          <path d="M425.26,79.09c0,7.63-5.84,12.44-15.03,12.44h-4.76v8.11h-11.13v-32.99h15.89C419.42,66.65,425.26,71.45,425.26,79.09ZM414.05,79.09c0-2.4-1.47-3.87-4.53-3.87h-4.05v7.73h4.05C412.58,82.95,414.05,81.49,414.05,79.09Z"/>
+          </g>
+          <g class="wm-sub wm-sub-es">
+          <path d="M17.34,93.28l-.03-10.11-4.96,8.33h-1.76l-4.93-8.11v9.89H2v-16.85h3.22l6.31,10.47,6.22-10.47h3.2l.05,16.85H17.34Z"/>
+          <path d="M38.99,89.67h-7.83l-1.49,3.61h-4l7.52-16.85h3.85l7.53,16.85h-4.09L38.99,89.67ZM37.76,86.71l-2.67-6.45-2.68,6.45H37.76Z"/>
+          <path d="M63.84,82.54c0,3.76-2.82,6.1-7.32,6.1h-3.39v4.64h-3.9v-16.85h7.29C61.02,76.43,63.84,78.76,63.84,82.54ZM59.89,82.54c0-1.85-1.2-2.93-3.59-2.93h-3.17v5.85h3.17C58.69,85.46,59.89,84.37,59.89,82.54Z"/>
+          <path d="M79.76,89.67h-7.82l-1.5,3.61h-3.99l7.51-16.85h3.85l7.54,16.85h-4.1L79.76,89.67ZM78.53,86.71l-2.67-6.45-2.67,6.45H78.53Z"/>
+          <path d="M99.7,76.43h3.9v16.85h-3.9V76.43Z"/>
+          <path d="M125.95,76.43v16.85h-3.2l-8.4-10.23v10.23h-3.86v-16.85h3.23l8.38,10.23v-10.23H125.95Z"/>
+          <path d="M136.33,79.61h-5.39v-3.18h14.69v3.18h-5.4v13.67h-3.9V79.61Z"/>
+          <path d="M163.67,90.15v3.13h-13.05v-16.85h12.73v3.13h-8.86v3.66h7.83v3.03h-7.83v3.9H163.67Z"/>
+          <path d="M180.41,93.28l-3.26-4.69h-3.58v4.69h-3.9v-16.85h7.29c4.5,0,7.32,2.33,7.32,6.11,0,2.53-1.27,4.39-3.47,5.33l3.79,5.41H180.41ZM176.75,79.61h-3.18v5.87h3.18c2.38,0,3.58-1.11,3.58-2.94S179.13,79.61,176.75,79.61Z"/>
+          <path d="M201.36,89.67h-7.83l-1.49,3.61h-4l7.52-16.85h3.85l7.53,16.85h-4.09L201.36,89.67ZM200.13,86.71l-2.67-6.45-2.68,6.45H200.13Z"/>
+          <path d="M210.3,84.86c0-5.09,3.9-8.72,9.15-8.72,2.91,0,5.34,1.06,6.93,2.98l-2.5,2.32c-1.14-1.3-2.56-1.98-4.24-1.98-3.16,0-5.4,2.22-5.4,5.4s2.24,5.39,5.4,5.39c1.68,0,3.1-.68,4.24-2l2.5,2.31c-1.59,1.95-4.02,3.01-6.96,3.01C214.2,93.57,210.3,89.94,210.3,84.86Z"/>
+          <path d="M235.22,79.61h-5.39v-3.18h14.69v3.18h-5.4v13.67h-3.9V79.61Z"/>
+          <path d="M249.5,76.43h3.9v16.85h-3.9V76.43Z"/>
+          <path d="M276.4,76.43l-7.3,16.85h-3.85l-7.27-16.85h4.21l5.13,12.04,5.2-12.04H276.4Z"/>
+          <path d="M279.44,84.86c0-5.01,3.9-8.72,9.22-8.72s9.22,3.68,9.22,8.72-3.92,8.71-9.22,8.71S279.44,89.86,279.44,84.86ZM293.93,84.86c0-3.21-2.26-5.4-5.27-5.4s-5.27,2.19-5.27,5.4,2.26,5.39,5.27,5.39S293.93,88.06,293.93,84.86Z"/>
+          </g>
+          <g class="wm-sub wm-sub-en">
+          <path d="M2,76.43h3.9v16.85H2V76.43Z"/>
+          <path d="M29.21,76.43v16.85h-3.2l-8.41-10.23v10.23h-3.85v-16.85h3.23l8.38,10.23v-10.23H29.21Z"/>
+          <path d="M40.55,79.61h-5.39v-3.18h14.69v3.18h-5.39v13.67h-3.91V79.61Z"/>
+          <path d="M68.85,90.15v3.13h-13.05v-16.85h12.74v3.13h-8.86v3.66h7.82v3.03h-7.82v3.9H68.85Z"/>
+          <path d="M86.55,93.28l-3.25-4.69h-3.59v4.69h-3.9v-16.85h7.3c4.5,0,7.32,2.33,7.32,6.11,0,2.53-1.28,4.39-3.47,5.33l3.78,5.41H86.55ZM82.89,79.61h-3.18v5.87h3.18c2.39,0,3.59-1.11,3.59-2.94S85.28,79.61,82.89,79.61Z"/>
+          <path d="M108.47,89.67h-7.83l-1.49,3.61h-4l7.52-16.85h3.85l7.53,16.85h-4.09L108.47,89.67ZM107.24,86.71l-2.67-6.45-2.67,6.45H107.24Z"/>
+          <path d="M118.37,84.86c0-5.08,3.9-8.72,9.15-8.72,2.91,0,5.34,1.06,6.93,2.98l-2.5,2.32c-1.13-1.3-2.55-1.98-4.24-1.98-3.15,0-5.39,2.22-5.39,5.4s2.24,5.39,5.39,5.39c1.69,0,3.11-.67,4.24-2l2.5,2.31c-1.59,1.95-4.02,3.01-6.95,3.01C122.27,93.57,118.37,89.94,118.37,84.86Z"/>
+          <path d="M144.26,79.61h-5.4v-3.18h14.69v3.18h-5.39v13.67h-3.9V79.61Z"/>
+          <path d="M159.5,76.43h3.9v16.85h-3.9V76.43Z"/>
+          <path d="M187.36,76.43l-7.29,16.85h-3.85l-7.28-16.85h4.22l5.13,12.04,5.2-12.04H187.36Z"/>
+          <path d="M205.67,90.15v3.13h-13.05v-16.85h12.74v3.13h-8.87v3.66h7.83v3.03h-7.83v3.9H205.67Z"/>
+          <path d="M238.64,93.28l-.03-10.11-4.96,8.33h-1.75l-4.94-8.11v9.89h-3.66v-16.85h3.23l6.31,10.47,6.21-10.47h3.2l.05,16.85H238.64Z"/>
+          <path d="M261.25,89.67h-7.82l-1.49,3.61h-4l7.51-16.85h3.85l7.54,16.85h-4.09L261.25,89.67ZM260.03,86.71l-2.68-6.45-2.67,6.45H260.03Z"/>
+          <path d="M287.07,82.54c0,3.76-2.82,6.1-7.32,6.1h-3.4v4.64h-3.9v-16.85h7.3C284.25,76.43,287.07,78.76,287.07,82.54ZM283.12,82.54c0-1.85-1.2-2.93-3.59-2.93h-3.18v5.85h3.18C281.92,85.46,283.12,84.37,283.12,82.54Z"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="hud-controls visible" id="hud">
+    <button class="hud-btn" id="btn-replay">↻ Repetir Intro</button>
+    <button class="hud-btn" id="btn-lang">🌐 ES / EN</button>
+    <button class="hud-btn" id="btn-fs">⛶ Pantalla Completa</button>
+    <a class="hud-btn" href="intro.html">✨ Versión 1</a>
+    <a class="hud-btn" href="index.html">🗺️ Ir a la Presentación</a>
+  </div>
+</div>
+
+<script>
+  // Contorno del pin medido sobre el borde amarillo de img/logo.png (coordenadas 512x512).
+  // Lo usan el resplandor, la línea animada y la máscara del logo.
+  const PIN = 'M256 398 C257.3 396.7 260.1 393.7 263.5 390 C266.9 386.3 272.3 380.7 276.5 376 C280.7 371.3 284.7 366.7 288.5 362 C292.3 357.3 295.8 352.7 299.5 348 C303.2 343.3 307.1 338.5 310.5 334 C313.9 329.5 317.5 324.6 320 321.1 C322.5 317.5 323.8 315.5 325.6 312.7 C327.5 309.9 329.2 307.2 330.9 304.4 C332.7 301.7 334.4 299 336.1 296.2 C337.7 293.5 339.4 290.7 340.9 287.8 C342.5 285 344.1 282.1 345.5 279.1 C347 276.1 348.5 273.1 349.9 270 C351.3 266.8 352.8 263.6 354.1 260.3 C355.4 257 356.5 253.5 357.6 250 C358.7 246.5 359.7 242.8 360.5 239 C361.3 235.3 361.9 231.4 362.3 227.4 C362.7 223.5 362.8 219.4 362.7 215.3 C362.5 211.3 362 207.2 361.4 203.1 C360.7 199 359.9 194.8 358.8 190.7 C357.7 186.5 356.2 182.4 354.5 178.4 C352.9 174.4 350.9 170.4 348.7 166.5 C346.5 162.6 344.1 158.8 341.3 155.2 C338.6 151.6 335.6 148.1 332.4 144.8 C329.2 141.5 325.8 138.3 322.2 135.4 C318.5 132.5 314.6 129.8 310.6 127.4 C306.6 124.9 302.3 122.8 297.9 120.9 C293.6 119 289.1 117.3 284.5 115.9 C279.9 114.6 275.2 113.6 270.4 113 C265.7 112.3 260.8 111.9 256 111.9 C251.2 111.8 246.3 112.2 241.6 112.8 C236.8 113.5 232.1 114.5 227.5 115.7 C222.8 117 218.2 118.4 213.8 120.2 C209.4 122.1 205.1 124.2 201.1 126.7 C197 129.1 193.2 131.9 189.5 134.8 C185.8 137.7 182.3 140.8 179.1 144.1 C175.8 147.4 172.8 150.9 170 154.5 C167.3 158.2 164.7 161.9 162.5 165.8 C160.2 169.6 158.2 173.6 156.5 177.7 C154.8 181.7 153.4 185.9 152.2 190.1 C151 194.2 150.1 198.4 149.4 202.5 C148.7 206.7 148.3 210.9 148.1 215 C148 219.1 148.1 223.2 148.5 227.2 C148.9 231.1 149.5 235.1 150.3 238.9 C151 242.7 152 246.4 153.1 250 C154.2 253.6 155.5 257.1 156.8 260.4 C158.1 263.8 159.5 267 161 270.2 C162.4 273.4 163.9 276.4 165.5 279.4 C167 282.4 168.5 285.3 170.1 288.2 C171.7 291.1 173.4 293.9 175.1 296.7 C176.7 299.5 178.4 302.3 180.2 305.1 C181.9 307.9 183.7 310.6 185.6 313.4 C187.5 316.1 188.9 318.3 191.4 321.7 C193.9 325.2 197.2 329.6 200.5 334 C203.8 338.4 207.8 343.3 211.5 348 C215.2 352.7 218.7 357.3 222.5 362 C226.3 366.7 230.3 371.3 234.5 376 C238.7 380.7 243.9 386.3 247.5 390 C251.1 393.7 254.6 396.7 256 398 Z';
+
+  document.querySelectorAll('.pin-outline').forEach(p => p.setAttribute('d', PIN));
+
+  // Máscara del logo con forma de pin y bordes suaves (deja ver el brillo violeta del logo)
+  const maskSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><filter id='b' x='-30%' y='-30%' width='160%' height='160%'><feGaussianBlur stdDeviation='6'/></filter><path filter='url(#b)' fill='white' stroke='white' stroke-width='40' stroke-linejoin='round' d='${PIN}'/></svg>`;
+  const maskUrl = `url("data:image/svg+xml,${encodeURIComponent(maskSvg)}")`;
+  const logo = document.querySelector('.logo-img');
+  logo.style.webkitMaskImage = maskUrl;
+  logo.style.maskImage = maskUrl;
+
+  const stage = document.getElementById('stage');
+  const hud = document.getElementById('hud');
+  const btnReplay = document.getElementById('btn-replay');
+  const btnLang = document.getElementById('btn-lang');
+  const btnFs = document.getElementById('btn-fs');
+
+  const params = new URLSearchParams(location.search);
+  let lang = (params.get('lang') || '').toLowerCase() === 'en' ? 'en' : 'es';
+
+  function applyLang() {
+    stage.classList.toggle('lang-en', lang === 'en');
+    btnLang.textContent = lang === 'en' ? '🇺🇸 EN → ES' : '🇪🇸 ES → EN';
+    document.documentElement.lang = lang;
+  }
+
+  function playIntro() {
+    stage.classList.remove('play');
+    void stage.offsetWidth;
+    stage.classList.add('play');
+  }
+
+  applyLang();
+  playIntro();
+
+  // Abierta desde la presentación (?next=index.html): al terminar vuelve sola a esa página.
+  // Solo se aceptan páginas de esta misma carpeta.
+  const next = params.get('next');
+  if (next && /^[\w-]+\.html$/.test(next)) {
+    hud.style.display = 'none';
+    const skip = document.createElement('button');
+    skip.className = 'hud-btn skip-btn';
+    skip.textContent = lang === 'en' ? 'Skip ›' : 'Saltar ›';
+    document.body.appendChild(skip);
+    let leaving = false;
+    const goNext = () => {
+      if (leaving) return;
+      leaving = true;
+      stage.style.transition = 'opacity 0.6s ease';
+      stage.style.opacity = '0';
+      skip.style.opacity = '0';
+      setTimeout(() => { location.href = next + (lang === 'en' ? '?lang=en' : ''); }, 600);
+    };
+    setTimeout(goNext, 5400);          // la animación termina a los ~4,5 s
+    skip.onclick = goNext;
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') goNext(); });
+  }
+
+  btnReplay.onclick = playIntro;
+  btnLang.onclick = () => { lang = lang === 'es' ? 'en' : 'es'; applyLang(); playIntro(); };
+  btnFs.onclick = () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  };
+
+  setTimeout(() => hud.classList.remove('visible'), 3600);
+  document.addEventListener('mousemove', () => {
+    hud.classList.add('visible');
+    clearTimeout(window._hudT);
+    window._hudT = setTimeout(() => hud.classList.remove('visible'), 2500);
+  });
+
+  // Partículas de fondo
+  const cvs = document.getElementById('particles');
+  const ctx = cvs.getContext('2d');
+  let W = 0, H = 0;
+  function resize() { W = cvs.width = innerWidth; H = cvs.height = innerHeight; }
+  resize();
+  addEventListener('resize', resize);
+  const pts = Array.from({ length: 42 }, () => ({
+    x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+    r: 0.8 + Math.random() * 1.9,
+    vx: (Math.random() - 0.5) * 0.22, vy: -0.15 - Math.random() * 0.35,
+    a: 0.15 + Math.random() * 0.45,
+    c: Math.random() > 0.5 ? '255,105,180' : '255,205,112',
+  }));
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+    for (const p of pts) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+      if (p.x < -10) p.x = W + 10;
+      if (p.x > W + 10) p.x = -10;
+      ctx.fillStyle = `rgba(${p.c},${p.a})`;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+</script>
+</body>
+</html>
