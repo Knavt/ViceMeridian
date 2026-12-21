@@ -1,0 +1,15 @@
+#labels-layer.plan .map-label {
+  color: #f4f4fa;
+  font-weight: 700;
+  letter-spacing: .01em;
+  -webkit-text-stroke: 2.5px rgba(20,25,40,.87);
+  paint-order: stroke fill;
+  text-shadow: 0 1px 2px #15182988;
+}
+#labels-layer.plan :is(.lbl-district,.lbl-poi,.lbl-town) {
+  font-size: var(--district-size,14px);
+}
+#labels-layer.plan .lbl-city {font-size: max(18px,calc(var(--district-size,14px) + 2px))}
+#labels-layer.plan .lbl-state {letter-spacing:.35em}
+#labels-layer.plan .lbl-county {letter-spacing:.1em}
+#labels-layer.plan :is(.lbl-water,.lbl-ocean) {color:#dcf4ff}

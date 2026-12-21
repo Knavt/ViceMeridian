@@ -2262,24 +2262,6 @@ fn preview_status(details: String) {
 fn preview() -> bool { std::env::current_exe().ok().and_then(|p| p.parent().map(|d| d.join("preview.flag").exists())).unwrap_or(false) }
 #[tauri::command]
 fn is_marker_preview() -> bool { preview() }
-// Only serve bounded WebP chunks of the two local, indexed map files.
-fn offline_tile(root: &Path, path: &str) -> Option<Vec<u8>> {
-    let mut parts = path.strip_prefix("/tile/")?.strip_suffix(".webp")?.split('/');
-    let name = match parts.next()? {
-        "night" => "leonida-night.pmtiles",
-        "day" => "leonida-day.pmtiles",
-        _ => return None,
-    };
-    let offset: u64 = parts.next()?.parse().ok()?;
-    let size: usize = parts.next()?.parse().ok()?;
-    if parts.next().is_some() || !(12..=2_097_152).contains(&size) { return None }
-    let mut file = File::open(root.join("atlas").join(name)).ok()?;
-    file.seek(SeekFrom::Start(offset)).ok()?;
-    let mut buf = vec![0; size];
-    file.read_exact(&mut buf).ok()?;
-    if &buf[..4] != b"RIFF" || &buf[8..12] != b"WEBP" { return None }
-    Some(buf)
-}
 
 mod marker_feed;
 include!("screens.inc");
@@ -2335,15 +2317,6 @@ fn main() {
         .register_uri_scheme_protocol("mapdata", move |_ctx, req| {
             let uri_path = req.uri().path();
             let decoded = uri_path.replace("%20", " ");
-            if decoded.starts_with("/tile/") {
-                if let Some(bytes) = offline_tile(&data_dir_for_proto, &decoded) {
-                    return tauri::http::Response::builder().status(200)
-                        .header("Content-Type","image/webp")
-                        .header("Access-Control-Allow-Origin","*")
-                        .header("Cache-Control","public, max-age=3600")
-                        .body(bytes).unwrap();
-                }
-            }
             if decoded == "/vm-descriptions.json" {
                 return tauri::http::Response::builder()
                     .status(200)

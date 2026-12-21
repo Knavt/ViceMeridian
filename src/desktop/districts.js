@@ -1,13 +1,14 @@
-// Spanish and English are the base map's own display strings. Other names and
-// common spellings are indexed together, independent of the current UI language.
+// Display strings are keyed by game text ID in districts.txt and streets.txt.
+// Local spellings and legacy map names remain searchable in all languages.
 const districtNames=new Map(),districtRows=new Map();
 const normPlace=s=>String(s??'').toLowerCase().replaceAll('ё','е').normalize('NFD')
  .replace(/[\u0300-\u036f]/g,'').replace(/[\s'".,·«»()‐–—_\-]/g,'');
 const areaData=/* VM_AREAS */;
-for(const [en,ru,zh,aliases=''] of areaData){
- const row={en,ru,zh,es:en,aliases:aliases.split(',').filter(Boolean)};
+for(const [en,ru,zh,aliases,es] of areaData){
+ const row={en,ru,zh,es,aliases:aliases.split(',').filter(Boolean)};
+ row.index=[en,ru,zh,es,...row.aliases].map(normPlace);
  districtRows.set(en,row);
- for(const key of [en,ru,zh,...row.aliases])districtNames.set(normPlace(key),row);
+ for(const key of row.index)districtNames.set(key,row);
 }
 for(const [key,name] of Object.entries({
  'Vice City (Centro Metro)':'Vice City','Centro (Downtown)':'Downtown','Aeropuerto de Vice City (VCIA)':'VCIA',
@@ -36,9 +37,8 @@ function placeTitle(p){
 function registerDistricts(labels){
  for(const l of labels){
    const row=districtRows.get(l.en||l.name);if(!row)continue;
-   row.es=l.name;
    districtNames.set(normPlace(l.name),row);
-   row.index=[row.en,row.es,row.ru,row.zh,...row.aliases].map(normPlace);
+   if(!row.index.includes(normPlace(l.name)))row.index.push(normPlace(l.name));
  }
  const original=[...new Set(labels.flatMap(l=>[l.en,l.name]))].filter(Boolean).sort((a,b)=>b.length-a.length);
  embeddedPlaces=new RegExp(String.raw`(?<![a-zA-Z])(?:`+original.map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,ch=>'\\'+ch)).join('|')+String.raw`)(?![a-zA-Z])`,'gi');
@@ -49,7 +49,25 @@ function districtName(value){
  return row?.[window.LEONIDA_I18N.lang]||T_POI(value);
 }
 function countyShort(co){
- return districtName(co.name).replace(/^(округ |condado de )| county$|县$/ig,'').toUpperCase();
+ return districtName(co.name).replace(/^(округ |condado de )| county$|[县郡]$/ig,'').toUpperCase();
+}
+// Keys from streets.json stay stable for routing and saved data even when
+// the language changes. The search index includes every supported spelling.
+const roadNames=new Map();
+for(const [en,ru,zh,es] of /* VM_ROADS */){
+ roadNames.set(en,{en,ru,zh,es,index:[...new Set([en,ru,zh,es].map(normPlace))]});
+}
+function streetName(name){return roadNames.get(name)?.[window.LEONIDA_I18N.lang]||name}
+function streetSearch(q){
+ const hits=[];
+ for(let i=0;i<streetNames.length;i++){
+   const name=streetNames[i],forms=roadNames.get(name)?.index||[normPlace(name)];
+   const score=forms.includes(q)?0:forms.some(v=>v.startsWith(q))?1:forms.some(v=>v.includes(q))?2:3;
+   if(score===3)continue;
+   const p=streetLookupPos.get(i);
+   if(p)hits.push({name:streetName(name),tag:tripText('STREET','УЛИЦА','街道','CALLE'),score,x:p[0],y:p[1],dist:650});
+ }
+ return hits.sort((a,b)=>a.score-b.score);
 }
 function districtSearch(q){
  const used=new Set(),matches=[];
@@ -59,7 +77,7 @@ function districtSearch(q){
    const score=forms.includes(q)?0:forms.some(v=>v.startsWith(q))?1:forms.some(v=>v.includes(q))?2:3;
    if(score===3||used.has(l.nameEn))continue;
    used.add(l.nameEn);
-   matches.push({name:districtName(l.name),tag:T('ZONA','AREA'),score,x:l.x,y:l.y,dist:l.cls==='lbl-county'?5000:1200});
+   matches.push({name:districtName(l.name),tag:tripText('AREA','РАЙОН','地区','ZONA'),score,x:l.x,y:l.y,dist:l.cls==='lbl-county'?5000:1200});
  }
  return matches.sort((a,b)=>a.score-b.score);
 }

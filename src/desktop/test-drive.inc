@@ -6,8 +6,6 @@
  function click(id){el(id).click()}
  const waitPlan=async()=>{for(let k=0;k<600&&tripWorker;k++)await tick();ensure(!tripWorker,'worker timeout')};
  el('lm-splash')?.dispatchEvent(new PointerEvent('pointerdown'));
- for(let k=0;k<600&&!el('vm-flat');k++)await tick();
- ensure(el('vm-flat'),'atlas');
  let captured='';
  window.addEventListener('error',e=>captured=e.message+' at '+e.lineno);
  const I=window.LEONIDA_I18N;
@@ -23,10 +21,7 @@
  searchEl.value='';searchEl.dispatchEvent(new Event('input'));
  ensure(placeTitle({n:'Test - Lummox County'}).includes('Ламмокс'),'embedded names');
  click('btn-layers');
- const knob=el('vm-flat').querySelector('.lm-toggle');
- ensure(knob.offsetWidth===38&&!el('lm-layers').textContent.includes('Open GTA'),'slider '+knob.offsetWidth);
- const before=knob.classList.contains('on');click('vm-flat');
- ensure(before!==knob.classList.contains('on'),'toggle');click('vm-flat');click('btn-layers');
+ ensure(!el('vm-flat'),'obsolete tiles');click('btn-layers');
  ensure(!document.querySelector('[data-hp="feat"]')&&el('help-modal').textContent.includes('NOTICE.txt'),'credits');
  ensure(!el('vm-route-source')&&!el('filter-drawer').contains(el('vm-trip')),'dropdown');
  enabledCats.clear();enabledCats.add('perdibles');enabledCats.add('armas_unicas');activeSubFilters.set('perdibles','Prólogo');

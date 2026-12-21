@@ -214,12 +214,12 @@ function vmTypo(a,b){
 }
 let vmWords;
 function vmSearch(q){
- const matches=districtSearch(q),numeric=/^\d+$/.test(q),alias=vmAliases.find(a=>a.includes(q));
+ const matches=[...districtSearch(q),...streetSearch(q)].sort((a,b)=>a.score-b.score),numeric=/^\d+$/.test(q),alias=vmAliases.find(a=>a.includes(q));
  if(numeric)for(const p of poiItems)if(p.code!=null&&normPlace(p.code)===q)matches.unshift({name:placeTitle(p),tag:String(p.code),poi:p,x:p.x,y:p.y,dist:700});
  if(!numeric&&q.length>=4)for(const l of labelObjs){
    const row=districtRows.get(l.nameEn);
    if(row?.index?.some(w=>vmTypo(q,w))&&!matches.some(m=>m.x===l.x&&m.y===l.y))
-     matches.push({name:districtName(l.name),tag:T('ZONA','AREA'),x:l.x,y:l.y,dist:1800});
+     matches.push({name:districtName(l.name),tag:tripText('AREA','РАЙОН','地区','ZONA'),x:l.x,y:l.y,dist:1800});
  }
  if(!alias&&(numeric||q.length<4||matches.length))return matches;
  vmWords??=poiItems.map(p=>({p,words:[...new Set([placeTitle(p),p.n,p.alt?.n,vmI.catName(catById.get(p.c))].filter(Boolean).flatMap(s=>[s,...s.split(/[^\p{L}\d]+/u)]).map(normPlace).filter(w=>w.length>=2))]}));

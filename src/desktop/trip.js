@@ -43,7 +43,8 @@ function initTrips(){
  const panel=document.createElement('aside'),toggle=document.createElement('button');
  panel.id='vm-trip';panel.hidden=true;
  toggle.id='vm-route';toggle.type='button';toggle.setAttribute('aria-controls',panel.id);
- document.querySelector('.search-wrap').before(toggle);
+ const search=document.querySelector('#topbar .search-wrap'),actions=document.createElement('div');
+ actions.className='vm-actions';search.before(actions);actions.append(toggle,search);
  document.body.append(panel);
  panel.innerHTML=`
    <header><strong></strong><button id="vm-close-trip" type="button">×</button></header>

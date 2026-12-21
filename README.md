@@ -13,7 +13,7 @@
 
 | 13,526 locations | 87 categories | 2 map views | 4 languages |
 | --- | --- | --- | --- |
-| Included in catalog v2.1 | From trading cards to stunt jumps | Offline day and night tiles, plus 3D terrain | English, Russian, Simplified Chinese and Spanish |
+| Included in catalog v2.1 | From trading cards to stunt jumps | Offline vector 2D and 3D terrain, day and night | English, Russian, Simplified Chinese and Spanish |
 
 ## Get started
 
@@ -75,7 +75,7 @@ Portable stores your data in `profile` next to the executable. Setup uses `%APPD
 <details>
 <summary><strong>Build the Windows app</strong></summary>
 
-Use Rust MSVC, Visual Studio C++ Build Tools, Node.js, WebView2 and NSIS. The external data directory must include the map meshes, vendor files, icons, reference images and offline atlas. It is not stored in Git.
+Use Rust MSVC, Visual Studio C++ Build Tools, Node.js, WebView2 and NSIS. The external data directory must include the map meshes, vendor files, icons and reference images. It is not stored in Git.
 
 ```powershell
 Set-Location src/desktop

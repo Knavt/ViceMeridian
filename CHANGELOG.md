@@ -1,5 +1,14 @@
 # ViceMeridian 2.0.0
 
+## Unreleased
+
+- The 2D view now draws local geometry at every scale. It shares a projection with route lines and marker hit targets. Removed the day/night raster archives and their layer switch.
+- Centered the county menu between the live status and route controls. Long GPS updates fit the available space.
+- Matched 136 distinct place names and 391 streets across English, Russian, Simplified Chinese and Spanish using game text IDs. Fixed Russian place names in map hints and the county menu.
+- [Day view](docs/screens/plan-day.png) · [Interchange detail](docs/screens/plan-close.png) · [Night view](docs/screens/plan-night.png)
+
+## Released build
+
 [Windows release 2.0.0](https://github.com/Knavt/ViceMeridian/releases/tag/v2.0.0) for repository members. Setup and Portable use the same application binary.
 
 ## Map and navigation · 9

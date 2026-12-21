@@ -1,0 +1,83 @@
+{
+ if(!await invoke("is_marker_preview"))throw Error("preview only");
+ const out={},sleep=ms=>new Promise(r=>setTimeout(r,ms)),el=id=>document.getElementById(id);
+ const ok=(v,s)=>{if(!v)throw Error(s)};
+ window.addEventListener('error',e=>out.problem=e.message+' at '+e.lineno);
+ try{
+ el('lm-splash')?.dispatchEvent(new PointerEvent('pointerdown'));vmDlg.close();await sleep(800);
+ out.labels=labelObjs.length;out.streets=streetNames.length;
+ const gl=renderer.getContext();
+ out.samples=gl.getParameter(gl.SAMPLES);
+ vmI.setLang('ru');enabledCats.clear();buildFilterDrawer();updateProgressUI();force2D=true;
+ ok(!el('vm-flat'),'legacy setting');
+ if(el('btn-filters').classList.contains('active'))el('btn-filters').click();
+ const shot=async(index,x,y,dist,day,pitch=0,yaw=0)=>{
+   force2D=!pitch;curDay=targetDay=day;targetDusk=curDusk=0;
+   flyTo(x,y,dist,pitch,yaw,250);await sleep(index===1?2600:1280);
+   out[index]=[flatActive,mapProjection.isOrthographicCamera||false,loadedBase,loadedBld];
+   ok(!!mapProjection.isOrthographicCamera===!pitch,'camera '+index);
+   await invoke('capture_demo',{index});await sleep(450);
+ };
+ await shot(1,-820,425,1510,1);
+ await shot(2,-979,564,340,1);
+ await shot(3,-900,500,3100,0);
+ await shot(4,-1300,360,7600,1);
+ await shot(5,-979,564,860,0,0,0.45);
+ await shot(6,-655,-504,580,1,1.12,.44);
+
+ for(const [lang,term,printed] of [['ru','Пейнос Плаза','Пейнос Плаза'],['ru','Downtown','Деловой район'],['ru','округ люмокс','Округ Ламмокс'],['ru','шоссе санбелт','Шоссе Санбелт'],['zh','Panos Plaza','帕诺斯广场'],['es','Panos Plaza','Plaza Panos'],['en','Пейнос Плаза','Panos Plaza']]){
+   vmI.setLang(lang);searchEl.value=term;searchEl.dispatchEvent(new Event('input'));
+   const first=searchRes.querySelector('.sr-item span')?.textContent;
+   ok(first===printed,term+' '+first);
+ }
+ searchRes.style.display='none';
+ // Use an isolated copy of the actual header and styles to exercise
+ // media queries without resizing the user's WebView window.
+ const probe=document.createElement('iframe');
+ probe.style.cssText='position:fixed;left:-4000px;top:0;height:500px;visibility:hidden;border:0';
+ document.body.append(probe);
+ const doc=probe.contentDocument;
+ for(const style of document.querySelectorAll('style'))doc.head.append(style.cloneNode(true));
+ const layoutErrors=[];
+ for(const lang of ['ru','es','zh','en']){
+   vmI.setLang(lang);await sleep(50);
+   const mismatches=labelObjs.filter(l=>l.el.textContent!==districtRows.get(l.nameEn)?.[lang]);
+   if(mismatches.length)out[lang]=mismatches.map(l=>l.nameEn);
+   ok(streetNames.every(name=>streetName(name)===roadNames.get(name)?.[lang]),'street '+lang);
+   ok(!mismatches.length,'district '+lang);
+   doc.body.replaceChildren(el('topbar').cloneNode(true));
+   const pick=s=>doc.querySelector(s),box=s=>pick(s).getBoundingClientRect();
+   pick('#live-txt').textContent='GPS · '+districtName('Richard Barebone State Park')+' · 135 km/h';
+   for(const width of [280,375,540,621,760,900,901,970,1024,1160,1161,1280,1380,1600,1920,2560]){
+     probe.style.width=width+'px';
+     const nav=box('#nav-tabs'),left=box('#live-pill'),clock=box('#clock'),right=box('#vm-route'),field=box('#search');
+     if(nav.width&&Math.abs((nav.left+nav.right)/2-width/2)>1||left.left<clock.right||right.right>field.left||field.right>width+1||field.width<78||clock.left<0||
+       width>900&&(left.right+6>nav.left||nav.right+6>right.left)||
+       width<=900&&width>620&&(nav.top<left.bottom||nav.top<field.bottom||left.right>right.left)||
+       width>620&&(!nav.width||box('#nav-tabs>div:last-child').right>width||box('#nav-tabs>div').left<0))
+         layoutErrors.push([lang,width,...[nav.left,nav.right,clock.right,left.left,left.right,right.left,right.right,field.left,field.width].map(Math.round)]);
+   }
+ }
+ out.layoutErrors=layoutErrors.slice(0,4);out.nLayout=layoutErrors.length;probe.remove();
+ vmI.setLang('ru');
+ ok(!layoutErrors.length,'header');
+ out.dimensions=64;searchEl.value='';
+ // Check that an elevated marker and the ground share exactly the same pixel.
+ enabledCats.add('og6_card');buildFilterDrawer();updateProgressUI();
+ await shot(7,-820,425,2000,1,0,.2);
+ const pin=visibleScreenPois.find(h=>h.sx>120&&h.sx<innerWidth-120&&h.sy>120&&h.sy<innerHeight-120);
+ ok(pin,'visible pins');
+ const above=new THREE.Vector3(pin.poi.x,850,-pin.poi.y).project(mapProjection);
+ const below=new THREE.Vector3(pin.poi.x,-5,-pin.poi.y).project(mapProjection);
+ out.pixelDrift=Math.hypot((above.x-below.x)*innerWidth,(above.y-below.y)*innerHeight)/2;
+ ok(out.pixelDrift<1e-6,'height drift');
+ const axis=planCamera.matrixWorld.elements;
+ out.yaw=Math.atan2(-axis[2],axis[0]);
+ ok(Math.abs(out.yaw-.2)<1e-5,'heading on 3D to 2D transition');
+ ok(Math.abs(pin.sx-innerWidth*(1+above.x)/2)<.01&&Math.abs(pin.sy+pin.offset-innerHeight*(1-above.y)/2)<.01,'projection');
+ ok(hitTestPoi(pin.sx,pin.sy),'hit grid');
+ out.pins=visibleScreenPois.length;
+ out.test='passed';
+ }catch(e){out.error=String(e);out.stack=e.stack?.slice(0,500)}
+ await invoke('preview_status',{details:JSON.stringify(out)});return;
+}

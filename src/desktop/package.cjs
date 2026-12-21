@@ -17,8 +17,9 @@ const text=p=>fs.readFileSync(p,'utf8');
 write('payload/NOTICE.txt',['ViceMeridian 2.0.0 | Windows x64 | WebView2 required',
 'For GPS and full statistics, install the optional Tracker scripts in your VISE scripts folder. Back up existing scripts before replacing them.',
 'Map and reference media redistribution pending clearance.',
-'2D map tiles and data from Open GTA 6 Map (fbritoferreira) https://github.com/fbritoferreira/gta6',
-'CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ - Original day/night PMTiles, locally indexed, game coordinate conversion and overlay changes.',
+'Additional marker data from Open GTA 6 Map (fbritoferreira) https://github.com/fbritoferreira/gta6',
+'CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ - Marker reconciliation and coordinate adjustments.',
+'Place and street names: https://github.com/psviethoa/gta6-text-lang (Xbox 1.0.2.1, dump by CyberLeek).',
 text('COLLECTIONS.md'),text('tracker/LICENSE'),text('tracker/THIRD_PARTY_NOTICES.md'),
 'Safe hints: https://jeanropke.github.io/GTAVIMap/locales/en.json and Open GTA 6 Map'].join('\r\n'));
 const install=[],remove=[],dirs=new Set();
@@ -33,9 +34,6 @@ function data(file,from=path.join(source,file)){
  remove.push('Delete "$INSTDIR\\'+name+'"');
 }
 data('pois.json','../../data/pois.json');
-if(fs.existsSync(path.join(source,'atlas/tiles.json'))){
- for(const f of ['tiles.json','leonida-day.pmtiles','leonida-night.pmtiles'])data('atlas/'+f);
-}
 for(const file of ['manifest.json','labels_es.json','county_borders.json','streets.json','i18n_en.json','data_version.txt'])data(file);
 const media=new Set(['../../data/pois.json','../../data/open-map.json','../../data/revision2.json'].flatMap(p=>JSON.parse(text(p)).items.map(i=>i.img).filter(Boolean)));
 for(const dir of ['base','bld','icons','refs','vendor']){

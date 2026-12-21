@@ -71,6 +71,11 @@ Section "ViceMeridian" core
  File "payload\NOTICE.txt"
  File "payload\vm-installed.flag"
  !include "payload.nsh"
+ ; Remove only the obsolete map files shipped by the previous installer.
+ Delete "$INSTDIR\data\atlas\leonida-day.pmtiles"
+ Delete "$INSTDIR\data\atlas\leonida-night.pmtiles"
+ Delete "$INSTDIR\data\atlas\tiles.json"
+ RMDir "$INSTDIR\data\atlas"
  SetOutPath "$INSTDIR"
  WriteUninstaller "$INSTDIR\Uninstall.exe"
  ${If} $testMode == "yes"

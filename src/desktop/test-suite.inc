@@ -47,7 +47,7 @@
  out.cats=poiData.categories.filter(c=>poiItems.some(p=>p.c===c.id&&p.img)).map(c=>c.id).slice(0,20);
  for(const id of ['og6_card','secretos','saltos','armas_unicas','submarino','ograffiti'])if(catById.has(id))enabledCats.add(id);
  if(!enabledCats.size)enabledCats.add(p.c);
- buildFilterDrawer();updateProgressUI();flatWanted=true;force2D=true;
+ buildFilterDrawer();updateProgressUI();force2D=true;
  const city=labelObjs.find(l=>l.nameEn==='Vice City')||p;
  out.city=[city.x,city.y];flyTo(city.x,city.y,3600,0,0,450);await sleep(1800);await snap(1);
  const candidates=poiItems.filter(p=>p.img&&p.d&&isTracked(p)&&Math.hypot(p.x-city.x,p.y-city.y)<3500);
@@ -60,7 +60,7 @@
  for(const a of local)tripPins.add(a.id);tripUi.listChanged();flyTo(city.x,city.y,2400,0,0,400);await sleep(900);
  el('vm-plan').click();await sleep(1600);out.route=trip?.legs.length;await snap(5);
  el('vm-stop').click();el('vm-route').click();
- enabledCats.clear();enabledCats.add("armas_unicas");enabledCats.add("secretos");buildFilterDrawer();updateProgressUI();flatWanted=false;force2D=false;flyTo(-655,-504,580,1.12,0.44,550);await sleep(2400);await snap(6);
+ enabledCats.clear();enabledCats.add("armas_unicas");enabledCats.add("secretos");buildFilterDrawer();updateProgressUI();force2D=false;flyTo(-655,-504,580,1.12,0.44,550);await sleep(2400);await snap(6);
  out.test='passed';out.problem=problem;
  }catch(e){out.error=String(e);out.stack=e.stack?.slice(0,500);out.problem=problem}
  await invoke('preview_status',{details:JSON.stringify(out)});return;

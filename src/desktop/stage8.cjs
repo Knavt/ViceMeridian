@@ -20,11 +20,6 @@ module.exports=function stage(html){
   for (let i = 0; i < drawn.length; i++) {
     const it = drawn[i];`);
  edit('function hitTestPoi(mx, my) {','function hitTestPoi(mx, my) { if(batchOn)return pickBatch(mx,my);');
- edit('renderer.render(scene, camera);',`camera.updateMatrixWorld();
-  flatActive=chooseAtlas(dist,isDayCls,innerWidth,innerHeight);
-  renderer.render(flatActive?flatScene:scene, camera);`);
- edit('let flatActive=false;', 'let flatActive=false;\n'+read('offline.js'));
- edit(' catalogSettings();',' catalogSettings();initAtlas();');
  edit('const py = it.mapZ ?? it.z ?? 1.5;', 'const py = flatActive?0:(it.mapZ ?? it.z ?? 1.5);');
  edit('projV.set(bx, bz || 8, -by)','projV.set(bx,flatActive?0:(bz||8),-by)');
  edit('projV.set(m.x, 12, -m.y)','projV.set(m.x,flatActive?0:12,-m.y)');
@@ -37,7 +32,7 @@ module.exports=function stage(html){
  fs.copyFileSync(path.join(__dirname,'road-worker.mjs'),path.join(__dirname,'ui/road-worker.js'));
  edit('</head>','<style>'+read('trip.css')+'</style></head>');
  edit('function initStreets(data) {',read('trip.js')+'\nfunction initStreets(data) { routeRoads=data.segs;');
- edit(' catalogSettings();initAtlas();',' catalogSettings();initAtlas();initTrips();');
+ edit(' catalogSettings();',' catalogSettings();initTrips();');
  edit('function updateProgressUI() { pinVersion++;', 'function updateProgressUI() { pinVersion++;tripUi?.progress();');
  edit('function saveMarkers() {','function saveMarkers() { tripUi?.custom();');
  edit('place(p,sourcePoints.get(p.id),edit);','place(p,sourcePoints.get(p.id),edit);tripUi?.edited();');
@@ -56,6 +51,7 @@ module.exports=function stage(html){
  html=html.slice(0,wp)+read('waypoint.js')+'\n'+html.slice(sync);
  html=require('./polish.cjs')(html,read);
  html=require('./release.cjs')(html,read);
+ html=require('./vector.cjs')(html,read);
  if(process.env.VM_DRIVE_TEST==='1'){
    edit(" readyToSave=true;",read('test-drive.inc')+'\n readyToSave=true;');
  }

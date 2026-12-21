@@ -1,136 +1,136 @@
-Leonida|Леонида|雷奥奈达|Леонида штат,雷奥尼达,莱奥尼达,雷奥奈达州
-Kelly County|Округ Келли|凯利县|Келли округ,Келли,凯利郡
-Leonard County|Округ Леонард|伦纳德县|Леонард округ,Леонард,莱昂纳德县
-Lummox County|Округ Ламмокс|拉莫克斯县|округ люмокс,округ люммокс,округ луммокс,округ лумокс,округ ламокс,Люмокс округ,拉姆克斯县,拉穆克斯县,卢莫克斯县
-Mariana County|Округ Мариана|马里亚纳县|округ Марианна,玛丽安娜县
-Vice-Dale County|Округ Вайс-Дейл|罪恶谷县|Вайс-Дэйл,Вайсдейл,维斯戴尔县,罪恶戴尔县
-North Kelly County|Север округа Келли|凯利县北部
-South Kelly County|Юг округа Келли|凯利县南部
-North Leonard County|Север округа Леонард|伦纳德县北部
-South Leonard County|Юг округа Леонард|伦纳德县南部
-North Mariana County|Север округа Мариана|马里亚纳县北部
-Grassrivers|Грассриверс|大草泽|Грасс-Риверс,болота,草河,格拉斯河
-East Lummox County|Восток округа Ламмокс|拉莫克斯县东部|восток округа люмокс
-South West Lummox County|Юго-запад округа Ламмокс|拉莫克斯县西南部|юго-запад округа люмокс
-South Vice-Dale County|Юг округа Вайс-Дейл|罪恶谷县南部
-West Vice-Dale County|Запад округа Вайс-Дейл|罪恶谷县西部
-Port Gellhorn|Порт-Геллхорн|盖尔霍恩港|Порт Гелхорн,порт гельхорн,порт геллхорн,Порт Геллхорн,港口盖尔霍恩
-Hamlet|Хэмлет|哈姆雷特|Гамлет,Хамлет
-VCIA|Международный аэропорт Вайс-Сити|罪恶城国际机场|аэропорт Вайс Сити,Vice City International Airport
-Vice Beach|Вайс-Бич|罪恶海滩|罪恶城海滩
-Vice City|Вайс-Сити|罪恶城|Вайс Сити,Вайссити,维斯城
-Mile Zero Air Station|Авиабаза «Нулевая миля»|零英里空军基地|Майл Зеро
-Ambrosia|Амброзия|安布罗西亚|Амбросия,安布罗夏,安布洛西亚
-Belville|Белвилл|贝尔维尔|Бельвиль,Белльвилл
-Bonanza|Бонанза|博南扎
-Capri|Капри|卡普里
-Draper Island|Остров Дрейпер|德雷珀岛|Дрейпер-Айленд
-Grayson|Грейсон|格雷森
-Key Lento|Ки-Ленто|伦托岛|Кей Ленто,Кейс,Леонида-Кис,Leonida Keys,雷奥奈达群岛
-Millport|Миллпорт|米尔波特|Милпорт
-Southwind|Саутвинд|南风
-Waning Sands|Уонинг-Сэндс|暮沙镇|Вейнинг Сэндс,Уэйнинг-Сэндс,Вэнинг Сэндс,Ванинг Сандс,衰沙镇
-Watson Bay|Уотсон-Бей|沃森湾|Ватсон Бэй
-Abismo Key|Абисмо-Ки|阿比斯莫岛
-Buckskin Swamp|Болото Бакскин|巴克斯金沼泽
-Belpoint|Белпойнт|贝尔角
-Bobcat Key|Бобкэт-Ки|山猫岛
-Corsair Key|Корсар-Ки|海盗岛
-Crude Islands|Острова Круд|克鲁德群岛
-Emerald Springs|Эмералд-Спрингс|翡翠泉
-Featherstone Islands|Острова Фезерстоун|费瑟斯通群岛
-Frampton Islands|Острова Фрэмптон|弗兰普顿群岛
-Frogswater|Фрогсуотер|蛙水镇
-Gellhorn|Геллхорн|盖尔霍恩|Гелхорн
-Hyde Island|Остров Хайд|海德岛
-Little Hardin Island|Остров Литл-Хардин|小哈丁岛
-Manifest Canyon|Каньон Манифест|宣言峡谷
-Maroon Key|Марун-Ки|马龙岛
-Moreau|Моро|莫罗
-Mount Kalaga National Park|Национальный парк «Гора Калага»|卡拉加山国家公园|Гора Калага,Маунт Калага,Калага,卡拉加山
-Permit Keys|Острова Пермит|珀米特群岛
-Richard Barebone State Park|Парк Ричарда Бэрбоуна|理查德·贝尔伯恩州立公园
-Riquezas Keys|Острова Рикесас|里克萨斯群岛
-Saint Attaway Islands|Острова Сент-Аттауэй|圣阿塔韦群岛
-Sandbars|Песчаные отмели|沙洲
-Shoeless Keys|Острова Шулесс|赤足群岛
-Wild Hog Point|Мыс Уайлд-Хог|野猪角
-Zephyr Islands|Острова Зефир|西风群岛
-Balsero|Бальсеро|巴尔塞罗|Балсеро
-Bayside|Бэйсайд|湾畔|Бейсайд
-Catalan Key|Каталан-Ки|加泰兰岛
-Crosstown|Кросстаун|克罗斯敦|Кростаун
-Dalton Island|Остров Далтон|道尔顿岛
-Decor District|Декор-Дистрикт|装饰区|Район Декор
-Downtown|Центр города|市中心|Даунтаун,Центр Вайс-Сити,Центр
-Gloriana Key|Глориана-Ки|格洛丽亚娜岛
-La Perle|Ла-Перль|拉佩尔|Ла Перл
-Leaf Links|Лиф-Линкс|绿叶高尔夫球场|Лиф Линкс,叶林球场
-Little Cuba|Маленькая Куба|小古巴|Литл Куба,Малая Куба
-Ocean Beach|Оушен-Бич|大洋海滩|Оушн Бич,海洋海滩
-Peacock Bay|Залив Пикок|孔雀湾|Пикок Бэй
-Port Vice City|Порт Вайс-Сити|罪恶城港
-Rialto Islands|Острова Риальто|里亚托群岛
-Rockridge|Рокридж|岩岭
-Salton|Солтон|索尔顿|Салтон
-Southside|Саутсайд|南区
-Starfish Island|Остров Старфиш|海星岛|Старфиш Айленд,Морская звезда
-Stockyard|Сток-Ярд|牲畜场|Стокъярд
-Tequesta|Текеста|特奎斯塔|Текуэста
-Tequesta Retreat|Текеста-Ретрит|特奎斯塔度假村
-Washington Beach|Вашингтон-Бич|华盛顿海滩
-Waxman Island|Остров Ваксман|瓦克斯曼岛|Остров Уоксман
-Atlantic Island|Остров Атлантик|大西洋岛
-Big Pine|Биг-Пайн|大松树
-Bluegrass|Блюграсс|蓝草
-Boone Speedway|Автодром Бун|布恩赛道|Бун Спидвей
-Breakwater Quarry|Карьер Брейкуотер|防波堤采石场
-Casanova Island|Остров Казанова|卡萨诺瓦岛
-Catalan Island|Остров Каталан|加泰兰大岛
-Dawson Dam|Плотина Доусон|道森大坝
-Flamingo Island|Остров Фламинго|火烈鸟岛
-Gellhorn Raceway|Автодром Геллхорн|盖尔霍恩赛车场|Gellhorn International Raceway
-MacAlister Gold Mine|Золотой рудник Макалистер|麦卡利斯特金矿
-Goose Key|Гус-Ки|鹅岛
-Leonida State Prison|Тюрьма штата Леонида|雷奥奈达州立监狱
-Oldby Island|Остров Олдби|奥尔德比岛
-Mount Hailes Club|Клуб «Маунт-Хейлс»|海尔斯山俱乐部
-Panos Plaza|Панос-Плаза|帕诺斯广场
-Peacock Estates|Пикок-Эстейтс|孔雀庄园
-Pelican Valley|Долина Пеликан|鹈鹕谷
-Penmarch Isle|Остров Пенмарк|彭马奇岛
-Salton Memorial Island|Мемориальный остров Солтон|索尔顿纪念岛
-Tallaloko|Таллалоко|塔拉洛科|Талалоко
-T.H. Power Station|Электростанция Т. Х.|T.H.发电站
-Vespucci Island|Остров Веспуччи|威斯普奇岛
-Vinewood Beach|Вайнвуд-Бич|好麦坞海滩
-Washington Island|Остров Вашингтон|华盛顿岛
-Atlantic Ocean|Атлантический океан|大西洋
-Gulf of Leonida|Леонидский залив|雷奥奈达湾|Залив Леониды
-Leonida Straits|Леонидский пролив|雷奥奈达海峡
-Borrachero Sound|Пролив Боррачеро|博拉切罗海峡
-Capri Sound|Пролив Капри|卡普里海峡
-Catalan Bay|Залив Каталан|加泰兰湾
-Draper Bay|Залив Дрейпер|德雷珀湾
-Gambit Bay|Залив Гамбит|甘比特湾
-Lake Tallaloko|Озеро Таллалоко|塔拉洛科湖|Озеро Талалоко
-Lake Leonida|Озеро Леонида|雷奥奈达湖|Озеро Леониды
-Leonida Bay|Залив Леонида|雷奥奈达海湾
-Millport Basin|Бассейн Миллпорта|米尔波特盆地
-Moreau River|Река Моро|莫罗河
-Okchiloha Bay|Залив Окчилоха|奥奇洛哈湾
-Partridge Bay|Залив Партридж|帕特里奇湾
-San Malo Bay|Залив Сан-Мало|圣马洛湾
-Tola Bay|Залив Тола|托拉湾
-Bobcat Bight|Бухта Бобкэт|山猫湾
-Cottonmouth Lake|Озеро Коттонмаут|棉口湖
-Emerald River|Река Эмералд|翡翠河
-Gullet Marsh|Болото Галлет|格利特沼泽
-Kalaga Reservoir|Водохранилище Калага|卡拉加水库
-Leith River|Река Лит|利斯河
-Nehrling River|Река Нерлинг|内尔林河
-Pelican River|Река Пеликан|鹈鹕河
-Peregrine Bay|Залив Перегрин|游隼湾
-Three Toe Lake|Озеро Три-Тоу|三趾湖
-Tortoise Lake|Озеро Тортоис|陆龟湖
-Wetman Bay|Залив Уэтмен|韦特曼湾
+Leonida|Леонида|雷奥奈达|Леонида штат,雷奥尼达,莱奥尼达,雷奥奈达州|Leónida|f060edf5
+Kelly County|Округ Келли|凯莉郡|Келли округ,Келли,凯利郡|Condado de Kelly|ca5fa335
+Leonard County|Округ Леонард|伦纳德郡|Леонард округ,Леонард,莱昂纳德县|Condado de Leonard|7afd4b35
+Lummox County|Округ Ламмокс|鲁莫科斯郡|округ люмокс,округ люммокс,округ луммокс,округ лумокс,округ ламокс,Люмокс округ,拉姆克斯县,拉穆克斯县,卢莫克斯县|Condado de Lummox|4fb5b74a
+Mariana County|Округ Мариана|马里亚纳郡|округ Марианна,玛丽安娜县|Condado de Mariana|34c7479f
+Vice-Dale County|Округ Вайс-Дейл|罪恶戴尔郡|Вайс-Дэйл,Вайсдейл,维斯戴尔县,罪恶戴尔县|Condado de Vice-Dale|3dfee6ff
+North Kelly County|Север округа Келли|北凯莉郡||Condado de Kelly Norte|2508e837
+South Kelly County|Юг округа Келли|南凯莉郡||Condado de Kelly Sur|ee888a3e
+North Leonard County|Север округа Леонард|北伦纳德郡||Condado de Leonard Norte|d2c59fee
+South Leonard County|Юг округа Леонард|南伦纳德郡||Condado de Leonard Sur|911f639d
+North Mariana County|Север округа Мариана|北马里亚纳郡||Condado de Mariana Norte|04dd6ba1
+Grassrivers|Грассриверс|大草泽|Грасс-Риверс,болота,草河,格拉斯河|Grassrivers|f8664824
+East Lummox County|Восток округа Ламмокс|东鲁莫科斯郡|восток округа люмокс|Condado de Lummox Este|c5d26d93
+South West Lummox County|Юго-запад округа Ламмокс|西南鲁莫科斯郡|юго-запад округа люмокс|Condado de Lummox Suroeste|88b770a7
+South Vice-Dale County|Юг округа Вайс-Дейл|南罪恶戴尔郡||Condado de Vice-Dale Sur|98d3a2e8
+West Vice-Dale County|Запад округа Вайс-Дейл|西罪恶戴尔郡||Condado de Vice-Dale Oeste|bb7b97e7
+Port Gellhorn|Порт-Геллхорн|盖尔霍恩港|Порт Гелхорн,порт гельхорн,порт геллхорн,Порт Геллхорн,港口盖尔霍恩|Port Gellhorn|9d36ae72
+Hamlet|Хэмлет|哈姆雷特|Гамлет,Хамлет|Hamlet|3449f4d2
+VCIA|МАВС|罪恶城国际机场|аэропорт Вайс Сити,Vice City International Airport|AIVC|56479f41
+Vice Beach|Вайс-Бич|罪恶海滩|罪恶城海滩|Vice Beach|a9537b8b
+Vice City|Вайс-Сити|罪恶城|Вайс Сити,Вайссити,维斯城|Vice City|2c0dfe83
+Mile Zero Air Station|Авиационная база «Нулевая миля»|零英里空军基地|Майл Зеро|Base aérea Mile Zero|a060f298
+Ambrosia|Амброзия|安柏西亚|Амбросия,安布罗夏,安布洛西亚|Ambrosía|36f4173e
+Belville|Бельвиль|贝尔镇|Бельвиль,Белльвилл|Belville|cdca5611
+Bonanza|Бонанса|波南萨||Bonanza|95228f71
+Capri|Капри|卡普里||Capri|60e39d50
+Draper Island|Остров Дрейпер|德雷珀岛|Дрейпер-Айленд|Isla Draper|4cec5455
+Grayson|Грейсон|格里森||Grayson|315dea54
+Key Lento|Ки-Ленто|兰托礁岛|Кей Ленто,Кейс,Леонида-Кис,Leonida Keys,雷奥奈达群岛|Cayo Lento|1648c4d5
+Millport|Миллпорт|米尔波特|Милпорт|Millport|3a23e5f9
+Southwind|Саутвинд|南风||Southwind|77e6ffe0
+Waning Sands|Уэйнинг-Сэндс|晚宁沙地|Вейнинг Сэндс,Уэйнинг-Сэндс,Вэнинг Сэндс,Ванинг Сандс,衰沙镇|Waning Sands|99240d99
+Watson Bay|Уотсон-Бэй|沃森湾|Ватсон Бэй|Watson Bay|da21c37f
+Abismo Key|Абисмо-Ки|深渊礁岛||Cayo Abismo|eb967610
+Buckskin Swamp|Болото Бакскин|鹿皮沼泽||Pantano de Buckskin|e4a8b377
+Belpoint|Белпойнт|贝尔岬||Belpoint|15dd2170
+Bobcat Key|Бобкэт-Ки|山猫礁岛||Cayo Lince|ceab92e1
+Corsair Key|Корсар-Ки|海盗礁岛||Cayo Corsario|8c5600d7
+Crude Islands|Острова Круд|粗陋群岛||Islas Crude|d2b5acb9
+Emerald Springs|Эмеральд-Спрингз|翡翠泉||Emerald Springs|e791b84c
+Featherstone Islands|Острова Фезерстоун|费瑟斯通群岛||Islas Featherstone|f5bd818d
+Frampton Islands|Острова Фрэмптон|弗兰普顿群岛||Islas Frampton|40200ed8
+Frogswater|Фрогсуотер|水蛙地||Frogswater|611c48fe
+Gellhorn|Геллхорн|盖尔霍恩|Гелхорн|Gellhorn|d49d99bd
+Hyde Island|Остров Хайд|海德岛||Isla Hyde|9a956a53
+Little Hardin Island|Остров Литл-Хардин|小哈丁岛||Isla Little Hardin|13583183
+Manifest Canyon|Каньон Манифест|显化峡谷||Cañón de Manifest|6fb6913c
+Maroon Key|Марун-Ки|马隆礁岛||Cayo Cimarrón|5d8b29ec
+Moreau|Моро|墨卢||Moreau|b656ba05
+Mount Kalaga National Park|Национальный парк «Гора Калага»|卡拉加山国家公园|Гора Калага,Маунт Калага,Калага,卡拉加山|Parque nacional del monte Kalaga|a190ad96
+Permit Keys|Пермит-Кис|鲳鱼礁岛群||Cayos Pámpano|5c0a908d
+Richard Barebone State Park|Национальный парк имени Ричарда Бербоуна|理查德倍邦州立公园||Parque estatal Richard Barebone|9a6c9c60
+Riquezas Keys|Рикесас-Кис|丰饶礁岛群||Cayos Riquezas|c31cbf37
+Saint Attaway Islands|Острова Сент-Аттавей|圣阿塔威群岛||Islas Saint Attaway|c2fb951b
+Sandbars|Песчаные косы|沙洲||Bancos de arena|9a6b339b
+Shoeless Keys|Шулесс-Кис|赤脚礁岛群||Cayos Descalzos|2fa4c8df
+Wild Hog Point|Уайлд-Хог-Пойнт|野猪岬||Punta Wild Hog|9ff78274
+Zephyr Islands|Острова Зефир|西风群岛||Islas Zephyr|06c7bd9e
+Balsero|Бальсеро|巴尔塞罗|Балсеро|Balsero|b12a0a24
+Bayside|Бэйсайд|傍湾区|Бейсайд|Bayside|ece4ee09
+Catalan Key|Каталан-Ки|加泰罗尼亚礁岛||Cayo Catalán|3997008b
+Crosstown|Кросстаун|穿城区|Кростаун|Crosstown|9f251dd8
+Dalton Island|Остров Далтон|道尔顿岛||Isla Dalton|1f384860
+Decor District|Декор|珠光区|Район Декор|Decor District|7cf3687b
+Downtown|Деловой район|市中心|Даунтаун,Центр Вайс-Сити,Центр|Centro|66a2e17c
+Gloriana Key|Глориана-Ки|葛洛丽亚纳礁岛||Cayo Gloriana|e313341f
+La Perle|Ла-Перль|珍珠区|Ла Перл|La Perle|5d863fbe
+Leaf Links|Лиф-Линкс|绿叶林克斯|Лиф Линкс,叶林球场|Leaf Links|929d2ead
+Little Cuba|Маленькая Куба|小古巴|Литл Куба,Малая Куба|Little Cuba|9fed6cde
+Ocean Beach|Оушен-Бич|大洋海滩|Оушн Бич,海洋海滩|Ocean Beach|affb0292
+Peacock Bay|Пикок-Бэй|孔雀湾|Пикок Бэй|Bahía de Peacock|c2fcf989
+Port Vice City|Порт Вайс-Сити|罪恶城港||Puerto de Vice City|6a0fc78f
+Rialto Islands|Острова Риальто|里亚托群岛||Islas de Rialto|f6637ad6
+Rockridge|Рокридж|岩脊区||Rockridge|268e4438
+Salton|Салтон|萨尔顿|Салтон|Salton|97b6d840
+Southside|Саутсайд|南区||Southside|317ca4dc
+Starfish Island|Остров Старфиш|海星岛|Старфиш Айленд,Морская звезда|Isla Starfish|11bc6333
+Stockyard|Сток-ярд|大围栏|Стокъярд|Stockyard|817ef811
+Tequesta|Текеста|特科斯塔|Текуэста|Tequesta|dd9856dc
+Tequesta Retreat|Текеста-Ритрит|特科斯塔度假村||Retiro de Tequesta|a61a9b22
+Washington Beach|Вашингтон-Бич|华盛顿海滩||Washington Beach|8cdbac58
+Waxman Island|Остров Уэксмэн|沃克斯曼岛|Остров Уоксман|Isla Waxman|234881b8
+Atlantic Island|Атлантический остров|大西洋岛||Isla Atlántica|95500196
+Big Pine|Биг-Пайн|大松树||Big Pine|63d03824
+Bluegrass|Блюграсс|蓝草||Bluegrass|78ca6a16
+Boone Speedway|Автодром «Бун»|布恩赛车场|Бун Спидвей|Pista rápida de Boone|780a6eb1
+Breakwater Quarry|Карьер «Брейкуотер»|防波堤采石场||Cantera de Breakwater|101db884
+Casanova Island|Остров Казанова|卡萨诺瓦岛||Isla Casanova|ee0d1e4b
+Catalan Island|Остров Каталан|加泰罗尼亚岛||Isla Catalana|8042be60
+Dawson Dam|Плотина «Доусон»|道森大坝||Presa Dawson|a3ead484
+Flamingo Island|Остров Фламинго|火烈鸟岛||Isla Flamingo|072cd6ad
+Gellhorn Raceway|Автодром «Геллхорн»|盖尔霍恩赛道|Gellhorn International Raceway|Pista de carreras de Gellhorn|3bd8c7c1
+MacAlister Gold Mine|Золотой рудник «Макалистер»|麦卡利斯特金矿||Mina de oro MacAlister|d41373cc
+Goose Key|Гус-Ки|大鹅礁岛||Cayo Ganso|f1808684
+Leonida State Prison|Тюрьма штата Леонида|雷奥奈达州立监狱||Cárcel estatal de Leónida|9f3676b4
+Oldby Island|Остров Олдби|奥德比岛||Isla Oldby|236396fc
+Mount Hailes Club|Клуб «Маунт-Хейлз»|海尔斯山俱乐部||Club Mount Hailes|a144252d
+Panos Plaza|Пейнос Плаза|帕诺斯广场||Plaza Panos|e8493038
+Peacock Estates|Пикок-Эстейтс|孔雀家苑||Urbanización de Peacock|7556bed5
+Pelican Valley|Пеликан-Вэлли|鹈鹕谷||Valle de Pelican|45f3c01a
+Penmarch Isle|Остров Пенмарч|庞马尔岛||Isla Penmarch|56f88783
+Salton Memorial Island|Мемориальный остров Салтон|萨尔顿纪念碑岛||Monumento de la Isla Salton|1ba15aee
+Tallaloko|Таллалоко|塔拉罗科|Талалоко|Tallaloko|f591cd16
+T.H. Power Station|Электростанция в Тортоиз-Хед|T.H.发电站||Central eléctrica T. H.|eef73acf
+Vespucci Island|Остров Веспуччи|威斯普奇岛||Isla Vespucci|7ee80ea1
+Vinewood Beach|Вайнвуд-Бич|好麦坞海滩||Vinewood Beach|3bfc3502
+Washington Island|Остров Вашингтон|华盛顿岛||Isla Washington|4e6f9d4e
+Atlantic Ocean|Атлантический океан|大西洋||Océano Atlántico|8783f075
+Gulf of Leonida|Леонидское море|雷奥奈达海湾|Залив Леониды|Golfo de Leónida|0d6a039d
+Leonida Straits|Леонидский пролив|雷奥奈达海峡||Estrecho de Leónida|93faa737
+Borrachero Sound|Лагуна Боррачеро|波拉切罗峡||Estrecho de Borrachero|58bb28c1
+Capri Sound|Лагуна Капри|卡普里峡||Estrecho de Capri|9972ac7c
+Catalan Bay|Залив Каталан|加泰罗尼亚湾||Bahía Catalana|71344fac
+Draper Bay|Залив Дрейпер|德雷珀湾||Bahía de Draper|0c31f132
+Gambit Bay|Залив Гамбит|甘比特湾||Bahía de Gambit|a8854f4b
+Lake Tallaloko|Озеро Таллалоко|塔拉罗科湖|Озеро Талалоко|Lago Tallaloko|e9956664
+Lake Leonida|Озеро Леонида|雷奥奈达湖|Озеро Леониды|Lago Leónida|da77561d
+Leonida Bay|Леонидский залив|雷奥奈达湾||Bahía de Leónida|ec508094
+Millport Basin|Залив Миллпорт|米尔波特海盆||Cuenca de Millport|9efd8fbd
+Moreau River|Река Моро|墨卢河||Río Moreau|859ea5d8
+Okchiloha Bay|Залив Окчилоха|奥克奇洛哈湾||Bahía de Okchiloha|b2952439
+Partridge Bay|Залив Партридж|山鹑湾||Bahía de Partridge|6d0d68b0
+San Malo Bay|Залив Сан-Мало|圣马洛湾||Bahía de San Malo|e76dc1f9
+Tola Bay|Залив Тола|托拉湾||Bahía de Tola|4abafbda
+Bobcat Bight|Бухта Бобкэт|山猫海湾||Ensenada del Lince|d34582bb
+Cottonmouth Lake|Озеро Коттонмаут|水蝮蛇湖||Lago Cottonmouth|9916029e
+Emerald River|Река Эмеральд|翡翠河||Río Emerald|3059b583
+Gullet Marsh|Болото Галлет|喉口沼泽||Ciénaga Gullet|e0c41b42
+Kalaga Reservoir|Водохранилище Калага|卡拉加水库||Embalse de Kalaga|3d0a6178
+Leith River|Река Лит|利斯河||Río Leith|c6881960
+Nehrling River|Река Нерлинг|内尔林河||Río Nehrling|f409f001
+Pelican River|Река Пеликан|鹈鹕河||Río Pelican|f3ac7729
+Peregrine Bay|Перегрин-Бэй|游隼湾||Bahía de Peregrine|38fe9e47
+Three Toe Lake|Озеро Три-Тоу|三趾湖||Lago Three Toe|6a7dfb7c
+Tortoise Lake|Озеро Тортоиз|乌龟湖||Lago Tortoise|4a0f7ad0
+Wetman Bay|Залив Уэтмен|湿人湾||Bahía de Wetman|075183d8

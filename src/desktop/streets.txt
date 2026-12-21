@@ -1,0 +1,391 @@
+Sunbelt Hwy|Шоссе Санбелт|太阳带公路|Sunbelt Highway|d3753add
+Douglas Dr|Дуглас-драйв|道格拉斯车道|Douglas Drive|f021c552
+Cascade Dr|Кэскейд-драйв|小瀑车道|Cascade Drive|145b4d8b
+Aerostat Rd|Эростэт-роуд|飞艇路|Aerostat Road|848a1671
+Surfside Dr|Сёрфсайд-драйв|瑟夫赛德车道|Surfside Drive|38e7d17d
+Gunwale Ln|Ганвейл-лейн|冈维勒小路|Gunwale Lane|f17dc79e
+Sunset Dr|Сансет-драйв|日落车道|Sunset Drive|9dd95182
+Bullshark Ln|Буллшарк-лейн|牛鲨小路|Bullshark Lane|45acfa31
+Reef St|Риф-стрит|礁石街|Reef Street|4f2926a8
+Queen Palm Ave|Квин-Палм-авеню|棕榈皇后大街|Queen Palm Avenue|77fa2d3f
+Nautilus Ln|Нотилус-лейн|鹦鹉螺小路|Nautilus Lane|f6fd061c
+Cangrejo St|Кангрехо-стрит|螃蟹街|Cangrejo Street|40b55969
+Lemon St|Лемон-стрит|柠檬街|Lemon Street|627a2284
+Mahi St|Махи-стрит|鬼头刀街|Mahi Street|1404a840
+Langosta St|Лангоста-стрит|兰戈斯塔街|Langosta Street|9fd161db
+Grouper Ln|Групер-лейн|石斑鱼小路|Grouper Lane|3fe448e2
+Laguna Ln|Лагуна-лейн|拉古娜小路|Laguna Lane|72576a04
+Booty Rd|Бути-роуд|布蒂路|Booty Road|844d7990
+Pelican Ln|Пеликан-лейн|鹈鹕小路|Pelican Lane|de9aa286
+Binnacle St|Биннакл-стрит|比纳克尔街|Binnacle Street|e897a07f
+Seagull Ln|Сигалл-лейн|海鸥小路|Seagull Lane|7d309606
+Peach Palm Dr|Пич-Палм-драйв|桃棕榈车道|Peach Palm Drive|02dd0428
+Dolphin Dr|Долфин-драйв|海豚车道|Dolphin Drive|d1dfb286
+Scuttlebutt Dr|Скатлбатт-драйв|蜚语车道|Scuttlebutt Drive|cd7fa539
+Calypso Ave|Калипсо-авеню|卡里普索大街|Calypso Avenue|a0c4be41
+Ocean Sound Rd|Оушен-Саунд-роуд|洋声路|Ocean Sound Road|cc3b5cd0
+Gale St|Гейл-стрит|盖尔街|Gale Street|127f5358
+Lookout Ln|Лукаут-лейн|守望小路|Lookout Lane|29ff235c
+Keelhaul Ln|Килхол-лейн|基尔豪尔小路|Keelhaul Lane|bababba6
+Egret Ln|Игрит-лейн|白鹭小路|Egret Lane|bbc283f6
+Longneck Trl|Лонгнек-трейл|长颈小径|Longneck Trail|169d9adb
+Old Fort Rd|Олд-Форт-роуд|旧堡路|Old Fort Road|70866d5a
+Boundary Rd|Баундри-роуд|边界路|Boundary Road|28781e70
+Bushwack Rd|Бушвек-роуд|布什瓦克路|Bushwack Road|28feaf0f
+Aminita Rd|Аминита-роуд|阿米尼塔路|Aminita Road|27e83479
+Beaumont Ave|Бомон-авеню|博蒙特大街|Beaumont Avenue|cf2011cd
+Cicada Ave|Цикада-авеню|蝉大街|Cicada Avenue|b6740f01
+Powerstation Rd|Пауэрстейшен-роуд|电站路|Powerstation Road|4ae083c9
+South Canal St|Саут-Канал-стрит|南运河街|South Canal Street|f2169586
+Grisette Ave|Гризетт-авеню|格里塞特大街|Grisette Avenue|4039f092
+Lepiota Way|Лепиота-уэй|莱皮奥塔路|Lepiota Way|0549ac7b
+Mayhaw St|Мейхо-стрит|山楂街|Mayhaw Street|2897def5
+Penny Bun St|Пенни-Бан-стрит|牛肝菌街|Penny Bun Street|83d8cb0f
+Mallard Rd|Мэллард-роуд|野鸭路|Mallard Road|6275b502
+Palmetto Ave|Пальметто-авеню|美洲蒲葵大街|Palmetto Avenue|6238f151
+Stillwater Path|Стиллуотер-пат|静水径|Stillwater Path|99dfe973
+Seabell Ave|Сибелл-авеню|海铃大街|Seabell Avenue|ca138799
+Service Rd|Сервис-роуд|服务路|Service Road|36995247
+Sweetbay Rd|Свитбэй-роуд|弗州木兰路|Sweetbay Road|2f1f742a
+Longship Dr|Лонгшип-драйв|长船车道|Longship Drive|2c5866dd
+Barnacle Ln|Барнакл-лейн|巴纳克尔小路|Barnacle Lane|f090c1dd
+East Canal St|Ист-Канал-стрит|东运河街|East Canal Street|8756a9ba
+Pusley Ln|Пусли-лейн|马齿苋小路|Pusley Lane|9ae4fd25
+Bush Ct|Переулок Буш|灌木小路|Bush Ct|7f51fdcf
+Spoonbill Ln|Спунбилл-лейн|篦鹭小路|Spoonbill Lane|d0fd1747
+Galerina St|Галерина-стрит|加莱里纳街|Galerina Street|288cf819
+Vine St|Вайн-стрит|藤蔓街|Vine Street|a48c2006
+Buckeye Rd|Бакай-роуд|七叶树路|Buckeye Road|0ff2297d
+US-1|US-1|美国1号公路|US-1|84033213
+Emory Ave|Эмори-авеню|埃默里大街|Emory Avenue|ba3c8d37
+Formosa Ave|Формоза-авеню|绮丽岛大街|Formosa Avenue|5df56d78
+US-82|US-82|美国82号公路|US-82|1c176cea
+I-97|I-97|97号州际公路|I-97|eeb86544
+Jupiter Rd|Джупитер-роуд|朱庇特路|Jupiter Road|de8cc8ca
+Ockola Way|Окола-уэй|奥科拉路|Ockola Way|874df64d
+Seagrape Ln|Сигрейп-лейн|海葡萄小路|Seagrape Lane|0f76f3bf
+Harrows Ct|Хэрроуз-корт|哈罗斯小巷|Harrows Court|239b23bc
+Old Slipway Rd|Олд-Слипвей-роуд|旧船台路|Old Slipway Road|1bf504d1
+Powderhouse Rd|Паудерхаус-роуд|炸药库路|Powderhouse Road|b09c5be8
+Loggerhead Rd|Логгерхед-роуд|红海龟路|Loggerhead Road|0caa582b
+Baypoint Rd|Бэйпойнт-роуд|湾点路|Baypoint Road|fdb16788
+Kingston Rd|Кингстон-роуд|金斯顿路|Kingston Road|d630423d
+Calderone Ave|Кальдерон-авеню|卡尔德隆大街|Calderone Avenue|2fab7f3d
+Palladia Ln|Палладия-лейн|帕拉迪亚小路|Palladia Lane|55a21faa
+Gable Dr|Гейбл-драйв|盖博车道|Gable Drive|2d05cfb0
+Farmers Walk|Фармерз-уок|农民步道|Farmers Walk|8358192d
+El Joven Blvd|Бульвар Эль-Ховен|青年大道|El Joven Boulevard|2ac27d49
+Tubbs Pl|Таббс-плейс|塔布斯小街|Tubbs Place|98c31d5d
+SW 3rd Ave|Юго-Западная 3-я авеню|西南3号大街|SO 3rd Avenue|cb289ba6
+SW 10th Ave|Юго-Западная 10-я авеню|西南10号大街|SO 10th Avenue|d82a97c4
+SW 11th Way|Юго-Западный 11-й проезд|西南11号路|SO 11th Way|970351e7
+SW 10th St|Юго-Западная 10-я улица|西南10号街|SO 10th Street|4b8c513f
+SW 5th Ave|Юго-Западная 5-я авеню|西南5号大街|SO 5th Avenue|0e6a0db1
+South Vice Ave|Саут-Вайс-авеню|南罪恶大街|South Vice Avenue|3ed9e4c1
+Marina Vista Cir|Марина-Виста-сёркл|坞景环道|Marina Vista Circle|03ec9ec3
+SW 11th St|Юго-Западная 11-я улица|西南11号街|SO 11th Street|dd0edacb
+SW 12th Ave|Юго-Западная 12-я авеню|西南12号大街|SO 12th Avenue|73b8e218
+Gloriana Key Rd|Глориана-Ки-роуд|葛洛丽亚纳礁岛路|Cayo Gloriana Road|d8f75c4d
+Harbor Key Loop|Харбор-Ки-луп|港口礁岛环路|Harbor Key Loop|5cae989a
+SE 3rd Ave|Юго-Восточная 3-я авеню|东南3号大街|SE 3rd Avenue|d3f4224c
+SW 12th St|Юго-Западная 12-я улица|西南12号街|SO 12th Street|7258aaeb
+Crow's Nest Ln|Кроуз-Нест-лейн|鸦巢小路|Crow's Nest Lane|a6c17d41
+Alligator Pear Ln|Аллигатор-Пир-лейн|鳄鱼梨小路|Alligator Pear Lane|8cc9dd48
+US-35|US-35|美国35号公路|US-35|f5f7f738
+SW 9th Ave|Юго-Западная 9-я авеню|西南9号大街|SO 9th Avenue|71e14c66
+Barentine Dr|Барентайн-драйв|巴伦丁车道|Barentine Drive|95e87bd2
+SW 9th St|Юго-Западная 9-я улица|西南9号街|SO 9th Street|8b4f08bf
+Victoria Ln|Виктория-лейн|维多利亚小路|Victoria Lane|615c45f5
+SW 13th St|Юго-Западная 13-я улица|西南13号街|SO 13th Street|5a02c379
+SW 8th St|Юго-Западная 8-я улица|西南8号街|SO 8th Street|5231ecc7
+Cargo Rd|Карго-роуд|卡戈路|Cargo Road|a75bbe71
+SW 7th St|Юго-Западная 7-я улица|西南7号街|SO 7th Street|57bf7e82
+Harbor Sound Dr|Харбор-Саунд-драйв|港声车道|Harbor Sound Drive|a0237206
+SW 5th St|Юго-Западная 5-я улица|西南5号街|SO 5th Street|cb96c08b
+SW 6th St|Юго-Западная 6-я улица|西南6号街|SO 6th Street|6b713574
+Yucatan Ct|Юкатан-корт|尤卡坦小巷|Yucatan Court|d2eb6eaf
+SW 7th Ave|Юго-Западная 7-я авеню|西南7号大街|SO 7th Avenue|0387a012
+SW 8th Ave|Юго-Западная 8-я авеню|西南8号大街|SO 8th Avenue|62dc4e77
+Union Rd|Юнион-роуд|联合路|Union Road|672b5aca
+Bogwood Rd|Богвуд-роуд|沼木路|Bogwood Road|290117f8
+SE 2nd Ave|Юго-Восточная 2-я авеню|东南2号大街|SE 2nd Avenue|b299e971
+Bayside Dr|Бэйсайд-драйв|傍湾车道|Bayside Drive|63da9f82
+Harbor View Ct|Харбор-Вью-корт|港景小巷|Harbor View Court|aa4094de
+Seafoam Dr|Сифоум-драйв|海沫车道|Seafoam Drive|76bf3bda
+SW 4th St|Юго-Западная 4-я улица|西南4号街|SO 4th Street|f4cd77d7
+Mariner's Hwy|Шоссе Маринерс|海员公路|Mariner's Highway|28770812
+SW 4th Ave|Юго-Западная 4-я авеню|西南4号大街|SO 4th Avenue|be648e14
+Starling Port Ln|Старлинг-Порт-лейн|星椋港小路|Starling Port Lane|f52a436c
+Harbor Cove Dr|Харбор-Коув-драйв|港湾车道|Harbor Cove Drive|0acd20b9
+SW 3rd Ct|Юго-Западный 3-й переулок|西南3号小巷|SO 3rd Court|ece077b7
+Catalan Blvd|Бульвар Каталан|加泰罗尼亚大道|Catalan Boulevard|64bae9fc
+SW 3rd St|Юго-Западная 3-я улица|西南3号街|SO 3rd Street|727947ca
+VCIA Circular|Круг МАВС|罪恶城国际机场环形|Circular del aeropuerto internacional de Vice City|469abe40
+SW 13th Ave|Юго-Западная 13-я авеню|西南13号大街|SO 13th Avenue|8f0d3bb5
+Westbrook Dr|Уэстбрук-драйв|西溪车道|Westbrook Drive|2a3ad609
+SW 16th St|Юго-Западная 16-я улица|西南16号街|SO 16th Street|2cbfd7c1
+Harbor St|Харбор-стрит|港口街|Harbor Street|b51e1db2
+SW 6th Ave|Юго-Западная 6-я авеню|西南6号大街|SO 6th Avenue|a6a67498
+Riverbend Rd|Ривербенд-роуд|河湾路|Riverbend Road|5bf8cd76
+SW 17th St|Юго-Западная 17-я улица|西南17号街|SO 17th Street|b2d9ab28
+Pigeon Plum Rd|Пиджин-Плам-роуд|鸽李路|Pigeon Plum Road|8652485c
+SW 19th St|Юго-Западная 19-я улица|西南19号街|SO 19th Street|b12b8a3d
+SE 3rd St|Юго-Восточная 3-я улица|东南3号街|SE 3rd Street|d04f1945
+Gulf St|Галф-стрит|海湾街|Gulf Street|a588008f
+Basin Dr|Бэйсин-драйв|巴辛车道|Basin Drive|988d092b
+SW 2nd St|Юго-Западная 2-я улица|西南2号街|SO 2nd Street|b6f4cc5b
+SE 2nd St|Юго-Восточная 2-я улица|东南2号街|SE 2nd Street|aba9e884
+NE Vice Ct|Норт-Истерн-Вайс-корт|东北罪恶小巷|NE Vice Court|17454adb
+NW 4th Ave|Северо-Западная 4-я авеню|西北4号大街|NO 4th Avenue|87e0f293
+West Royale St|Уэст-Ройаль-стрит|西罗亚尔街|West Royale Street|1b2218f9
+SW 1st Ave|Юго-Западная 1-я авеню|西南1号大街|SO 1st Avenue|0befdfef
+NW 4th Ct|Северо-Западный 4-й переулок|西北4号小巷|NO 4th Court|265c21c1
+Ravella Dr|Равелла-драйв|拉维拉车道|Ravella Drive|56b13188
+NW 18th Ave|Северо-Западная 18-я авеню|西北18号大街|NO 18th Avenue|9284c8b7
+NW 17th Ave|Северо-Западная 17-я авеню|西北17号大街|NO 17th Avenue|8f320eb6
+SW 1st St|Юго-Западная 1-я улица|西南1号街|SO 1st Street|81aecbeb
+SE 1st St|Юго-Восточная 1-я улица|东南1号街|SE 1st Street|30e55dcf
+Ibis Ln|Айбис-лейн|朱鹭小路|Ibis Lane|6ae12b0f
+US-183|US-183|美国183号公路|US-183|2d45fedc
+Shore Dr|Шор-драйв|滨海车道|Shore Drive|76c94be8
+Thompson Ave|Томпсон-авеню|汤普森大街|Thompson Avenue|875119c2
+South Cunningham Dr|Саут-Каннингем-драйв|南康宁翰车道|South Cunningham Drive|b93d81ca
+Catalan Way|Каталан-уэй|加泰罗尼亚路|Catalan Way|1bf9c205
+NW 3rd Ave|Северо-Западная 3-я авеню|西北3号大街|NO 3rd Avenue|748d7270
+NW 16th Ave|Северо-Западная 16-я авеню|西北16号大街|NO 16th Avenue|d0821017
+East Royale St|Ист-Ройаль-стрит|东罗亚尔街|East Royale Street|c5908276
+NW 1st Ave|Северо-Западная 1-я авеню|西北1号大街|NO 1st Avenue|713e628a
+North Vice Ave|Норт-Вайс-авеню|北罪恶大街|North Vice Avenue|f77001ea
+SE 1st Ave|Юго-Восточная 1-я авеню|东南1号大街|SE 1st Avenue|742620d0
+Cassia St|Кассия-стрит|桂皮街|Cassia Street|73995fc3
+NW 1st St|Северо-Западная 1-я улица|西北1号街|NO 1st Street|017e9235
+Koko Blvd|Бульвар Коко|科科大道|Koko Boulevard|1816c6c8
+Shore Ct|Шор-корт|滨海小巷|Shore Court|1e5dfabe
+Atlantic Ave|Атлантик-авеню|大西洋大街|Atlantic Avenue|582a3f5d
+NW 20th St|Северо-Западная 20-я улица|西北20号街|NO 20th Street|be3ace4e
+Papaya Ln|Папайя-лейн|木瓜小路|Papaya Lane|90897acc
+Bayview Ave|Бэйвью-авеню|湾景大街|Bayview Avenue|ff0f5436
+Northbrook Dr|Нортбрук-драйв|北溪车道|Northbrook Drive|cf06eb7e
+Sallow Springs Dr|Сэллоу-Спрингз-драйв|土泉车道|Sallow Springs Drive|e85b464b
+Azalea St|Азалия-стрит|杜鹃街|Azalea Street|e31b0bc3
+SR-25|SR-25|25号州道|SR-25|5f19f64a
+NE 1st St|Северо-Восточная 1-я улица|东北1号街|NE 1st Street|32439f8f
+Terrapin Rd|Террапин-роуд|水龟路|Terrapin Road|74aa8f20
+NW 15th Ave|Северо-Западная 15-я авеню|西北15号大街|NO 15th Avenue|143ae070
+NE 1st Ct|Северо-Восточный 1-й переулок|东北1号小巷|NE 1st Court|a0bdddfb
+Fortuna St|Фортуна-стрит|福尔图那街|Fortuna Street|66bf707f
+Arowana St|Арауана-стрит|龙鱼街|Arowana Street|99b6c665
+Vela Rota Dr|Вела-Рота-драйв|维拉罗塔车道|Vela Rota Drive|b8fcd7a9
+Jasmina Blvd|Бульвар Джасмина|亚斯米娜大道|Jasmina Boulevard|d823e294
+NW 3rd St|Северо-Западная 3-я улица|西北3号街|NO 3rd Street|ea9328db
+NW 19th St|Северо-Западная 19-я улица|西北19号街|NO 19th Street|40acca13
+Shoreline Dr|Шорлайн-драйв|海岸线车道|Shoreline Drive|7e5cd729
+Thompson Ct|Томпсон-корт|汤普森小巷|Thompson Court|ab654d9d
+Viola St|Вайола-стрит|维奥拉街|Viola Street|497c8989
+Admiral Cswy|Адмирал-козвей|上将堤道|Almirante Cswy|c2095f2f
+NE 2nd St|Северо-Восточная 2-я улица|东北2号街|NE 2nd Street|770315e5
+NW 2nd St|Северо-Западная 2-я улица|西北2号街|NO 2nd Street|6d6a90da
+East Buckley Dr|Ист-Бакли-драйв|东巴克利车道|East Buckley Drive|847689c2
+I-404|I-404|404号州际公路|I-404|64d0d0d6
+West Mariana Ave|Уэст-Мариана-авеню|西马里亚纳大街|West Mariana Avenue|fc791ef6
+Seaview Blvd|Бульвар Сивью|海景大道|Seaview Boulevard|850e7ea8
+NW 14th Ave|Северо-Западная 14-я авеню|西北14号大街|NO 14th Avenue|b5d52943
+NE 3rd St|Северо-Восточная 3-я улица|东北3号街|NE 3rd Street|976f3c2b
+North Cunningham Dr|Норт-Каннингем-драйв|北康宁翰车道|North Cunningham Drive|4a283af9
+Shorefront Ave|Шорфронт-авеню|海滨大街|Shorefront Avenue|97d32e48
+Admiral Dr|Адмирал-драйв|阿德米拉尔车道|Admiral Drive|64a93efe
+NW 4th St|Северо-Западная 4-я улица|西北4号街|NO 4th Street|232eaabe
+Harborside Ave|Харборсайд-авеню|临港大街|Harborside Avenue|e8914661
+Beacon Cir|Бикон-сёркл|灯塔环道|Beacon Circle|fdbe723a
+NE 1st Ave|Северо-Восточная 1-я авеню|东北1号大街|NE 1st Avenue|970a5f84
+NW 18th St|Северо-Западная 18-я улица|西北18号街|NO 18th Street|06433862
+US-10|US-10|美国10号公路|US-10|27979127
+West Buckley Dr|Уэст-Бакли-драйв|西巴克利车道|West Buckley Drive|6939e5d6
+East Mariana Ave|Ист-Мариана-авеню|东马里亚纳大街|East Mariana Avenue|4effbb28
+NE 4th St|Северо-Восточная 4-я улица|东北4号街|NE 4th Street|243bb035
+Bowsprit St|Баусприт-стрит|船首斜桅街|Bowsprit Street|ec019885
+Coconut Cove Ct|Коконат-Коув-корт|椰子湾小巷|Coconut Cove Court|1f063197
+Indigo St|Индиго-стрит|靛蓝街|Indigo Street|af1f9f48
+Portside Ln|Портсайд-роуд|左舷小路|Portside Lane|ff8fa79c
+Paradiso Cir|Парадизо-сёркл|天堂环道|Paradiso Circle|1704e31f
+Coontie Palm Ln|Кунти-Палм-лейн|铁树小路|Coontie Palm Lane|98c03185
+NW 5th St|Северо-Западная 5-я улица|西北5号街|NO 5th Street|4439b3e4
+NE 5th St|Северо-Восточная 5-я улица|东北5号街|NE 5th Street|003cf192
+Clovis Way|Кловис-уэй|克洛维斯路|Clovis Way|aa0a71ab
+NW 17th St|Северо-Западная 17-я улица|西北17号街|NO 17th Street|dc4ba5a0
+Switchman Rd|Суитчмен-роуд|扳道工路|Switchman Road|d08e853e
+Sabal Cir|Сейбл-сёркл|萨巴尔环道|Sabal Circle|f8783405
+NW 24th Pl|Северо-Западный 24-й проезд|西北24号小街|NO 24th Place|285c0ed6
+NW 25th Pl|Северо-Западный 25-й проезд|西北25号小街|NO 25th Place|36dc5094
+NW 12th Ave|Северо-Западная 12-я авеню|西北12号大街|NO 12th Avenue|f90d6c4c
+NW 26th St|Северо-Западная 26-я улица|西北26号街|NO 26th Street|3c5f5c08
+NW 13th Ave|Северо-Западная 13-я авеню|西北13号大街|NO 13th Avenue|b507d200
+Huevo St|Уэво-стрит|韦沃街|Huevo Street|6e9c03c2
+NE 6th St|Северо-Восточная 6-я улица|东北6号街|NE 6th Street|7f94220f
+NW 6th St|Северо-Западная 6-я улица|西北6号街|NO 6th Street|2e63f35f
+NW 22nd Pl|Северо-Западный 22-й проезд|西北22号小街|NO 22nd Place|42184ca2
+NW 21st Pl|Северо-Западный 21-й проезд|西北21号小街|NO 21st Place|711ed37a
+NW 27th St|Северо-Западная 27-я улица|西北27号街|NO 27th Street|9117f63b
+Spirea Ln|Спайрия-лейн|绣线菊小路|Spirea Lane|02de4bd8
+NW 23rd Way|Северо-Западный 23-й проезд|西北23号路|NO 23rd Way|a3aac1d9
+NE 7th St|Северо-Восточная 7-я улица|东北7号街|NE 7th Street|eda1ddb4
+NW 7th St|Северо-Западная 7-я улица|西北7号街|NO 7th Street|a1faa6f4
+NW 16th St|Северо-Западная 16-я улица|西北16号街|NO 16th Street|9d8d436c
+NW 8th St|Северо-Западная 8-я улица|西北8号街|NO 8th Street|f45488b1
+NW 8th Pl|Северо-Западный 8-й проезд|西北8号小街|NO 8th Place|3916eba4
+Grape St|Грейп-стрит|葡萄街|Grape Street|ae36d08c
+Criollo Way|Криолло-уэй|克里奥罗路|Criollo Way|7c97c0ea
+Gallery Pl|Гэллери-плаза|画廊小街|Gallery Place|2fa328eb
+Leone St|Леон-стрит|莱昂街|Leone Street|d450b710
+Atlantic Ct|Атлантик-корт|大西洋小巷|Atlantic Court|b05bba8b
+Samba Pl|Самба-плейс|桑巴小街|Samba Place|877ed039
+NE 2nd Ave|Северо-Восточная 2-я авеню|东北2号大街|NE 2nd Avenue|be63a525
+Santiago Ave|Сантьяго-авеню|圣地亚哥大街|Santiago Avenue|2999d6da
+Omega Pkwy|Омега-парквей|欧米加公园大道|Omega Parkway|7b65d396
+NW 15th St|Северо-Западная 15-я улица|西北15号街|NO 15th Street|b92eca3e
+NW 2nd Ave|Северо-Западная 2-я авеню|西北2号大街|NO 2nd Avenue|88ff77ee
+Fig St|Фиг-стрит|无花果街|Fig Street|cfd64fb9
+Seaview Cir|Сивью-сёркл|海景环道|Seaview Circle|ededa16d
+NE 9th St|Северо-Восточная 9-я улица|东北9号街|NE 9th Street|e403ec02
+NW 9th St|Северо-Западная 9-я улица|西北9号街|NO 9th Street|49a9c291
+Delphino Cir|Дельфино-сёркл|德尔菲诺环道|Delphino Circle|b2956df5
+NW 9th Ave|Северо-Западная 9-я авеню|西北9号大街|NO 9th Avenue|39c3f470
+NW 6th Ave|Северо-Западная 6-я авеню|西北6号大街|NO 6th Avenue|79c71f10
+Mirimar Dr|Миримар-драйв|米里玛车道|Mirimar Drive|9fa68cf9
+Dahlia Way|Далия-уэй|达莉亚路|Dahlia Way|19bf7112
+Escalera St|Эскалера-стрит|埃斯卡莱拉街|Escalera Street|40cfcf76
+Rialto Cswy|Риальто-козвей|里亚托堤道|Rialto Causeway|d31bc37b
+Del Rio Blvd|Бульвар Дель-Рио|德尔里奥大道|Del Rio Boulevard|001ad01c
+NW 8th Ave|Северо-Западная 8-я авеню|西北8号大街|NO 8th Avenue|486c01fe
+NE 3rd Ave|Северо-Восточная 3-я авеню|东北3号大街|NE 3rd Avenue|0e3b44d3
+NW 10th Ave|Северо-Западная 10-я авеню|西北10号大街|NO 10th Avenue|f651f092
+Thicket Ln|Тикет-лейн|荆棘小路|Thicket Lane|6c27f4ff
+Briarwood Ct|Брайарвуд-корт|石南小巷|Briarwood Court|7233b372
+NE 10th St|Северо-Восточная 10-я улица|东北10号街|NE 10th Street|962b1c01
+SR-120|SR-120|120号州道|SR-120|b9b0fa70
+Neptune Cir|Нептун-серкл|海王星环道|Neptune Circle|02a9c2c1
+D St|Ди-стрит|D街|D Street|ee354f1e
+NE 4th Ave|Северо-Восточная 4-я авеню|东北4号大街|NE 4th Avenue|f4325e81
+Sandy Ln|Сэнди-лейн|多沙小路|Sandy Lane|c4cc5f2c
+NW 7th Ave|Северо-Западная 7-я авеню|西北7号大街|NO 7th Avenue|ab327721
+NW 11th St|Северо-Западная 11-я улица|西北11号街|NO 11th Street|3357917d
+Cabega St|Кабега-стрит|卡贝加街|Cabega Street|f650203c
+Regent Ct|Риджент-корт|总督小巷|Regent Court|e69a980d
+Arancia Ct|Аранчия-корт|橙子小巷|Arancia Court|083d3469
+Ocean Beach Rd|Оушен-Бич-роуд|大洋海滩路|Ocean Beach Road|ec4288de
+Velo Fino Dr|Вело-Фино-драйв|维洛菲诺车道|Velo Fino Drive|e39dbcf2
+NW 11th Pl|Северо-Западный 11-й проезд|西北11号小街|NO 11th Place|afa2358a
+Starfish Way|Старфиш-уэй|海星道|Starfish Way|798a008d
+Caledonia Blvd|Бульвар Каледония|卡利多尼亚大道|Caledonia Boulevard|8bb5308f
+Yellowfin Way|Йеллоуфин-уэй|黄鳍道|Yellowfin Way|6d5bd657
+Setaria Way|Сетария-уэй|狗尾草道|Setaria Way|8cabeee7
+Barlow St|Барлоу-стрит|巴洛街|Barlow Street|504d229d
+Seabreeze Ln|Сибриз-лейн|海风小路|Seabreeze Lane|07002935
+Swordfish Way|Сордфиш-уэй|剑鱼道|Swordfish Way|28b83610
+NE 5th Ave|Северо-Восточная 5-я авеню|东北5号大街|NE 5th Avenue|062e1210
+Hickory Rd|Хикори-роуд|希科利路|Hickory Road|72ac833f
+NE 13th St|Северо-Восточная 13-я улица|东北13号街|NE 13th Street|8949f710
+NW 12th St|Северо-Западная 12-я улица|西北12号街|NO 12th Street|514ffb57
+Azelia St|Азелия-стрит|阿泽利亚街|Azelia Street|b7347a2f
+Oleander Blvd|Бульвар Олеандр|夹竹桃大道|Oleander Boulevard|7184426a
+North Thompson Ave|Норт-Томпсон-авеню|北汤普森大街|North Thompson Avenue|59bec22e
+Saltbank Rd|Солтбанк-роуд|盐岸路|Saltbank Road|c82fb0b8
+Shorebeach Rd|Шорбич-роуд|沙滩滨海路|Shorebeach Road|5118d11a
+Vickery Dr|Викери-драйв|维克里车道|Vickery Drive|c11ac99e
+NE 14th St|Северо-Восточная 14-я улица|东北14号街|NE 14th Street|a75edcc5
+Cottonmouth Rd|Коттонмаут-роуд|水蝮蛇路|Cottonmouth Road|77ba2f20
+NW 13th St|Северо-Западная 13-я улица|西北13号街|NO 13th Street|89d73cc4
+Emerald Springs Dr|Эмеральд-Спрингз-драйв|翡翠泉车道|Emerald Springs Drive|42f0b97b
+NE 15th St|Северо-Восточная 15-я улица|东北15号街|NE 15th Street|2573c2ea
+Pitchpole Rd|Питчпол-роуд|筋斗路|Pitchpole Road|02bd040a
+Vineyard Dr|Вайн-ярд-драйв|葡萄园车道|Vineyard Drive|4288b352
+Coral Ave|Корал-авеню|珊瑚大街|Coral Avenue|a0a76358
+NE 16th St|Северо-Восточная 16-я улица|东北16号街|NE 16th Street|192097e8
+NE 6th Ave|Северо-Восточная 6-я авеню|东北6号大街|NE 6th Avenue|4d20fc07
+Bonita Ct|Бонита-корт|博尼塔小巷|Bonita Court|641d7b24
+NE 17th St Ext|Северо-Восточная 17-я улица (продолжение)|东北17号街延伸段|NE 17th Street Extension|b376b4d8
+NE 17th St|Северо-Восточная 17-я улица|东北17号街|NE 17th Street|38c2bfb1
+NE 20th St|Северо-Восточная 20-я улица|东北20号街|NE 20th Street|8828efd6
+Crockett Ter|Крокетт-террас|克罗基特道|Crockett Terrace|ff3adb76
+NE 18th St|Северо-Восточная 18-я улица|东北18号街|NE 18th Street|80769bcd
+US-7A|US-7A|美国7A号公路|US-7A|53c8c21e
+NE 19th St|Северо-Восточная 19-я улица|东北19号街|NE 19th Street|fe58c1aa
+Delamore Dr|Деламор-драйв|德拉莫尔车道|Delamore Drive|40065050
+Northside Ave|Нортсайд-авеню|北边大街|Northside Avenue|af914635
+Swamp Cabbage Rd|Свомп-Кэббидж-роуд|棕榈芯路|Swamp Cabbage Road|85c40bb4
+NE 19th St Ext|Северо-Восточная 19-я улица (продолжение)|东北19号街延伸段|NE 19th Street Extension|d87dbe82
+Mariposa Ave|Марипоса-авеню|马里波萨大街|Mariposa Avenue|a32e5cb7
+Chastity Ave|Честити-авеню|切斯提蒂大街|Chastity Avenue|a079e462
+Paradigm Dr|Перадайм-драйв|典范车道|Paradigm Drive|cd93bb65
+CR 62|CR 62|62号郡道|CR 62|8a4382c9
+Faith Rd|Фейт-роуд|信仰路|Faith Road|3e6bd296
+Persistence Rd|Персистенс-роуд|坚毅路|Persistence Road|d8ae8916
+Harmony Dr|Хармони-драйв|和谐车道|Harmony Drive|fc182fc4
+Cubera Ln|Кубера-лейн|库贝拉小路|Cubera Lane|e53734fe
+Flamingo Pkwy|Фламинго-парквей|火烈鸟公园路|Flamingo Parkway|37897ebf
+Dominoe St|Домино-стрит|多米诺厄街|Dominoe Street|aac7fd3a
+Grace Ave|Грейс-авеню|格雷丝大街|Grace Avenue|736056d4
+US-9|US-9|美国9号公路|US-9|ea7ddf20
+SR-32|SR-32|32号州道|SR-32|8976a784
+Discovery St|Дискавери-стрит|发现街|Discovery Street|a8101f83
+Orchard Ave|Орчард-авеню|果园大街|Orchard Avenue|4d617fc6
+Prosperity St|Просперити-стрит|繁荣街|Prosperity Street|81ae56bd
+Tidal Ave|Тайдал-авеню|潮汐大街|Tidal Avenue|2a59709e
+US-70|US-70|美国70号公路|US-70|7e8618d9
+Caravel Ct|Каравел-корт|快船小巷|Caravel Court|3abe1031
+Butternut Rd|Баттернат-роуд|胡桃南瓜路|Butternut Road|825c137e
+Magnolia Rd|Магнолия-роуд|木兰路|Magnolia Road|fff9a5e8
+Cavalry St|Кэвалри-стрит|骑兵街|Cavalry Street|5b1866c7
+Mamey Cir|Мами-сёркл|曼密环道|Mamey Circle|6b6ef9d6
+Chickweed St|Чиквид-стрит|繁缕街|Chickweed Street|4790d963
+Glenwood Ave|Гленвуд-авеню|格伦伍德大街|Glenwood Avenue|ed31e47e
+Gellhorn Ave|Геллхорн-авеню|盖尔霍恩大街|Gellhorn Avenue|9ffe6300
+Valentine Dr|Валентайн-драйв|瓦伦丁车道|Valentine Drive|9651cc96
+Tanglewood Ln|Тэнглвуд-лейн|坦格伍德小路|Tanglewood Lane|8dc4565a
+Mango Cir|Манго-сёркл|芒果环道|Mango Circle|6b0c7504
+Ignatius Rd|Игнейшес-роуд|伊格内修斯路|Ignatius Road|d79648c2
+Pennywort St|Пенниворт-стрит|积雪草街|Pennywort Street|12754339
+Lewis St|Льюис-стрит|刘易斯街|Lewis Street|288cca6d
+Bastion St|Бастион-стрит|堡垒街|Bastion Street|bf56dd32
+Crescent Ct|Кресент-корт|新月小巷|Crescent Court|e1dd413f
+SR-27|SR-27|27号州道|SR-27|a4c2440c
+Prairie Ct|Прэри-корт|原野小巷|Prairie Court|0096224e
+West Mall Dr|Уэст-Молл-драйв|西商场车道|West Mall Drive|e8b0cf67
+Dogwood St|Догвуд-стрит|山茱萸街|Dogwood Street|7659ab46
+Aurora Ln|Аврора-лейн|奥罗拉小路|Aurora Lane|6eaf641b
+Birch St|Бёрч-стрит|桦树街|Birch Street|4c51200c
+Kindly Way|Кайндли-уэй|友善路|Kindly Way|768e4534
+Meadowlark Rd|Мэдоуларк-роуд|草地鹨路|Meadowlark Road|23a6d3d2
+Baywood Rd|Бэйвуд-роуд|湾林路|Baywood Road|e907f2a2
+Spruce Ln|Спрюс-лейн|云杉小路|Spruce Lane|5bfb7b28
+Elm St|Элм-стрит|榆树街|Elm Street|54e3ed62
+Great Plain Rd|Грейт-Плейн-роуд|大平原路|Great Plain Road|a0e717a1
+Acacia St|Экейша-стрит|金合欢街|Acacia Street|65954f46
+Ironside Brg|Айронсайд-бридж|艾恩赛德桥|Ironside Bridge|ae917e23
+Maple Ln|Мейпл-лейн|枫树小路|Maple Lane|b2c078d2
+Reservoir St|Резервуар-стрит|水库街|Reservoir Street|113f7759
+Ash Ln|Эш-лейн|阿什小路|Ash Lane|51e8e89c
+Sycamore Ave|Сикамор-авеню|岩枫大街|Sycamore Avenue|a5a0bce3
+Cedar St|Сидар-стрит|雪松街|Cedar Street|178a64fb
+Pine St|Пайн-стрит|松树街|Pine Street|dcf6af16
+Washburn Ave|Вошбёрн-авеню|沃什伯恩大街|Washburn Avenue|6983ede8
+Fairview Dr|Фэрвью-драйв|美景车道|Fairview Drive|c81107f1
+Willow Ave|Виллоу-авеню|柳树大街|Willow Avenue|ce9a5c17
+Lakewood Way|Лейквуд-уэй|湖林路|Lakewood Way|1ab35d11
+Moonstone Hwy|Шоссе Мунстоун|月石公路|Moonstone Highway|1250c5de
+SR-45|SR-45|45号州道|SR-45|9ac032e7
+Old Post Rd|Олд-Пост-роуд|旧柱路|Old Post Road|d9106264
+Sorrel Rd|Соррел-роуд|酸模路|Sorrel Road|80179047
+Pitcher Rd|Питчер-роуд|皮彻路|Pitcher Road|de577c3f
+SR-73|SR-73|73号州道|SR-73|d208463a
+Tallaloko Lake Rd|Таллалоко-Лейк-роуд|塔拉罗科湖路|Tallaloko Lake Road|6e3d3b44
+I-297|I-297|297号州际公路|I-297|07120c82
+US-628|US-628|美国628号公路|US-628|2b28dcac
+Chestnut Dr|Честнат-драйв|栗子车道|Chestnut Drive|ef6c476a
+Forest Mill Rd|Форест-Милл-роуд|森林磨坊路|Forest Mill Road|62e0987c
+Jackson Lane|Джексон-лейн|杰克逊小路|Jackson Lane|a28d7e0e
+Bear Hollow Dr|Беар-Холлоу-драйв|熊谷车道|Bear Hollow Drive|de3c627a
+Rockledge Rd|Рокледж-роуд|岩礁路|Rockledge Road|e25893b9
+Tidewater Dr|Тайдуотер-драйв|潮水车道|Tidewater Drive|8c0c7a06
+Sassafrass Rd|Сассафрасс-роуд|黄樟树路|Sassafrass Road|b9091d95
+Cedar Banks Rd|Седар-Бэнкс-роуд|雪松岸路|Cedar Banks Road|85dea64b

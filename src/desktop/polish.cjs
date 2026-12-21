@@ -1,8 +1,9 @@
 module.exports=function polish(html,read){
  function edit(a,b){if(!html.includes(a))throw Error('Missing '+a);html=html.replace(a,()=>b)}
  function cut(a,b,s=''){const from=html.indexOf(a),to=html.indexOf(b,from+1);if(from<0||to<0)throw Error(a);html=html.slice(0,from)+s+html.slice(to)}
- const places=read('districts.txt').trim().split('\n').map(l=>l.split('|'));
- edit('function initLabels(arr) {',read('districts.js').replace('/* VM_AREAS */',JSON.stringify(places))+'\nfunction initLabels(arr) {\n  registerDistricts(arr);');
+ const places=read('districts.txt').trim().split('\n').map(l=>l.split('|').slice(0,5));
+ const roads=read('streets.txt').trim().split('\n').map(l=>l.split('|').slice(0,4));
+ edit('function initLabels(arr) {',read('districts.js').replace('/* VM_ROADS */',JSON.stringify(roads)).replace('/* VM_AREAS */',JSON.stringify(places))+'\nfunction initLabels(arr) {\n  registerDistricts(arr);');
  edit('el.textContent = isEn ? (l.en || l.name) : l.name;', 'el.textContent = districtName(l.name);');
  edit('l.el.textContent = isEn ? (l.nameEn || l.name) : (l.nameEs || l.name);','l.el.textContent = districtName(l.name);');
  edit("rootTab.textContent = 'LEONIDA';","rootTab.textContent = districtName('Leonida').toUpperCase();");
@@ -17,7 +18,9 @@ module.exports=function polish(html,read){
 `);
  edit("(p.r && p.r.toLowerCase().includes(q) && p.c === 'portal')","districtHit(p,term)");
  edit('const catShort = cat ? window.LEONIDA_I18N.catName(cat).split(\' \')[0].toUpperCase()','const catShort = cat ? window.LEONIDA_I18N.catName(cat)');
- edit('if (streetNames[i].toLowerCase().includes(q))','if (normPlace(streetNames[i]).includes(term))');
+ cut('  for (let i = 0; i < streetNames.length && matches.length < 30; i++)','  if (!matches.length) { searchRes', '');
+ edit('bestName = streetNames[s[4]];', 'bestName = streetName(streetNames[s[4]]);');
+ edit("T('Ver condado →', 'View county →')","tripText('View county →','Показать округ →','查看郡 →','Ver condado →')");
  edit('<span>${m.name}</span><span class="sr-tag">${m.tag}</span>','<span>${escHtml(m.name)}</span><span class="sr-tag">${escHtml(m.tag)}</span>');
  cut('  // 1) Draw glowing neon-pink Vice City Portal','  // 2) Collect & project visible markers');
  cut("    if (markingFound && poi.c === 'portal'","    if (markingFound && hideFound)");
@@ -25,7 +28,8 @@ module.exports=function polish(html,read){
  cut('      <div class="lm-pane" data-hp="feat">','<!--/LM-HELP-BODY-->',`      <div class="lm-pane on" data-hp="keys"></div>
       <div class="lm-pane" data-hp="credits"></div>
     </div>\n`);
- edit('initAtlas();initTrips();','initAtlas();initTrips();initLocalHelp();');
+ edit("liveTxt.textContent = T('ESPERANDO JUEGO', 'WAITING FOR GAME');\n  }","liveTxt.textContent = T('ESPERANDO JUEGO', 'WAITING FOR GAME');\n  }\n  liveTxt.title=liveTxt.textContent;");
+ edit('catalogSettings();initTrips();','catalogSettings();initTrips();initLocalHelp();');
  edit("else if (k === 'l') toggleFilterDrawer();","else if (k === 'r') tripUi?.toggle();\n  else if (k === 'l') toggleFilterDrawer();");
  edit('function chapterText(value){',`function chapterText(value){
    if(value==='Prólogo')return tripText('Prologue','Пролог','序章','Prólogo');
