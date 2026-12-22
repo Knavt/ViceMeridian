@@ -25,6 +25,36 @@ function candidate(a,b,type,d){
  if((tight.has(b.c)||uniqueType.has(type))&&d<=8)return 'type';
  if(['og6_loot','og6_safe'].includes(b.c)&&d<=4&&Math.abs(a.z-b.z)<=6)return 'container';
 }
+// The original safe and its code can share X/Y but measure Z on different
+// surfaces. Require a unique exact pair and the complete code, including zeros.
+// Keep the height of the mapped safe and the specific label and hint of the code.
+export function inSubfilter(p,id){
+ return !id||id==='all'||p.sf===id||p.alsoSf===id;
+}
+function pairSafeCodes(items,protectedIds,aliases,merged){
+ const groups=new Map();
+ for(const p of items){
+   if(p.c!=='cajas_fuertes'||!p.code||!['claves','grandes'].includes(p.sf))continue;
+   const key=JSON.stringify([p.x,p.y,String(p.code).trim()]);
+   if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push(p);
+ }
+ for(const pair of groups.values()){
+   if(pair.length!==2)continue;
+   const safe=pair.find(p=>p.sf==='grandes'),code=pair.find(p=>p.sf==='claves');
+   if(!safe||!code||safe.alt||code.alt||protectedIds.has(safe.id)&&protectedIds.has(code.id))continue;
+   const [keep,other]=protectedIds.has(code.id)?[code,safe]:[safe,code];
+   const label={...code};
+   keep.safeLabel=label;
+   keep.safeBase=safe.id;
+   keep.sf='claves';keep.alsoSf='grandes';
+   keep.mapZ=safe.mapZ??safe.z;
+   for(const field of ['n','sub','d','h','r','ic'])if(code[field])keep[field]=code[field];
+   if(!keep.img&&other.img)keep.img=other.img;
+   aliases.set(other.id,keep.id);
+   merged.push([keep.id,other.id,0,'safe-code']);
+ }
+}
 export function merge(db,layer,weapons,protectedIds=new Set()){
  const byId=new Map(db.items.map(i=>[i.id,i]));
  const bases=db.items.filter(i=>!i.id.startsWith('og6_'));
@@ -75,6 +105,7 @@ export function merge(db,layer,weapons,protectedIds=new Set()){
    if(!a.d&&b.d)a.d=b.d;
    merged.push([a.id,b.id,+d.toFixed(2),reason]);
  }
+ pairSafeCodes(bases,protectedIds,aliases,merged);
  db.items=[...db.items,...extra.filter(i=>!byId.has(i.id))].filter(i=>!aliases.has(i.id));
  db.total=db.items.length;
  db.categories=[...cats.values()];
@@ -126,7 +157,16 @@ export function applyRevision(db,result,rev,personal=new Set()){
    const p=points.get(id);
    if(p&&!personal.has(id))Object.assign(p,coord,{mapZ:coord.z});
  }
- for(const [id,primary] of Object.entries(rev.links)){
+ // Reviewed independently of distance: same location and full combination.
+ // Nearby records describing another safe or a different code stay separate.
+ const safeMatches={'og6_safe-039':['safe_-3476_-4564','6769'],'og6_safe-336':['safe_-8779_-6756','80085']};
+ const links=Object.entries(rev.links);
+ for(const [id,[base,code]] of Object.entries(safeMatches)){
+   const primary=result.aliases.get(base)||base;
+   const a=points.get(primary),b=points.get(id);
+   if(a?.code===code&&b?.c==='og6_safe'&&distance(a,b)<=6&&b.d?.includes(code))links.push([id,primary]);
+ }
+ for(const [id,primary] of links){
    const a=points.get(primary),b=points.get(id);
    if(!a||!b||a.alt||personal.has(id)||personal.has(primary))continue;
    result.aliases.set(id,primary);

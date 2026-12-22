@@ -11,7 +11,7 @@
 
 **Pick the stops. Let the map keep track.** Turn on the categories you want or add individual places to a list. ViceMeridian orders the stops, draws the route and keeps the next destination on the right. With a compatible live tracker, a confirmed pickup can advance the in-game waypoint after the collected pin disappears from the map.
 
-| 13,526 locations | 87 categories | 2 map views | 4 languages |
+| 13,510 locations | 87 categories | 2 map views | 4 languages |
 | --- | --- | --- | --- |
 | Included in catalog v2.1 | From trading cards to stunt jumps | Offline vector 2D and 3D terrain, day and night | English, Russian, Simplified Chinese and Spanish |
 
@@ -31,7 +31,7 @@
 | When you want to… | Try this |
 | --- | --- |
 | Finish a district | Open **More**. Combine a county, district, chapter, tracking method or favorite status with your current categories. Save the view for later. |
-| Find an entrance | Hover over crowded pins when zoomed in. Read the height difference near your GPS position. An **≈** marks an estimate from the map. Save the door separately from the collectible. |
+| Find an entrance | [Click overlapping pins](docs/screens/nearby.png) and use the icons or arrows in the card. Read the height difference near your GPS position. An **≈** marks an estimate from the map. Save the door separately from the collectible. |
 | Visit a personal list | Add locations from their cards, then choose **Route → My route**. Include custom pins if needed. Dashed sections show gaps in the road network. |
 | Track a collection | Hide found items and keep collecting. Supported items can update in hidden categories without a notification. Each card explains its tracking method. |
 | Remember a clue | Copy a safe code, open a reference photo full screen, attach your own screenshot or leave a note. |

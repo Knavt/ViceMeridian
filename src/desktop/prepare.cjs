@@ -67,7 +67,7 @@ replace('poiData = pRes;','await integrate(pRes); poiData = pRes;');
 replace('if (cat && cat.trackable) {','if (isTracked(it)) {');
 replace('catFoundCounts[it.c] =','if(it.extraCat)catFoundCounts[it.extraCat]=(catFoundCounts[it.extraCat]||0)+1;\n        catFoundCounts[it.c] =');
 
-replace('  filtersBadge.textContent = activeCount','  activeCount=poiItems.filter(p=>visibleInGroup(p)&&(!activeSubFilters.get(p.c)||activeSubFilters.get(p.c)==="all"||p.sf===activeSubFilters.get(p.c)||enabledCats.has(p.extraCat))).length;\n  filtersBadge.textContent = activeCount');
+replace('  filtersBadge.textContent = activeCount','  activeCount=poiItems.filter(p=>visibleInGroup(p)&&(inSubfilter(p,activeSubFilters.get(p.c))||enabledCats.has(p.extraCat))).length;\n  filtersBadge.textContent = activeCount');
 html=html.replaceAll('enabledCats.has(it.c)','visibleInGroup(it)').replaceAll('enabledCats.has(p.c) && (!sf','visibleInGroup(p) && (!sf')
  .replaceAll('!cat || !cat.trackable','!cat || !isTracked(it)')
  .replaceAll('if (it.c !== onlyCat)','if (it.c !== onlyCat && it.extraCat !== onlyCat)')

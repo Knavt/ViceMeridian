@@ -37,7 +37,17 @@
  ok(foundSet.size===initial,'undo');vmDlg.close();ok(await vmCheckpoint(),'backup');
  const checkpoint=(await invoke('checkpoints'))[0];ok(checkpoint,'list');await invoke('restore_checkpoint',{name:checkpoint});
  out.files=true;
- const fanItems=poiItems.slice(0,4).map(p=>({poi:p}));vmOrbit({sx:500,sy:500},fanItems);ok(vmFan.querySelectorAll('button').length===5,'icons');vmFan.replaceChildren();
+ const hits=poiItems.filter(x=>x.c===p.c).slice(0,7).map((poi,k)=>({poi,sx:k===6?536:500+k,sy:500,r:13}));
+ enabledCats.add(p.c);hideFound=false;
+ openHitCard(hits[0],hits);
+ ok(!el('vmx-fan')&&icBody.querySelectorAll('.vm-pin-icon').length===4,'inline only');
+ ok(icBody.querySelector('.vm-pins span').textContent==='1 / 6','only overlapping');
+ icBody.querySelector('.vm-prev').click();
+ ok(selectedPoi===hits[5].poi&&icBody.querySelector('[aria-pressed=true].vm-pin-icon'),'cycle backwards');
+ icBody.querySelector('.vm-next').click();
+ ok(selectedPoi===hits[0].poi,'cycle forwards');
+ icBody.querySelectorAll('.vm-pin-icon')[1].click();ok(selectedPoi===hits[1].poi,'direct');
+ openHitCard(hits[6],hits);ok(!icBody.querySelector('.vm-pins'),'single');hideInfoCard();
  const beforeGps={...player};Object.assign(player,{z:12,hasPos:true,live:true,updatedAt:Date.now()});ok(vmDelta({gameZ:20,mapZ:2}).includes('8')&&vmDelta({mapZ:5}).includes('≈'),'height');Object.assign(player,beforeGps);
  const v=vmOpen('filters');v.querySelector('input').value='Favorites';v.querySelector('section button').click();ok(disk.views?.length,'preset');vmDlg.close();
  out.button=el('vmx-filter')?.outerHTML;

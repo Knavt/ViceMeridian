@@ -13,10 +13,17 @@
 .vmx .log{padding:7px 0;border-bottom:1px solid #ffffff12}.vmx .log input{width:98px;text-align:right}.vmx .bad{color:#ff95ae}.vmx a{color:var(--mint)}.vmx .grow{flex:1}.vmx .tag{letter-spacing:2px;color:#68efcf;font-weight:800;font-size:11px}
 .vmx-link{font-size:12px;padding:6px 9px;color:#eef4ff}.fd-head .vmx-link{margin-left:auto;line-height:1.15;flex-shrink:0}.fd-head .fd-title{min-width:0}#vmx-filter{font-size:11px;padding:4px 8px}.fd-prog-lbl::after{content:"  ›";color:#68efcf}.fd-prog-row[role=button]{cursor:pointer}.fd-prog-row[role=button]:hover{color:#68efcf}
 #vmx-card{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:8px 0;grid-column:1/-1}#vmx-card small{width:100%;color:#96ecd7}#vmx-card button{flex:auto}
-#vmx-fan,#vmx-levels{position:fixed;inset:0;pointer-events:none;z-index:24;overflow:hidden}
-#vmx-fan .orbit{position:absolute;transform:translate(-50%,-50%);background:#101627d9;border:1px solid #70f4d773;border-radius:50%;box-shadow:0 4px 30px #04040dad;pointer-events:auto}
-#vmx-fan button{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);width:34px;height:34px;border:2px solid #10101e;border-radius:50%;color:#13121b;font-weight:bold;cursor:pointer}
-#vmx-fan button:hover{border-color:white;scale:1.04}#vmx-fan img{width:20px;height:20px;object-fit:contain;filter:brightness(.15)}#vmx-levels span{position:absolute;font:bold 11px "Segoe UI";color:white;background:#080b1df2;border-radius:5px;padding:2px 4px;box-shadow:0 0 0 1px #ffffff38}
+#vmx-levels{position:fixed;inset:0;pointer-events:none;z-index:24;overflow:hidden}
+.vm-pins{order:-5;display:flex;align-items:center;gap:6px;padding:1px 0 9px;border-bottom:1px solid #ffffff20}
+.vm-pins button{border:0;border-radius:6px;background:#ffffff0b;color:inherit;cursor:pointer;padding:0;display:grid;place-items:center;width:26px;height:28px;flex-shrink:0}
+.vm-pins button:hover,.vm-pins button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.vm-pins .vm-pin-icon{width:26px;height:26px;background:var(--pin);color:#152030;font-weight:700}
+.vm-pins [aria-pressed=true]{box-shadow:0 0 0 2px #14172a,0 0 0 4px #81f4dc}
+.vm-pins img,.vm-pins canvas{width:19px;height:19px;object-fit:contain;pointer-events:none}
+.vm-pins .ink{filter:brightness(.08)}
+.vm-pins span{font-variant-numeric:tabular-nums;margin-left:auto;padding:0 4px;color:#dcdeef;font-size:12px;white-space:nowrap}
+.vm-pins .vm-prev,.vm-pins .vm-next{font:22px/1 "Segoe UI",sans-serif}
+#vmx-levels span{position:absolute;font:bold 11px "Segoe UI";color:white;background:#080b1df2;border-radius:5px;padding:2px 4px;box-shadow:0 0 0 1px #ffffff38}
 @media(max-width:550px),(max-height:480px){.vmx nav,.vmx header,.vmx main{padding:8px 12px}.vmx button{padding:5px 7px}.vmx h2{font-size:17px}.vmx .metric{font-size:18px}}
 
 #vm-gps-tools[hidden],#vm-gps-tools [hidden]{display:none!important}

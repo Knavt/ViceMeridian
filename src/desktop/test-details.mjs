@@ -28,5 +28,5 @@ assert.equal(ctx.trackingMode(marker('og6_stunt-jump-003')),'Activity stat');
 assert.equal(ctx.trackingMode(marker(Object.keys(tables.weapons)[0])),'Inventory check');
 assert.equal(ctx.trackingMode({id:'other'}),'Manual check');
 assert.equal(ctx.trackingMode(marker(Object.keys(tables.known).find(id=>tables.known[id][0]==='hoop'))),'Pickup event only');
-assert.equal(db.items.filter(p=>p.code).length,118);
-console.log('PASS: 118 codes or code lists, including 68 added links and all tracking modes');
+assert.equal(db.items.filter(p=>p.code).length,104);
+console.log('PASS: 104 code markers after pairing, including 68 added links and all tracking modes');

@@ -5,7 +5,7 @@ function catalogEntry(p){
  return Number.isInteger(ref)?bundle.titles.pool[ref]:null;
 }
 function catalogName(p){
- return vmTranslation(p,'title')||catalogEntry(p)?.[languageIndex[vmI.lang]];
+ return vmTranslation(p,'title')||(p.safeLabel&&vmTranslation(p.safeLabel,'title'))||catalogEntry(p.safeLabel||p)?.[languageIndex[vmI.lang]];
 }
 const actorWords=new Map(bundle.titles.actors.map(([,en,...rest])=>[en,[en,...rest]]));
 for(const [a,b] of [['Raúl','Raul'],['Lucía','Lucia'],['Dre’Quan',"Dre'Quan"]]){
@@ -40,9 +40,10 @@ function indexCatalog(items){
  const index=[];
  for(const p of items){
    const names=new Set(),extra=new Set();
-   for(const point of [p,p.alt]){
+   for(const point of [p,p.alt,p.safeLabel]){
      if(!point)continue;
      const row=catalogEntry(point);
+     if(point.safeBase)for(const label of catalogEntry({id:point.safeBase})?.slice(0,4)||[])names.add(catalogKey(label));
      const custom=vmTextById.get(point.id)?.title;
      for(const label of [point.n,...(row?.slice(0,4)||[]),...(custom||[])]){
        if(label)names.add(catalogKey(label));

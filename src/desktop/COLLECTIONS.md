@@ -1,8 +1,8 @@
 # 2.0.0 • Desktop collections
 
-Revision 1 combines the original 4,926 locations with 9,418 Open GTA 6 Map entries at startup. The clean catalog contains 13,540 locations after 804 matches. Existing local notes, photos and position edits can prevent a merge. Both IDs are saved for checked pairs. Each pair counts once on the map.
+Revision 1 combines the original 4,926 locations with 9,418 Open GTA 6 Map entries at startup. The clean catalog contains 13,526 locations after 804 cross-catalog matches and 14 safe and code pairs. Existing local notes, photos and position edits can prevent a merge. Both IDs are saved for checked pairs. Each pair counts once on the map.
 
-Revision 2 adds 225 points, 193 reviewed merges and 75 identical service rows consolidated for 13,497 locations. The v2.1 data pack adds 29 locations and adjusts 408 positions, bringing the clean total to 13,526. See CATALOG-RU.md and test-revision.mjs.
+Revision 2 adds 225 points, 195 reviewed merges (including two safes matched by location and code) and 75 identical service rows consolidated for 13,481 locations. The v2.1 data pack adds 29 locations and adjusts 408 positions, bringing the clean total to 13,510. See CATALOG-RU.md and test-revision.mjs.
 
 Run from src/desktop with Node. The optional report contains public marker IDs, distances in metres and the decision reason. Omit the arguments for catalog and tracker tests alone.
 

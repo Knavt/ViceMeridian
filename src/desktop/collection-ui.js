@@ -1,5 +1,5 @@
 import {makeProgressSync} from './sync.js';
-import {merge,applyRevision,collect,resolveFound} from './collections.js';
+import {merge,applyRevision,collect,resolveFound,inSubfilter} from './collections.js';
 const [bundle,translations]=await Promise.all([
  fetch('./catalog.json').then(r=>r.json()),
  fetch('./descriptions.json').then(r=>r.json())
@@ -27,7 +27,7 @@ function descriptionFor(p,field='d'){
 function resolveText(p,field){
  const s=p?.[field];
  if(!s)return '';
- const id=p.alt&&s===p.alt[field]?p.alt.id:p.id;
+ const id=p.safeLabel?.id??(p.alt&&s===p.alt[field]?p.alt.id:p.id);
  if(field==='h'&&bundle.titles.hints[id])return bundle.titles.hints[id][languageIndex[window.LEONIDA_I18N.lang]];
  if(field==='d'&&window.LEONIDA_I18N.lang==='ru'&&bundle.titles.russianNotes[id])return bundle.titles.russianNotes[id];
  if(field==='d'&&bundle.titles.notes[id])return bundle.titles.notes[id][languageIndex[window.LEONIDA_I18N.lang]];
@@ -66,7 +66,7 @@ const canonical=id=>aliasMap.get(id)||id;
 const visibleInGroup=p=>enabledCats.has(p.c)||(!!p.extraCat&&enabledCats.has(p.extraCat));
 const isTracked=p=>catById.get(p.c)?.trackable||catById.get(p.extraCat)?.trackable;
 async function integrate(db){
- const personal=new Set([...Object.keys(userNotes),...corrections.keys()]);
+ const personal=new Set([...Object.keys(userNotes),...corrections.keys(),...Object.keys(disk.entrances||{}),...Object.keys(disk.placeChecks||{})]);
  for(const key of await invoke('list_poi_photos'))personal.add(key);
  const result=merge(db,bundle.layer,tables.weapons,personal);
  if(useRevision2){

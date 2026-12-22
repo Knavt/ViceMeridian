@@ -10,7 +10,7 @@
  if(stage<2){
    if(stage===0)document.querySelector('.vm-pack-row button:last-child').click();
    else{
-     if(markerState.active.version!==0||poiItems.length!==13497)throw Error('Rollback failed');
+     if(markerState.active.version!==0||poiItems.length!==13481)throw Error('Rollback failed');
      await document.getElementById('vm-pack-check').onclick();
    }
    if(document.getElementById('vm-pack-apply').hidden)throw Error('Missing update');
@@ -19,7 +19,7 @@
    await document.getElementById('vm-pack-apply').onclick();
    return;
  }
- if(markerState.active.version!==bundle.patch.version||poiItems.length!==13497+bundle.patch.add.length)throw Error('Restore failed');
+ if(markerState.active.version!==bundle.patch.version||poiItems.length!==13481+bundle.patch.add.length)throw Error('Restore failed');
  review.roundTrip=true;
  delete sessionStorage.vmRoundTrip;delete sessionStorage.vmBefore;
 }

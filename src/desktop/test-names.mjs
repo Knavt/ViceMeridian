@@ -9,7 +9,7 @@ const db=json('../../data/pois.json'),extra=json('../../data/open-map.json');
 const rev=json('../../data/revision2.json'),pack=json('../../updates/catalog-v2.json');
 const kit=json('tracker/weapons.json'),titles=json('../../data/game-names.json');
 const raw=[...db.items,...extra.items,...rev.items,...pack.add];
-const entry=p=>titles.pool[titles.ids[p.id]];
+const entry=p=>titles.pool[titles.ids[p.safeLabel?.id||p.id]];
 const result=merge(db,extra,kit);
 applyRevision(db,result,rev);
 installPack(db,pack,new Set());
@@ -24,7 +24,7 @@ for(const p of items){
 }
 const missionTable=new Map(read('../../docs/mission-names.tsv').trim().split(/\r?\n/).slice(1).map(s=>s.split('\t')).map(([kind,key,...values])=>[key,values]));
 for(const p of items.filter(p=>p.c==='misiones'))assert.deepEqual(entry(p).slice(0,4),missionTable.get(entry(p)[5][0]));
-assert.equal(items.length,13526);
+assert.equal(items.length,13510);
 assert.equal(Object.keys(titles.ids).length,raw.length);
 for(const p of raw){
  const r=entry(p);

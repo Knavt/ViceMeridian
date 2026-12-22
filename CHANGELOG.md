@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Combined 14 safe and code pairs and reconciled two matching records from the second catalog. Both safe filters show the same marker and share progress. Distinct codes stay separate.
+- Removed the hover wheel. Click a stack to switch between overlapping pins inside the existing card using their map icons or arrow keys.
+
 - Removed the tracking method line from marker cards. Automatic checks still run, and safe code alternatives are labeled in the code box.
 
 - Added [in-game names and multilingual search](docs/localization.md) for mission markers, inventory, vehicles and character references. Original names remain searchable after a merge.

@@ -16,11 +16,11 @@ function vmSelect(host,label,options,initial=''){
  for(const [key,value] of options){const o=vx(select,'option',value);o.value=key}
  select.value=String(initial);return select;
 }
-const vmDlg=vx(document.body,'dialog','','vmx'),vmFan=vx(document.body,'div'),vmHeights=vx(document.body,'div');
-vmFan.id='vmx-fan';vmHeights.id='vmx-levels';
+const vmDlg=vx(document.body,'dialog','','vmx'),vmHeights=vx(document.body,'div');
+vmHeights.id='vmx-levels';
 let vmPage='',vmPoints=new Map(),vmSwitching=false,vmReady=false;
 function vmOpen(page,title){
- vmPage=page;vmFan.replaceChildren();vmDlg.replaceChildren();
+ vmPage=page;vmDlg.replaceChildren();
  const header=vx(vmDlg,'header'),left=vx(header,'div');
  vx(left,'div','VICE  /  MERIDIAN','tag');vx(left,'h2',title||vt(vmTabs[page]));
  const close=vb(header,'×',()=>vmDlg.close());close.ariaLabel=vt('Close|Закрыть|关闭|Cerrar');
@@ -58,7 +58,7 @@ function vmAllows(p){
 }
 function vmRefresh(){
  vmHasFilter=Object.values(vmCriteria).some(Boolean);disk.focusV1=vmCriteria;
- vmFan.replaceChildren();vmCaption();if(selectedPoi&&!filterAllows(selectedPoi))hideInfoCard();
+ vmCaption();if(selectedPoi&&!filterAllows(selectedPoi))hideInfoCard();
  saveCats();updateProgressUI();markRenderDirty();writeProgress();
 }
 const vmQualities={gps:'GPS position|Измерено по GPS|GPS 实测|Medido por GPS',paired:'Sources linked|Источники сопоставлены|已匹配来源|Fuentes vinculadas',review:'Needs review|Требует сверки|待复核|Por verificar',approx:'Approximate|Примерная позиция|大致位置|Aproximada'};
@@ -119,35 +119,70 @@ function vmEntrance(p){
    if(confirm(Math.round(Math.hypot(value.x-p.x,value.y-p.y))+' m · '+placeTitle(p)+'?'))await save(value);
  },'accent');
 }
-let vmHoverTimer,vmPending;
-function vmHover(hit,e){
- if(vmFan.firstChild||e.buttons)return;
- if(!hit){vmPending=null;clearTimeout(vmHoverTimer);return}if(vmPending===hit.poi)return;
- clearTimeout(vmHoverTimer);vmPending=hit?.poi;
- if(!vmPending||camera.position.distanceTo(controls.target)>2350){vmPending=null;return}
- vmHoverTimer=setTimeout(()=>{
-   vmPending=null;
-   if(vmDlg.open||hoveredPoi!==hit.poi||!visibleScreenPois.some(h=>h.poi===hit.poi&&Math.hypot(h.sx-hit.sx,h.sy-hit.sy)<5))return;
-   const list=visibleScreenPois.filter(h=>h.poi&&Math.hypot(h.sx-hit.sx,h.sy-hit.sy)<Math.min(33,h.r+hit.r));
-   if(list.length>1)vmOrbit(hit,list);
- },240);
+// Group only the rendered hits obscuring this pin, and only on a click.
+// The grid and the individual renderer share the same screen-space hit list.
+function pinSelectable(p){
+ return filterAllows(p)&&!(hideFound&&foundSet.has(p.id));
 }
-function vmOrbit(hit,list,page=0){
- vmFan.replaceChildren();poiTooltip.style.display='none';
- const slice=list.slice(page*9,page*9+9),rad=slice.length>6?62:46;
- const ring=vx(vmFan,'div','','orbit'),size=rad+22;
- const cx=Math.max(size,Math.min(innerWidth-size,hit.sx)),cy=Math.max(size,Math.min(innerHeight-size,hit.sy));
- ring.style.cssText='left:'+cx+'px;top:'+cy+'px;width:'+size*2+'px;height:'+size*2+'px';
- const close=()=>vmFan.replaceChildren();ring.onpointerleave=close;ring.onwheel=close;
- slice.forEach(({poi:p},i)=>{
-   const a=2*Math.PI*i/slice.length-Math.PI/2,cat=catById.get(p.c),icon=p.ic||cat?.icon;
-   const b=vb(ring,icon?'':String(i+1),()=>{close();openPoiCard(p)});
-   b.title=placeTitle(p)+' '+vmDelta(p);b.ariaLabel=b.title;
-   b.style.cssText='left:'+(size+rad*Math.cos(a))+'px;top:'+(size+rad*Math.sin(a))+'px;background:'+pinFillForItem(p,cat?.color||'#eee');
-   if(icon)vx(b,'img').src=ICON_BASE+icon;
- });
- const mid=vb(ring,list.length>9?'›':'×',()=>list.length>9?vmOrbit(hit,list,(page+1)%Math.ceil(list.length/9)):close());
- mid.style.cssText='left:50%;top:50%;background:#76eecd';mid.title=String(list.length);
+function openHitCard(hit,hits=visibleScreenPois){
+ poiTooltip.style.display='none';
+ const group=[hit.poi],seen=new Set([hit.poi.id]);
+ const nearby=[];
+ for(const h of hits){
+   if(!h.poi||seen.has(h.poi.id))continue;
+   const d=(h.sx-hit.sx)**2+(h.sy-hit.sy)**2;
+   if(d>=Math.min(20,.75*(h.r+hit.r))**2||!pinSelectable(h.poi))continue;
+   seen.add(h.poi.id);nearby.push({p:h.poi,d});
+ }
+ nearby.sort((a,b)=>a.d-b.d);
+ for(const h of nearby)group.push(h.p);
+ openPoiCard(hit.poi);
+ if(group.length>1)pinStrip(group,hit.poi);
+}
+function pinStrip(group,current){
+ const i=group.indexOf(current),n=group.length;
+ const bar=vx(null,'div','','vm-pins');
+ bar.setAttribute('role','group');
+ bar.ariaLabel=vt('Overlapping markers|Метки в этой точке|重叠标记|Marcadores superpuestos');
+ function choose(index,focus){
+   const list=group.filter(pinSelectable);
+   if(!list.length){hideInfoCard();return}
+   const chosen=group[(index+n)%n];
+   const p=list.includes(chosen)?chosen:list.includes(current)?current:list[0];
+   if(p!==current)openPoiCard(p);
+   bar.remove();
+   if(list.length>1)pinStrip(list,p);
+   if(focus)icBody.querySelector('.vm-pins '+focus)?.focus({preventScroll:true});
+ }
+ function arrow(step,cls,label){
+   const b=vb(bar,step===1?'›':'‹',()=>choose(i+step,'.'+cls),cls);
+   b.ariaLabel=vt(label);
+ }
+ arrow(-1,'vm-prev','Previous marker|Предыдущая метка|上一个标记|Marcador anterior');
+ const start=Math.max(0,Math.min(n-4,i-1));
+ for(let k=start;k<Math.min(n,start+4);k++){
+   const p=group[k],cat=catById.get(p.c),icon=p.ic||cat?.icon;
+   const b=vb(bar,'',()=>choose(k,'[aria-pressed=true]'),'vm-pin-icon');
+   b.title=placeTitle(p);b.ariaLabel=b.title;
+   b.setAttribute('aria-pressed',String(p===current));
+   b.style.setProperty('--pin',pinFillForItem(p,cat?.color||'#eee'));
+   const ent=getIconEntry(icon);
+   if(ent?.canvas){
+     const cv=vx(b,'canvas','',ent.hasDarkOutline?'':'ink');
+     cv.width=cv.height=48;
+     cv.getContext('2d').drawImage(ent.canvas,0,0,48,48);
+   }else if(icon){
+     const img=vx(b,'img','','ink');img.alt='';img.src=ICON_BASE+icon;
+   }else b.textContent=b.title.slice(0,1);
+ }
+ vx(bar,'span',(i+1)+' / '+n);
+ arrow(1,'vm-next','Next marker|Следующая метка|下一个标记|Marcador siguiente');
+ bar.onkeydown=e=>{
+   if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+   e.preventDefault();e.stopPropagation();
+   choose(i+(e.key==='ArrowRight'?1:-1),'[aria-pressed=true]');
+ };
+ icBody.prepend(bar);
 }
 function vmFilters(main){
  const all=['',vt(vmNames.all)],fields={},grid=vx(main,'div','','grid');

@@ -13,7 +13,7 @@ fn capture_demo(window: tauri::WebviewWindow, index: u8) -> Result<(), String> {
             Microsoft::Web::WebView2::Win32::COREWEBVIEW2_CAPTURE_PREVIEW_IMAGE_FORMAT_PNG,
         };
         use windows::{core::HSTRING, Win32::UI::Shell::SHCreateStreamOnFileEx};
-        if !preview() || index > 8 {
+        if !preview() || index > 9 {
             return Err("preview".into());
         }
         let file = resolve_app_data_dir().join(format!("screen-{}.png", index));

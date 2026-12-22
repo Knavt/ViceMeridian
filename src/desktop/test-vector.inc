@@ -133,6 +133,32 @@
  await sleep(1200);await invoke('capture_demo',{index:8});await sleep(450);
  out.title=el('ic-title').textContent;ok(out.title==="KZ-59 Пита",'open weapon');
  ok(!out.missing.length,'searches');
+ hideInfoCard();enabledCats.clear();enabledCats.add('cajas_fuertes');hideFound=false;
+ const paired=poiItems.find(p=>p.id==='safe_1770_677');
+ ok(paired?.code==='5853'&&canonical('code_rococo_rich_5853')===paired.id,'safe pair');
+ for(const sf of ['grandes','claves','cofres']){
+   activeSubFilters.set('cajas_fuertes',sf);
+   ok(filterAllows(paired)===(sf!=='cofres'),'filter '+sf);
+ }
+ activeSubFilters.clear();buildFilterDrawer();updateProgressUI();
+ flyTo(paired.x,paired.y,500,0,0,300);await sleep(1150);
+ ok(visibleScreenPois.filter(h=>h.poi.x===paired.x&&h.poi.y===paired.y).length===1,'one safe');
+ enabledCats.add('og6_safe');buildFilterDrawer();updateProgressUI();
+ flyTo(-289,2214,750,0,0,300);await sleep(1200);
+ const hit=visibleScreenPois.find(h=>h.poi.id==='safe_-289_2214');
+ ok(hit,'visible safe');
+ const xy={clientX:hit.sx,clientY:hit.sy,pointerId:330,button:0,pointerType:'mouse',bubbles:true};
+ renderer.domElement.dispatchEvent(new PointerEvent('pointermove',xy));await sleep(520);
+ ok(!selectedPoi&&!el('vmx-fan')&&!icBody.querySelector('.vm-pins'),'hover without opening');
+ downPos=[xy.clientX,xy.clientY];
+ renderer.domElement.dispatchEvent(new PointerEvent('pointerup',xy));
+ const chips=()=>[...icBody.querySelectorAll('.vm-pin-icon')];
+ out.overlap=chips().map(b=>b.title);
+ ok(chips().length>=2&&chips().every(b=>b.querySelector('canvas,img')),'distinct overlapping safes');
+ const sel=selectedPoi;icBody.querySelector('.vm-next').click();ok(selectedPoi!==sel,'switch');
+ icBody.querySelector('.vm-prev').click();ok(selectedPoi===sel,'switch back');
+ ok(icBody.querySelector('.vm-pins').scrollWidth<=icBody.clientWidth,'stack width');
+ await sleep(600);await invoke('capture_demo',{index:9});await sleep(450);
  out.test='passed';
  }catch(e){out.error=String(e);out.stack=e.stack?.slice(0,500)}
  await invoke('preview_status',{details:JSON.stringify(out)});return;
