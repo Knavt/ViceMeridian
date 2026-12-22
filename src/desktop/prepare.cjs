@@ -78,16 +78,24 @@ replace('for (const id of data.found) {','for (const oldId of data.found) {const
 replace('userNotes[k] = v.trim();','userNotes[canonical(k)] = v.trim();');
 
 html=require("./stage3.cjs")(html);
-replace('const poiDescLoc = T_POI(poi.d);',"const poiDescLoc = descriptionFor(poi);");
-replace("const howTxt = T_POI(poi.h || cat.guide || '');","const howTxt = poi.h ? descriptionFor(poi,'h') : descriptionFor(cat,'guide');");
+replace('const poiDescLoc = T_POI(poi.d);',"const poiDescLoc = lockCard(poi) ? '' : descriptionFor(poi);");
+replace("const howTxt = T_POI(poi.h || cat.guide || '');","const howTxt = lockCard(poi) ? '' : poi.h ? descriptionFor(poi,'h') : descriptionFor(cat,'guide');");
 replace("const pD = p.d ? T_POI(p.d) : '';","const pD = descriptionFor(p);");
 replace('T_POI(descTxt)','poi.d ? descriptionFor(poi) : T_POI(descTxt)');
-replace('    ${gtaviRowsHtml}', '    ${poi.d && poiDescLoc !== poi.d ? `<details class="vm-original"><summary>${T("Original","Original text")}</summary><p class="ic-desc">${escHtml(poi.d)}</p></details>` : ""}\n    ${gtaviRowsHtml}');
+replace('    ${gtaviRowsHtml}', '    ${poiDescLoc && poi.d && poiDescLoc !== poi.d ? `<details class="vm-original"><summary>${T("Original","Original text")}</summary><p class="ic-desc">${escHtml(poi.d)}</p></details>` : ""}\n    ${gtaviRowsHtml}');
 
 html=html.replaceAll('Leonida Interactive Map','ViceMeridian').replaceAll('Leonida Map','ViceMeridian');
 replace('async function integrate(db){',fs.readFileSync(path.join(__dirname,'details.js'),'utf8')+'\nasync function integrate(db){');
 replace('aliasMap=result.aliases;', 'applyCodes(db.items);aliasMap=result.aliases;');
-replace("<span class=\"ic-code-lbl\">${T('Clave / Código', 'Key / Code')}", "<span class=\"ic-code-lbl\">${String(poi.code).includes(' / ')?T('Variantes','Possible codes'):T('Clave / Código', 'Key / Code')}");
+// The standard note handler is already gone. Replace only the marker card.
+const codeStart=html.indexOf('  const codeBanner = poi.code ?');
+const codeEnd=html.indexOf('  const gtaviRowsHtml',codeStart);
+const copyStart=html.indexOf('  const copyCodeBtn =',codeEnd);
+const copyEnd=html.indexOf('  // Wire official reference photo',copyStart);
+if(codeStart<0||codeEnd<0||copyStart<0||copyEnd<0||copyEnd-copyStart>850)throw Error('POI code template');
+html=html.slice(0,codeStart)+'  const codeBanner=codePanel(poi);\n'+html.slice(codeEnd,copyStart)+
+ '  bindCodes(icBody);\n\n'+html.slice(copyEnd);
+replace("const descTxt = poi.d || (cat && cat.guide ? cat.guide : '');","const descTxt = lockCard(poi) ? '' : poi.d || cat?.guide || '';");
 replace('${T_POI(poi.n)}${extraTags}', '${T_POI(poi.n)}${miniCode(poi)}${extraTags}');
 replace('class="pr-name">${T_POI(poi.n)}','class="pr-name">${T_POI(poi.n)}${miniCode(poi)}');
 

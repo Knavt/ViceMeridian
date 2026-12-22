@@ -28,7 +28,7 @@ module.exports=(html,read)=>{
  edit('  foundSet.clear();\n  saveFound();','  if(!await vmCheckpoint())return;\n  foundSet.clear();\n  saveFound();');
  edit('const result=progressSync.apply(s);','if(vmGuard(s,status))return;const result=progressSync.apply(s);');
  edit("if(!readyToSave)return Promise.reject", "if(vmSwitching||!readyToSave)return Promise.reject");
- edit('function placeTitle(p){',read('game-names.js')+'\nfunction placeTitle(p){\n const name=catalogName(p);if(name)return name;');
+ edit('function placeTitle(p){',read('game-names.js')+'\nfunction placeTitle(p){\n const name=catalogName(p);if(name)return lockName(p,name);');
  edit("const name=p.n||markerIndex.get(p.id)?.n||p.id;", "const name=catalogName(p)||p.n||markerIndex.get(p.id)?.n||p.id;");
  html=html.replaceAll('T_POI(poi.tier)','itemText(poi.tier)')
    .replaceAll("T('PERDIBLE', 'MISSABLE')","tripText('May become unavailable','Можно упустить навсегда','可能永久错过','Se puede perder para siempre')")
@@ -43,7 +43,7 @@ module.exports=(html,read)=>{
  edit('src="${REF_BASE}${poi.img}"','src="${vmImage(poi)}"');
  edit('poi.img ? (REF_BASE + poi.img) : null','poi.img ? vmImage(poi) : null');
  edit('escHtml(poi.alt.n)','escHtml(placeTitle(poi.alt))');
- edit('poi.alt ? '+String.fromCharCode(96)+'<div class="ic-desc">','poi.alt && placeTitle(poi.alt)!==poiNameLoc ? '+String.fromCharCode(96)+'<div class="ic-desc">');
+ edit('poi.alt ? '+String.fromCharCode(96)+'<div class="ic-desc">','!lockCard(poi) && poi.alt && placeTitle(poi.alt)!==poiNameLoc ? '+String.fromCharCode(96)+'<div class="ic-desc">');
  html=html.replaceAll('escHtml(poi.n)','escHtml(placeTitle(poi))').replaceAll('?? 10, poi.n);','?? 10, placeTitle(poi));')
    .replaceAll('${placeTitle(poi)}${miniCode(poi)}','${labelHtml(placeTitle(poi))}${miniCode(poi)}');
  // Sixteen rows fit the results panel. Reuse the canonical name index

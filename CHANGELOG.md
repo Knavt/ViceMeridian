@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Safe and lockbox cards show only their own code. Removed the shared list and repeated hints. If a location has several possible combinations, expand them and copy one at a time.
+
 - Combined 14 safe and code pairs and reconciled two matching records from the second catalog. Both safe filters show the same marker and share progress. Distinct codes stay separate.
 - Removed the hover wheel. Click a stack to switch between overlapping pins inside the existing card using their map icons or arrow keys.
 

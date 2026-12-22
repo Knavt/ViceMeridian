@@ -98,8 +98,25 @@
  }
  vmI.setLang('ru');searchEl.value='';searchRes.style.display='none';
  const safe=poiItems.find(p=>String(p.code).includes(' / '));
- openPoiCard(safe);
- ok(document.querySelector('.ic-code-val').textContent===safe.code&&!document.querySelector('.vm-status'),'safe variants');
+ const crate=poiItems.find(p=>p.id==='safe_-306_2151');
+ const sampleLock=poiItems.find(p=>p.id==='safe_-289_2214');
+ const quiet=()=>!icBody.querySelector('.ic-desc,.ic-how,.vm-original');
+ for(const [lang,label] of Object.entries({en:'Code',ru:'Код',zh:'密码',es:'Código'})){
+   vmI.setLang(lang);
+   openPoiCard(crate);
+   ok(quiet()&&!icBody.querySelector('.ic-code-banner,.vm-codes')&&!icBody.textContent.includes('3101'),'crate '+lang);
+   openPoiCard(safe);
+   const options=icBody.querySelector('.vm-codes');
+   ok(quiet()&&options&&!options.open&&!miniCode(safe)&&!icBody.querySelector('.ic-code-banner'),'variants '+lang);
+   ok([...options.querySelectorAll('button')].map(b=>b.dataset.copyCode).join(' / ')===safe.code,'copy choices');
+   openPoiCard(sampleLock);
+   ok(quiet()&&icBody.querySelector('.ic-code-lbl').textContent===label&&
+      el('ic-copy-code').dataset.copyCode==='1632'&&icBody.querySelector('.ic-code-val').textContent==='1632'&&
+      !el('ic-title').textContent.includes('1632')&&!icBody.textContent.includes('0502'),'one code '+lang);
+   const row=icBody.querySelector('.ic-code-banner');
+   ok(row.scrollWidth<=row.clientWidth+1,'code row '+lang);
+ }
+ vmI.setLang('ru');out.lockCards=true;
  const weapon=poiItems.find(p=>p.id==='miss_cap3_pete_rifle');
  enabledCats.clear();enabledCats.add(weapon.c);buildFilterDrawer();updateProgressUI();
  force2D=true;flyTo(weapon.x,weapon.y,1120,0,0,300);openPoiCard(weapon);

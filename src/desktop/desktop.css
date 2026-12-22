@@ -7,6 +7,11 @@
 .fd-group-acts{flex-shrink:0;align-items:center}
 .fd-group-head{gap:4px;flex-wrap:wrap}
 #sync-pill,#sm-check,#sm-update,#mob-update-toast{display:none!important}
+.ic-code-banner .ic-code-val{flex:1;min-width:0;user-select:text}
+.vm-codes{color:#86e9ca;font-size:12px}
+.vm-codes summary{cursor:pointer}
+.vm-codes>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.vm-codes button{font:600 14px Consolas,monospace;min-width:58px;user-select:text}
 .ic-code-val,.pr-name{white-space:normal;overflow-wrap:anywhere;letter-spacing:normal}
 
 .fd-group.folded > .fd-cat{display:none!important}
