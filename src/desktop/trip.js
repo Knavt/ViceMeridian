@@ -5,9 +5,13 @@ const tripText=(...words)=>words[languageIndex[window.LEONIDA_I18N.lang]];
 function tripName(p){return p.id?placeTitle(p):p.name}
 function tripCard(p){
  const button=document.getElementById('vm-add-trip');
- const render=()=>button.textContent=tripPins.has(p.id)?
-   tripText('− Remove from list','− Убрать из списка','− 移出列表','− Quitar de la lista'):
-   tripText('+ Add to route list','+ В список маршрута','+ 加入路线列表','+ Añadir a la lista');
+ const render=()=>{
+   const added=tripPins.has(p.id);
+   button.setAttribute('aria-pressed',String(added));
+   button.textContent=added?
+     tripText('Remove from route','Убрать из маршрута','从路线移除','Quitar de la ruta'):
+     tripText('Add to route','Добавить в маршрут','添加到路线','Añadir a la ruta');
+ };
  button.onclick=()=>{
    if(!tripPins.delete(p.id))tripPins.add(p.id);
    disk.tripList=[...tripPins];writeProgress();render();tripUi?.listChanged();

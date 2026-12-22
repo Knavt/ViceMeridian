@@ -34,7 +34,7 @@
 | Find an entrance | [Click overlapping pins](docs/screens/nearby.png) and use the icons or arrows in the card. Read the height difference near your GPS position. An **≈** marks an estimate from the map. Save the door separately from the collectible. |
 | Visit a personal list | Add locations from their cards, then choose **Route → My route**. Include custom pins if needed. Dashed sections show gaps in the road network. |
 | Track a collection | Hide found items and keep collecting. Supported items can update in hidden categories without a notification. Each card explains its tracking method. |
-| Remember a clue | Copy a safe code, open a reference photo full screen, attach your own screenshot or leave a note. |
+| Remember a clue | Read a safe code, open a reference photo full screen, attach your own screenshot or leave a note. |
 | Check a save | Review automatic and manual marks by county or category. Undo a recent change or restore a local backup. |
 | Plan for 100% | Use a separate manual checklist for 35 objectives based on the [PowerPyx completion guide](https://www.powerpyx.com/gta-6-100-completion-checklist-guide/). A single card and a complete set count differently. |
 

@@ -41,31 +41,65 @@ function lockName(p,name){
 function codePanel(p){
  const values=codeOptions(p);
  if(!values.length)return '';
- const copy=T('Copiar','Copy');
+ const lock='<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>';
  if(values.length===1)return `<div class="ic-code-banner">
-   <span class="ic-code-lbl">${T('Código','Code')}</span>
+   <span class="ic-code-lbl">${lock}${T('Código','Code')}</span>
    <span class="ic-code-val">${values[0]}</span>
-   <button type="button" class="ic-code-copy" id="ic-copy-code" data-copy-code="${values[0]}">${copy}</button>
  </div>`;
- const buttons=values.map(code=>`<button type="button" class="ic-code-copy" data-copy-code="${code}" title="${copy}">${code}</button>`).join('');
- return `<details class="vm-codes"><summary>${T('Variantes','Possible codes')} (${values.length})</summary><div>${buttons}</div></details>`;
+ const codes=values.map(code=>`<span class="ic-code-val">${code}</span>`).join('');
+ return `<details class="vm-codes"><summary><span class="ic-code-lbl">${lock}${T('Variantes','Possible codes')} (${values.length})</span></summary><div>${codes}</div></details>`;
 }
-function bindCodes(host){
- for(const b of host.querySelectorAll('[data-copy-code]')){
-   const code=b.dataset.copyCode,original=b.textContent;
-   let reset;
-   b.onclick=async()=>{
-     try{
-       await navigator.clipboard.writeText(code);
-       clearTimeout(reset);
-       b.textContent=b.id?T('✓ Copiado','✓ Copied'):'✓ '+code;
-       reset=setTimeout(()=>{b.textContent=original},1400);
-     }catch{
-       // A read-only WebView can still let the player select and copy manually.
-       const text=b.id?host.querySelector('.ic-code-val'):b;
-       const selection=window.getSelection();
-       selection?.selectAllChildren(text);
-     }
-   };
+
+// Only the lock card uses this layout. The shared header is cleared by
+// textContent and the body is rebuilt every time another marker opens.
+function compactLockCard(p,dist){
+ if(!lockCard(p))return;
+ const heading=icTitle.textContent;
+ const category=icBody.querySelector('.ic-cat-row');
+ const badge=category.querySelector('.ic-badge');
+ const district=category.querySelector('.ic-district').textContent.trim();
+ icTitle.textContent='';
+ const header=vx(icTitle,'span','','vm-lock-heading');
+ const icon=vx(header,'span','','vm-lock-icon');
+ icon.style.backgroundColor=badge.style.backgroundColor;
+ icon.title=badge.textContent.trim();
+ const img=badge.querySelector('img');
+ if(img)icon.append(img);
+ vx(header,'span',heading,'vm-lock-name');
+ const area=vx(header,'span','','vm-lock-area');
+ area.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+ vx(area,'span',district==='Декор'?'Район Декор':district);
+ if(player.hasPos){
+   const km=dist>=1000,units=km?vt('km|км|公里|km'):vt('m|м|米|m');
+   const n=km?(dist/1000).toLocaleString(vmI.lang,{maximumFractionDigits:2}):Math.round(dist);
+   vx(area,'span',n+' '+units,'vm-lock-distance');
  }
+ category.remove();
+ const actions=icBody.querySelector('.ic-actions');
+ const zoom=document.getElementById('ic-zoom-3d');
+ zoom.title=zoom.ariaLabel=zoom.textContent;
+ zoom.textContent='3D';
+ actions.append(document.getElementById('vm-add-trip'));
+
+ const gps=document.getElementById('vm-gps-tools').parentElement;
+ const user=icBody.querySelector('.ic-user-box');
+ const metadata=icBody.querySelector('.ic-meta');
+ metadata.lastElementChild.remove();
+ const extra=vx(icBody,'details','','vm-lock-extra');
+ const summary=vx(extra,'summary',vt('Details|Подробнее|详情|Detalles'));
+ if(p.img||photoMetaSet.has(p.id)||userNotes[p.id]){
+   vx(summary,'span',p.img||photoMetaSet.has(p.id)?vt('Photo|Фото|图片|Foto'):vt('Note|Заметка|笔记|Nota'));
+ }
+ extra.append(gps,user,metadata);
+ if(disk.editPosition)extra.open=true;
+ infoCard.scrollTop=0;
+}
+function lockFavorite(b,p){
+ const actions=icBody.querySelector('.ic-actions');
+ actions.querySelector('.vm-lock-star')?.remove();
+ b.className='ic-btn vm-lock-star';
+ b.title=b.ariaLabel=vt(vmNames.fav);
+ b.setAttribute('aria-pressed',String(vmFav.has(p.id)));
+ b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 2.85 5.8 6.4.94-4.63 4.5 1.1 6.36L12 17.6l-5.72 3 1.1-6.36-4.63-4.5 6.4-.94Z"/></svg>';
+ actions.append(b);
 }

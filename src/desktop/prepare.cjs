@@ -94,7 +94,7 @@ const copyStart=html.indexOf('  const copyCodeBtn =',codeEnd);
 const copyEnd=html.indexOf('  // Wire official reference photo',copyStart);
 if(codeStart<0||codeEnd<0||copyStart<0||copyEnd<0||copyEnd-copyStart>850)throw Error('POI code template');
 html=html.slice(0,codeStart)+'  const codeBanner=codePanel(poi);\n'+html.slice(codeEnd,copyStart)+
- '  bindCodes(icBody);\n\n'+html.slice(copyEnd);
+ html.slice(copyEnd);
 replace("const descTxt = poi.d || (cat && cat.guide ? cat.guide : '');","const descTxt = lockCard(poi) ? '' : poi.d || cat?.guide || '';");
 replace('${T_POI(poi.n)}${extraTags}', '${T_POI(poi.n)}${miniCode(poi)}${extraTags}');
 replace('class="pr-name">${T_POI(poi.n)}','class="pr-name">${T_POI(poi.n)}${miniCode(poi)}');

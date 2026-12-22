@@ -6,10 +6,10 @@ module.exports=(html,read)=>{
  edit('</head>','<style>'+read('suite.css')+'</style></head>');
  edit('function initTrips(){','const vmReview=new Set('+JSON.stringify(flagged)+');\n'+
    ['suite.js','location-checks.js','journal.js','components.js'].map(read).join('\n')+'\nfunction initTrips(){');
- html=html.replaceAll("T('⌖ Fijar en GTA VI', '⌖ Set in GTA VI')","'⌖ '+markInGame()")
+ html=html.replaceAll("T('⌖ Fijar en GTA VI', '⌖ Set in GTA VI')","markInGame()")
           .replaceAll("T('Fijar destino en GTA VI', 'Set GTA VI waypoint')","markInGame()");
  edit('initTrips();initLocalHelp();','initTrips();initLocalHelp();initSuite();');
- edit('positionControls(poi);tripCard(poi);','positionControls(poi);tripCard(poi);suiteCard(poi);');
+ edit('positionControls(poi);tripCard(poi);','compactLockCard(poi,dist);positionControls(poi);tripCard(poi);suiteCard(poi);');
  html=html.replaceAll("(sfId === 'all' || i.sf === sfId)","inSubfilter(i,sfId)")
    .replaceAll("(!sf || sf === 'all' || p.sf === sf)","inSubfilter(p,sf)")
    .replaceAll("sfActive && sfActive !== 'all' && it.sf !== sfActive","!inSubfilter(it,sfActive)")

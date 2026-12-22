@@ -96,9 +96,10 @@ function suiteCard(p){
  const status=vx(box,'div','','vm-place-status');
  const line=vx(status,'small',vt(vmQualities[vmQuality(p)])+'   ');vx(line,'b',vmDelta(p)).id='vmx-delta';
  locationButtons(status,p);
- vb(box,vt(vmNames.fav)+(vmFav.has(p.id)?' ✓':''),()=>{
+ const favorite=vb(box,vt(vmNames.fav)+(vmFav.has(p.id)?' ✓':''),()=>{
    if(!vmFav.delete(p.id))vmFav.add(p.id);disk.favorites=[...vmFav];suiteCard(p);vmRefresh();
  },vmFav.has(p.id)?'vmx-link accent':'vmx-link');
+ if(lockCard(p))lockFavorite(favorite,p);
  vb(box,vt('Entrance|Вход|入口|Entrada')+(disk.entrances?.[p.id]?' ✓':''),()=>vmEntrance(p),'vmx-link');
  vb(box,vt('Report|Уточнить|反馈|Informar'),()=>vmReport(p),'vmx-link');
 }
@@ -145,6 +146,7 @@ function pinStrip(group,current){
  bar.setAttribute('role','group');
  bar.ariaLabel=vt('Overlapping markers|Метки в этой точке|重叠标记|Marcadores superpuestos');
  function choose(index,focus){
+   const keyboard=bar.contains(document.activeElement)&&document.activeElement.matches(':focus-visible');
    const list=group.filter(pinSelectable);
    if(!list.length){hideInfoCard();return}
    const chosen=group[(index+n)%n];
@@ -152,7 +154,7 @@ function pinStrip(group,current){
    if(p!==current)openPoiCard(p);
    bar.remove();
    if(list.length>1)pinStrip(list,p);
-   if(focus)icBody.querySelector('.vm-pins '+focus)?.focus({preventScroll:true});
+   if(focus&&keyboard)icBody.querySelector('.vm-pins '+focus)?.focus({preventScroll:true});
  }
  function arrow(step,cls,label){
    const b=vb(bar,step===1?'›':'‹',()=>choose(i+step,'.'+cls),cls);

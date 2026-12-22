@@ -100,6 +100,7 @@
  const safe=poiItems.find(p=>String(p.code).includes(' / '));
  const crate=poiItems.find(p=>p.id==='safe_-306_2151');
  const sampleLock=poiItems.find(p=>p.id==='safe_-289_2214');
+ enabledCats.add(sampleLock.c);buildFilterDrawer();updateProgressUI();
  const quiet=()=>!icBody.querySelector('.ic-desc,.ic-how,.vm-original');
  for(const [lang,label] of Object.entries({en:'Code',ru:'Код',zh:'密码',es:'Código'})){
    vmI.setLang(lang);
@@ -108,12 +109,32 @@
    openPoiCard(safe);
    const options=icBody.querySelector('.vm-codes');
    ok(quiet()&&options&&!options.open&&!miniCode(safe)&&!icBody.querySelector('.ic-code-banner'),'variants '+lang);
-   ok([...options.querySelectorAll('button')].map(b=>b.dataset.copyCode).join(' / ')===safe.code,'copy choices');
+   ok([...options.querySelectorAll('.ic-code-val')].map(b=>b.textContent).join(' / ')===safe.code,'variant text');
    openPoiCard(sampleLock);
    ok(quiet()&&icBody.querySelector('.ic-code-lbl').textContent===label&&
-      el('ic-copy-code').dataset.copyCode==='1632'&&icBody.querySelector('.ic-code-val').textContent==='1632'&&
+      !el('ic-copy-code')&&!icBody.querySelector('[data-copy-code]')&&icBody.querySelector('.ic-code-val').textContent==='1632'&&
       !el('ic-title').textContent.includes('1632')&&!icBody.textContent.includes('0502'),'one code '+lang);
    const row=icBody.querySelector('.ic-code-banner');
+   const extra=icBody.querySelector('.vm-lock-extra'),add=el('vm-add-trip');
+   ok(!extra.open&&extra.contains(el('ic-note-input'))&&extra.contains(el('vmx-card')),'compact lock '+lang);
+   ok(el('ic-title').querySelector('.vm-lock-area')?.textContent,'district '+lang);
+   if(lang==='ru'){
+     ok(el('ic-title').textContent.includes('Район Декор'),'district label');
+     ok(add.textContent==='Добавить в маршрут','route label');
+     add.click();ok(add.textContent==='Убрать из маршрута'&&tripPins.has(sampleLock.id),'route added');
+     add.click();ok(!tripPins.has(sampleLock.id),'route removed');
+     for(const state of ['true','false']){
+       icBody.querySelector('.vm-lock-star').click();
+       ok(icBody.querySelector('.vm-lock-star').getAttribute('aria-pressed')===state,'star');
+     }
+     extra.querySelector('summary').click();
+     await sleep(60);
+     ok(extra.open&&el('ic-note-input').offsetHeight>0,'more '+[extra.open,infoCard.style.display,extra.isConnected]);
+     extra.open=false;
+   }
+   infoCard.style.width='264px';
+   ok(icBody.scrollWidth<=icBody.clientWidth+1&&add.scrollWidth<=add.clientWidth+1&&el('ic-set-wp').scrollWidth<=el('ic-set-wp').clientWidth+1,'narrow lock '+lang);
+   infoCard.style.width='';
    ok(row.scrollWidth<=row.clientWidth+1,'code row '+lang);
  }
  vmI.setLang('ru');out.lockCards=true;
@@ -122,6 +143,7 @@
  force2D=true;flyTo(weapon.x,weapon.y,1120,0,0,300);openPoiCard(weapon);
  for(const lang of ['en','es','zh','ru']){
    vmI.setLang(lang);openPoiCard(weapon);
+   ok(!icBody.querySelector('.vm-lock-extra')&&!el('ic-title').querySelector('.vm-lock-heading'),'normal marker after lock '+lang);
    ok(!document.querySelector('.vm-status'),'no tracker line in '+lang);
    ok(trackingMode(weapon)==='Inventory check','weapon detection '+lang);
    const pin=el('ic-set-wp'),votes=el('vmx-card');
@@ -162,6 +184,9 @@
  ok(visibleScreenPois.filter(h=>h.poi.x===paired.x&&h.poi.y===paired.y).length===1,'one safe');
  enabledCats.add('og6_safe');buildFilterDrawer();updateProgressUI();
  flyTo(-289,2214,750,0,0,300);await sleep(1200);
+ openPoiCard(crate);
+ await sleep(300);await invoke('capture_demo',{index:0});await sleep(450);
+ hideInfoCard();await sleep(200);
  const hit=visibleScreenPois.find(h=>h.poi.id==='safe_-289_2214');
  ok(hit,'visible safe');
  const xy={clientX:hit.sx,clientY:hit.sy,pointerId:330,button:0,pointerType:'mouse',bubbles:true};

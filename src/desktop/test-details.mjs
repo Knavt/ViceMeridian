@@ -50,8 +50,9 @@ for(const p of current.items){
    continue;
  }
  const list=String(p.code).split(' / ');
- const attrs=[...html.matchAll(/data-copy-code="([^"]+)"/g)].map(m=>m[1]);
- assert.deepEqual(attrs,list,p.id);
+ const shown=[...html.matchAll(/class="ic-code-val">([^<]+)/g)].map(m=>m[1]);
+ assert.deepEqual(shown,list,p.id);
+ assert.doesNotMatch(html,/button|data-copy-code|clipboard/i);
  assert.equal(ctx.miniCode(p),list.length===1?' · '+p.code:'',p.id);
  assert.equal(html.includes('<details'),list.length>1,p.id);
  if(!ctx.lockCard(p))continue;
@@ -66,13 +67,7 @@ assert.equal(ctx.codePanel(point('safe_-306_2151')),'');
 assert.equal(point('safe_-289_2214').code,'1632');
 assert.equal(ctx.codePanel({d:'$1000',h:'3101 / 6823'}),'');
 assert.equal(ctx.codePanel({code:'<img src=x>'}),'');
-const copied=[];
-ctx.navigator={clipboard:{writeText:async code=>copied.push(code)}};
-ctx.setTimeout=()=>0;ctx.clearTimeout=()=>{};
 for(const code of ['0502','2404#','00-00-02','031462']){
- const b={dataset:{copyCode:code},textContent:'Copy',id:'ic-copy-code'};
- ctx.bindCodes({querySelectorAll:()=>[b]});
- await b.onclick();
- assert.equal(copied.at(-1),code);
+ assert.ok(ctx.codePanel({code}).includes('>'+code+'<'));
 }
-console.log('PASS isolated lock cards',locks.length,'codes',keyed.length,'preserved formats and independent copy');
+console.log('PASS lock cards',locks.length,'codes',keyed.length,'display only, preserved formats');
