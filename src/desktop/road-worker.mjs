@@ -1,14 +1,23 @@
+import {portalOrder,portalStep} from './portal.mjs';
+
 // Shortest open path from a fixed start. Roads are undirected in streets.json.
 const gap=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-export function orderStops(n,cost){
+export function orderStops(n,cost,chain=[]){
+ // Nodes are 1-based, with 0 reserved for the fixed start. Each station
+ // becomes eligible only after the preceding selected station.
+ const previous=new Int32Array(n+1);
+ for(let i=1;i<chain.length;i++)previous[chain[i]]=chain[i-1];
  // Held-Karp over subsets with no return leg.
  if(n<=14){
    const full=(1<<n)-1,d=new Float64Array((full+1)*n).fill(Infinity),prev=new Int8Array(d.length).fill(-1);
-   for(let j=0;j<n;j++)d[(1<<j)*n+j]=cost(0,j+1);
+   for(let j=0;j<n;j++)if(!previous[j+1])d[(1<<j)*n+j]=cost(0,j+1);
    for(let mask=1;mask<full;mask++){
      for(let j=0;j<n;j++)if(mask&(1<<j)){
        const v=d[mask*n+j];
+       if(v===Infinity)continue;
        for(let k=0;k<n;k++)if(!(mask&(1<<k))){
+         const required=previous[k+1];
+         if(required&&!(mask&(1<<(required-1))))continue;
          const x=(mask|(1<<k))*n+k,c=v+cost(j+1,k+1);
          if(c<d[x]){d[x]=c;prev[x]=j}
        }
@@ -28,29 +37,43 @@ export function orderStops(n,cost){
  const path=[0],left=new Set(Array.from({length:n},(_,i)=>i+1));
  while(left.size){
    let best=Infinity,at=-1;
-   for(const i of left){const d=cost(path.at(-1),i);if(d<best){at=i;best=d}}
+   const last=path.at(-1);
+   for(const i of left){
+     if(previous[i]&&left.has(previous[i]))continue;
+     const d=cost(last,i);
+     if(d<best){at=i;best=d}
+   }
    left.delete(at);path.push(at);
  }
+ const locked=new Uint8Array(n+1);
+ for(const i of chain)locked[i]=1;
  for(let pass=0;pass<(n>600?4:14);pass++){
    let changed=false;
-   for(let i=1;i<n;i++)for(let j=i+1;j<=n;j++){
-     const a=path[i-1],b=path[i],c=path[j],e=path[j+1];
-     if(cost(a,c)+(e?cost(b,e):0)+.001>=cost(a,b)+(e?cost(c,e):0))continue;
-     for(let k=i,l=j;k<l;k++,l--)[path[k],path[l]]=[path[l],path[k]];
-     changed=true;
+   for(let i=1;i<n;i++){
+     // A reversal containing two stations would invert their order.
+     let stations=locked[path[i]];
+     for(let j=i+1;j<=n;j++){
+       stations+=locked[path[j]];
+       if(stations>1)break;
+       const a=path[i-1],b=path[i],c=path[j],e=path[j+1];
+       if(cost(a,c)+(e?cost(b,e):0)+.001>=cost(a,b)+(e?cost(c,e):0))continue;
+       for(let k=i,l=j;k<l;k++,l--)[path[k],path[l]]=[path[l],path[k]];
+       changed=true;
+     }
    }
    if(changed)continue;
    // A single misplaced stop can survive every segment reversal. Try moving
    // it into a cheaper gap, including the open end. Never move the origin.
-   if(n>600||!relocate(path,cost))break;
+   if(n>600||!relocate(path,cost,locked))break;
  }
  return path.slice(1);
 }
-function relocate(path,cost){
+function relocate(path,cost,locked){
  let from=0,after=0,best=.001;
  const link=(a,b)=>b===undefined?0:cost(a,b);
  for(let i=1;i<path.length;i++){
    const a=path[i-1],b=path[i],c=path[i+1];
+   if(locked[b])continue;
    const saved=cost(a,b)+link(b,c)-link(a,c);
    for(let j=0;j<path.length;j++){
      if(j===i||j===i-1)continue;
@@ -76,19 +99,35 @@ function makeRoads(segs,points){
    const w=gap(graph[a],graph[b]);
    graph[a].edges.push([b,w]);graph[b].edges.push([a,w]);
  }
+ // A pin between a ramp and a side street can be slightly closer to
+ // the ramp yet require a long detour. Keep nearby street alternatives.
  const links=points.map(p=>{
-   let best=350**2,index=-1,f=0,x=0,y=0;
+   let best=350**2,nearest;
+   const nearby=[];
    for(let i=0;i<segs.length;i++){
      const s=segs[i],dx=s[2]-s[0],dy=s[3]-s[1],a=p.x-s[0],b=p.y-s[1];
      const t=Math.max(0,Math.min(1,(a*dx+b*dy)/(dx*dx+dy*dy||1)));
      const d=(a-t*dx)**2+(b-t*dy)**2;
-     if(d<best){best=d;index=i;f=t;x=s[0]+t*dx;y=s[1]+t*dy}
+     if(d>=best&&d>45**2)continue;
+     const option={d,index:i,street:s[4]??i,f:t,x:s[0]+t*dx,y:s[1]+t*dy};
+     if(d<best){best=d;nearest=option}
+     if(d<=45**2)nearby.push(option);
    }
-   if(index===-1)return null;
-   const id=vertex(x,y);
-   if(!cuts.has(index))cuts.set(index,[]);
-   cuts.get(index).push({f,id});
-   return {id,walk:Math.sqrt(best)};
+   if(!nearest)return null;
+   // Preserve an exact road position. Else allow up to 20 m more walking,
+   // at most 45 m in total, with one projection per street.
+   const limit=(Math.sqrt(best)+20)**2,streets=new Set(),access=[];
+   const options=best<1||!nearby.length?[nearest]:nearby.sort((a,b)=>a.d-b.d);
+   for(const {d,index,street,f,x,y} of options){
+     if(d>limit)break;
+     if(streets.has(street))continue;
+     streets.add(street);
+     const id=vertex(x,y);
+     if(!cuts.has(index))cuts.set(index,[]);
+     cuts.get(index).push({f,id});
+     access.push({id,walk:Math.sqrt(d)});
+   }
+   return access;
  });
  segs.forEach(([x,y,u,v],i)=>{
    let a=vertex(x,y);
@@ -107,9 +146,10 @@ function makeRoads(segs,points){
  }
  const dist=new Float64Array(graph.length),prev=new Int32Array(graph.length);
  const heap=new Int32Array(graph.length),place=new Int32Array(graph.length);
- function search(start,end=-1){
-   dist.fill(Infinity);place.fill(-1);dist[start]=0;
-   let size=0;
+ const finish=new Float64Array(graph.length).fill(Infinity);
+ function search(starts,ends){
+   dist.fill(Infinity);place.fill(-1);
+   let size=0,limit=Infinity;
    function up(id){
      let i=place[id]<0?size++:place[id];
      while(i){
@@ -119,9 +159,18 @@ function makeRoads(segs,points){
      }
      place[id]=i;heap[i]=id;
    }
-   up(start);
+   // Seed one search with all access distances. Stops never become
+   // shortcuts connecting otherwise separate roads in the graph.
+   for(const {id,walk} of starts)if(walk<dist[id]){
+     dist[id]=walk;prev[id]=-1;up(id);
+   }
+   if(ends)for(const {id,walk} of ends)finish[id]=walk;
    while(size){
-     const u=heap[0];if(u===end)break;
+     const u=heap[0];
+     if(ends){
+       if(dist[u]>=limit)break;
+       limit=Math.min(limit,dist[u]+finish[u]);
+     }
      const last=heap[--size];place[u]=-1;
      if(size){
        let i=0;
@@ -138,52 +187,66 @@ function makeRoads(segs,points){
        if(d<dist[v]){prev[v]=u;dist[v]=d;up(v)}
      }
    }
+   if(ends)for(const {id} of ends)finish[id]=Infinity;
  }
- return {dist,prev,links,graph,search};
+ function arrival(ends){
+   let meters=Infinity,last=-1;
+   for(const {id,walk} of ends){
+     const d=dist[id]+walk;
+     if(d<meters){last=id;meters=d}
+   }
+   return {last,meters};
+ }
+ return {prev,links,graph,search,arrival};
 }
 export function plan(start,stops,segs=[]){
  // A null start reserves stop 0 as the origin. Keep its number in the UI
  // without routing from the pin to its nearest street and back.
- const pinned=start===null,points=pinned?stops:[start,...stops],n=points.length-1;
+ const pinned=start===null;
+ const indices=portalOrder(stops.map((_,i)=>i),i=>stops[i]);
+ const points=indices.map(i=>stops[i]);
+ if(!pinned)points.unshift(start);
+ const n=points.length-1;
  if(!stops.length||!points.every(p=>Number.isFinite(p?.x)&&Number.isFinite(p.y)))throw Error('Missing coordinates');
- const legs=pinned?[{index:0,origin:true,meters:0,path:[]}]:[];
+ const legs=pinned?[{index:indices[0],origin:true,meters:0,path:[]}]:[];
  if(!n)return {legs,total:0,exact:true,network:false};
+ const chain=[];
+ for(let i=1;i<=n;i++)if(portalStep(points[i])!==undefined)chain.push(i);
+ const fixed=chain.length===n;
  const roads=segs.length?makeRoads(segs,points):null;
  const network=n<=120&&!!roads;
  // Cache repeated comparisons in the local search, capped at 2.9 MB.
- const matrix=n<=600?Array.from(points,()=>new Float64Array(n+1)):null;
+ const matrix=!fixed&&n<=600?Array.from(points,()=>new Float64Array(n+1)):null;
  const cost=(a,b)=>matrix?matrix[a][b]:gap(points[a],points[b]);
  if(matrix)for(let i=0;i<n;i++){
    const a=network&&roads.links[i];
-   if(a)roads.search(a.id);
+   if(a)roads.search(a);
    for(let j=i+1;j<=n;j++){
      const b=network&&roads.links[j];
-     const d=a&&b&&Number.isFinite(roads.dist[b.id])?a.walk+roads.dist[b.id]+b.walk:gap(points[i],points[j]);
-     matrix[i][j]=matrix[j][i]=d;
+     const d=a&&b?roads.arrival(b).meters:Infinity;
+     matrix[i][j]=matrix[j][i]=Number.isFinite(d)?d:gap(points[i],points[j]);
    }
  }
- const order=orderStops(n,cost);
+ const order=fixed?chain:orderStops(n,cost,chain);
  let from=0,total=0;
  for(const i of order){
    const a=roads?.links[from],b=roads?.links[i];
    let meters=gap(points[from],points[i]),path=[];
    if(a&&b){
-     roads.search(a.id,b.id);
-     if(Number.isFinite(roads.dist[b.id])){
-       meters=a.walk+roads.dist[b.id]+b.walk;
-       let u=b.id;
-       for(;;){
+     roads.search(a,b);
+     const end=roads.arrival(b);
+     if(end.last!==-1){
+       meters=end.meters;
+       for(let u=end.last;u!==-1;u=roads.prev[u]){
          path.push(roads.graph[u].y,roads.graph[u].x);
-         if(u===a.id)break;
-         u=roads.prev[u];
        }
        path.reverse();
      }
    }
    total+=meters;
-   legs.push({index:pinned?i:i-1,meters,path});from=i;
+   legs.push({index:indices[pinned?i:i-1],meters,path});from=i;
  }
- return {legs,total,exact:n<=14,network};
+ return {legs,total,exact:fixed||n<=14,network};
 }
 if(typeof self!=='undefined'&&typeof document==='undefined'){
  self.onmessage=({data:{start,stops,roads}})=>{

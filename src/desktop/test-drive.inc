@@ -72,6 +72,15 @@
  tripUi.pickup({picked:new Set([again])},Promise.resolve());tripUi.invalidateGPS();updateProgressUI();
  await waitPlan();await tick();await tick();await tick();
  ensure(sent.length===1,'cancel stale');out.gps=sent.length;out.rollback=true;
+ click('vm-stop');
+ tripPins.clear();
+ for(const p of poiItems.filter(p=>p.c==='portal').reverse()){tripPins.add(p.id);foundSet.delete(p.id)}
+ if(el('vm-from-player').checked)click('vm-from-player');
+ click('vm-plan');await waitPlan();
+ ensure(trip.legs.length===12&&trip.legs.every((l,i)=>l.stop.step===i+1),'Vice Portal order');
+ ensure(trip.start.x===trip.legs[0].stop.x&&trip.legs[0].origin,'Vice Portal start');
+ live();click('vm-from-player');await waitPlan();
+ ensure(trip.start.gps&&trip.legs.every((l,i)=>l.stop.step===i+1),'Vice Portal GPS order');
  click('vm-stop');out.tests='passed';
  await invoke('preview_status',{details:JSON.stringify(out)});
  return;

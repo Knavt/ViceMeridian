@@ -1,3 +1,5 @@
+import {portalOrder,portalStep,routePoint} from './portal.js';
+
 // The user's planned stops, custom map pins and collection progress are separate.
 let routeRoads=[],tripUi=null,trip=null,tripWorker=null,tripRev=0;
 const tripPins=new Set();
@@ -142,6 +144,9 @@ function initTrips(){
      t('Waits for the tracker and the hidden pin.','Только после подтверждения трекера и скрытия значка.','等待追踪器确认且图标消失。','Espera la confirmación y que se oculte el marcador.'):
      mine?t('Add places from their cards.','Добавляйте точки из карточек.','在地点卡片中添加。','Añade lugares desde sus fichas.'):
      t('Uses active filters and subfilters.','Учитываются включённые категории и подфильтры.','使用已启用的类别和筛选条件。','Usa las categorías y los filtros activos.');
+   if(pending.some(p=>portalStep(p)!==undefined)){
+     ui('route-tip').textContent+='\n'+t('Vice Portal stations follow quest order.','Станции Vice Portal идут по порядку задания.','Vice Portal 电站按任务顺序排列。','Las estaciones de Vice Portal siguen el orden de la misión.');
+   }
    build.textContent=busy?t('Calculating…','Расчёт…','计算中…','Calculando…'):
      (trip?t('Rebuild','Перестроить','重新规划','Recalcular'):t('Plan route','Построить','规划路线','Calcular'))+' · '+pending.length;
    build.disabled=busy||!pending.length;
@@ -156,7 +161,8 @@ function initTrips(){
      info.textContent+='\n'+t('Add another stop.','Добавьте ещё одну метку.','再添加一个站点。','Añade otra parada.');
    }
    if(first){
-     const exact=trip.exact?t('Shortest','Кратчайший','最短','Más corta'):t('Optimized','Оптимизирован','优化','Optimizada');
+     const exact=trip.legs.every(l=>portalStep(l.stop)!==undefined)?
+       t('Quest order','Порядок задания','任务顺序','Orden de misión'):trip.exact?t('Shortest','Кратчайший','最短','Más corta'):t('Optimized','Оптимизирован','优化','Optimizada');
      const distance=trip.total<1000?Math.round(trip.total)+t(' m',' м',' 米',' m'):
        (trip.total/1000).toFixed(1)+t(' km',' км',' 公里',' km');
      info.textContent=source+' · '+exact+' · '+distance+
@@ -164,7 +170,7 @@ function initTrips(){
      next.textContent=(gps?'① ':'② ')+tripName(first.stop)+' · '+Math.round(first.meters)+t(' m',' м',' 米',' m');
      skip.textContent=t('Skip','Пропустить','跳过','Omitir');
    }
-   renderList(trip?trip.legs.map(l=>l.stop):mine?entries():[]);
+   renderList(trip?trip.legs.map(l=>l.stop):mine?portalOrder(entries()):[]);
  }
  function setMode(personal){
    stop();mine=personal;only.checked=(!mine&&hideFound)||disk.tripUnfound!==false;update();
@@ -177,7 +183,6 @@ function initTrips(){
    cancel();running=true;prior=stops;lastSource=sourceKey();
    if(!stops.length){message=t('Route complete','Маршрут завершён','路线完成','Ruta terminada');update();return}
    const fix=fromPlayer.checked?freshStart():null;
-   const start=fix?.gps?fix:{x:stops[0].x,y:stops[0].y,z:stops[0].mapZ??stops[0].z,gps:false};
    busy=true;update();
    const id=generation;
    const fail=()=>{if(id!==generation)return;stop();message=t('Route unavailable','Ошибка расчёта','路线不可用','Ruta no disponible');update()};
@@ -188,11 +193,13 @@ function initTrips(){
        if(data.error)return fail();
        worker.terminate();tripWorker=null;busy=false;
        for(const leg of data.legs)leg.stop=stops[leg.index];
+       const origin=data.legs[0].stop;
+       const start=fix?.gps?fix:{x:origin.x,y:origin.y,z:origin.mapZ??origin.z,gps:false};
        trip={...data,start};tripRev++;update();markRenderDirty();
        if(permit)afterPickup(permit,id).catch(console.error);
      };
      worker.onerror=fail;
-     worker.postMessage({start:start.gps?start:null,stops:stops.map(({x,y})=>({x,y})),roads:routeRoads});
+     worker.postMessage({start:fix?.gps?fix:null,stops:stops.map(routePoint),roads:routeRoads});
    }catch{fail()}
  }
  async function afterPickup(proof,id){

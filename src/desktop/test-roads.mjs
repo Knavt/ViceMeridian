@@ -1,4 +1,5 @@
 import {plan} from './road-worker.mjs';
+import {portalStep,routePoint} from './portal.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const point=(x,y)=>({x,y});
@@ -52,7 +53,45 @@ const small=Array.from({length:7},(_,i)=>point(Math.cos(i*27)*20,i*5));
 assert(Math.abs(brute(o,small)-plan(o,small).total)<1e-6);
 const read=f=>JSON.parse(fs.readFileSync(new URL('../../data/'+f+'.json',import.meta.url)));
 const {segs}=read('streets');
-const cards=read('open-map').items.filter(p=>p.c==='og6_card');
+const layer=read('open-map').items,cards=layer.filter(p=>p.c==='og6_card');
+const stations=read('pois').items.filter(p=>p.c==='portal').map(routePoint);
+const steps=Array.from({length:12},(_,i)=>i+1);
+const ordered=(start,points,roads=[])=>{
+ const r=plan(start,points,roads);
+ assert.equal(r.legs.length,points.length);
+ assert.equal(new Set(r.legs.map(l=>l.index)).size,points.length);
+ return r.legs.map(l=>points[l.index]);
+};
+const quest=list=>list.map(portalStep).filter(step=>step!==undefined);
+const reversed=stations.slice().reverse();
+assert.deepEqual(quest(ordered(null,reversed,segs)),steps);
+assert.deepEqual(quest(ordered(stations[11],reversed,segs)),steps);
+assert.deepEqual(quest(ordered(null,[reversed[0],reversed[5],reversed[10]])),[2,7,12]);
+const alternate=layer.filter(p=>p.id.startsWith('og6_vice-city-portal-')).reverse();
+assert.deepEqual(quest(ordered(null,alternate)),[0,...steps,13]);
+assert.deepEqual(quest(ordered(null,layer.filter(p=>/^og6_easter-egg-08[12345]$/.test(p.id)).reverse())),[0,1,3,13]);
+for(const count of [1,2,3,108,110,590]){
+ const mixed=[o,...reversed,...cards.slice(0,count)];
+ for(const fix of [null,point(5,10)]){
+   const sorted=ordered(fix,mixed);
+   if(!fix)assert.equal(sorted[0],o);
+   assert.deepEqual(quest(sorted),steps);
+ }
+}
+// Ordinary pins can be inserted between stations. The cheapest valid
+// path visits the near ordinary pin first despite the reverse input order.
+const marker=(x,step)=>({x,y:0,c:'portal',step});
+const mixed=[o,marker(40,2),point(30,0),marker(20,1),point(10,0)];
+assert.deepEqual(ordered(null,mixed).map(p=>p.x),[0,10,20,30,40]);
+// Two entrances on different roads. Reject a long detour via the nearest
+// ramp but do not let an unrelated stop connect two road components.
+const ramp=[[0,0,100,0,0],[100,0,100,30,1],[100,30,0,30,2]];
+const access=plan(null,[o,point(15,20)],ramp);
+assert.deepEqual(access.legs[1].path,[0,0,15,0]);
+assert.equal(access.total,35);
+assert.equal(plan(null,[o,point(15,30)],ramp).total,215);
+assert.equal(plan(null,[o,point(15,30)],[ramp[0],ramp[2]]).legs[1].path.length,0);
+console.log('Portal order, mixed stops and street access OK');
 for(const count of [1,14,15,120,cards.length]){
  const r=plan(point(-1000,1500),cards.slice(0,count),segs);
  assert.equal(r.exact,count<=14);
