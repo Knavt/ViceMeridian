@@ -1,4 +1,4 @@
-# ViceMeridian 2.1.0
+# ViceMeridian
 
 Карта Леониды для второго монитора. Можно отметить интересные места, построить поездку по оставшимся карточкам и вести несколько прохождений.
 
@@ -10,11 +10,11 @@
 
 ## Начало работы
 
-[Setup](https://github.com/Knavt/ViceMeridian/releases/download/v2.1.0/ViceMeridian-2.1.0-Setup.exe) · [Portable](https://github.com/Knavt/ViceMeridian/releases/download/v2.1.0/ViceMeridian-2.1.0-Portable.zip) · [SHA-256](https://github.com/Knavt/ViceMeridian/releases/download/v2.1.0/SHA256SUMS.txt)
+[Скачать Setup, Portable и контрольные суммы SHA-256](https://github.com/Knavt/ViceMeridian/releases/latest)
 
 Оба пакета содержат полную карту. Выбери один. Сборка без цифровой подписи.
 
-Перед обновлением закрой приложение и сделай резервную копию профиля. Для Portable распакуй архив в новую папку и перенеси в неё старую папку `profile`. Оставь `WebView2Loader.dll` рядом с `ViceMeridian.exe`. Для обычной установки запусти Setup поверх предыдущей версии.
+Перед обновлением закрой приложение и сделай резервную копию профиля. Для Portable распакуй архив в новую папку и перенеси в неё старую папку `profile`. Если в архиве есть `WebView2Loader.dll`, оставь её рядом с `ViceMeridian.exe`. Для обычной установки запусти Setup поверх предыдущей версии.
 
 1. Установи Setup или распакуй Portable целиком в папку с правами на запись. Запусти `ViceMeridian.exe`. Для отображения карты нужен [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
 2. Выбери язык. Для просмотра карты, поиска, маршрутов и ручного прогресса игра не требуется.

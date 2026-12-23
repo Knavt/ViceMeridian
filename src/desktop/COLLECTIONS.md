@@ -1,4 +1,4 @@
-# 2.1.0 • Desktop collections
+# Desktop collections
 
 Revision 1 combines the original 4,926 locations with 9,418 Open GTA 6 Map entries at startup. The clean catalog contains 13,526 locations after 804 cross-catalog matches and 14 safe and code pairs. Existing local notes, photos and position edits can prevent a merge. Both IDs are saved for checked pairs. Each pair counts once on the map.
 

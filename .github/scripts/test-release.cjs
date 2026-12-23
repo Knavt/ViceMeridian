@@ -1,0 +1,12 @@
+const assert = require('node:assert/strict');
+const {versionFor, newerThan} = require('./release.cjs');
+assert.deepEqual(versionFor(1), {release:'2.1.1',version:3});
+assert.deepEqual(versionFor(2), {release:'2.1.2',version:4});
+assert.deepEqual(versionFor(10000), {release:'2.2.0',version:10002});
+assert.throws(() => versionFor(0));
+assert(newerThan('v2.1.1', undefined));
+assert(newerThan('v2.1.10', 'v2.1.9'));
+assert(!newerThan('v2.1.9', 'v2.1.10'));
+assert(!newerThan('v2.1.1', 'v2.1.1'));
+assert(!newerThan('v2.1.12', 'v2.2.1'));
+console.log('Release numbering and ordering passed');

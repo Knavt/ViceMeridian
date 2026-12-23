@@ -3,8 +3,8 @@
   <h1>ViceMeridian</h1>
   <p><strong>A second screen for exploring Leonida in GTA VI.</strong><br>
   Plan a run, follow your position and see what you still need to collect.</p>
-  <p><strong>2.1.0</strong> &nbsp;·&nbsp; Windows x64 &nbsp;·&nbsp; Setup &amp; Portable &nbsp;·&nbsp; English / Русский / 简体中文 / Español</p>
-  <p><a href="https://github.com/Knavt/ViceMeridian/releases/tag/v2.1.0"><strong>Download 2.1.0</strong></a> &nbsp; / &nbsp; <a href="#get-started">Get started</a> &nbsp; / &nbsp; <a href="#map-tools">Map tools</a> &nbsp; / &nbsp; <a href="#gallery">Gallery</a> &nbsp; / &nbsp; <a href="docs/start-ru.md">На русском</a></p>
+  <p>Windows x64 &nbsp;·&nbsp; Setup &amp; Portable &nbsp;·&nbsp; English / Русский / 简体中文 / Español</p>
+  <p><a href="https://github.com/Knavt/ViceMeridian/releases/latest"><strong>Download the latest release</strong></a> &nbsp; / &nbsp; <a href="#get-started">Get started</a> &nbsp; / &nbsp; <a href="#map-tools">Map tools</a> &nbsp; / &nbsp; <a href="#gallery">Gallery</a> &nbsp; / &nbsp; <a href="docs/start-ru.md">На русском</a></p>
 </div>
 
 ![A nine-stop trading card route through Vice City, with the itinerary on the right](docs/screens/route.png)
@@ -17,9 +17,9 @@
 
 ## Get started
 
-[Setup](https://github.com/Knavt/ViceMeridian/releases/download/v2.1.0/ViceMeridian-2.1.0-Setup.exe) · [Portable](https://github.com/Knavt/ViceMeridian/releases/download/v2.1.0/ViceMeridian-2.1.0-Portable.zip) · [SHA-256](https://github.com/Knavt/ViceMeridian/releases/download/v2.1.0/SHA256SUMS.txt)
+[Download Setup, Portable and SHA-256 checksums](https://github.com/Knavt/ViceMeridian/releases/latest)
 
-1. **Install** with `ViceMeridian-2.1.0-Setup.exe` or extract the entire Portable ZIP to a writable folder and run `ViceMeridian.exe`. The app uses [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
+1. **Install** with the file ending in `-Setup.exe` or extract the entire Portable ZIP to a writable folder and run `ViceMeridian.exe`. The app uses [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
 2. **Choose a language** and open the map. Browse offline, search for places, add personal pins and build a route without launching the game.
 3. **Connect GPS if you want live tracking.** Open **Settings → General → Game connection**, select the VISE folder and check GPS, statistics and Luau watch. Install or repair the two scripts when prompted. Existing files are backed up in `ViceMeridian-backups` inside the selected folder.
 4. **Choose a profile** for your playthrough. Click **My progress → Profiles** before changing saves. The tracker pauses when a large loss of confirmed items suggests a rollback.
@@ -94,7 +94,9 @@ makensis ../../.build/package/setup.nsi
 
 Use a new packaging directory for every build. To create Portable, copy the contents of `payload` to a clean staging directory, replace `vm-installed.flag` with an empty `portable.flag`, add an empty `profile` folder and zip the contents. Keep any `WebView2Loader.dll` supplied by Tauri alongside the executable in both packages.
 
-For a new app release, bump the Cargo and Tauri versions and update both `release` and the integer build number in [updates/app.json](updates/app.json). Publish the matching Git tag with Setup, Portable and their SHA-256 checksums. Pushing to `main` alone does not create a GitHub release. The optional documentation capture feature is disabled in production.
+Every push to `main` starts the [Windows release workflow](.github/workflows/release.yml). It builds the pushed commit, tests both the code and the packed map, then verifies the uploaded files before publishing. The workflow uses the original 2.0.0 Portable archive as its checksum-pinned map source.
+
+The workflow run number supplies the patch version, starting at 2.1.1. Re-running an existing build preserves its version. The release's `app.json` is the live update feed. The checked-in version is the local build baseline and lets older clients discover the switch to automatic updates. To reproduce a release locally, run `node .github/scripts/release.cjs prepare` with `GITHUB_RUN_NUMBER` and `GITHUB_SHA` set to the matching workflow number and commit in a clean checkout before the build steps above. The script edits the build files locally.
 
 </details>
 

@@ -65,7 +65,7 @@ function vmPacks(main){
      const newer=pack.version>version;
      vx(detail,'b',(kind==='app'?pack.release:'v'+pack.version+' · '+pack.items.length)+'  '+pack.notes);
      if(!newer&&!back)return vx(detail,'p',vt('No newer version|Новой версии нет|已是最新|Sin novedades'));
-     if(kind==='app')return vb(detail,vt('View releases|Открыть релизы|查看版本|Ver versiones'),()=>invoke('open_external_url',{url:'https://github.com/Knavt/ViceMeridian/releases'}),'accent');
+     if(kind==='app')return vb(detail,vt('View releases|Открыть релизы|查看版本|Ver versiones'),()=>invoke('open_external_url',{url:'https://github.com/Knavt/ViceMeridian/releases/latest'}),'accent');
      if(kind==='photos')await vmCheckPhotos(pack);
      for(const it of pack.items.slice(0,6))vx(detail,'p',placeTitle(vmPoints.get(it.id))+(it.title?' → '+(it.title[languageIndex[vmI.lang]]||'—'):''));
      vb(detail,vt(back?'Roll back and restart|Откатить и перезапустить|回退并重启|Revertir y reiniciar':'Install and restart|Применить и перезапустить|安装并重启|Aplicar y reiniciar'),()=>vmApplyPack(kind,pack),'accent');

@@ -76,18 +76,24 @@ fn download(id: &str, limit: u64) -> Result<String, String> {
     use std::process::{Command, Stdio};
     let exe =
         PathBuf::from(std::env::var_os("ProgramFiles").ok_or("cli")?).join(r"GitHub CLI\gh.exe");
-    let mut child = Command::new(exe)
-        .args([
+    const REPO: &str = "Knavt/ViceMeridian";
+    let mut command = Command::new(exe);
+    if id == "app" {
+        // Read the manifest of the last published release, never a pending build.
+        command.args([
+            "release", "download", "--repo", REPO, "--pattern", "app.json", "--output", "-",
+        ]);
+    } else {
+        command.args([
             "api",
             "--hostname",
             "github.com",
             "-H",
             "Accept: application/vnd.github.raw+json",
-            &format!(
-                "repos/Knavt/ViceMeridian/contents/updates/{}.json?ref=main",
-                id
-            ),
-        ])
+            &format!("repos/{REPO}/contents/updates/{id}.json?ref=main"),
+        ]);
+    }
+    let mut child = command
         .env("GH_PROMPT_DISABLED", "1")
         .env("GH_NO_UPDATE_NOTIFIER", "1")
         .creation_flags(0x08000000)

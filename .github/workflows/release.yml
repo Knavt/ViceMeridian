@@ -1,0 +1,48 @@
+name: Release Windows x64
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+env:
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  build:
+    if: ${{ !github.event.deleted }}
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Set the version for this push
+        run: node .github/scripts/release.cjs prepare
+      - name: Build, test and package
+        shell: pwsh
+        run: ./.github/scripts/build.ps1
+      - name: Upload and verify the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/scripts/release.cjs upload
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Only the Latest decision needs serialization. Keep all pending pushes.
+    concurrency:
+      group: publish-windows
+      queue: max
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Publish the verified release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/scripts/release.cjs publish
