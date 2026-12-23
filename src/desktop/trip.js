@@ -19,8 +19,11 @@ function tripCard(p){
  render();
 }
 function freshStart(){
- if(player.hasPos&&player.live&&Date.now()-player.updatedAt<=2500)return {x:player.x,y:player.y,gps:true};
- return {x:controls.target.x,y:-controls.target.z,gps:false};
+ const {x,y,z,updatedAt}=player,age=Date.now()-updatedAt;
+ if(player.hasPos&&player.live&&age>=0&&age<=2500&&Number.isFinite(x)&&Number.isFinite(y)){
+   return {x,y,z:Number.isFinite(z)?z:0,gps:true};
+ }
+ return {gps:false};
 }
 function initWindowPin(){
  const sound=document.getElementById('vm-sound').parentElement;
@@ -55,6 +58,7 @@ function initTrips(){
    <div class="vm-trip-tabs"><button id="vm-map"></button><button id="vm-mine"></button></div>
    <label id="vm-personal"><input type="checkbox" id="vm-with-pins"><span></span></label>
    <label><input id="vm-unfound" type="checkbox"><span></span></label>
+   <label><input id="vm-from-player" type="checkbox"><span></span></label>
    <label><input id="vm-auto-wp" type="checkbox"><span></span></label>
    <p id="vm-route-tip"></p>
    <div class="vm-trip-tools"><button id="vm-plan"></button><button id="vm-stop"></button></div>
@@ -65,7 +69,9 @@ function initTrips(){
  const build=ui('plan'),reset=ui('stop'),only=ui('unfound'),withPins=ui('with-pins'),auto=ui('auto-wp');
  const info=ui('trip-info'),next=ui('leg'),items=ui('itinerary'),skip=ui('skip-leg');
  let mine=false,busy=false,running=false,message='',generation=0,paintTicket=0,prior=[],lastSource='';
- const skipped=new Set();
+ const skipped=new Set(),fromPlayer=ui('from-player');
+ fromPlayer.checked=disk.tripFromPlayer!==false;
+ const nextLeg=()=>trip?.legs[trip.legs[0].origin?1:0];
  only.checked=disk.tripUnfound!==false;withPins.checked=disk.tripCustom!==false;
  function entries(){
    if(!mine)return poiItems.filter(filterAllows);
@@ -94,7 +100,8 @@ function initTrips(){
      const frag=document.createDocumentFragment(),end=Math.min(index+70,list.length);
      for(;index<end;index++){
        const p=list[index],row=document.createElement('div'),b=document.createElement('button');
-       b.textContent=(index+1)+'. '+tripName(p);b.onclick=()=>visit(p);
+       const origin=index===0&&trip?.legs[0].origin;
+       b.textContent=(index+1)+'. '+(origin?t('Start','Старт','起点','Inicio')+' · ':'')+tripName(p);b.onclick=()=>visit(p);
        row.append(b);
        if(mine&&p.id){
          const remove=document.createElement('button');remove.textContent='×';
@@ -129,6 +136,7 @@ function initTrips(){
    only.nextElementSibling.textContent=t('Unfound only','Только ненайденные','仅未找到的地点','Solo pendientes');
    only.disabled=!mine&&hideFound;
    only.checked=only.disabled||disk.tripUnfound!==false;
+   fromPlayer.nextElementSibling.textContent=t('Start at player when GPS is available','Старт от игрока при наличии GPS','有定位时从玩家位置出发','Salir del jugador si hay GPS');
    auto.nextElementSibling.textContent=t('Next GPS pin after pickup','Следующая метка в игре после подбора','拾取后发送下个目标点','Siguiente destino al recoger');
    ui('route-tip').textContent=auto.checked?
      t('Waits for the tracker and the hidden pin.','Только после подтверждения трекера и скрытия значка.','等待追踪器确认且图标消失。','Espera la confirmación y que se oculte el marcador.'):
@@ -138,14 +146,22 @@ function initTrips(){
      (trip?t('Rebuild','Перестроить','重新规划','Recalcular'):t('Plan route','Построить','规划路线','Calcular'))+' · '+pending.length;
    build.disabled=busy||!pending.length;
    reset.hidden=!running;reset.textContent=t('Stop','Сбросить','停止','Detener');
-   info.textContent=message||t('Starts at GPS or map centre.','Старт от GPS или центра карты.','从定位或地图中心出发。','Desde GPS o centro del mapa.');
-   ui('next').hidden=!trip;
-   if(trip){
-     const first=trip.legs[0];
+   const gps=trip?trip.start.gps:fromPlayer.checked&&freshStart().gps;
+   const source=gps?t('Player GPS','От игрока · GPS','玩家定位','GPS del jugador'):
+     t('Start at the first pin','Старт с первой метки','从第一个标记出发','Salida desde la primera marca');
+   const first=nextLeg();
+   info.textContent=message||source;
+   ui('next').hidden=!first;
+   if(trip&&!first){
+     info.textContent+='\n'+t('Add another stop.','Добавьте ещё одну метку.','再添加一个站点。','Añade otra parada.');
+   }
+   if(first){
      const exact=trip.exact?t('Shortest','Кратчайший','最短','Más corta'):t('Optimized','Оптимизирован','优化','Optimizada');
-     info.textContent=(trip.start.gps?'GPS':t('Map centre','Центр карты','地图中心','Centro del mapa'))+' · '+exact+' · '+(trip.total/1000).toFixed(1)+t(' km',' км',' 公里',' km')+
+     const distance=trip.total<1000?Math.round(trip.total)+t(' m',' м',' 米',' m'):
+       (trip.total/1000).toFixed(1)+t(' km',' км',' 公里',' km');
+     info.textContent=source+' · '+exact+' · '+distance+
        '\n'+t('Dashed = off road','Пунктир — вне дорог','虚线为非道路路段','Discontinua = sin carretera');
-     next.textContent='① '+tripName(first.stop)+' · '+Math.round(first.meters)+t(' m',' м',' 米',' m');
+     next.textContent=(gps?'① ':'② ')+tripName(first.stop)+' · '+Math.round(first.meters)+t(' m',' м',' 米',' m');
      skip.textContent=t('Skip','Пропустить','跳过','Omitir');
    }
    renderList(trip?trip.legs.map(l=>l.stop):mine?entries():[]);
@@ -160,7 +176,9 @@ function initTrips(){
  function planTrip(stops,permit=null){
    cancel();running=true;prior=stops;lastSource=sourceKey();
    if(!stops.length){message=t('Route complete','Маршрут завершён','路线完成','Ruta terminada');update();return}
-   const start=freshStart();busy=true;update();
+   const fix=fromPlayer.checked?freshStart():null;
+   const start=fix?.gps?fix:{x:stops[0].x,y:stops[0].y,z:stops[0].mapZ??stops[0].z,gps:false};
+   busy=true;update();
    const id=generation;
    const fail=()=>{if(id!==generation)return;stop();message=t('Route unavailable','Ошибка расчёта','路线不可用','Ruta no disponible');update()};
    try{
@@ -174,7 +192,7 @@ function initTrips(){
        if(permit)afterPickup(permit,id).catch(console.error);
      };
      worker.onerror=fail;
-     worker.postMessage({start,stops:stops.map(({x,y})=>({x,y})),roads:routeRoads});
+     worker.postMessage({start:start.gps?start:null,stops:stops.map(({x,y})=>({x,y})),roads:routeRoads});
    }catch{fail()}
  }
  async function afterPickup(proof,id){
@@ -209,6 +227,11 @@ function initTrips(){
  ui('mine').onclick=()=>{if(!mine)setMode(true)};
  withPins.onchange=()=>{disk.tripCustom=withPins.checked;writeProgress();progress()};
  only.onchange=()=>{disk.tripUnfound=only.checked;writeProgress();if(!only.checked){auto.checked=false;invalidateGPS()}progress()};
+ fromPlayer.onchange=()=>{
+   invalidateGPS();disk.tripFromPlayer=fromPlayer.checked;writeProgress();
+   if(running)planTrip(eligible().filter(p=>!skipped.has(p)));
+   else update();
+ };
  auto.onchange=()=>{
    invalidateGPS();
    if(auto.checked){
@@ -220,8 +243,11 @@ function initTrips(){
  };
  build.onclick=()=>{skipped.clear();planTrip(eligible())};
  reset.onclick=()=>{stop();update()};
- next.onclick=()=>visit(trip?.legs[0].stop);
- skip.onclick=()=>{if(trip){invalidateGPS();skipped.add(trip.legs[0].stop);progress()}};
+ next.onclick=()=>visit(nextLeg()?.stop);
+ skip.onclick=()=>{
+   const leg=nextLeg();
+   if(leg){invalidateGPS();skipped.add(leg.stop);progress()}
+ };
  tripUi={visit,toggle:show,invalidateGPS,
    pickup(result,saved){
      const id=trip?.legs[0]?.stop?.id;

@@ -39,9 +39,30 @@ export function orderStops(n,cost){
      for(let k=i,l=j;k<l;k++,l--)[path[k],path[l]]=[path[l],path[k]];
      changed=true;
    }
-   if(!changed)break;
+   if(changed)continue;
+   // A single misplaced stop can survive every segment reversal. Try moving
+   // it into a cheaper gap, including the open end. Never move the origin.
+   if(n>600||!relocate(path,cost))break;
  }
  return path.slice(1);
+}
+function relocate(path,cost){
+ let from=0,after=0,best=.001;
+ const link=(a,b)=>b===undefined?0:cost(a,b);
+ for(let i=1;i<path.length;i++){
+   const a=path[i-1],b=path[i],c=path[i+1];
+   const saved=cost(a,b)+link(b,c)-link(a,c);
+   for(let j=0;j<path.length;j++){
+     if(j===i||j===i-1)continue;
+     const u=path[j],v=path[j+1];
+     const gain=saved+link(u,v)-cost(u,b)-link(b,v);
+     if(gain>best){best=gain;from=i;after=j}
+   }
+ }
+ if(!from)return false;
+ const [stop]=path.splice(from,1);
+ path.splice(after<from?after+1:after,0,stop);
+ return true;
 }
 function makeRoads(segs,points){
  const graph=[],lookup=new Map(),cuts=new Map();
@@ -74,6 +95,16 @@ function makeRoads(segs,points){
    if(cuts.has(i))for(const cut of cuts.get(i).sort((a,b)=>a.f-b.f)){edge(a,cut.id);a=cut.id}
    edge(a,vertex(u,v));
  });
+ // Flatten the adjacency lists once. The distance matrix visits these
+ // edges for each stop, so keep the inner loop sequential and allocation-free.
+ const offsets=new Uint32Array(graph.length+1);
+ for(let i=0;i<graph.length;i++)offsets[i+1]=offsets[i]+graph[i].edges.length;
+ const targets=new Uint32Array(offsets[graph.length]),weights=new Float64Array(targets.length);
+ let cursor=0;
+ for(const vertex of graph){
+   for(const [to,weight] of vertex.edges){targets[cursor]=to;weights[cursor++]=weight}
+   vertex.edges=null;
+ }
  const dist=new Float64Array(graph.length),prev=new Int32Array(graph.length);
  const heap=new Int32Array(graph.length),place=new Int32Array(graph.length);
  function search(start,end=-1){
@@ -102,8 +133,8 @@ function makeRoads(segs,points){
        }
        heap[i]=last;place[last]=i;
      }
-     for(const [v,w] of graph[u].edges){
-       const d=dist[u]+w;
+     for(let j=offsets[u];j<offsets[u+1];j++){
+       const v=targets[j],d=dist[u]+weights[j];
        if(d<dist[v]){prev[v]=u;dist[v]=d;up(v)}
      }
    }
@@ -111,21 +142,27 @@ function makeRoads(segs,points){
  return {dist,prev,links,graph,search};
 }
 export function plan(start,stops,segs=[]){
- const points=[start,...stops],n=stops.length;
- if(!n||!points.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)))throw Error('Missing coordinates');
+ // A null start reserves stop 0 as the origin. Keep its number in the UI
+ // without routing from the pin to its nearest street and back.
+ const pinned=start===null,points=pinned?stops:[start,...stops],n=points.length-1;
+ if(!stops.length||!points.every(p=>Number.isFinite(p?.x)&&Number.isFinite(p.y)))throw Error('Missing coordinates');
+ const legs=pinned?[{index:0,origin:true,meters:0,path:[]}]:[];
+ if(!n)return {legs,total:0,exact:true,network:false};
  const roads=segs.length?makeRoads(segs,points):null;
- const matrix=n<=120&&roads?Array.from(points,()=>new Float64Array(n+1)):null;
+ const network=n<=120&&!!roads;
+ // Cache repeated comparisons in the local search, capped at 2.9 MB.
+ const matrix=n<=600?Array.from(points,()=>new Float64Array(n+1)):null;
  const cost=(a,b)=>matrix?matrix[a][b]:gap(points[a],points[b]);
  if(matrix)for(let i=0;i<n;i++){
-   const a=roads.links[i];
+   const a=network&&roads.links[i];
    if(a)roads.search(a.id);
    for(let j=i+1;j<=n;j++){
-     const b=roads.links[j];
+     const b=network&&roads.links[j];
      const d=a&&b&&Number.isFinite(roads.dist[b.id])?a.walk+roads.dist[b.id]+b.walk:gap(points[i],points[j]);
      matrix[i][j]=matrix[j][i]=d;
    }
  }
- const order=orderStops(n,cost),legs=[];
+ const order=orderStops(n,cost);
  let from=0,total=0;
  for(const i of order){
    const a=roads?.links[from],b=roads?.links[i];
@@ -144,9 +181,9 @@ export function plan(start,stops,segs=[]){
      }
    }
    total+=meters;
-   legs.push({index:i-1,meters,path});from=i;
+   legs.push({index:pinned?i:i-1,meters,path});from=i;
  }
- return {legs,total,exact:n<=14,network:!!matrix};
+ return {legs,total,exact:n<=14,network};
 }
 if(typeof self!=='undefined'&&typeof document==='undefined'){
  self.onmessage=({data:{start,stops,roads}})=>{

@@ -45,6 +45,15 @@
  const sent=[];
  setGameWaypoint=(x,y,z,label,liveOnly)=>sent.push([x,y,tripPaint,liveOnly]);
  const live=()=>onLiveData({live:true,hasPos:true,x:-1200,y:500,z:0,heading:90,updatedAt:Date.now()});
+ if(!el('vm-from-player').checked)click('vm-from-player');
+ live();player.updatedAt=Date.now()-3000;click('vm-plan');await waitPlan();
+ ensure(!trip.start.gps&&trip.legs[0].origin&&trip.legs[0].stop===picks[0],'stale GPS starts at first pin');
+ live();click('vm-from-player');await waitPlan();
+ ensure(!trip.start.gps&&trip.legs[0].meters===0&&trip.start.x===picks[0].x,'manual start');
+ click('vm-skip-leg');await waitPlan();
+ ensure(trip.legs.length===5&&trip.legs[0].stop===picks[0],'skip preserves first pin');
+ live();click('vm-from-player');await waitPlan();
+ ensure(trip.start.gps&&!trip.legs[0].origin,'GPS start');
  live();click('vm-auto-wp');click('vm-plan');await waitPlan();
  ensure(sent.length===0&&trip.start.gps&&player.z===0,'no first point');
  click('vm-skip-leg');await waitPlan();ensure(trip.legs.length===5&&sent.length===0,'skip');

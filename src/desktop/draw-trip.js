@@ -29,16 +29,17 @@ function drawTrip(W,H){
    else return;
    lastX=sx;lastY=sy;
  }
+ const firstRoad=trip.legs[0].origin?1:0;
  let at=trip.start;
  for(let i=0;i<trip.legs.length;i++){
-   const {stop:p,path}=trip.legs[i],road=i===0?first:main;
-   point(foot,at.x,at.y,at.mapZ??at.z,true);
+   const {stop:p,path,origin}=trip.legs[i],road=i===firstRoad?first:main;
+   if(!origin)point(foot,at.x,at.y,at.mapZ??at.z,true);
    if(path.length){
      point(foot,path[0],path[1],0,false,true);
      for(let k=0;k<path.length;k+=2)point(road,path[k],path[k+1],0,k===0,k===path.length-2);
      point(foot,path.at(-2),path.at(-1),0,true);
    }
-   point(foot,p.x,p.y,p.mapZ??p.z,false,true);
+   point(foot,p.x,p.y,p.mapZ??p.z,!!origin,true);
    if(lastX>=0&&lastX<=W&&lastY>=0&&lastY<=H)badges.push([lastX,lastY,i+1]);
    at=p;
  }

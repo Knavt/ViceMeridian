@@ -12,6 +12,38 @@ assert.equal(plan(o,[o,o],road).total,0);
 const isolated=plan(o,[point(200,40)],road.concat([[200,0,200,50]]));
 assert.deepEqual(isolated.legs[0].path,[]);
 assert.throws(()=>plan(o,[]));
+assert.throws(()=>plan(null,[]));
+assert.throws(()=>plan(null,[point(NaN,0)]));
+const pins=[point(0,50),point(100,0),point(20,0)];
+const pinned=plan(null,pins,[road[0]]);
+assert.deepEqual(pinned.legs.map(l=>l.index),[0,2,1]);
+assert.deepEqual(pinned.legs[0],{index:0,origin:true,meters:0,path:[]});
+assert.deepEqual(pinned.legs[1].path,[0,0,20,0]);
+assert.equal(pinned.total,150);
+assert.deepEqual(plan(null,[pins[0]],road).legs,[pinned.legs[0]]);
+assert.equal(plan(null,[pins[0]],road).total,0);
+assert.equal(plan(point(100,0),pins,[road[0]]).legs[0].index,1);
+for(const n of [14,15,119]){
+ const list=[point(0,0),...Array.from({length:n},(_,k)=>point(n-k,0))];
+ const r=plan(null,list);
+ assert.equal(r.exact,n<=14);
+ assert.equal(r.legs[0].index,0);
+ assert.equal(r.total,n);
+ assert.equal(new Set(r.legs.map(l=>l.index)).size,n+1);
+}
+// The first stop across a gap looks closer, but reaching it requires
+// traversing the entire U. Visit the midway stop first in either input order.
+for(const list of [[o,point(0,100),point(100,50)],[o,point(100,50),point(0,100)]]){
+ const r=plan(null,list,road);
+ assert.equal(r.total,300);
+ assert.deepEqual(r.legs.map(l=>list[l.index]),[o,point(100,50),point(0,100)]);
+}
+// Reversing segments alone leaves an avoidable detour on this layout.
+const scattered=Array.from({length:16},(_,i)=>point(6*i%31,i*i%27));
+const improved=plan(null,scattered);
+assert.equal(improved.legs[0].index,0);
+assert.equal(new Set(improved.legs.map(l=>l.index)).size,16);
+assert(improved.total<104);
 function brute(start,a){
  if(!a.length)return 0;
  return Math.min(...a.map((p,i)=>Math.hypot(start.x-p.x,start.y-p.y)+brute(p,a.filter((_,k)=>k!==i))));
