@@ -6,7 +6,10 @@ for(const f of ["vendor","base","bld","pois.json","manifest.json","icons","refs"
 fs.cpSync(path.join(source,"vendor"),path.join(output,"vendor"),{recursive:true});
 let html=fs.readFileSync(path.join(root,"data/mobile_ui.html"),"utf8").replaceAll("\r\n","\n");
 function replace(a,b){if(!html.includes(a))throw Error("Cannot locate "+a);html=html.replace(a,()=>b)}
-replace('<title>Leonida Map - Android</title>','<title>Leonida Map 2.0.0</title>');
+const {release,version}=require('../../updates/app.json');
+if(release!==require('./tauri.conf.json').version||!Number.isSafeInteger(version)||version<1)throw Error('Check app release and build number');
+replace('<title>Leonida Map - Android</title>',`<title>Leonida Map ${release}</title>`);
+replace('const IS_ANDROID =',`const vmApp=${JSON.stringify({release,version})};\nconst IS_ANDROID =`);
 replace('const IS_ANDROID =',fs.readFileSync(path.join(__dirname,"progress.js"),"utf8")+'\nconst IS_ANDROID =');
 replace("const DATA_BASE = IS_ANDROID ? 'https://appassets.androidplatform.net/data/' : '/data/';","const DATA_BASE = 'http://mapdata.localhost/';");
 replace('href="/data/icons/leonida_logo.png"','href="data:image/png;base64,'+fs.readFileSync(path.join(__dirname,'icons/32x32.png')).toString('base64')+'"');

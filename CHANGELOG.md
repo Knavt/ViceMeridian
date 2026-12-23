@@ -1,64 +1,58 @@
-# ViceMeridian 2.0.0
+# ViceMeridian
 
-## Unreleased
+## [2.1.0](https://github.com/Knavt/ViceMeridian/releases/tag/v2.1.0) · 2026-12-23
 
 - Right-click a pin to mark it found. Repeated clicks leave progress intact and dragging still rotates the camera. Undo from the card or history.
 - Solid map controls, centred settings and localized shortcuts in all four languages.
 - Fixed the code filter across both safe catalogs. Added seven location-specific entries, removed crossed-out numbers and corrected the Pelican Valley lab and Vanessa’s garage. See [source checks](docs/safe-codes.md).
 - Reuse marker textures when filters change and projected pin positions on a stationary map.
-
 - Compact safe and lockbox cards show the area and a read-only code. Photos, notes and location tools are under Details. Multiple combinations stay collapsed until opened.
 - Marker cards now say “Add to route” or “Remove from route” based on the current selection.
-
 - Combined 14 safe and code pairs and reconciled two matching records from the second catalog. Both safe filters show the same marker and share progress. Distinct codes stay separate.
 - Removed the hover wheel. Click a stack to switch between overlapping pins inside the existing card using their map icons or arrow keys.
-
 - Removed the tracking method line from marker cards. Automatic checks still run, and safe code alternatives are labeled in the code box.
-
 - Added [in-game names and multilingual search](docs/localization.md) for mission markers, inventory, vehicles and character references. Original names remain searchable after a merge.
 - Added private Here / Not here checks and JSON export. GPS position editing is opt-in. The waypoint button now reads “Mark in game”.
 - Packed map geometry losslessly, from 143.2 MB to 41.3 MB. The viewer reads both VMG1 and legacy GM3D. Kept all reference images at their original quality.
 - Reused previously searched descriptions and reduced idle rendering while keeping camera, GPS and input updates active.
-
 - The 2D view now draws local geometry at every scale. It shares a projection with route lines and marker hit targets. Removed the day/night raster archives and their layer switch.
 - Centered the county menu between the live status and route controls. Long GPS updates fit the available space.
 - Matched 136 distinct place names and 391 streets across English, Russian, Simplified Chinese and Spanish using game text IDs. Fixed Russian place names in map hints and the county menu.
 - [Day view](docs/screens/plan-day.png) · [Interchange detail](docs/screens/plan-close.png) · [Night view](docs/screens/plan-night.png)
+- The update screen now uses the build number and version from the packaged app manifest. Setup and Portable share the same executable and offline data.
 
-## Released build
+## [2.0.0](https://github.com/Knavt/ViceMeridian/releases/tag/v2.0.0) · 2026-12-21
 
-[Windows release 2.0.0](https://github.com/Knavt/ViceMeridian/releases/tag/v2.0.0) for repository members. Setup and Portable use the same application binary.
-
-## Map and navigation · 9
+### Map and navigation · 9
 
 - Overlapping markers expand on hover at close zoom. Nearby pins can show a height difference. An estimate uses the map surface, while a measured position uses game Z.
 - Location cards support favorites, coordinate review status and an optional independent entrance waypoint.
 
-## Filters and search · 10
+### Filters and search · 10
 
 - County, district, chapter, tracking method, coordinates, favorites and missable objects can be combined with active categories. Save up to 40 named views.
 - Recent search terms, common spellings, one-edit suggestions and direct safe code lookup.
 
-## Progress · 11
+### Progress · 11
 
 - Category and county breakdowns, manual and automatic counts, remaining items, 300 recent changes and manual undo.
 - Separate manual completion checklist with 35 objectives.
 
-## Profiles · 12
+### Profiles · 12
 
 - Named playthroughs, local backups, manual restore, and a pause before large automatic rollbacks. GPS navigation is invalidated on rollback.
 - Profiles keep personal pins, comments, lists, favorites and progress separate. Photos, entrance waypoints and coordinate corrections remain shared.
 
-## Updates · 14
+### Updates · 14
 
 - Version checks for the app, independent translation and photo packs, preview and rollback. Marker packs retain their existing update channel.
 - Export a local issue report and optionally attach a GPS reading or JPEG. A maintainer can validate a report and prepare a marker draft.
 
-## Windows delivery · 15
+### Windows delivery · 15
 
 - New icon, first-run language and GPS setup, script verification and backup before tracker repair, WebView2 prerequisite check and rollback instructions.
 - English and Russian guides plus screenshots captured with a clean demonstration profile.
 
-## Verification still needed
+### Verification still needed
 
 Live pickup and save transitions, second-monitor behavior in game, clean Windows installation and signing. The public release is managed separately by the owner.

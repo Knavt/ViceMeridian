@@ -3,15 +3,15 @@ RequestExecutionLevel user
 !include "MUI2.nsh"
 !include "FileFunc.nsh"
 !include "LogicLib.nsh"
-Name "ViceMeridian 2.0.0"
-OutFile "ViceMeridian-2.0.0-Setup.exe"
+Name "ViceMeridian ${VM_VERSION}"
+OutFile "ViceMeridian-${VM_VERSION}-Setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\ViceMeridian"
 InstallDirRegKey HKCU "Software\ViceMeridian" "Path"
 SetCompressor zlib
-VIProductVersion "2.0.0.0"
+VIProductVersion "${VM_VERSION}.0"
 VIAddVersionKey "ProductName" "ViceMeridian"
 VIAddVersionKey "FileDescription" "ViceMeridian Setup"
-VIAddVersionKey "FileVersion" "2.0.0"
+VIAddVersionKey "FileVersion" "${VM_VERSION}"
 VIAddVersionKey "LegalCopyright" "See included notices"
 !define ARP "Software\Microsoft\Windows\CurrentVersion\Uninstall\ViceMeridian"
 !define MUI_ICON "meridian.ico"
@@ -68,9 +68,15 @@ Section "ViceMeridian" core
  ClearErrors
  File "payload\ViceMeridian.exe"
  IfErrors failed
+ !if /FileExists "payload\WebView2Loader.dll"
+ File "payload\WebView2Loader.dll"
+ !endif
  File "payload\NOTICE.txt"
  File "payload\vm-installed.flag"
- !include "payload.nsh"
+ ; package.cjs stages only distribution files in a new directory.
+ ; Traverse it once instead of scanning refs for each photo.
+ SetOutPath "$INSTDIR\data"
+ File /r "payload\data\*"
  ; Remove only the obsolete map files shipped by the previous installer.
  Delete "$INSTDIR\data\atlas\leonida-day.pmtiles"
  Delete "$INSTDIR\data\atlas\leonida-night.pmtiles"
@@ -84,7 +90,7 @@ Section "ViceMeridian" core
  ${Else}
  WriteRegStr HKCU "Software\ViceMeridian" "Path" "$INSTDIR"
  WriteRegStr HKCU "${ARP}" "DisplayName" "ViceMeridian"
- WriteRegStr HKCU "${ARP}" "DisplayVersion" "2.0.0"
+ WriteRegStr HKCU "${ARP}" "DisplayVersion" "${VM_VERSION}"
  WriteRegStr HKCU "${ARP}" "DisplayIcon" "$INSTDIR\ViceMeridian.exe"
  WriteRegStr HKCU "${ARP}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
  CreateShortcut "$SMPROGRAMS\ViceMeridian.lnk" "$INSTDIR\ViceMeridian.exe"
@@ -123,6 +129,9 @@ Section "Uninstall"
  RMDir "$INSTDIR\Tracker"
  Delete "$INSTDIR\previous.exe"
  Delete "$INSTDIR\ViceMeridian.exe"
+ !if /FileExists "payload\WebView2Loader.dll"
+ Delete "$INSTDIR\WebView2Loader.dll"
+ !endif
  Delete "$INSTDIR\NOTICE.txt"
  Delete "$INSTDIR\vm-installed.flag"
  Delete "$INSTDIR\vm-test.flag"

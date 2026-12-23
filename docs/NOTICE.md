@@ -1,6 +1,6 @@
 # Data and software notices
 
-ViceMeridian is an independent Windows application. The underlying map, datasets, photographs and software components have separate terms. The source repository and distribution bundles are private pending redistribution review.
+ViceMeridian is an independent Windows application. The underlying map, datasets, photographs and software components have separate terms. See the component credits and outstanding redistribution questions below.
 
 - Additional marker data come from [Open GTA 6 Map](https://github.com/fbritoferreira/gta6) by fbritoferreira under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include game coordinate conversion, marker reconciliation and overlays.
 - Place and street labels use [game localization tables](https://github.com/psviethoa/gta6-text-lang/tree/932ac7cd076d67017eab4272c4fa7429243da638) for Xbox 1.0.2.1, dump by CyberLeek. Only selected geographic names and their row identifiers are kept.

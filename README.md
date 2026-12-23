@@ -3,8 +3,8 @@
   <h1>ViceMeridian</h1>
   <p><strong>A second screen for exploring Leonida in GTA VI.</strong><br>
   Plan a run, follow your position and see what you still need to collect.</p>
-  <p><strong>2.0.0</strong> &nbsp;·&nbsp; Windows x64 &nbsp;·&nbsp; Setup &amp; Portable &nbsp;·&nbsp; English / Русский / 简体中文 / Español</p>
-  <p><a href="https://github.com/Knavt/ViceMeridian/releases/tag/v2.0.0"><strong>Download 2.0.0</strong></a> &nbsp; / &nbsp; <a href="#get-started">Get started</a> &nbsp; / &nbsp; <a href="#map-tools">Map tools</a> &nbsp; / &nbsp; <a href="#gallery">Gallery</a> &nbsp; / &nbsp; <a href="docs/start-ru.md">На русском</a></p>
+  <p><strong>2.1.0</strong> &nbsp;·&nbsp; Windows x64 &nbsp;·&nbsp; Setup &amp; Portable &nbsp;·&nbsp; English / Русский / 简体中文 / Español</p>
+  <p><a href="https://github.com/Knavt/ViceMeridian/releases/tag/v2.1.0"><strong>Download 2.1.0</strong></a> &nbsp; / &nbsp; <a href="#get-started">Get started</a> &nbsp; / &nbsp; <a href="#map-tools">Map tools</a> &nbsp; / &nbsp; <a href="#gallery">Gallery</a> &nbsp; / &nbsp; <a href="docs/start-ru.md">На русском</a></p>
 </div>
 
 ![A nine-stop trading card route through Vice City, with the itinerary on the right](docs/screens/route.png)
@@ -17,9 +17,9 @@
 
 ## Get started
 
-[Setup](https://github.com/Knavt/ViceMeridian/releases/download/v2.0.0/ViceMeridian-2.0.0-Setup.exe) · [Portable](https://github.com/Knavt/ViceMeridian/releases/download/v2.0.0/ViceMeridian-2.0.0-Portable.zip) · [SHA-256](https://github.com/Knavt/ViceMeridian/releases/download/v2.0.0/SHA256SUMS.txt)
+[Setup](https://github.com/Knavt/ViceMeridian/releases/download/v2.1.0/ViceMeridian-2.1.0-Setup.exe) · [Portable](https://github.com/Knavt/ViceMeridian/releases/download/v2.1.0/ViceMeridian-2.1.0-Portable.zip) · [SHA-256](https://github.com/Knavt/ViceMeridian/releases/download/v2.1.0/SHA256SUMS.txt)
 
-1. **Install** with `ViceMeridian-2.0.0-Setup.exe` or extract the entire Portable ZIP to a writable folder and run `ViceMeridian.exe`. The app uses [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
+1. **Install** with `ViceMeridian-2.1.0-Setup.exe` or extract the entire Portable ZIP to a writable folder and run `ViceMeridian.exe`. The app uses [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
 2. **Choose a language** and open the map. Browse offline, search for places, add personal pins and build a route without launching the game.
 3. **Connect GPS if you want live tracking.** Open **Settings → General → Game connection**, select the VISE folder and check GPS, statistics and Luau watch. Install or repair the two scripts when prompted. Existing files are backed up in `ViceMeridian-backups` inside the selected folder.
 4. **Choose a profile** for your playthrough. Click **My progress → Profiles** before changing saves. The tracker pauses when a large loss of confirmed items suggests a rollback.
@@ -28,14 +28,14 @@
 
 ## Map tools
 
-On the current main branch, right-click a marker to mark it found. Right-clicking again keeps the check. Use its card or History to undo. Hold the right button and drag to rotate.
+Right-click a marker to mark it found. Right-clicking again keeps the check. Use its card or History to undo. Hold the right button and drag to rotate.
 
 | When you want to… | Try this |
 | --- | --- |
 | Finish a district | Open **More**. Combine a county, district, chapter, tracking method or favorite status with your current categories. Save the view for later. |
 | Find an entrance | [Click overlapping pins](docs/screens/nearby.png) and use the icons or arrows in the card. Read the height difference near your GPS position. An **≈** marks an estimate from the map. Save the door separately from the collectible. |
 | Visit a personal list | Add locations from their cards, then choose **Route → My route**. Include custom pins if needed. Dashed sections show gaps in the road network. |
-| Track a collection | Hide found items and keep collecting. Supported items can update in hidden categories without a notification. Each card explains its tracking method. |
+| Track a collection | Hide found items and keep collecting. Supported items can update in hidden categories without a notification. The progress panel groups items by tracking method. |
 | Remember a clue | Read a safe code, open a reference photo full screen, attach your own screenshot or leave a note. |
 | Check a save | Review automatic and manual marks by county or category. Undo a recent change or restore a local backup. |
 | Plan for 100% | Use a separate manual checklist for 35 objectives based on the [PowerPyx completion guide](https://www.powerpyx.com/gta-6-100-completion-checklist-guide/). A single card and a complete set count differently. |
@@ -82,6 +82,7 @@ Use Rust MSVC, Visual Studio C++ Build Tools, Node.js, WebView2 and NSIS. The ex
 ```powershell
 Set-Location src/desktop
 node prepare.cjs $env:DATA
+node test-app-update.mjs
 node test-sync.mjs
 node test-revision.mjs
 node test-heights.mjs $env:DATA
@@ -91,7 +92,9 @@ node package.cjs $env:DATA ../../.build/package
 makensis ../../.build/package/setup.nsi
 ```
 
-Use a new packaging directory for every build. The optional documentation capture feature is disabled in production.
+Use a new packaging directory for every build. To create Portable, copy the contents of `payload` to a clean staging directory, replace `vm-installed.flag` with an empty `portable.flag`, add an empty `profile` folder and zip the contents. Keep any `WebView2Loader.dll` supplied by Tauri alongside the executable in both packages.
+
+For a new app release, bump the Cargo and Tauri versions and update both `release` and the integer build number in [updates/app.json](updates/app.json). Publish the matching Git tag with Setup, Portable and their SHA-256 checksums. Pushing to `main` alone does not create a GitHub release. The optional documentation capture feature is disabled in production.
 
 </details>
 

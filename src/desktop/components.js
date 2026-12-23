@@ -55,8 +55,8 @@ async function vmApplyPack(kind,next){
 function vmPacks(main){
  vx(main,'p',vt('Choose a local file or check GitHub. Marker updates are in Settings → Updates.|Выбери файл или проверь GitHub. Метки обновляются в настройках на вкладке «Обновления».|选择本地文件或检查 GitHub。标记更新位于设置 → 更新。|Elige un archivo o consulta GitHub. Marcadores en Ajustes → Actualizaciones.'));
  for(const [kind,label] of Object.entries(vmTypes)){
-   const state=vmPacksState[kind],version=state?.active.version??1;
-   const box=vx(main,'section');vx(box,'strong',vt(label)+' · '+(kind==='app'?'2.0.0':'v'+version));
+   const state=vmPacksState[kind],version=kind==='app'?vmApp.version:state.active.version;
+   const box=vx(main,'section');vx(box,'strong',vt(label)+' · '+(kind==='app'?vmApp.release:'v'+version));
    if(state?.problem)vx(box,'p',String(vmInvalid()),'bad');
    const row=vr(box),file=vx(box,'input');file.type='file';file.accept='.json';file.hidden=true;
    const detail=vx(box,'div');
