@@ -1,4 +1,6 @@
 import {plan} from './road-worker.mjs';
+import {roadLinks} from './road-links.mjs';
+import {auditRoads} from './audit-roads.mjs';
 import {portalStep,routePoint} from './portal.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -53,7 +55,35 @@ const small=Array.from({length:7},(_,i)=>point(Math.cos(i*27)*20,i*5));
 assert(Math.abs(brute(o,small)-plan(o,small).total)<1e-6);
 const read=f=>JSON.parse(fs.readFileSync(new URL('../../data/'+f+'.json',import.meta.url)));
 const {segs}=read('streets');
+const raw=process.argv[2]||process.env.VM_RAW;
+if(raw){
+ const source=JSON.parse(fs.readFileSync(raw+'/streets.json'));
+ assert.deepEqual(source.segs,segs);
+ assert.deepEqual(auditRoads(raw,segs),roadLinks);
+ console.log('Verified road links against the terrain:',roadLinks.length);
+}
+// Exercise both directions of every restored street.
+// Two points on the former gap on Scuttlebutt Dr must snap to the road itself.
+for(const [x,y,u,v] of roadLinks){
+ const a=point(x,y),b=point(u,v);
+ const route=plan(null,[a,b],segs);
+ assert.deepEqual(route.legs[1].path,[x,y,u,v]);
+ assert(Math.abs(route.total-Math.hypot(x-u,y-v))<1e-6);
+ assert.deepEqual(plan(b,[a],segs).legs[0].path,[u,v,x,y]);
+}
+// Ignore a link if the same coordinates belong to unrelated streets.
+const different=[[-2250,-5612,-2239,-5604,23,2],[-2231,-5596,-2220,-5588,42,2]];
+assert.deepEqual(plan(point(-2239,-5604),[point(-2231,-5596)],different).legs[0].path,[]);
+const inside=plan(point(-2234,-5599),[point(-2236,-5601)],segs);
+assert.deepEqual(inside.legs[0].path,[-2234,-5599,-2236,-5601]);
+assert(Math.abs(inside.total-Math.sqrt(8))<1e-6);
+// A nearby dead end on an unrelated street must stay disconnected.
+assert.equal(plan(o,[point(12,0)],[[-10,0,0,0,1,2],[12,0,22,0,1,2]]).legs[0].path.length,0);
 const layer=read('open-map').items,cards=layer.filter(p=>p.c==='og6_card');
+const coast=['card-liberty-city-swingers-005','card-los-santos-corkers-001','card-los-santos-corkers-004',
+ 'collectible-card-091','card-liberty-city-wrath-007'].map(id=>cards.find(p=>p.id==='og6_'+id));
+assert.deepEqual(plan(null,coast,segs).legs.map(l=>l.index),[0,4,1,2,3]);
+assert.deepEqual(plan(coast[0],coast.slice(1),segs).legs.map(l=>l.index),[3,0,1,2]);
 const stations=read('pois').items.filter(p=>p.c==='portal').map(routePoint);
 const steps=Array.from({length:12},(_,i)=>i+1);
 const ordered=(start,points,roads=[])=>{

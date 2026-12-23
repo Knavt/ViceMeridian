@@ -1,4 +1,5 @@
 import {portalOrder,portalStep} from './portal.mjs';
+import {roadLinks} from './road-links.mjs';
 
 // Shortest open path from a fixed start. Roads are undirected in streets.json.
 const gap=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
@@ -86,6 +87,29 @@ function relocate(path,cost,locked){
  const [stop]=path.splice(from,1);
  path.splice(after<from?after+1:after,0,stop);
  return true;
+}
+// Include audited gaps before projecting pins, so a player or stop on a
+// restored stretch can use the road at its exact position. Keep input immutable.
+const linkColumns=new Set(roadLinks.flatMap(([x,,u])=>[x,u]));
+function connectedRoads(segs){
+ const ends=new Map(),extra=[];
+ function record(x,y,seg){
+   if(!linkColumns.has(x))return;
+   const key=x+','+y;
+   if(!ends.has(key))ends.set(key,[]);
+   ends.get(key).push(seg);
+ }
+ for(const s of segs){
+   record(s[0],s[1],s);
+   record(s[2],s[3],s);
+ }
+ for(const [x,y,u,v] of roadLinks){
+   const from=ends.get(x+','+y),to=ends.get(u+','+v);
+   if(from?.length!==1||!to||to.includes(from[0]))continue;
+   const [,,,,street,type]=from[0];
+   if(to.some(s=>s[4]===street&&s[5]===type))extra.push([x,y,u,v,street,type]);
+ }
+ return extra.length?segs.concat(extra):segs;
 }
 function makeRoads(segs,points){
  const graph=[],lookup=new Map(),cuts=new Map();
@@ -213,7 +237,7 @@ export function plan(start,stops,segs=[]){
  const chain=[];
  for(let i=1;i<=n;i++)if(portalStep(points[i])!==undefined)chain.push(i);
  const fixed=chain.length===n;
- const roads=segs.length?makeRoads(segs,points):null;
+ const roads=segs.length?makeRoads(connectedRoads(segs),points):null;
  const network=n<=120&&!!roads;
  // Cache repeated comparisons in the local search, capped at 2.9 MB.
  const matrix=!fixed&&n<=600?Array.from(points,()=>new Float64Array(n+1)):null;

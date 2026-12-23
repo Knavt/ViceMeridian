@@ -29,8 +29,12 @@ module.exports=function stage(html){
  edit('projV.set(p.x, (p.mapZ ?? p.z ?? 2) + 1.5, -p.y)','projV.set(p.x,flatActive?0:(p.mapZ??p.z??2)+1.5,-p.y)');
  edit('if(poiItems.length&&dist>2600','if(poiItems.length&&(dist>2600||flatActive)');
  edit('player.z = Math.max(1.5, d.z || 2);','player.z = Number.isFinite(d.z)?d.z:2;');
- fs.copyFileSync(path.join(__dirname,'portal.mjs'),path.join(__dirname,'ui/portal.js'));
- fs.writeFileSync(path.join(__dirname,'ui/road-worker.js'),read('road-worker.mjs').replace('./portal.mjs','./portal.js'));
+ let worker=read('road-worker.mjs');
+ for(const name of ['portal','road-links']){
+   fs.copyFileSync(path.join(__dirname,name+'.mjs'),path.join(__dirname,'ui',name+'.js'));
+   worker=worker.replace('./'+name+'.mjs','./'+name+'.js');
+ }
+ fs.writeFileSync(path.join(__dirname,'ui/road-worker.js'),worker);
  edit('</head>','<style>'+read('trip.css')+'</style></head>');
  edit('function initStreets(data) {',read('trip.js')+'\nfunction initStreets(data) { routeRoads=data.segs;');
  edit(' catalogSettings();',' catalogSettings();initTrips();');
