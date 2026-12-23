@@ -12,6 +12,13 @@ module.exports=function desktop(html){
  .replace(/document.getElementById\('btn-portal-tour'\).onclick[\s\S]*?setInterval\(syncPortalBtn, 800\);/,'')
  .replaceAll('Leonida Map · Interactive Map','Leonida Interactive Map')
  .replaceAll('Leonida Map · Mapa Interactivo','Leonida · Mapa interactivo');
+ // Reuse the ViceMeridian compass in both desktop dialogs.
+ const compass=read('intro.html').match(/<svg class="vm-compass"[\s\S]*?<\/svg>/)[0].replace(' class="vm-compass"','').replace(' class="vm-needle"','');
+ html=html.replace(/<span class="lm-ico"><svg[\s\S]*?<\/svg><\/span>/g,'<span class="lm-ico">'+compass+'</span>')
+   .replaceAll('Leonida · Mapa interactivo','ViceMeridian');
+ edit(" + (player.hasPos ? ' de vos' : '')",'');
+ edit("prompt('Nombre del marcador:', st || `Marcador ", "prompt(tripText('Pin name','Название метки','标记名称','Nombre del marcador'), st || `${tripText('Pin','Метка','标记','Marcador')} ");
+ edit("sp.textContent = (window.LEONIDA_I18N && window.LEONIDA_I18N.isEn()) ? 'Your PC' : 'Tu PC';","sp.textContent = window.LEONIDA_I18N.t('Tu PC','Your PC');");
  edit('async function updGetJson(path) {',"async function updGetJson(path) {\n  if(!GH_UPD_BASE) return null;");
  edit('</head>','<style>'+read('desktop.css')+'</style></head>');
  const es=html.match(/<button class="set-lang-btn" id="set-lang-es".*?<\/button>/)[0];
@@ -22,6 +29,35 @@ module.exports=function desktop(html){
    if(i<0||j<0)throw Error('Splash template: '+a);
    html=html.slice(0,i)+replacement+'\n'+html.slice(j);
  };
+ edit('#set-tab-host .sm-check:nth-of-type(1) span','.sm-check:has(#sm-live-wifi) span');
+ edit('#set-tab-host .sm-check:nth-of-type(2) span','.sm-check:has(#sm-perf-mode) span');
+ // Keep the manual LAN client. Discovery and Wi-Fi GPS require the Android bridge.
+ cut('  // If user taps the GPS pill','  const setLog =',`  const liveButton=document.getElementById('live-pill');
+  if(liveButton){
+    const focusPlayer=liveButton.onclick;
+    liveButton.onclick=e=>{
+      if(!player.hasPos&&!player.live){vmOpen('setup');return}
+      focusPlayer?.call(liveButton,e);
+    };
+  }`);
+ cut('    if (!smLog) return;', '  const saveServerUrl =',`    const line=document.getElementById('vm-sync-result')||smLog;
+    if(line){line.textContent=msg;line.classList.toggle('err',isErr)}
+  };`);
+ cut('  smPing && (smPing.onclick =', '  smCheck && (smCheck.onclick =',`  if(smPing)smPing.onclick=async()=>{
+    const url=saveServerUrl();
+    if(!url)return;
+    smPing.disabled=true;
+    setLog(tripText('Checking connection…','Проверка подключения…','正在测试连接…','Probando conexión…'));
+    try{
+      const result=await lanGetJson('/api/ping');
+      if(!result?.ok)throw Error();
+      setLog(tripText('Connected','Подключено','已连接','Conectado')+' · '+url);
+    }catch{
+      setLog(tripText('Check the address and Wi-Fi connection.','Проверь адрес и подключение к Wi-Fi.','请检查地址和无线网络。','Comprueba la dirección y la red Wi-Fi.'),true);
+    }finally{smPing.disabled=false}
+  };`);
+ edit("setLog('✓ Progreso sincronizado: ' + foundSet.size + ' encontrados · ' + Object.keys(userNotes).length + ' notas.');","setLog(tripText('Progress synced','Прогресс синхронизирован','进度已同步','Progreso sincronizado'));");
+ edit('    const base = saveServerUrl();\n    setLog(T(\'Sincronizando', '    const base = saveServerUrl();if(!base)return;\n    setLog(T(\'Sincronizando');
  cut('/* ---------- Logo animado al iniciar','/* ---------- Capas del mapa',read('intro.css'));
  cut('#lm-splash {\n    --w:', '/*/LM-ESTILOS*/','');
  cut('<div id="lm-splash"', '<script>',read('intro.html'));

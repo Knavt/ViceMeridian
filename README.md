@@ -11,7 +11,7 @@
 
 **Pick the stops. Let the map keep track.** Turn on the categories you want or add individual places to a list. ViceMeridian orders the stops, draws the route and keeps the next destination on the right. With a compatible live tracker, a confirmed pickup can advance the in-game waypoint after the collected pin disappears from the map.
 
-| 13,510 locations | 87 categories | 2 map views | 4 languages |
+| 13,506 locations | 87 categories | 2 map views | 4 languages |
 | --- | --- | --- | --- |
 | Included in catalog v2.1 | From trading cards to stunt jumps | Offline vector 2D and 3D terrain, day and night | English, Russian, Simplified Chinese and Spanish |
 
@@ -21,12 +21,14 @@
 
 1. **Install** with `ViceMeridian-2.0.0-Setup.exe` or extract the entire Portable ZIP to a writable folder and run `ViceMeridian.exe`. The app uses [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
 2. **Choose a language** and open the map. Browse offline, search for places, add personal pins and build a route without launching the game.
-3. **Connect GPS if you want live tracking.** Open **Settings → Setup**, select the VISE folder and check GPS, statistics and Luau watch. Install or repair the two scripts when prompted. Existing files are backed up in `ViceMeridian-backups` inside the selected folder.
+3. **Connect GPS if you want live tracking.** Open **Settings → General → Game connection**, select the VISE folder and check GPS, statistics and Luau watch. Install or repair the two scripts when prompted. Existing files are backed up in `ViceMeridian-backups` inside the selected folder.
 4. **Choose a profile** for your playthrough. Click **My progress → Profiles** before changing saves. The tracker pauses when a large loss of confirmed items suggests a rollback.
 
 > **Windows x64** · Choose one of the two packages above. Both include the offline map. The binaries are unsigned. The source archives omit the large map assets.
 
 ## Map tools
+
+On the current main branch, right-click a marker to mark it found. Right-clicking again keeps the check. Use its card or History to undo. Hold the right button and drag to rotate.
 
 | When you want to… | Try this |
 | --- | --- |
@@ -48,7 +50,7 @@ Automatic tracking depends on available game events and statistics. Some items r
 
 | Explore Vice City | Inspect a safe |
 | --- | --- |
-| [![Offline map with several categories](docs/screens/map.png)](docs/screens/map.png) | [![Location card with a safe code and reference image](docs/screens/location.png)](docs/screens/location.png) |
+| [![Offline map with several categories](docs/screens/map.png)](docs/screens/map.png) | [![Compact safe card with keypad code](docs/screens/location.png)](docs/screens/location.png) |
 | **Save a set of filters** | **Review progress** |
 | [![Advanced filters and saved views](docs/screens/filters.png)](docs/screens/filters.png) | [![Category totals and counts by tracking method](docs/screens/progress.png)](docs/screens/progress.png) |
 

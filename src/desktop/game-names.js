@@ -5,7 +5,8 @@ function catalogEntry(p){
  return Number.isInteger(ref)?bundle.titles.pool[ref]:null;
 }
 function catalogName(p){
- return vmTranslation(p,'title')||(p.safeLabel&&vmTranslation(p.safeLabel,'title'))||catalogEntry(p.safeLabel||p)?.[languageIndex[vmI.lang]];
+ const name=vmTranslation(p,'title')||(p.safeLabel&&vmTranslation(p.safeLabel,'title'))||catalogEntry(p.safeLabel||p)?.[languageIndex[vmI.lang]];
+ return p.obsoleteCode?name?.replaceAll(p.obsoleteCode,p.code||''):name;
 }
 const actorWords=new Map(bundle.titles.actors.map(([,en,...rest])=>[en,[en,...rest]]));
 for(const [a,b] of [['Raúl','Raul'],['Lucía','Lucia'],['Dre’Quan',"Dre'Quan"]]){
@@ -46,10 +47,10 @@ function indexCatalog(items){
      if(point.safeBase)for(const label of catalogEntry({id:point.safeBase})?.slice(0,4)||[])names.add(catalogKey(label));
      const custom=vmTextById.get(point.id)?.title;
      for(const label of [point.n,...(row?.slice(0,4)||[]),...(custom||[])]){
-       if(label)names.add(catalogKey(label));
+       if(label)names.add(catalogKey(p.obsoleteCode?label.replaceAll(p.obsoleteCode,p.code||''):label));
      }
      if(row)for(const tag of row[4]){
-       const term=catalogKey(tag);if(term&&!names.has(term))extra.add(term);
+       const term=catalogKey(p.obsoleteCode?tag.replaceAll(p.obsoleteCode,p.code||''):tag);if(term&&!names.has(term))extra.add(term);
      }
    }
    index.push({p,names:[...names],extra:[...extra]});
@@ -74,6 +75,8 @@ function catalogSearch(term,alias){
 }
 let detailIndex=new WeakMap(),detailLang;
 function catalogDetails(p,q){
+ // A code query must not match other shops listed in a hint.
+ if(/^\d{4,6}$/.test(q)&&(p.c==='cajas_fuertes'||p.c==='og6_safe'))return codeOptions(p).includes(q);
  if(detailLang!==vmI.lang){detailLang=vmI.lang;detailIndex=new WeakMap()}
  if(!detailIndex.has(p)){
    const terms=[p.code,p.d,p.h,p.alt?.d,p.alt?.h];

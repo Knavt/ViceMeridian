@@ -161,6 +161,29 @@ export function applyRevision(db,result,rev,personal=new Set()){
  // Nearby records describing another safe or a different code stay separate.
  const safeMatches={'og6_safe-039':['safe_-3476_-4564','6769'],'og6_safe-336':['safe_-8779_-6756','80085']};
  const links=Object.entries(rev.links);
+ // Confirmed laboratory safe by ID, building and code. The underwater
+ // facility is a different lock. Respect both IDs when a user edited them.
+ const lab=result.aliases.get('safe_-3953_-4097')||'safe_-3953_-4097';
+ const keypad=points.get(lab),other=points.get('og6_safe-070');
+ if(keypad?.safeLabel?.id==='code_burg_pelican_80085'&&other?.d?.includes('0072')&&distance(keypad,other)<4){
+   links.push([other.id,lab]);
+ }
+ // One keypad in each shop. Keep multi-safe buildings and other floors separate.
+ for(const [id,base,label] of [
+   ['og6_safe-151','safe_-1204_-1708','code_donovan_0104'],
+   ['og6_safe-157','safe_-333_2278','code_roval_7256']
+ ]){
+   const a=points.get(base),b=points.get(id);
+   if(a?.safeLabel?.id===label&&b?.c==='og6_safe'&&b.d?.startsWith('Нужен код,')&&distance(a,b)<0.5)links.push([id,base]);
+ }
+ // The old lockup pin is 38 m south of Vanessa's Del Rio Boulevard garage.
+ // Use the garage position only with the named garage and vehicle nearby.
+ const gift=points.get('code_vanessa_lockup_92665'),garage=points.get('og6_safe-050');
+ const garagePin=points.get('og6_garage-016'),growler=points.get('og6_standout-vehicle-112');
+ if(gift?.code==='92665'&&garage?.d?.includes('Vanessa')&&garagePin&&growler&&
+    distance(garage,garagePin)<4&&distance(garage,growler)<7&&distance(gift,garage)<40){
+   links.push([garage.id,gift.id]);
+ }
  for(const [id,[base,code]] of Object.entries(safeMatches)){
    const primary=result.aliases.get(base)||base;
    const a=points.get(primary),b=points.get(id);
@@ -171,6 +194,7 @@ export function applyRevision(db,result,rev,personal=new Set()){
    if(!a||!b||a.alt||personal.has(id)||personal.has(primary))continue;
    result.aliases.set(id,primary);
    a.alt=b;a.extraCat=b.c;
+   if(a===gift&&b===garage)Object.assign(a,{x:b.x,y:b.y,z:b.z,mapZ:b.mapZ??b.z});
    if(!a.img&&b.img)a.img=b.img;
    if(!a.d&&b.d)a.d=b.d;
    result.merged.push([primary,id,Math.round(distance(a,b)),'reviewed']);

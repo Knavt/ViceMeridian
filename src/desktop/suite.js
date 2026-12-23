@@ -1,6 +1,6 @@
 // Shared UI primitives. User-provided strings always go through textContent.
 const vmI=window.LEONIDA_I18N, vt=s=>s.split('|')[languageIndex[vmI.lang]]??s;
-const vmTabs={filters:'Filters|Фильтры|筛选|Filtros',stats:'Progress|Прогресс|进度|Progreso',history:'History|История|历史|Historial',goals:'100%',profiles:'Profiles|Профили|档案|Perfiles',setup:'Setup|Настройка|设置|Configurar',packs:'Updates|Обновления|更新|Actualizaciones'};
+const vmTabs={filters:'Filters|Фильтры|筛选|Filtros',stats:'Progress|Прогресс|进度|Progreso',history:'History|История|历史|Historial',goals:'100%',profiles:'Profiles|Профили|档案|Perfiles',setup:'Game connection|Подключение к игре|连接游戏|Conexión al juego',packs:'Updates|Обновления|更新|Actualizaciones'};
 const vmNames={all:'All|Все|所有|Todos',fav:'Favorites|Избранное|收藏|Favoritos',cancel:'Cancel|Отмена|取消|Cancelar',remove:'Remove|Удалить|删除|Eliminar',apply:'Apply|Применить|应用|Aplicar',back:'Back|Назад|返回|Volver',save:'Save|Сохранить|保存|Guardar',other:'Unassigned|Без привязки|未分配|Sin asignar'};
 function vx(host,tag,text='',cls=''){
  const e=document.createElement(tag);if(cls)e.className=cls;if(text!=='')e.textContent=text;host?.append(e);return e;
@@ -283,7 +283,73 @@ function vmCaption(){
  b.textContent=vt('More|Ещё|更多|Más')+(vmHasFilter?' •':'');b.title=vt(vmTabs.filters);b.ariaLabel=b.title;b.classList.toggle('accent',vmHasFilter);
  for(const el of document.querySelectorAll('[data-vmx]'))el.textContent=vt(vmTabs[el.dataset.vmx]);
 }
+// Right-button drag belongs to MapControls. A click requires the same
+// rendered pin on press and release, even if another pin moves under it.
+function initQuickFound(){
+ const canvas=renderer.domElement;
+ let press=null;
+ const cancel=()=>{press=null};
+ document.addEventListener('contextmenu',e=>{
+   if(!e.target.closest?.('input,textarea,[contenteditable=true]'))e.preventDefault();
+ },true);
+ canvas.addEventListener('pointerdown',e=>{
+   cancel();
+   if(e.button!==2||e.buttons!==2||e.pointerType==='touch')return;
+   const p=hitTestPoi(e.clientX,e.clientY)?.poi;
+   press={id:e.pointerId,x:e.clientX,y:e.clientY,p};
+ },true);
+ const moved=e=>Math.hypot(e.clientX-press.x,e.clientY-press.y)>5;
+ canvas.addEventListener('pointermove',e=>{
+   if(!press||press.id!==e.pointerId)return;
+   if(e.buttons!==2)return cancel();
+   if(moved(e)){manualPitch=true;cancel()}
+ },true);
+ for(const type of ['pointercancel','lostpointercapture'])canvas.addEventListener(type,cancel,true);
+ window.addEventListener('blur',cancel);
+ canvas.addEventListener('pointerup',e=>{
+   if(!press||press.id!==e.pointerId)return;
+   const {p}=press,click=e.button===2&&!e.buttons&&!moved(e);
+   cancel();
+   if(!click||!p||!readyToSave||vmSwitching||foundSet.has(p.id)||!pinSelectable(p))return;
+   if(hitTestPoi(e.clientX,e.clientY)?.poi!==p)return;
+   foundSet.add(p.id);
+   saveFound();updateProgressUI();markRenderDirty();
+   hoveredPoi=null;poiTooltip.style.display='none';
+   if(selectedPoi===p){
+     if(hideFound)hideInfoCard();else openPoiCard(p);
+   }
+   showWpToast('✓ '+placeTitle(p)+' · '+tripText('Found','Найдено','已找到','Encontrado'),'ok');
+ },true);
+}
+function initDesktopSync(){
+ const field=document.getElementById('sm-url'),ping=document.getElementById('sm-ping'),sync=document.getElementById('sm-sync-prog');
+ if(!field||!ping||!sync)return;
+ document.getElementById('sm-discover')?.remove();
+ document.getElementById('sm-live-wifi')?.closest('label')?.remove();
+ const power=document.getElementById('sm-perf-mode')?.closest('label');
+ if(power){
+   if(IS_MOBILE_UI)document.getElementById('set-tab-lang').append(power);
+   else power.remove();
+ }
+ if(field.value===location.origin)field.value='';
+ const line=vx(sync.parentNode,'div','','sm-log');
+ line.id='vm-sync-result';line.setAttribute('role','status');
+ const validate=()=>{
+   let ok=false;
+   try{
+     const url=new URL(field.value);
+     ok=(url.protocol==='http:'||url.protocol==='https:')&&url.origin!==location.origin;
+   }catch{}
+   ping.disabled=sync.disabled=!ok;
+   line.textContent='';
+ };
+ field.addEventListener('input',validate);validate();
+ const label=()=>field.setAttribute('aria-label',vt('Server address|Адрес сервера|服务器地址|Dirección del servidor'));
+ vmI.onChange(label);label();
+}
 function initSuite(){
+ initDesktopSync();
+ initQuickFound();
  checkSettings();
  vmPoints=new Map(poiItems.map(p=>[p.id,p]));for(const id of disk.favorites||[])vmFav.add(canonical(id));if(vmHasFilter){pinVersion++;markRenderDirty()}vmPrevious=new Set(foundSet);
  const f=vb(null,'',()=>vmOpen('filters'),'vmx-link');f.id='vmx-filter';document.getElementById('fd-close').before(f);

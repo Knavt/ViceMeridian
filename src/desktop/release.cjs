@@ -14,6 +14,11 @@ module.exports=(html,read)=>{
    .replaceAll("(!sf || sf === 'all' || p.sf === sf)","inSubfilter(p,sf)")
    .replaceAll("sfActive && sfActive !== 'all' && it.sf !== sfActive","!inSubfilter(it,sfActive)")
    .replaceAll("onlySf && onlySf !== 'all' && it.sf !== onlySf","!inSubfilter(it,onlySf)");
+ edit("i.c === c.id && inSubfilter(i,sfId)","filterMember(i,c.id,sfId)");
+ edit("if (it.c !== onlyCat && it.extraCat !== onlyCat) continue;","if (!filterMember(it,onlyCat,onlySf)) continue;");
+ edit('if (!inSubfilter(it,onlySf)) continue;', '');
+ edit("'cajas_fuertes::claves':", "'og6_safe::claves': '#34d399', 'cajas_fuertes::claves':");
+ edit('if (e.button === 2 || e.ctrlKey) manualPitch = true;', 'if (e.ctrlKey && e.button !== 2) manualPitch = true;');
  edit("    openPoiCard(hit.poi);", "    openHitCard(hit);");
  edit('renderPoiCanvas(W, H, dist, now);tripPaint++;','renderPoiCanvas(W, H, dist, now);tripPaint++;vmLevels(dist,now);');
  edit('function filterAllows(p){','function filterAllows(p){if(!vmAllows(p))return false;');
@@ -38,7 +43,7 @@ module.exports=(html,read)=>{
  edit('const raw=T_POI(p.n);','const raw=vmItemTitle(T_POI(p.n));');
  edit("const s=p?.[field];","if(field==='d'&&vmTranslation(p,'description'))return vmTranslation(p,'description');const s=p?.[field];");
  edit('availableIds=new Set([...db.items','await vmLoadComponents(db.items);availableIds=new Set([...db.items');
- edit('if (onlyCat) {\n      if (it.c', 'if(!vmAllows(it))continue;\n    if (onlyCat) {\n      if (it.c');
+ edit('if (onlyCat) {\n      if (!filterMember', 'if(!vmAllows(it))continue;\n    if (onlyCat) {\n      if (!filterMember');
  edit('[...activeSubFilters],hideFound])','[...activeSubFilters],hideFound,vmCriteria,vmCriteria.fav?[...vmFav]:null])');
  edit('src="${REF_BASE}${poi.img}"','src="${vmImage(poi)}"');
  edit('poi.img ? (REF_BASE + poi.img) : null','poi.img ? vmImage(poi) : null');

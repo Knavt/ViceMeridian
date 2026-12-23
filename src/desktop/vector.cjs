@@ -47,7 +47,7 @@ module.exports=function vector(html,read){
           .replaceAll('batchVP.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)',
                       'batchVP.multiplyMatrices(mapProjection.projectionMatrix,mapProjection.matrixWorldInverse)')
           .replaceAll('w<=camera.near*.9','w<=mapProjection.near*.9');
- edit('</head>','<style>\n'+read('plan.css')+'\n</style>\n</head>');
+ edit('</head>','<style>\n'+read('plan.css')+'\n'+read('controls.css')+'\n</style>\n</head>');
  if(process.env.VM_VECTOR_TEST==='1')edit(' readyToSave=true;',' readyToSave=true;\n'+read('test-vector.inc'));
  return html;
 };

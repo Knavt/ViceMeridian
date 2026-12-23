@@ -458,5 +458,50 @@
       "4138"
     ],
     "source": "Open GTA 6 Map"
+  },
+  "og6_safe-045": {
+    "codes": [
+      "731997"
+    ],
+    "source": "GTA6Smash / GTA Playbook"
+  },
+  "og6_safe-057": {
+    "codes": [
+      "0521"
+    ],
+    "source": "LeonidaTake / TechWiser"
+  },
+  "og6_safe-102": {
+    "codes": [
+      "955214"
+    ],
+    "source": "GTA Town / Vice Hub"
+  },
+  "og6_safe-109": {
+    "codes": [
+      "02605"
+    ],
+    "source": "Magic Game World / CollectPin"
+  },
+  "og6_safe-062": {
+    "codes": [
+      "5710"
+    ],
+    "source": "Heist Homie / TechWiser",
+    "reported": true
+  },
+  "og6_safe-137": {
+    "codes": [
+      "5951"
+    ],
+    "source": "Heist Homie / TechWiser",
+    "reported": true
+  },
+  "og6_safe-132": {
+    "codes": [
+      "3681",
+      "2702"
+    ],
+    "source": "AllThingsHow"
   }
 }

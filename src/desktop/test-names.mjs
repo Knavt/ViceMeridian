@@ -24,7 +24,7 @@ for(const p of items){
 }
 const missionTable=new Map(read('../../docs/mission-names.tsv').trim().split(/\r?\n/).slice(1).map(s=>s.split('\t')).map(([kind,key,...values])=>[key,values]));
 for(const p of items.filter(p=>p.c==='misiones'))assert.deepEqual(entry(p).slice(0,4),missionTable.get(entry(p)[5][0]));
-assert.equal(items.length,13510);
+assert.equal(items.length,13506);
 assert.equal(Object.keys(titles.ids).length,raw.length);
 for(const p of raw){
  const r=entry(p);

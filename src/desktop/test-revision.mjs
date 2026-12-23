@@ -12,12 +12,12 @@ function load(version,personal=new Set()){
  return {...result,db,byId:new Map(db.items.map(i=>[i.id,i]))};
 }
 const old=load(1),now=load(2);
-assert.equal(now.byId.size,13481);
+assert.equal(now.byId.size,13477);
 assert.equal(now.byId.size,now.db.total);
 assert.equal(old.byId.size,13526);
-assert.equal(now.aliases.size,1088);
+assert.equal(now.aliases.size,1092);
 assert.equal(rev.audit.length,1062);
-assert.equal(now.ambiguous.length,878);
+assert.equal(now.ambiguous.length,875);
 for(const [a,b,,,,reason] of rev.audit){
  assert(old.ambiguous.some(x=>x[0]===a&&x[1]===b));
  assert(now.byId.has(a)&&now.byId.has(now.aliases.get(b)||b));

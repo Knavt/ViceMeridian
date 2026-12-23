@@ -9,15 +9,39 @@ function trackingMode(p){
  if(ids.some(id=>eventKinds.has(tables.known[id]?.[0])))return 'Pickup event only';
  return 'Manual check';
 }
-function applyCodes(items){
+function applyCodes(items,categories=[]){
+ let count=0;
  for(const p of items){
+   // The old mainland lab marker was labelled with the offshore BURG code.
+   // Keep the old IDs for progress, including when an edited code pin wins.
+   if((p.safeBase==='safe_-3953_-4097'||p.id==='safe_-3953_-4097'||p.id==='code_burg_pelican_80085')&&p.code==='80085'){
+     p.obsoleteCode=p.code;
+     p.code='0072';
+   }
+   // All three entries on the dock note are crossed out. Do not advertise
+   // them as valid combinations or conflate the dock with the wreck.
+   if((p.id==='safe_-8354_-327'||p.id==='code_belpoint_dock_1578')&&p.code==='1578 / 8120 / 7654'){
+     p.obsoleteCode='1578 · 8120 · 7654 · ';
+     delete p.code;
+     p.sf='grandes';
+     delete p.alsoSf;
+   }
    const data=tables.safes[p.id]||tables.safes[p.alt?.id];
-   if(!data)continue;
-   const values=[...new Set([...(p.code?[p.code]:[]),...data.codes])];
-   p.code=values.join(' / ');
-   p.safeSource=data.source;
-   if(values.length>1)p.safeSource+=' · '+T('Variantes','Possible codes');
+   if(data){
+     const values=[...new Set([...codeOptions(p),...data.codes])];
+     p.code=values.join(' / ');
+     p.safeSource=data.source;
+     p.reportedCode=!!data.reported;
+   }
+   // Build the code filter after both catalogs and the installed patch have
+   // been applied. Shops, cards and weapons are not additional safes.
+   if(!lockCard(p)||!codeOptions(p).length)continue;
+   if(p.sf==='grandes')p.alsoSf='grandes';
+   p.sf='claves';
+   count++;
  }
+ const chip=categories.find(c=>c.id==='cajas_fuertes')?.subfilters?.find(s=>s.id==='claves');
+ if(chip)chip.count=count;
 }
 // Only a marker's own structured code field can supply a combination.
 // Never infer one from a nearby POI, a category guide, prices or prose.
@@ -43,7 +67,7 @@ function codePanel(p){
  if(!values.length)return '';
  const lock='<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>';
  if(values.length===1)return `<div class="ic-code-banner">
-   <span class="ic-code-lbl">${lock}${T('Código','Code')}</span>
+   <span class="ic-code-lbl">${lock}${p.reportedCode?T('Posible código','Possible code'):T('Código','Code')}</span>
    <span class="ic-code-val">${values[0]}</span>
  </div>`;
  const codes=values.map(code=>`<span class="ic-code-val">${code}</span>`).join('');

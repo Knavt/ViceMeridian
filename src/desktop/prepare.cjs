@@ -86,7 +86,7 @@ replace('    ${gtaviRowsHtml}', '    ${poiDescLoc && poi.d && poiDescLoc !== poi
 
 html=html.replaceAll('Leonida Interactive Map','ViceMeridian').replaceAll('Leonida Map','ViceMeridian');
 replace('async function integrate(db){',fs.readFileSync(path.join(__dirname,'details.js'),'utf8')+'\nasync function integrate(db){');
-replace('aliasMap=result.aliases;', 'applyCodes(db.items);aliasMap=result.aliases;');
+replace('aliasMap=result.aliases;', 'applyCodes(db.items,db.categories);aliasMap=result.aliases;');
 // The standard note handler is already gone. Replace only the marker card.
 const codeStart=html.indexOf('  const codeBanner = poi.code ?');
 const codeEnd=html.indexOf('  const gtaviRowsHtml',codeStart);

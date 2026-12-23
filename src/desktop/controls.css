@@ -1,0 +1,142 @@
+/* Solid controls stay readable over both the daytime and night maps. */
+:root{
+  --vm-ink:#111624;--vm-panel:#171e2e;--vm-key:#303c54;--vm-hover:#415271;
+  --vm-line:#37445d;--vm-text:#f3f6ff;--vm-quiet:#b6c3da;
+  --vm-go:#71efd0;--vm-hot:#ff7599;--vm-deep:#092428
+}
+#topbar{background:var(--vm-ink);box-shadow:0 1px #334058}
+#topbar #nav-tabs .nav-tab{color:var(--vm-quiet);text-shadow:none}
+#topbar #nav-tabs .nav-tab:is(.active,:hover){color:white}
+#topbar :is(#clock,#live-pill,#search){background:#222c41;border-color:#3d4b66;border-radius:6px}
+#topbar #search::placeholder{color:#b1bdd3}
+#topbar .county-menu,#search-results,#lm-layers,#prox-radar,#sidebar,#filter-drawer,
+#vm-trip,#info-card,#info-card:has(.vm-lock-heading),#settings-modal,#help-modal,dialog.vmx{
+  background:var(--vm-panel);border-color:var(--vm-line);border-radius:10px;
+  backdrop-filter:none;box-shadow:0 5px 18px #050b183b;color:var(--vm-text)
+}
+#info-card .ic-head,.fd-head,.fd-progress,.lm-win .lm-head,.vmx section{background:#1e273b}
+#info-card .ic-head,#filter-drawer .fd-head{border-color:var(--vm-line)}
+#sidebar{background:var(--vm-ink);gap:4px;padding:5px}
+#sidebar .side-btn{background:#1e283c;color:#c2cee3;border-radius:5px;box-shadow:none}
+#sidebar .side-btn:is(.active,.follow-on){background:#273e4b;color:var(--vm-go);box-shadow:inset 3px 0 var(--vm-go)}
+#sidebar .side-btn:hover{background:var(--vm-hover);color:white}
+#sidebar .side-btn.primary.active{background:var(--vm-go);color:var(--vm-deep)}
+#sidebar .side-btn.primary.active:hover{background:#99f7e0}
+#sidebar .side-btn svg{opacity:1}
+#sidebar .side-btn:focus-visible,button:focus-visible,.fd-cat:focus-visible,summary:focus-visible{
+  outline:2px solid #ffd589;outline-offset:2px
+}
+#filter-drawer .fd-cat{color:var(--vm-quiet);border-radius:5px}
+#filter-drawer .fd-cat.on{background:#29394c;color:#fff}
+#filter-drawer .fd-cat:hover,.lm-lay:hover{background:#354660;color:white}
+#filter-drawer .fd-cat:not(.on) .fd-ico-wrap{opacity:.78}
+#filter-drawer .fd-group-name{color:#ccd6e7}
+#filter-drawer .fd-cnt{font-variant-numeric:tabular-nums}
+#filter-drawer .fd-gact{color:#c5d3e9;padding:3px 4px}
+#filter-drawer .fd-gact:hover{color:var(--vm-go)}
+#filter-drawer .fd-sf-pill{border-radius:5px;min-height:24px;background:var(--vm-key);border-color:var(--vm-key);color:white}
+#filter-drawer .fd-sf-pill.on{color:#0c1c26;background:var(--card-col,var(--vm-go));border-color:transparent}
+#filter-drawer .fd-sf-pill:not(.on):hover{background:var(--vm-hover)}
+#bottom-right{background:var(--vm-ink);border:1px solid var(--vm-line);padding:4px;gap:2px;border-radius:8px;align-items:stretch}
+#bottom-right .action-btn{
+  background:var(--vm-ink);font:600 12px/1.28 "Segoe UI",sans-serif;letter-spacing:0;
+  justify-content:space-between;text-shadow:none;padding:4px 6px 4px 9px;text-transform:none;color:#ecf2ff
+}
+#bottom-right .action-btn:hover{background:var(--vm-key);transform:none}
+#bottom-right .action-btn .key-cap{font:700 11px/1.2 "Segoe UI",sans-serif;letter-spacing:0;padding:4px 6px;min-width:24px;border-radius:4px;background:#d8e3f4;color:#152035;border:none;box-shadow:none}
+#bottom-right .action-btn.dimmed{opacity:1;color:#a3b1ca}
+#bottom-right .action-btn.dimmed .key-cap{background:#39475e;color:#c2cee2}
+#info-card .ic-btn,#info-card .vmx-link,#vm-route,#vm-trip button,.vmx button,.vmx-link,
+#settings-modal .fd-mini-btn,#settings-modal .vmx-link,.lm-view-tools button,#prox-radar .pr-btn,
+#info-card .vm-pins :is(.vm-next,.vm-prev),#filter-drawer #btn-nearest-unfound{
+  background:var(--vm-key);color:var(--vm-text);border:1px solid var(--vm-key);
+  box-shadow:none;border-radius:6px;text-shadow:none;font-family:"Segoe UI",sans-serif;
+  font-weight:600;transition:background-color .1s,color .1s,border-color .1s
+}
+#info-card .ic-btn{min-height:34px;line-height:1.3}
+#info-card .ic-actions{gap:6px}
+#info-card:not(:has(.vm-lock-heading)) .ic-actions{display:grid;grid-template-columns:minmax(0,1fr) auto}
+#info-card:not(:has(.vm-lock-heading)) #ic-toggle-found{grid-column:1/-1}
+#info-card:not(:has(.vm-lock-heading)) #vm-add-trip{width:100%}
+#vmx-card .vmx-link{min-height:30px}
+#vm-trip :is(.vm-trip-tabs,#vm-itinerary),.vmx :is(select,input,textarea),#info-card #ic-note-input{background:var(--vm-ink);border-color:var(--vm-line)}
+#vm-trip .vm-trip-tabs button,.vmx nav button,.lm-win .lm-seg button{background:var(--vm-ink);color:var(--vm-quiet);border-color:var(--vm-ink)}
+#vm-trip .vm-trip-tabs button[aria-pressed=true],.vmx nav button.accent,.lm-win .lm-seg button:is(.active,.on){
+  background:var(--vm-key);color:white;border-color:var(--vm-key);box-shadow:inset 0 -2px var(--vm-go);border-radius:6px
+}
+.lm-win .lm-seg{background:var(--vm-ink);border-radius:7px}
+.lm-win .lm-seg .lm-pill{display:none}
+.lm-win .lm-ico{filter:none}
+#settings-modal .set-lang-btn{background:#253047;border-color:#354666;border-radius:7px}
+#settings-modal .set-lang-btn.active{background:#204640;border-color:var(--vm-go)}
+#settings-modal .set-lang-btn.active .lm-mono,.lm-toggle.on{background:var(--vm-go);color:var(--vm-deep);box-shadow:none}
+.lm-toggle{background:#526078}
+#settings-modal #btn-reset-prog{background:#54283b;color:#ffbfd1;border-color:#54283b}
+#settings-modal #btn-reset-prog:hover{background:#783049;color:white}
+#info-card .ic-code-banner,#info-card .vm-codes{background:#102f35;border-color:#225054}
+#info-card .ic-btn.found-on,#info-card #vm-add-trip[aria-pressed=true],#info-card .vmx-link.accent,#vm-trip #vm-next button:first-child{
+  background:#214a47;border-color:#214a47;color:#92ffe0
+}
+#info-card .ic-btn.wp-active{background:#602e42;border-color:#602e42;color:#ffd0dc}
+#vm-route{font-weight:700;color:var(--vm-go)}
+#vm-trip button#vm-close-trip,#vm-itinerary div button+button{border:none;background:var(--vm-panel);color:var(--vm-quiet)}
+#vm-trip button#vm-close-trip:hover,#vm-itinerary div button+button:hover{background:var(--vm-key);color:white}
+#vm-trip #vm-itinerary{scrollbar-width:thin;scrollbar-color:var(--vm-hover) var(--vm-ink)}
+#vm-trip #vm-itinerary div button:first-child{background:var(--vm-ink);border-color:var(--vm-ink)}
+#info-card :is(.ic-btn,.vmx-link):not(:disabled):hover,#vm-route:hover,#vm-trip button:not(:disabled):hover,
+.vmx button:not(:disabled):hover,.vmx-link:hover,.lm-win .lm-seg button:hover,
+#settings-modal :is(.vmx-link,.fd-mini-btn,.set-lang-btn):not(:disabled):hover,#prox-radar .pr-btn:hover,
+#vm-trip #vm-itinerary div button:first-child:hover,#filter-drawer #btn-nearest-unfound:not(:disabled):hover{
+  background:var(--vm-hover);border-color:var(--vm-hover);color:white
+}
+#info-card #ic-toggle-found.primary,#vm-route[aria-expanded=true],#vm-trip #vm-plan,.vmx main button.accent,
+#filter-drawer #btn-nearest-unfound:not(:disabled),#prox-radar #pr-mark{
+  background:var(--vm-go);color:var(--vm-deep);font-weight:700;border-color:var(--vm-go)
+}
+#info-card #ic-toggle-found.primary:hover,#vm-route[aria-expanded=true]:hover,#vm-trip #vm-plan:not(:disabled):hover,
+.vmx main button.accent:not(:disabled):hover,#filter-drawer #btn-nearest-unfound:not(:disabled):hover,#prox-radar #pr-mark:hover{
+  background:#a1fbe5;border-color:#a1fbe5;color:#071b21
+}
+#vm-trip #vm-plan:disabled,.vmx button:disabled,#info-card .ic-btn:disabled,#filter-drawer #btn-nearest-unfound:disabled{
+  background:#232c40;color:#99a7bf;border-color:#232c40;opacity:1;cursor:default
+}
+.vmx::backdrop,#help-modal-bg,#settings-modal-bg{backdrop-filter:none;background:#070e1caa}
+@media(prefers-reduced-motion:reduce){button,.lm-toggle::after{transition:none!important}}
+
+/* Keep the wide desktop dialogs centred. The narrow layout remains scrollable. */
+#settings-modal.lm-win,#help-modal.lm-win{background:var(--vm-panel);border-color:var(--vm-line);backdrop-filter:none}
+.lm-win::before{display:none}
+.lm-win .lm-head{background:var(--vm-panel);padding:16px 18px!important}
+.lm-win .lm-head::before{display:none}
+.lm-win .lm-x{border-radius:6px!important;background:var(--vm-key)!important;width:30px!important;height:30px!important}
+.lm-win .lm-x:hover{background:var(--vm-hover)!important}
+.lm-win .lm-seg{border:0}
+.lm-win .lm-seg button{opacity:1}
+#settings-modal .set-lang-btn{padding:10px 12px;gap:10px}
+#settings-modal .set-lang-btn .lm-mono{width:32px;height:32px;background:var(--vm-key);font-size:11px;border-radius:6px}
+#settings-modal .set-lang-btn.active :is(.lm-mono,.lm-tick){background:var(--vm-go);color:var(--vm-deep);box-shadow:none}
+#settings-modal .set-lang-btn.active .lm-tick::after{border-color:var(--vm-deep)}
+#settings-modal .lm-rows{background:#222d41;border-color:var(--vm-line);border-radius:7px}
+#settings-modal .set-body,.lm-win .lm-body{scrollbar-width:thin;scrollbar-color:#52627b var(--vm-panel)}
+#settings-modal :is(.lm-lead,.lm-tx small),.lm-win .lm-head .lm-sub{color:var(--vm-quiet)}
+#settings-modal .vmx-row{margin-bottom:12px}
+#settings-modal .vmx-row button{flex:1;min-height:32px}
+#settings-modal :is(.sm-btn,.vm-pack-row button,#vm-pack-apply){
+  background:var(--vm-key);border:1px solid var(--vm-line);border-radius:6px;color:white;font:600 13px/1.3 "Segoe UI",sans-serif
+}
+#settings-modal :is(.sm-btn,.vm-pack-row button,#vm-pack-apply):not(:disabled):hover{background:var(--vm-hover)}
+#settings-modal input[type=checkbox],#filter-drawer .fd-check-lbl input{accent-color:var(--vm-go)}
+#settings-modal .fd-mini-btns button{min-height:32px;flex:1}
+#settings-modal-bg.open,#help-modal-bg.open{align-items:center!important}
+@media(min-width:550px){
+  #settings-modal.lm-win,#help-modal.lm-win{
+    width:min(560px,94vw)!important;border:1px solid var(--vm-line)!important;
+    border-radius:12px!important;animation:none!important
+  }
+  #settings-modal .set-lang-grid{grid-template-columns:1fr 1fr!important;gap:8px!important}
+}
+
+#settings-modal #set-tab-host .sm-btn:disabled{color:#99a7bf;background:#222c3f;border-color:#29334a;cursor:default}
+#info-card{scrollbar-width:thin;scrollbar-color:var(--vm-hover) var(--vm-panel)}
+@media(min-width:901px){#info-card{max-height:calc(100dvh - 96px);overflow-y:auto}}
+#vm-sync-result:empty{display:none}

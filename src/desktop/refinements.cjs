@@ -11,7 +11,7 @@ module.exports=function(html){
  edit('if (!RADAR_PRIORITY_CATS.has(it.c) && !visibleInGroup(it)) continue;', 'if (!filterAllows(it)) continue;');
  edit('function checkProximityRadar',`function filterAllows(p){
    const sf=activeSubFilters.get(p.c);
-   return enabledCats.has(p.extraCat)||(enabledCats.has(p.c)&&inSubfilter(p,sf));
+   return visibleInGroup(p)&&(enabledCats.has(p.extraCat)||inSubfilter(p,sf));
  }
  function setRadarMuted(value){
    disk.radarMuted=radarMuted=value;

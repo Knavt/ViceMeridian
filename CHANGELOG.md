@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Right-click a pin to mark it found. Repeated clicks leave progress intact and dragging still rotates the camera. Undo from the card or history.
+- Solid map controls, centred settings and localized shortcuts in all four languages.
+- Fixed the code filter across both safe catalogs. Added seven location-specific entries, removed crossed-out numbers and corrected the Pelican Valley lab and Vanessa’s garage. See [source checks](docs/safe-codes.md).
+- Reuse marker textures when filters change and projected pin positions on a stationary map.
+
 - Compact safe and lockbox cards show the area and a read-only code. Photos, notes and location tools are under Details. Multiple combinations stay collapsed until opened.
 - Marker cards now say “Add to route” or “Remove from route” based on the current selection.
 

@@ -100,14 +100,26 @@ function initLocalHelp(){
  const pane=help.querySelector('.lm-pane[data-hp="keys"]'),authors=help.querySelector('.lm-pane[data-hp="credits"]');
  const update=()=>{
    title.textContent='ViceMeridian';
+   const text=(id,value)=>document.getElementById(id).firstElementChild.textContent=value;
+   text('act-waypoint',markInGame());
+   const tab=(id,value)=>{const el=document.querySelector('#set-tab-btn-'+id+' span');if(el)el.textContent=value};
+   tab('lang',t('General','Основные','通用','General'));
+   tab('host',t('Wi-Fi sync','По Wi-Fi','无线同步','Por Wi-Fi'));
+   text('act-marker',t('Personal pin','Своя метка','个人标记','Marcador personal'));
+   text('act-center',t('Centre map','Центрировать','居中','Centrar mapa'));
+   document.querySelector('#act-view .key-cap').textContent=t('Space','Пробел','空格','Espacio');
+   for(const btn of document.querySelectorAll('.side-btn[data-tip]'))btn.setAttribute('aria-label',btn.dataset.tip);
+   for(const btn of document.querySelectorAll('.lm-x,#ic-close,#fd-close'))btn.setAttribute('aria-label',t('Close','Закрыть','关闭','Cerrar'));
+   document.getElementById('set-splash-toggle').setAttribute('aria-label',t('Intro animation','Заставка','启动动画','Animación de inicio'));
    sub.textContent=t('Map help','Справка по карте','地图帮助','Ayuda del mapa');
    keys.textContent=t('Controls','Управление','操作','Controles');
    credits.textContent=t('Sources and licences','Источники и лицензии','来源和许可','Fuentes y licencias');
    pane.replaceChildren();
    const bindings=[
+    [t('RMB','ПКМ','右键','Botón der.'),t('Mark pin as found','Отметить метку найденной','将标记设为已找到','Marcar como encontrado')],
     ['C',t('Centre map','Центрировать','居中','Centrar')],
     ['G',t('Follow player','Следовать за игроком','跟随玩家','Seguir al jugador')],
-    ['Space','2D / 3D'],['L',t('Filters','Фильтры','筛选','Filtros')],
+    [t('Space','Пробел','空格','Espacio'),'2D / 3D'],['L',t('Filters','Фильтры','筛选','Filtros')],
     ['H',t('Hide found','Скрыть найденное','隐藏已找到','Ocultar encontrados')],
     ['M',t('Add personal pin','Поставить свою метку','添加个人标记','Añadir marcador')],
     ['R',t('Route planner','Планировщик маршрута','路线规划','Planificador de ruta')],

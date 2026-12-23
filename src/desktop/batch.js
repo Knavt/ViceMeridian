@@ -35,17 +35,24 @@ const pinMesh=new THREE.Mesh(batchGeo,batchMat);
 pinMesh.frustumCulled=false;batchScene.add(pinMesh);
 let batchData,batchKey='',batchList=[],batchFull=false,hitGrid=new Map(),batchOn=false;
 const batchHits=[];
-function buildBatch(dist){
+const slots=new Map(),lastProjection=new THREE.Matrix4();
+let atlasLevel=-1,lastPins=null,lastWidth=0,lastHeight=0,lastFlat=false;
+function buildBatch(dist,reset=false){
  const level=dist>6200?2:dist>2600?1:0;
  const key=[level,poiItems.length,pinVersion,hideFound,foundSet.size,...enabledCats,...activeSubFilters].join('|');
- if(key===batchKey)return;
+ if(!reset&&key===batchKey)return;
  batchKey=key;batchFull=false;batchList=[];
  if(!batchData||batchData.count<poiItems.length){
    batchData=new THREE.InstancedBufferAttribute(new Float32Array((poiItems.length+64)*4),4);
    batchData.setUsage(THREE.DynamicDrawUsage);batchGeo.setAttribute('pin',batchData);
  }
- const atlas=new Map(),ctx=batchAtlas.getContext('2d');
- ctx.clearRect(0,0,batchAtlas.width,batchAtlas.height);
+ // Keep the same texture when a category is hidden or a found pin disappears.
+ // Late icon loads get their own key. Drop old slots before falling back.
+ const ctx=batchAtlas.getContext('2d');
+ if(reset||level!==atlasLevel){
+   atlasLevel=level;slots.clear();ctx.clearRect(0,0,batchAtlas.width,batchAtlas.height);
+ }
+ const initialSize=slots.size;
  for(const it of poiItems){
    if(!filterAllows(it))continue;
    const isFound=foundSet.has(it.id);
@@ -55,28 +62,42 @@ function buildBatch(dist){
    const sz=isPortal?(level===2?20:25):level===2?(dense?8:16):level?(dense?16:21):25;
    const fill=pinFillForItem(it,cat?.color||'#f5f6fa');
    const icon=it.ic||cat?.icon;
-   const id=[sz,fill,icon,isFound,isPortal?it.step:''].join('|');
+   const loaded=sz>=14&&icon&&getIconEntry(icon)?.canvas;
+   const id=[sz,fill,loaded?icon:'',isFound,isPortal?it.step:''].join('|');
    const isFullPin=sz>=14,ptrH=isFullPin?Math.round(sz*.24):0;
    const offset=isFullPin?ptrH+sz*.5:0;
-   if(!atlas.has(id)){
-     const slot=atlas.size;
-     if(slot>=columns*columns){batchFull=true;return}
-     atlas.set(id,slot);
+   if(!slots.has(id)){
+     const slot=slots.size;
+     if(slot>=columns*columns){
+       if(initialSize)return buildBatch(dist,true);
+       batchFull=true;return;
+     }
+     slots.set(id,slot);
      const boxW=sz+2,boxH=sz,isHov=false,isSel=false;
      ctx.save();ctx.translate(slot%columns*cell,Math.floor(slot/columns)*cell);
      ctx.beginPath();ctx.rect(0,0,cell,cell);ctx.clip();ctx.scale(cell/40,cell/40);
      paintPin(ctx,20,20+offset,20+offset,20);ctx.restore();
      /* VM_PAINT */
    }
-   batchList.push({poi:it,sx:0,sy:0,r:Math.max(sz*.62,11),offset,slot:atlas.get(id),opacity:isFound?.62:1});
+   batchList.push({poi:it,sx:0,sy:0,r:Math.max(sz*.62,11),offset,slot:slots.get(id),opacity:isFound?.62:1});
  }
- batchTex.needsUpdate=true;
+ if(slots.size!==initialSize)batchTex.needsUpdate=true;
 }
 function drawBatch(W,H,dist,now){
  buildBatch(dist);
  if(batchFull)return false;
  batchOn=true;
  batchVP.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
+ // A live player, a GPS trail or a waypoint can animate over a stationary
+ // map. Reuse projected pins and their hit grid until the view changes.
+ const plain=!hoveredPoi&&!selectedPoi;
+ if(plain&&batchList===lastPins&&W===lastWidth&&H===lastHeight&&lastFlat===flatActive&&lastProjection.equals(batchVP)){
+   if(batchGeo.instanceCount)renderPinMesh();
+   drawPins(W,H,dist,now,poiCtx,true);visibleScreenPois=batchHits;
+   return true;
+ }
+ lastPins=plain?batchList:null;
+ lastWidth=W;lastHeight=H;lastFlat=flatActive;lastProjection.copy(batchVP);
  const m=batchVP.elements,data=batchData.array;
  hitGrid.clear();batchHits.length=0;
  let count=0;
@@ -96,9 +117,9 @@ function drawBatch(W,H,dist,now){
  }
  batchGeo.instanceCount=count/4;
  if(count){
+   batchData.clearUpdateRanges();batchData.addUpdateRange(0,count);
    batchData.needsUpdate=true;batchMat.uniforms.viewport.value.set(W,H);
-   renderer.autoClear=false;
-   try{renderer.render(batchScene,camera)}finally{renderer.autoClear=true}
+   renderPinMesh();
  }
  drawPins(W,H,dist,now,poiCtx,true);
  batchHits.push(...visibleScreenPois);visibleScreenPois=batchHits;
@@ -107,6 +128,11 @@ function drawBatch(W,H,dist,now){
    hit.next=hitGrid.get(k);hitGrid.set(k,hit);
  }
  return true;
+}
+function renderPinMesh(){
+ const previous=renderer.autoClear;
+ renderer.autoClear=false;
+ try{renderer.render(batchScene,camera)}finally{renderer.autoClear=previous}
 }
 function pickBatch(mx,my){
  let best=null,dd=Infinity;

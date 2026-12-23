@@ -2,10 +2,9 @@ Settings|Настройки|设置
 Language|Язык|语言
 Updates|Обновления|更新
 Phone|Телефон|手机
-Choose the language|Выбранный язык сохраняется автоматически.|语言设置会自动保存。
+Choose the language|Язык приложения|语言设置会自动保存。
 When opening|При запуске|启动时
 Animated logo|Анимация логотипа|动态标志
-Plays the Leonida|Показывать заставку при загрузке карты|加载地图时播放动画
 Map layers|Слои карты|地图图层
 3D buildings|Здания в 3D|三维建筑
 Streets and highways|Улицы и шоссе|街道和公路
@@ -18,18 +17,17 @@ Hide found|Скрыть найденное|隐藏已找到
 Import|Импорт|导入
 Export|Экспорт|导出
 Reset|Сброс|重置
-Nearest unfound|Ближайшее ненайденное|最近的未找到物品
+Nearest unfound|Найти ближайшую точку|最近的未找到物品
 Loading 3D|Загрузка карты Леониды…|正在加载莱昂尼达地图…
 CENTER|Центрировать|居中
-ADD MARKER|ПОСТАВИТЬ МЕТКУ|添加标记
-SET WAYPOINT|МАРШРУТ|设置导航
+ADD MARKER|Своя метка|个人标记
+SET WAYPOINT|Поставить метку в игре|在游戏中标记
 No fresh GPS position|Нет свежих данных GPS|暂无最新定位
 No map surface|Нет данных о рельефе|无地形数据
 Capture your position again|Получите позицию ещё раз|请重新定位
 Game access denied|Нет доступа к игре|无法访问游戏
 Waiting for game|Ожидание игры|等待游戏
 Sync|Синхронизация|同步
-No VISE stats|Нет статистики VISE|暂无 VISE 统计
 WAYPOINT|ПУТЕВАЯ ТОЧКА|导航点
 Clear waypoint|Убрать метку GPS|清除目标点
 Delete marker|Удалить метку|删除标记
@@ -184,5 +182,36 @@ Gas|Бензин|汽油
 EV|Электрозарядки|充电站
 Docks|Причалы|码头
 Impounds|Штрафстоянки|扣车场
+Possible code|Возможный код|可能的密码
 Possible codes|Возможные коды|可能的密码
 Original text|Исходный текст|原文
+Plays the ViceMeridian intro while the map loads|Показывать заставку при загрузке карты|加载地图时播放启动动画
+Proximity radar on (220 m)|Радар включён · 220 м|附近物品雷达已开启（220 米）
+Proximity radar off|Радар выключен|附近物品雷达已关闭
+Auto time (live GTA VI clock)|Время в игре|游戏时间
+Auto time (Windows clock)|Системное время|系统时间
+Map locked to Day mode|Дневная карта|日间地图
+Map locked to Night mode|Ночная карта|夜间地图
+LEGENDARY ANIMAL OF LEONIDA · HABITAT|Среда обитания легендарного животного|莱昂尼达传说动物栖息地
+Screenshot removed (reference photo restored)|Снимок удалён. Исходное фото восстановлено.|截图已删除，已恢复参考照片。
+Waypoint set at X:|Метка в игре · X:|游戏内标记 X:
+Personal marker at X:|Своя метка · X:|个人标记 X:
+Toggle 2D / 3D view|Переключить 2D / 3D|切换二维和三维视图
+all in|все в|全部位于
+Your PC|По Wi-Fi|无线同步
+Test|Проверить|测试
+Live GPS & PC Sync (Wi-Fi)|Синхронизация с компьютером по Wi-Fi|通过无线网络与电脑同步
+Find PC automatically on Wi-Fi|Найти компьютер в сети Wi-Fi|自动查找同一无线网络中的电脑
+Sync progress PC ↔ Phone|Синхронизировать прогресс с телефоном|在电脑和手机间同步进度
+Live GTA VI GPS over Wi-Fi|Позиция игрока по Wi-Fi|通过无线网络获取玩家位置
+Ultra-Smooth Mode (saves battery / less 3D)|Экономия заряда · меньше 3D-объектов|节电模式（减少三维物体）
+Find my PC on Wi-Fi automatically|Найти компьютер в сети Wi-Fi|自动查找同一无线网络中的电脑
+Looking for your PC on Wi-Fi...|Поиск компьютера в сети Wi-Fi…|正在查找无线网络中的电脑…
+Syncing progress PC ↔ phone...|Синхронизация прогресса…|正在同步进度…
+Sync error: |Ошибка синхронизации · |同步错误：
+Could not sync with |Не удалось синхронизировать с |无法同步至
+unknown|неизвестная ошибка|未知错误
+✓ Connected|✓ Подключено|✓ 已连接
+Invalid response|Некорректный ответ|无效响应
+Ultra-smooth mode on (max FPS, more battery).|Включён режим повышенной плавности|已启用高帧率模式
+Balanced 3D mode on.|Включён сбалансированный режим 3D|已启用平衡三维模式

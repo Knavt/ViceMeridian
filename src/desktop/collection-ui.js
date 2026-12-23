@@ -63,7 +63,19 @@ function catalogSettings(){
 const review={};
 let aliasMap=new Map(),availableIds=new Set();
 const canonical=id=>aliasMap.get(id)||id;
-const visibleInGroup=p=>enabledCats.has(p.c)||(!!p.extraCat&&enabledCats.has(p.extraCat));
+// The explicit code filter spans the two safe catalogs. With any other
+// filter, preserve the independent category switches and progress counts.
+function codeView(cat,sf){
+ return cat==='cajas_fuertes'&&sf==='claves';
+}
+function filterMember(p,cat,sf){
+ if(codeView(cat,sf))return lockCard(p)&&p.sf==='claves';
+ return (p.c===cat||p.extraCat===cat)&&inSubfilter(p,sf);
+}
+function visibleInGroup(p){
+ if(lockCard(p)&&enabledCats.has('cajas_fuertes')&&activeSubFilters.get('cajas_fuertes')==='claves')return p.sf==='claves';
+ return enabledCats.has(p.c)||(!!p.extraCat&&enabledCats.has(p.extraCat));
+}
 const isTracked=p=>catById.get(p.c)?.trackable||catById.get(p.extraCat)?.trackable;
 async function integrate(db){
  const personal=new Set([...Object.keys(userNotes),...corrections.keys(),...Object.keys(disk.entrances||{}),...Object.keys(disk.placeChecks||{})]);
@@ -96,7 +108,7 @@ async function watchCollections(){
  await listen('leonida-collections',async ({payload:s})=>{
    const result=progressSync.apply(s);
    const renderStatus=()=>status.textContent=s.denied?T('Sin acceso al juego','Game access denied'):!s.playing?T('Esperando partida','Waiting for game'):
-     '● '+T('Sincronización','Sync')+' · '+result.matched+(s.done===null?' · '+T('Sin estadísticas VISE','No VISE stats'):'');
+     '● '+T('Sincronización','Sync')+' · '+result.matched+(s.done===null?' · '+tripText('No progress data','Нет данных о прогрессе','暂无进度数据','Sin datos de progreso'):'');
    refreshStatus=renderStatus;renderStatus();
    if(!s.playing||s.baseline||result.removed.size)tripUi?.invalidateGPS();
    if(result.changed){
