@@ -123,25 +123,28 @@ function makeRoads(segs,points){
    const w=gap(graph[a],graph[b]);
    graph[a].edges.push([b,w]);graph[b].edges.push([a,w]);
  }
- // A pin between a ramp and a side street can be slightly closer to
- // the ramp yet require a long detour. Keep nearby street alternatives.
+ // A warehouse or park pin may be far from every street. Compare each
+ // approach to the shortest walk, even when that walk is already long.
  const links=points.map(p=>{
-   let best=350**2,nearest;
+   let limit=350**2,nearest;
    const nearby=[];
    for(let i=0;i<segs.length;i++){
      const s=segs[i],dx=s[2]-s[0],dy=s[3]-s[1],a=p.x-s[0],b=p.y-s[1];
      const t=Math.max(0,Math.min(1,(a*dx+b*dy)/(dx*dx+dy*dy||1)));
      const d=(a-t*dx)**2+(b-t*dy)**2;
-     if(d>=best&&d>45**2)continue;
+     if(d>limit)continue;
      const option={d,index:i,street:s[4]??i,f:t,x:s[0]+t*dx,y:s[1]+t*dy};
-     if(d<best){best=d;nearest=option}
-     if(d<=45**2)nearby.push(option);
+     if(!nearest||d<nearest.d){
+       nearest=option;
+       // This bound only shrinks. It never exceeds the 350 m search radius.
+       limit=Math.min(limit,(Math.sqrt(d)+20)**2);
+     }
+     nearby.push(option);
    }
    if(!nearest)return null;
-   // Preserve an exact road position. Else allow up to 20 m more walking,
-   // at most 45 m in total, with one projection per street.
-   const limit=(Math.sqrt(best)+20)**2,streets=new Set(),access=[];
-   const options=best<1||!nearby.length?[nearest]:nearby.sort((a,b)=>a.d-b.d);
+   // Preserve exact road positions. Otherwise keep one projection per street.
+   const streets=new Set(),access=[];
+   const options=nearest.d<1?[nearest]:nearby.sort((a,b)=>a.d-b.d);
    for(const {d,index,street,f,x,y} of options){
      if(d>limit)break;
      if(streets.has(street))continue;

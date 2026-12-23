@@ -121,6 +121,17 @@ assert.deepEqual(access.legs[1].path,[0,0,15,0]);
 assert.equal(access.total,35);
 assert.equal(plan(null,[o,point(15,30)],ramp).total,215);
 assert.equal(plan(null,[o,point(15,30)],[ramp[0],ramp[2]]).legs[1].path.length,0);
+// A warehouse lies 63 m from a dead end but only 72 m from the through
+// street. Check both scan orders, the extra walking allowance and outer limit.
+const yard=[[0,0,500,0,1],[500,0,500,135,2],[500,135,0,135,3]];
+for(const roads of [yard,yard.slice().reverse()]){
+ const stop=point(30,72);
+ assert.deepEqual(plan(o,[stop],roads).legs[0].path,[0,0,30,0]);
+ assert.equal(plan(stop,[o],roads).total,102);
+ assert.equal(plan(o,[point(30,78)],roads).total,500+135+470+57);
+}
+const remote=[[0,0,500,0,1],[500,0,500,692,2],[500,692,0,692,3]];
+assert.equal(plan(o,[point(30,351)],remote).total,500+692+470+341);
 console.log('Portal order, mixed stops and street access OK');
 for(const count of [1,14,15,120,cards.length]){
  const r=plan(point(-1000,1500),cards.slice(0,count),segs);
