@@ -32,11 +32,29 @@ function pinMap(pins){
  }
  return map;
 }
+// Match ViceNav's migrateMarkers. MySQL may return keys in a different
+// order, so collect primary notes before processing retired marker IDs.
+export function markerNotes(notes,known,canonical){
+ const result=new Map(),aliases=[];
+ for(const [id,text] of Object.entries(notes||{})){
+   const target=canonical(id);
+   if((known&&!known.has(target))||typeof text!=='string')continue;
+   if(target===id)result.set(id,text);
+   else if(text)aliases.push([id,target,text]);
+ }
+ for(const [id,target,text] of aliases){
+   const current=result.get(target);
+   if(current===text)continue;
+   if(!current)result.set(target,text);
+   else if(current.length+text.length+2<=1800)result.set(target,current+'\n\n'+text);
+   else result.set(id,text); // ViceNav shows a second editor for the overflow.
+ }
+ return Object.fromEntries(result);
+}
 export function projection(profile,known,canonical){
  const keep=id=>typeof id==='string'&&known.has(id);
  const list=key=>unique(profile[key].map(canonical).filter(keep));
- const notes=Object.fromEntries(Object.entries(profile.notes).map(([k,v])=>[canonical(k),v])
-    .filter(([k,v])=>keep(k)&&typeof v==='string'));
+ const notes=markerNotes(profile.notes,known,canonical);
  const goals=Object.fromEntries(validKeys(profile.goals,k=>/^([0-9]|[12][0-9]|3[0-4])$/.test(k))
     .filter(([,v])=>Number.isSafeInteger(v)&&v>=0));
  return {found:list('found'),favorites:list('favorites'),route:list('route'),pins:Object.values(pinMap(profile.pins)),notes,goals};

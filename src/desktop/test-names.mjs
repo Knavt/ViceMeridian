@@ -24,7 +24,7 @@ for(const p of items){
 }
 const missionTable=new Map(read('../../docs/mission-names.tsv').trim().split(/\r?\n/).slice(1).map(s=>s.split('\t')).map(([kind,key,...values])=>[key,values]));
 for(const p of items.filter(p=>p.c==='misiones'))assert.deepEqual(entry(p).slice(0,4),missionTable.get(entry(p)[5][0]));
-assert.equal(items.length,14072);
+assert.equal(items.length,json('../../data/catalog.lock.json').points);
 assert.equal(Object.keys(titles.ids).length,raw.length);
 for(const p of raw){
  const r=entry(p);
@@ -55,6 +55,10 @@ const lang={en:0,ru:1,zh:2,es:3},context={
 runInNewContext(read('game-names.js'),context);
 context.placeTitle=context.catalogName;
 const {catalogName,catalogSearch,namedText,itemText}=context;
+for(const [id,words] of [['ec_trash_island_01a_-7797_-3407',['Garbage Island','Остров из мусора','Island of Debris']],
+ ['og6_easter-egg-064',['Бункер с клонированными телами','Cloned Bodies Bunker','3612']]]){
+ for(const word of words)assert.deepEqual(Array.from(catalogSearch(word).filter(m=>m.poi.id===id),m=>m.poi.id),[id],word);
+}
 const pete=items.find(p=>p.id==='miss_cap3_pete_rifle');
 assert.equal(catalogName(pete),'KZ-59 Пита');
 assert.equal(namedText('Lucía, Jason, Raúl, The Last Mile'),'Лусия, Джейсон, Рауль, Последняя миля');

@@ -58,7 +58,7 @@ function catalogSettings(){
  function render(){
    const lang=languageIndex[window.LEONIDA_I18N.lang];
    summary.textContent=['Map database','База меток','地图库','Base de marcadores'][lang]+' · v'+(useRevision2?'2.'+markerState.active.version:1);
-   const nums=[revision.items.length+(markerState?.active.add.length??bundle.patch.add.length),Object.keys(revision.links).length,Object.keys(revision.lookup).length];
+   const nums=[revision.items.length+(markerState?.active.add.length??bundle.patch.add.length),Object.keys(revision.links).length+Object.keys(revision.duplicates||{}).length,Object.keys(revision.lookup).length];
    const words=[['new points','matches','card links'],['новых точек','совпадений','привязок карточек'],['新增地点','合并配对','卡片关联'],['puntos nuevos','coincidencias','vínculos de cartas']][lang];
    info.textContent='v1 → v2 · '+nums.map((n,i)=>n+' '+words[i]).join(' · ')+'. '+['Your edits and progress are kept. The map will reload.','Правки и прогресс сохранятся. Карта перезагрузится.','保留修改和进度。地图将重新加载。','Se guardan tus cambios y el progreso. El mapa se recargará.'][lang];
    action.textContent=(useRevision2?['Restore v1','Вернуть v1','恢复 v1','Restaurar v1']:['Apply v2','Применить v2','应用 v2','Aplicar v2'])[lang];

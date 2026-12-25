@@ -88,7 +88,7 @@ html=html.replaceAll('enabledCats.has(it.c)','visibleInGroup(it)').replaceAll('e
 replace('p.n.toLowerCase().includes(q) || pN','p.alt?.n.toLowerCase().includes(q) || p.alt?.d?.toLowerCase().includes(q) || p.n.toLowerCase().includes(q) || pN');
 replace('    ${missBanner}', '    ${poi.alt ? `<div class="ic-desc">${escHtml(poi.alt.n)}</div>` : ""}\n    ${missBanner}');
 replace('for (const id of data.found) {','for (const oldId of data.found) {const id=canonical(oldId);');
-replace('userNotes[k] = v.trim();','userNotes[canonical(k)] = v.trim();');
+replace('Object.entries(data.notes)', 'Object.entries(markerNotes(data.notes,null,canonical))');
 
 html=require("./stage3.cjs")(html);
 replace('const poiDescLoc = T_POI(poi.d);',"const poiDescLoc = lockCard(poi) ? '' : descriptionFor(poi);");

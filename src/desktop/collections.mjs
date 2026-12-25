@@ -226,6 +226,21 @@ export function applyRevision(db,result,rev,personal=new Set()){
    result.merged.push([first,id,0,'identical']);
    cats.get(p.c).count--;
  }
+ // Explicit cross-catalogue matches are applied last. This keeps earlier
+ // service aliases stable even when their primary acquires a picture or hint.
+ // Do not apply a chain or infer any new matches by name or distance here.
+ for(const [id,primary] of Object.entries(rev.duplicates||{})){
+   const a=points.get(primary),b=points.get(id);
+   if(!a||!b||a.alt||b.alt||personal.has(id)||personal.has(primary)||
+      result.aliases.has(id)||result.aliases.has(primary)||excluded.has(id)||excluded.has(primary))continue;
+   result.aliases.set(id,primary);
+   a.alt=b;
+   if(a.c===b.c)cats.get(b.c).count--;
+   else a.extraCat=b.c;
+   if(!a.img&&b.img)a.img=b.img;
+   if(b.d&&(!a.d||a.c==='secretos'||a.c==='portal'||b.c==='og6_loot'))a.d=b.d;
+   result.merged.push([primary,id,Math.round(distance(a,b)),'verified-pair']);
+ }
  result.ambiguous=result.ambiguous.filter(([,id])=>!result.aliases.has(id));
  db.items=db.items.filter(p=>!result.aliases.has(p.id)&&!excluded.has(p.id));
  db.total=db.items.length;

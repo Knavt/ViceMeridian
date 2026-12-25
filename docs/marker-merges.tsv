@@ -1,0 +1,311 @@
+type	primary	alias	xy_m	dz_m	evidence
+island	ec_trash_island_01a_-7797_-3407	og6_easter-egg-308	104.93	1.33	Floating debris west of Bobcat Key. Only one matching site in this area. The landfill is a different location.
+bunker	og6_easter-egg-064	og6_easter-egg-068	174.62	4.01	One hillside entrance on Frampton Islands. Keep the northern door and its code 3612. Southern marker rejected in game.
+chest	safe_-6569_4964	og6_yellow-loot-box-1026	0.30	0.63	yellow_box_5c2c8802 z=14.667 neighbors=safe_-6569_4964, og6_yellow-loot-box-1026
+food	v_0x1f7b4c0c_-6856_293	og6_street-food-188	0.42	1.46	Identical normalized name, same kind, one pair within 12 m
+charger	v_0x24d31466_-3383_5308	og6_ev-charger-001	0.57	1.70	Same charging point type, one candidate in both directions within 12 m
+food	v_0x217f8b1a_-6975_276	og6_street-food-185	0.64	2.65	Identical normalized name, same kind, one pair within 12 m
+food	v_0xbd4d04b3_-2028_-5645	og6_street-food-154	0.80	2.66	Identical normalized name, same kind, one pair within 12 m
+chest	safe_-651_1469	og6_yellow-loot-box-1020	0.82	0.50	yellow_box_2f0420bd z=9.457 neighbors=safe_-651_1469, og6_yellow-loot-box-1020
+paint	v_0x21537da3_-2479_-6045	og6_pay-n-spray-002	1.00	0.75	Same named Pay n Spray, same district, unique within 12 m
+stat	v_0x0f8eecb0_-2235_-3261	og6_payday-loan-002	1.00	1.11	Exact stat ID 0x0f8eecb0 and same English business name
+food	v_0x2370a5c7_-3244_4361	og6_street-food-161	1.12	2.50	Identical normalized name, same kind, one pair within 12 m
+charger	v_0xc35beb42_-5261_3547	og6_ev-charger-005	1.12	2.16	Same charging point type, one candidate in both directions within 12 m
+chest	safe_1360_257	og6_yellow-loot-box-1075	1.14	0.01	yellow_box_82867004 z=78.819 neighbors=safe_1360_257, og6_yellow-loot-box-1075
+chest	safe_784_-525	og6_yellow-loot-box-1059	1.20	0.91	yellow_box_8648b008 z=5.132 neighbors=safe_784_-525, og6_yellow-loot-box-1059
+chest	safe_-2701_-5955	og6_yellow-loot-box-1055	1.20	1.88	yellow_box_43238376 z=9.458 neighbors=safe_-2701_-5955, og6_yellow-loot-box-1055
+food	v_0xe12d0f68_-2959_-3255	og6_street-food-147	1.21	1.68	Identical normalized name, same kind, one pair within 12 m
+paint	v_0x56ea0338_-6303_-666	og6_pay-n-spray-004	1.22	1.23	Same named Pay n Spray, same district, unique within 12 m
+charger	v_0x02efb45e_-6335_4016	og6_ev-charger-002	1.32	1.79	Same charging point type, one candidate in both directions within 12 m
+charger	v_0x434e29f7_-5291_1127	og6_ev-charger-028	1.33	1.50	Same charging point type, one candidate in both directions within 12 m
+chest	safe_-9317_3939	og6_yellow-loot-box-1003	1.48	0.21	yellow_box_4d28b99f z=0.548 neighbors=safe_-9317_3939, og6_yellow-loot-box-1003
+charger	v_0x91b17f49_-4027_-2415	og6_ev-charger-071	1.58	1.79	Same charging point type, one candidate in both directions within 12 m
+stat	v_0xedde6d45_-1151_1010	og6_payday-loan-005	1.63	0.79	Exact stat ID 0xedde6d45 and same English business name
+food	v_0xb2f0c63c_-2786_736	og6_cafe-takeout-021	1.68	2.30	Identical normalized name, same kind, one pair within 12 m
+food	v_0xbfb00a6c_-4892_6649	og6_street-food-170	1.70	0.98	Identical normalized name, same kind, one pair within 12 m
+stat	v_0xbf67d280_-1653_-2046	og6_payday-loan-003	1.80	2.69	Exact stat ID 0xbf67d280 and same English business name
+food	v_0x37ad04e1_-2876_773	og6_street-food-133	1.90	1.39	Identical normalized name, same kind, one pair within 12 m
+food	v_0x084ed23e_-3573_-2825	og6_street-food-144	1.93	1.07	Identical normalized name, same kind, one pair within 12 m
+charger	v_0x24b04b8e_-6396_2587	og6_ev-charger-010	2.06	1.07	Same charging point type, one candidate in both directions within 12 m
+food	v_0x0752dc8a_-3586_-2911	og6_street-food-004	2.10	1.20	Identical normalized name, same kind, one pair within 12 m
+vehicle	uveh_vitello_amb_exotic_cars_preset1_-803_870	og6_standout-vehicle-236	2.11	0.06	Unique named variant. Same business/owner or racing venue
+vehicle	uveh_sovereign107_unique_kellycounty__-6772_841	og6_standout-vehicle-237	2.24	0.17	Unique named variant. Same business/owner or racing venue
+charger	v_0x37172e8e_-3596_-2813	og6_ev-charger-074	2.26	1.76	Same charging point type, one candidate in both directions within 12 m
+food	v_0x767a584e_-3736_2953	og6_cafe-takeout-121	2.28	0.80	Identical normalized name, same kind, one pair within 12 m
+stat	v_0xa6bc8c2f_-2476_-5972	og6_liquor-store-002	2.35	0.31	Exact stat ID 0xa6bc8c2f and same English business name
+food	v_0x0b21663a_-4194_2653	og6_street-food-106	2.40	0.90	Identical normalized name, same kind, one pair within 12 m
+shop	v_0x32799967_-6250_-690	og6_clothing-005	2.40	1.49	Same named shop and unique within 12 m
+vehicle	uveh_dominator7_unique_ambrosia_ameri_-3005_4615	og6_standout-vehicle-173	2.40	0.59	Unique named variant. Same business/owner or racing venue
+stat	v_0x623f0093_-6373_3845	og6_smash-n-grab-034	2.44	2.62	Exact stat ID 0x623f0093 and same English business name
+chest	safe_-902_-2016	og6_yellow-loot-box-1043	2.59	0.13	yellow_box_b80fbdf9 z=1.502 neighbors=safe_-902_-2016, og6_yellow-loot-box-1043
+vehicle	uveh_penumbraff_unique_ambrosia_racec_-3010_4615	og6_standout-vehicle-172	2.63	0.68	Unique named variant. Same business/owner or racing venue
+charger	v_0x7e61088e_-249_-939	og6_ev-charger-056	2.69	0.65	Same charging point type, one candidate in both directions within 12 m
+charger	v_0xc791d798_-2296_395	og6_ev-charger-040	2.76	1.65	Same charging point type, one candidate in both directions within 12 m
+food	v_0x29d41200_-4281_-336	og6_street-food-029	2.80	1.15	Identical normalized name, same kind, one pair within 12 m
+stat	v_0xf96c2437_-6860_229	og6_smash-n-grab-003	2.83	1.23	Exact stat ID 0xf96c2437 and same English business name
+food	v_0xfb988362_-2835_564	og6_street-food-165	2.83	2.25	Identical normalized name, same kind, one pair within 12 m
+shop	v_0xb3a16e35_-2839_771	og6_phone-store-003	2.86	2.66	Same named shop and unique within 12 m
+paint	v_0xc9ef827f_135_290	og6_pay-n-spray-012	2.91	0.99	Same named Pay n Spray, same district, unique within 12 m
+paint	v_0x25516f8a_-4206_-265	og6_pay-n-spray-007	2.97	0.45	Same named Pay n Spray, same district, unique within 12 m
+charger	v_0x485b12e3_-6640_2650	og6_ev-charger-009	3.03	1.27	Same charging point type, one candidate in both directions within 12 m
+charger	v_0xf97bd8b4_-2007_-5309	og6_ev-charger-083	3.04	1.43	Same charging point type, one candidate in both directions within 12 m
+paint	v_0x7355b3ad_-6585_3905	og6_pay-n-spray-016	3.05	1.16	Same named Pay n Spray, same district, unique within 12 m
+food	v_0xb0db3705_-3553_-2989	og6_street-food-002	3.05	0.99	Identical normalized name, same kind, one pair within 12 m
+charger	v_0x12e46619_-3819_-2577	og6_ev-charger-072	3.16	1.57	Same charging point type, one candidate in both directions within 12 m
+charger	v_0xa8700bba_-1847_-3514	og6_ev-charger-077	3.21	1.99	Same charging point type, one candidate in both directions within 12 m
+food	v_0xba460858_-387_324	og6_street-food-063	3.24	1.01	Identical normalized name, same kind, one pair within 12 m
+food	v_0x4a355801_2061_1608	og6_bar-046	3.30	1.18	Identical normalized name, same kind, one pair within 12 m
+chest	safe_-843_-697	og6_yellow-loot-box-1074	3.31	0.25	yellow_box_8428d8f9 z=15.596 neighbors=safe_-843_-697, og6_yellow-loot-box-1074
+chest	safe_-1168_1222	og6_yellow-loot-box-1042	3.31	0.58	yellow_box_3318ab4b z=12.988 neighbors=safe_-1168_1222, og6_yellow-loot-box-1042
+food	v_0x2f3fc0d5_-5224_-3453	og6_cafe-takeout-123	3.48	1.00	Identical normalized name, same kind, one pair within 12 m
+charger	v_0x064bfb77_-695_1142	og6_ev-charger-027	3.51	1.53	Same charging point type, one candidate in both directions within 12 m
+charger	v_0x563a1258_-2572_-5761	og6_ev-charger-085	3.52	1.50	Same charging point type, one candidate in both directions within 12 m
+chest	safe_-2809_-6191	og6_yellow-loot-box-1029	3.52	0.03	yellow_box_4e3b73b8 z=4.952 neighbors=safe_-2809_-6191, og6_yellow-loot-box-1029
+charger	v_0x4cdade69_-1715_-461	og6_ev-charger-046	3.55	2.42	Same charging point type, one candidate in both directions within 12 m
+food	v_0x480b6ceb_-340_3750	og6_cafe-takeout-120	3.74	1.95	Identical normalized name, same kind, one pair within 12 m
+paint	v_0xbea2814c_-6428_-6281	og6_pay-n-spray-001	3.81	1.87	Same named Pay n Spray, same district, unique within 12 m
+shop	v_0xa12e9333_-2780_787	og6_clothing-047	3.84	0.89	Same named shop and unique within 12 m
+charger	v_0x0a608b7e_-1639_-1817	og6_ev-charger-066	3.86	1.75	Same charging point type, one candidate in both directions within 12 m
+shop	v_0x8805a4d0_-6361_3890	og6_footwear-014	3.96	0.92	Same named shop and unique within 12 m
+food	v_0xc05e5604_-5745_4246	og6_street-food-103	4.10	2.02	Identical normalized name, same kind, one pair within 12 m
+food	v_0x35c24d2f_-1604_-1947	og6_street-food-001	4.21	0.44	Identical normalized name, same kind, one pair within 12 m
+food	v_0x57d2fd51_-2762_769	og6_street-food-132	4.25	1.62	Identical normalized name, same kind, one pair within 12 m
+food	v_0xd3e7f1e2_-2320_3797	og6_street-food-181	4.44	1.91	Identical normalized name, same kind, one pair within 12 m
+food	v_0xdb047b4e_21_165	og6_street-food-136	5.00	1.04	Identical normalized name, same kind, one pair within 12 m
+stat	v_0x9d630954_-3272_-2961	og6_convenience-store-015	5.02	1.24	Exact stat ID 0x9d630954 and same English business name
+stat	v_0xdeaf37ba_-1979_177	og6_convenience-store-034	5.16	2.92	Exact stat ID 0xdeaf37ba and same English business name
+stat	v_0x6a9ef610_-680_-100	og6_smash-n-grab-011	5.32	2.83	Exact stat ID 0x6a9ef610 and same English business name
+stat	v_0xb2660dd9_-2792_4568	og6_smash-n-grab-035	5.48	0.91	Exact stat ID 0xb2660dd9 and same English business name
+stat	v_0xe5454bee_-1658_-2077	og6_smash-n-grab-006	5.77	2.41	Exact stat ID 0xe5454bee and same English business name
+stat	v_0xe84c867e_-3224_4262	og6_liquor-store-013	5.77	1.43	Exact stat ID 0xe84c867e and same English business name
+stat	v_0x47cc4c94_-2821_723	og6_smash-n-grab-016	5.97	1.04	Exact stat ID 0x47cc4c94 and same English business name
+weapon	uw_shop_martez	og6_unique-weapon-048	6.43	1.81	Same named weapon, single kit, and same dealer in both descriptions
+stat	v_0xada38d42_-1988_-2161	og6_liquor-store-003	6.86	2.02	Exact stat ID 0xada38d42 and same English business name
+stat	v_0xa392952e_-3178_-6659	og6_smash-n-grab-001	7.16	2.46	Exact stat ID 0xa392952e and same English business name
+stat	v_0x428c8127_-333_2255	og6_smash-n-grab-023	7.18	1.71	Exact stat ID 0x428c8127 and same English business name
+weapon	uw_shop_tequesta	og6_unique-weapon-061	7.25	1.56	Same named weapon, single kit, and same dealer in both descriptions
+weapon	uw_shop_richardson	og6_unique-weapon-051	7.51	0.63	Same named weapon, single kit, and same dealer in both descriptions
+stat	v_0xb57115fe_-6426_3059	og6_smash-n-grab-033	7.75	2.03	Exact stat ID 0xb57115fe and same English business name
+stat	v_0xb349f375_-622_-183	og6_smash-n-grab-010	8.46	2.48	Exact stat ID 0xb349f375 and same English business name
+stat	v_0x7ce0aade_-3083_-6527	og6_liquor-store-001	9.66	1.61	Exact stat ID 0x7ce0aade and same English business name
+stat	v_0x6f11c9d9_-6374_3861	og6_convenience-store-004	9.98	0.92	Exact stat ID 0x6f11c9d9 and same English business name
+stat	v_0xb0246bc1_-6403_3913	og6_payday-loan-007	10.12	1.55	Exact stat ID 0xb0246bc1 and same English business name
+stat	v_0x4647837b_-6843_537	og6_convenience-store-029	10.22	0.08	Exact stat ID 0x4647837b and same English business name
+stat	v_0x590f5f17_-2588_-3288	og6_convenience-store-019	10.51	0.20	Exact stat ID 0x590f5f17 and same English business name
+stat	v_0x779f8d42_-798_2942	og6_convenience-store-054	11.33	0.12	Exact stat ID 0x779f8d42 and same English business name
+stat	v_0xf81da5ed_-2552_-3642	og6_payday-loan-001	11.57	2.48	Exact stat ID 0xf81da5ed and same English business name
+stat	v_0x2d638f9a_-777_901	og6_smash-n-grab-019	12.49	1.98	Exact stat ID 0x2d638f9a and same English business name
+stat	v_0xc79987f5_-889_888	og6_convenience-store-044	12.76	1.62	Exact stat ID 0xc79987f5 and same English business name
+stat	v_0x5dbc7382_-6379_-6397	og6_convenience-store-023	14.08	1.97	Exact stat ID 0x5dbc7382 and same English business name
+stat	v_0x6b1d9c99_1801_311	og6_convenience-store-050	16.75	1.80	Exact stat ID 0x6b1d9c99 and same English business name
+stat	v_0xf9dbbf07_1763_656	og6_smash-n-grab-028	17.01	2.26	Exact stat ID 0xf9dbbf07 and same English business name
+stat	v_0x7927fc97_1677_392	og6_liquor-store-012	18.97	2.03	Exact stat ID 0x7927fc97 and same English business name
+stat	v_0x20d8b5db_-4879_-3425	og6_smash-n-grab-002	2.56	3.61	Exact stat ID 0x20d8b5db and same English business name
+stat	v_0xc7abe44a_-1053_212	og6_convenience-store-033	3.88	5.48	Exact stat ID 0xc7abe44a and same English business name
+stat	v_0x59e0db98_-2659_4159	og6_convenience-store-061	3.94	5.68	Exact stat ID 0x59e0db98 and same English business name
+stat	v_0xbc9492c2_-915_-1037	og6_smash-n-grab-008	4.31	5.41	Exact stat ID 0xbc9492c2 and same English business name
+stat	v_0x7f6f79ad_-4931_-3427	og6_convenience-store-021	4.33	5.10	Exact stat ID 0x7f6f79ad and same English business name
+stat	v_0xd5b94534_-1298_443	og6_payday-loan-004	5.57	4.46	Exact stat ID 0xd5b94534 and same English business name
+stat	v_0x0179139d_-287_2235	og6_smash-n-grab-022	6.06	4.20	Exact stat ID 0x0179139d and same English business name
+stat	v_0x89602855_-307_2308	og6_smash-n-grab-024	6.50	4.19	Exact stat ID 0x89602855 and same English business name
+stat	v_0xd8d1e843_-753_1783	og6_liquor-store-009	6.82	4.10	Exact stat ID 0xd8d1e843 and same English business name
+stat	v_0x37e744ca_-1195_707	og6_smash-n-grab-017	7.42	4.14	Exact stat ID 0x37e744ca and same English business name
+stat	v_0x3f25767f_-629_1657	og6_smash-n-grab-021	8.52	3.90	Exact stat ID 0x3f25767f and same English business name
+stat	v_0x827f773c_-132_3963	og6_smash-n-grab-031	9.07	3.69	Exact stat ID 0x827f773c and same English business name
+stat	v_0x1566072a_1500_1812	og6_bank-001	10.60	5.90	Exact stat ID 0x1566072a and same English business name
+stat	v_0xb250c982_937_2906	og6_convenience-store-055	10.91	4.40	Exact stat ID 0xb250c982 and same English business name
+stat	v_0x03040242_1776_1394	og6_liquor-store-010	12.46	5.90	Exact stat ID 0x03040242 and same English business name
+stat	v_0xc3119f9e_-629_1645	og6_payday-loan-006	18.20	3.70	Exact stat ID 0xc3119f9e and same English business name
+charger	v_0x4ada549c_-7011_247	og6_ev-charger-091	0.50	1.61	Single EV charger in 12m from both sides
+charger	v_0xba136743_-5861_5303	og6_ev-charger-104	1.10	1.80	Single EV charger in 12m from both sides
+charger	v_0x9e7cd853_-6338_266	og6_ev-charger-107	1.27	1.96	Single EV charger in 12m from both sides
+charger	v_0xd2ae8a36_-4000_712	og6_ev-charger-095	1.65	1.25	Single EV charger in 12m from both sides
+charger	v_0xd5f0c3b1_-7019_33	og6_ev-charger-097	1.98	1.62	Single EV charger in 12m from both sides
+charger	v_0x98c14fe3_-6560_-171	og6_ev-charger-094	2.02	1.82	Single EV charger in 12m from both sides
+charger	v_0x34f2053f_-6504_160	og6_ev-charger-126	2.02	1.57	Single EV charger in 12m from both sides
+charger	v_0xd0cc398c_-7178_82	og6_ev-charger-116	2.14	1.60	Single EV charger in 12m from both sides
+charger	v_0x5af453ea_-7102_170	og6_ev-charger-121	2.20	1.47	Single EV charger in 12m from both sides
+charger	v_0xafabe985_-5022_-3442	og6_ev-charger-110	2.40	1.29	Single EV charger in 12m from both sides
+charger	v_0x36e3fd5a_-7007_-25	og6_ev-charger-112	2.55	1.58	Single EV charger in 12m from both sides
+charger	v_0x835d1d23_-7170_221	og6_ev-charger-099	2.78	1.53	Single EV charger in 12m from both sides
+charger	v_0xf676800c_-4197_7161	og6_ev-charger-118	3.26	1.27	Single EV charger in 12m from both sides
+charger	v_0xa408a2e3_-3164_4288	og6_ev-charger-120	3.49	2.32	Single EV charger in 12m from both sides
+charger	v_0xb8202315_-2998_4439	og6_ev-charger-124	3.71	1.68	Single EV charger in 12m from both sides
+charger	v_0x5aed2a23_-2663_4170	og6_ev-charger-101	3.74	1.73	Single EV charger in 12m from both sides
+charger	v_0xfabad491_-2785_4604	og6_ev-charger-096	3.76	2.10	Single EV charger in 12m from both sides
+charger	v_0xf47b8dbb_-2950_4383	og6_ev-charger-105	3.77	1.74	Single EV charger in 12m from both sides
+chest	safe_-1230_65	og6_yellow-loot-box-406	4.83	0.24	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-3918_-2106	og6_yellow-loot-box-241	5.30	0.99	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-2802_4496	og6_yellow-loot-box-755	5.76	0.09	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-6338_3967	og6_yellow-loot-box-190	7.36	0.97	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-2991_-3185	og6_yellow-loot-box-648	7.51	1.09	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-1360_-610	og6_yellow-loot-box-796	7.55	0.29	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-626_1642	og6_yellow-loot-box-411	7.59	1.10	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-1318_2901	og6_yellow-loot-box-440	7.68	0.00	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-237_1910	og6_yellow-loot-box-250	7.71	0.84	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-4493_217	og6_yellow-loot-box-080	7.81	0.71	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-7503_5010	og6_yellow-loot-box-662	7.88	0.04	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-2653_4161	og6_yellow-loot-box-771	7.88	1.08	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-3777_-5004	og6_yellow-loot-box-260	7.92	0.56	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-1133_7585	og6_yellow-loot-box-247	8.00	1.24	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_1429_2201	og6_yellow-loot-box-642	8.04	0.50	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_1817_-245	og6_yellow-loot-box-352	8.10	1.17	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-1563_-850	og6_yellow-loot-box-130	8.22	0.59	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-347_1724	og6_yellow-loot-box-611	8.26	0.60	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-5320_1075	og6_yellow-loot-box-932	8.36	0.98	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_1749_-1554	og6_yellow-loot-box-587	8.42	1.29	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-6476_4431	og6_yellow-loot-box-340	8.42	1.32	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-1245_7231	og6_yellow-loot-box-620	8.51	1.87	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-6554_3166	og6_yellow-loot-box-075	8.56	0.20	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-7458_2191	og6_yellow-loot-box-921	8.66	0.57	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-436_6222	og6_yellow-loot-box-616	8.93	0.86	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-3989_-3038	og6_yellow-loot-box-135	8.94	0.66	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-3467_-3720	og6_yellow-loot-box-082	9.02	1.05	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-7469_422	og6_yellow-loot-box-623	9.04	0.75	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_322_4587	og6_yellow-loot-box-176	9.40	0.11	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-1497_892	og6_yellow-loot-box-329	9.45	0.09	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-2709_6629	og6_yellow-loot-box-602	9.60	0.04	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-5794_-6599	og6_yellow-loot-box-142	9.88	1.29	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-3535_-2037	og6_yellow-loot-box-752	9.90	1.31	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-2431_-2471	og6_yellow-loot-box-823	10.26	0.36	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-1812_8026	og6_yellow-loot-box-593	10.54	0.77	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-4097_7169	og6_yellow-loot-box-790	10.63	0.50	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-6866_-8	og6_yellow-loot-box-225	10.65	0.42	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-6476_3180	og6_yellow-loot-box-548	10.67	0.81	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_450_5641	og6_yellow-loot-box-438	10.68	0.13	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-3142_-2675	og6_yellow-loot-box-443	11.07	1.31	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-1234_6652	og6_yellow-loot-box-734	11.09	0.02	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-5426_8512	og6_yellow-loot-box-164	11.15	0.90	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+chest	safe_-6380_2861	og6_yellow-loot-box-202	11.32	0.04	Direct same external ID, one yellow box within 12m, no other chest, Z validated to 2m
+secrets	ec_fountyouth_-6839_-63	og6_hidden-package-129	0.45	8.06	Fountain of Youth. Same kiosk. Ground/roof heights sampled 7.34 and 15.56 m.
+secrets	ec_homeless_gym_04_-4609_-3847	og6_easter-egg-141	3.75	0.77	Makeshift swamp gym, with a punching bag hanging from the tree.
+secrets	ec_ghost_hotel_dtl_-652_663	og6_easter-egg-010	14.84	0.11	Haunted hotel, same 11.113 m roof sampled from the mesh.
+secrets	ec_crimescene_keylento__-2570_-6292	og6_easter-egg-078	6.83	1.59	Murder / crime scene with blood and evidence markers on Key Lento.
+secrets	ec_python_hunter_shack__-4381_-4261	og6_easter-egg-303	5.69	5.06	Python poachers on the same swamp site with a shack and skins.
+secrets	ec_ancient_oak_message_-3354_4244	og6_easter-egg-049	5.00	30.95	J+L knife carving on the ancient oak. Old Z 63.5 is 31 m above mesh at 32.349 m.
+secrets	ec_toxicbarrels_pile_02_-3286_-5058	og6_easter-egg-281	20.90	0.30	Toxic barrel pile and waste dump on a single site.
+secrets	ec_dead_parahute_cloth__-3353_6233	og6_easter-egg-152	16.20	17.25	Dead skydiver on the cliff. Terrain 345.728 / 343.248 m. Old height 360.5 m.
+secrets	ec_halloween_house002_-6652_47	og6_easter-egg-087	40.49	2.22	Photos show matching Ghosts Exposed car, green paint drips and Halloween driveway. The vehicle and yard flamingo verify the original ec location. Do not join the nearby WAiNK scan.
+cross	og6_magazine-136	og6_easter-egg-327	0.00	0.00	Same logbook, Switchback fire tower at identical XYZ.
+cross	og6_magazine-127	og6_easter-egg-326	4.47	0.05	Same watch guard logbook on the Mount Kalaga fire tower at 161.2 m.
+cross	og6_easter-egg-003	og6_landmark-040	4.64	0.00	Apartment from Dexter, home of the Bay Harbor Butcher.
+cross	og6_unique-weapon-069	og6_weapon-spawn-009	2.20	0.01	Gun Nut SMS-01 rifle in case at the entrance. Both heights identical.
+arcade	v_0x1ba69a41_-3240_-6526	og6_pool-017	2.36	2.16	Exact English and Russian titles, matching category, no third same title within 60 m.
+arcade	v_0x79fd92f9_-3881_706	og6_mini-golf-003	2.61	0.40	Exact English and Russian titles, matching category, no third same title within 60 m.
+arcade	v_0x1f3987ba_-5290_-2957	og6_pool-013	4.05	2.13	Exact English and Russian titles, matching category, no third same title within 60 m.
+meditation	v_0xd47c7bc2_-3803_1639	og6_meditation-001	4.25	0.10	Exact English and Russian titles, matching category, no third same title within 60 m.
+food	v_0xc121cf0b_-2314_3809	og6_street-food-179	5.19	2.47	Exact English and Russian titles, matching category, no third same title within 60 m.
+shop	v_0x2cf35049_-2782_736	og6_clothing-048	5.42	2.93	Exact English and Russian titles, matching category, no third same title within 60 m.
+shop	v_0xe5780132_-3171_-6654	og6_clothing-043	5.46	1.94	Exact English and Russian titles, matching category, no third same title within 60 m.
+weapon	uw_cmp_kingpin	og6_weapon-spawn-075	5.60	0.65	Exact English and Russian titles, matching category, no third same title within 60 m.
+food	v_0x9e7aec30_1470_1339	og6_nightclub-004	5.66	0.82	Exact English and Russian titles, matching category, no third same title within 60 m.
+meditation	v_0xf86abe86_-3060_7141	og6_meditation-007	5.85	1.65	Exact English and Russian titles, matching category, no third same title within 60 m.
+food	v_0x6e1b622c_-1519_-194	og6_street-food-028	5.95	0.88	Exact English and Russian titles, matching category, no third same title within 60 m.
+respray	v_0xa1d43616_1488_2146	og6_pay-n-spray-014	6.20	0.74	Exact English and Russian titles, matching category, no third same title within 60 m.
+shop	v_0x68866258_-6360_3881	og6_phone-store-002	6.31	0.68	Exact English and Russian titles, matching category, no third same title within 60 m.
+food	v_0xcd9a26da_-270_1108	og6_street-food-084	6.53	1.28	Exact English and Russian titles, matching category, no third same title within 60 m.
+shop	v_0x41e60db3_-858_98	og6_electronics-004	6.65	0.48	Exact English and Russian titles, matching category, no third same title within 60 m.
+food	v_0xa4a8ded3_-2849_696	og6_street-food-014	6.66	1.65	Exact English and Russian titles, matching category, no third same title within 60 m.
+shop	v_0x5a44b773_-211_2244	og6_footwear-006	6.71	1.90	Exact English and Russian titles, matching category, no third same title within 60 m.
+food	v_0x863d1e71_1497_856	og6_street-food-129	6.89	0.38	Exact English and Russian titles, matching category, no third same title within 60 m.
+food	v_0xd573904f_-4833_1894	og6_street-food-108	7.13	0.92	Exact English and Russian titles, matching category, no third same title within 60 m.
+food	v_0xcc0ac697_-6861_146	og6_street-food-151	7.21	1.07	Exact English and Russian titles, matching category, no third same title within 60 m.
+food	v_0x5222e881_-26_71	og6_street-food-066	7.37	0.80	Exact English and Russian titles, matching category, no third same title within 60 m.
+food	v_0x84b39ee9_-2772_688	og6_street-food-015	7.40	1.46	Exact English and Russian titles, matching category, no third same title within 60 m.
+shop	v_0x029cce7a_-2825_740	og6_phone-store-004	7.41	1.18	Exact English and Russian titles, matching category, no third same title within 60 m.
+food	v_0xb787221e_-343_29	og6_street-food-064	7.50	0.98	Exact English and Russian titles, matching category, no third same title within 60 m.
+shop	v_0x6f238bcf_-596_1886	og6_car-wash-006	7.53	1.26	Exact English and Russian titles, matching category, no third same title within 60 m.
+food	v_0x9e218075_-17_98	og6_street-food-137	7.57	0.84	Exact English and Russian titles, matching category, no third same title within 60 m.
+food	v_0x143a7aa8_-2179_-5749	og6_street-food-009	7.66	1.38	Exact English and Russian titles, matching category, no third same title within 60 m.
+shop	v_0x41638674_-266_-44	og6_clothing-058	7.74	0.72	Exact English and Russian titles, matching category, no third same title within 60 m.
+food	v_0x077428a0_-897_98	og6_cafe-takeout-115	7.82	0.48	Exact English and Russian titles, matching category, no third same title within 60 m.
+food	v_0x0b0832e4_-353_44	og6_street-food-140	7.88	1.03	Exact English and Russian titles, matching category, no third same title within 60 m.
+respray	v_0xcf647986_313_3752	og6_pay-n-spray-015	8.24	1.48	Exact English and Russian titles, matching category, no third same title within 60 m.
+food	v_0x70fbd625_-3772_4908	og6_street-food-113	8.58	2.29	Exact English and Russian titles, matching category, no third same title within 60 m.
+shop	v_0x198039bd_-2388_-5858	og6_clothing-045	8.63	1.92	Exact English and Russian titles, matching category, no third same title within 60 m.
+shop	v_0xa57376f8_1843_1201	og6_electronics-011	8.78	1.37	Exact English and Russian titles, matching category, no third same title within 60 m.
+food	v_0xa30773f3_-895_99	og6_bar-125	9.23	0.48	Exact English and Russian titles, matching category, no third same title within 60 m.
+food	v_0xec40635c_-5709_4238	og6_street-food-102	9.27	0.82	Exact English and Russian titles, matching category, no third same title within 60 m.
+food	v_0xd26578fc_-361_-154	og6_street-food-059	9.37	0.80	Exact English and Russian titles, matching category, no third same title within 60 m.
+shop	v_0xe9197b4f_-2427_-5886	og6_footwear-001	9.44	1.84	Exact English and Russian titles, matching category, no third same title within 60 m.
+wreck	og6_underwater-002	og6_shipwreck-004	9.49	2.33	Exact English and Russian titles, matching category, no third same title within 60 m.
+shop	v_0x9c5da48d_1789_1317	og6_electronics-010	9.62	1.33	Exact English and Russian titles, matching category, no third same title within 60 m.
+food	v_0x1c76f73b_1917_-500	og6_cafe-takeout-119	0.42	3.78	Same original name and EN/RU titles, local ground and top surface consistent within 2m.
+food	v_0x15e14f9b_-6593_289	og6_street-food-182	1.35	17.28	Same original name and EN/RU titles, local ground and top surface consistent within 2m.
+respray	v_0x461c3e5c_-4980_-3444	og6_pay-n-spray-003	1.39	9.01	Same named Pay-n-Spray workshop and district.
+vehicle	uveh_gauntlet5_unique_ambrosia_bigblo_-3784_4263	og6_standout-vehicle-096	1.57	13.06	Identical named special variant and vehicle mode. Location heights can refer to roof or ground.
+vehicle	uveh_fcr_unique_airport_goldenwheels__-1859_-1012	og6_standout-vehicle-269	1.60	6.86	Identical named special variant and vehicle mode. Location heights can refer to roof or ground.
+vehicle	uveh_bmx_amb_paydaystoreroom_preset1_-1297_449	og6_standout-vehicle-244	1.60	11.14	Identical named special variant and vehicle mode. Location heights can refer to roof or ground.
+vehicle	uveh_cavalcade3_unique_peacockbay_boo_-1026_-2679	og6_standout-vehicle-275	1.71	9.41	Identical named special variant and vehicle mode. Location heights can refer to roof or ground.
+vehicle	uveh_dominator7_unique_kellycounty_ra_-6777_2353	og6_standout-vehicle-204	1.81	7.13	Identical named special variant and vehicle mode. Location heights can refer to roof or ground.
+vehicle	uveh_nightblade2_amb_greencustom_pres_-2016_317	og6_standout-vehicle-251	1.91	5.86	Identical named special variant and vehicle mode. Location heights can refer to roof or ground.
+vehicle	uveh_italirsx_unique_vi_05b_garage_pr_453_1375	og6_standout-vehicle-224	1.94	4.40	Identical named special variant and vehicle mode. Location heights can refer to roof or ground.
+vehicle	uveh_mobilityscooter_unique_pinkpatte_313_386	og6_standout-vehicle-247	2.00	6.50	Identical named special variant and vehicle mode. Location heights can refer to roof or ground.
+vehicle	uveh_youga2_amb_lovefist_preset1_-2479_-100	og6_standout-vehicle-258	2.20	11.85	Identical named special variant and vehicle mode. Location heights can refer to roof or ground.
+vehicle	uveh_alvinov1_unique_rialtoislands_po_839_464	og6_standout-vehicle-242	2.21	6.04	Identical named special variant and vehicle mode. Location heights can refer to roof or ground.
+vehicle	uveh_riataclassic_excon_projectcars_p_-6015_-197	og6_standout-vehicle-263	2.24	7.03	Identical named special variant and vehicle mode. Location heights can refer to roof or ground.
+vehicle	uveh_mambagt_excon_projectcars_preset_-6015_-196	og6_standout-vehicle-261	2.26	7.19	Identical named special variant and vehicle mode. Location heights can refer to roof or ground.
+vehicle	uveh_wymankitcar_excon_projectcars_pr_-6015_-197	og6_standout-vehicle-262	2.30	7.03	Identical named special variant and vehicle mode. Location heights can refer to roof or ground.
+respray	v_0x79d515fe_-1573_-1630	og6_pay-n-spray-006	2.34	5.24	Same named Pay-n-Spray workshop and district.
+vehicle	uveh_cavalcade3_unique_downtown_narco_-181_461	og6_standout-vehicle-243	2.45	8.54	Identical named special variant and vehicle mode. Location heights can refer to roof or ground.
+vehicle	uveh_cheetah2_int_billionaireskygarag_-57_-946	og6_standout-vehicle-268	2.52	11.65	Identical named special variant and vehicle mode. Location heights can refer to roof or ground.
+vehicle	uveh_dominator7_unique_rockridge_blac_-1187_990	og6_standout-vehicle-233	2.53	13.56	Identical named special variant and vehicle mode. Location heights can refer to roof or ground.
+shop	v_0xe5e040a8_-1778_-82	og6_car-wash-003	2.61	8.63	Same original name and EN/RU titles, local ground and top surface consistent within 2m.
+vehicle	uveh_mobilityscooter_unique_lowrider__550_3945	og6_standout-vehicle-187	2.61	9.50	Identical named special variant and vehicle mode. Location heights can refer to roof or ground.
+food	v_0x075c0d27_-3774_4922	og6_street-food-112	2.88	8.88	Same original name and EN/RU titles, local ground and top surface consistent within 2m.
+food	v_0xf836f261_-6335_3494	og6_street-food-105	2.98	16.21	Same original name and EN/RU titles, local ground and top surface consistent within 2m.
+shop	v_0x49e334ce_-2767_698	og6_electronics-015	3.00	4.45	Same original name and EN/RU titles, local ground and top surface consistent within 2m.
+food	v_0x2a51293d_-4486_109	og6_street-food-026	3.20	3.01	Same original name and EN/RU titles, local ground and top surface consistent within 2m.
+weapon	uw_shop_jackson	og6_weapon-spawn-059	3.44	7.84	Sale or discovery of same unique weapon in same shop / scene. Keep original weapon tracking ID.
+vehicle	uveh_coquette4_unique_stockyard_vicev_636_1116	og6_standout-vehicle-144	3.62	3.65	Identical named special variant and vehicle mode. Location heights can refer to roof or ground.
+weapon	uw_shop_vc_firearms	og6_unique-weapon-060	3.64	5.41	Sale or discovery of same unique weapon in same shop / scene. Keep original weapon tracking ID.
+respray	v_0xbed5a563_-2704_4013	og6_pay-n-spray-017	4.11	3.89	Same named Pay-n-Spray workshop and district.
+food	v_0x8679d84b_-2941_-3260	og6_street-food-006	4.12	5.46	Same original name and EN/RU titles, local ground and top surface consistent within 2m.
+respray	v_0x0ee4eadd_-1077_6522	og6_pay-n-spray-019	4.13	3.09	Same named Pay-n-Spray workshop and district.
+weapon	uw_cmp_ecstasy	og6_weapon-spawn-064	4.74	9.30	Sale or discovery of same unique weapon in same shop / scene. Keep original weapon tracking ID.
+respray	v_0x1a8a7c2e_-1829_357	og6_pay-n-spray-009	5.07	8.92	Same named Pay-n-Spray workshop and district.
+weapon	uw_sec_smg_motel_ob	og6_unique-weapon-011	5.28	12.56	Sale or discovery of same unique weapon in same shop / scene. Keep original weapon tracking ID.
+weapon	uw_shop_rodgers	og6_unique-weapon-050	5.39	5.09	Sale or discovery of same unique weapon in same shop / scene. Keep original weapon tracking ID.
+vehicle	uveh_windsor2_cmp_san4san_rec_studio__-409_1929	og6_standout-vehicle-040	5.39	7.70	Identical named special variant and vehicle mode. Location heights can refer to roof or ground.
+weapon	uw_shop_vc_gunpawn	og6_unique-weapon-056	5.50	6.02	Sale or discovery of same unique weapon in same shop / scene. Keep original weapon tracking ID.
+shop	v_0x961cb7bc_-2771_788	og6_electronics-016	5.58	3.96	Same original name and EN/RU titles, local ground and top surface consistent within 2m.
+shop	v_0x02a97e0b_-2586_-3172	og6_electronics-001	5.63	6.04	Same original name and EN/RU titles, local ground and top surface consistent within 2m.
+weapon	uw_shop_griffin	og6_unique-weapon-049	5.80	5.68	Sale or discovery of same unique weapon in same shop / scene. Keep original weapon tracking ID.
+shop	v_0x73d70265_-278_-44	og6_clothing-056	6.31	9.04	Same original name and EN/RU titles, local ground and top surface consistent within 2m.
+vehicle	uveh_tulip2_cmp_s4s_importgarage_pres_-1270_1205	og6_standout-vehicle-045	6.38	5.29	Identical named special variant and vehicle mode. Location heights can refer to roof or ground.
+food	v_0x709bef6d_-306_1797	og6_street-food-158	6.72	8.94	Same original name and EN/RU titles, local ground and top surface consistent within 2m.
+food	v_0xa20f8e32_-2331_3789	og6_street-food-180	6.80	5.93	Same original name and EN/RU titles, local ground and top surface consistent within 2m.
+weapon	uw_cmp_guardia_dist	og6_weapon-spawn-060	7.02	4.76	Sale or discovery of same unique weapon in same shop / scene. Keep original weapon tracking ID.
+shop	v_0xa56c7b52_-771_-282	og6_electronics-003	7.27	12.16	Same original name and EN/RU titles, local ground and top surface consistent within 2m.
+shop	v_0x557589b8_1689_1243	og6_clothing-064	7.55	8.49	Same original name and EN/RU titles, local ground and top surface consistent within 2m.
+food	v_0xd19c4c2f_-2794_6756	og6_street-food-152	7.56	5.31	Same original name and EN/RU titles, local ground and top surface consistent within 2m.
+respray	v_0x2d9346e8_-1134_1208	og6_pay-n-spray-010	8.01	4.82	Same named Pay-n-Spray workshop and district.
+vehicle	uveh_kamacho_cmp_criminal_weaponsexpo_-2318_680	og6_standout-vehicle-048	8.22	6.00	Identical named special variant and vehicle mode. Location heights can refer to roof or ground.
+shop	v_0x6d81d31d_-372_1557	og6_electronics-007	8.59	20.29	Same original name and EN/RU titles, local ground and top surface consistent within 2m.
+weapon	uw_sec_tac_train	og6_weapon-spawn-035	8.90	5.76	Sale or discovery of same unique weapon in same shop / scene. Keep original weapon tracking ID.
+respray	v_0x4f540df1_-2966_-3442	og6_pay-n-spray-005	9.14	6.20	Same named Pay-n-Spray workshop and district.
+food	v_0xac079cff_-246_1841	og6_street-food-126	9.43	5.92	Same original name and EN/RU titles, local ground and top surface consistent within 2m.
+food	v_0x8bd907e9_-257_1820	og6_street-food-153	9.75	6.04	Same original name and EN/RU titles, local ground and top surface consistent within 2m.
+meditation	v_0xe6ea3151_-4054_7405	og6_meditation-006	11.05	3.41	Unique named landmark and activity.
+wreck	og6_underwater-011	og6_shipwreck-002	12.17	1.45	Unique named landmark and activity.
+wreck	og6_underwater-015	og6_shipwreck-005	13.60	0.00	Unique named landmark and activity.
+meditation	v_0x801fd042_-8692_1086	og6_meditation-003	15.45	0.96	Unique named landmark and activity.
+secrets	ec_smallcamper_deadhunt_-3570_-4084	og6_easter-egg-004	1.58	10.91	Matching victims at the hunters camp, same shelter and roof elevation.
+secrets	ec_biker_shadow_-3269_6308	og6_easter-egg-110	4.68	1.43	Bicycle and phone at the same disappearance scene.
+secrets	ec_human_sphere_01a_-2764_6465	og6_easter-egg-176	16.37	5.86	Same zorb caught in the tree in the reference image.
+secrets	ec_green_slime01_-1310_6921	og6_easter-egg-095	11.85	6.02	Green slime and four turtles at the same location.
+vehicle	uveh_gauntlet5_unique_grayson_rustedo_-5388_6977	og6_standout-vehicle-156	2.21	3.52	Same rusted 1969 Gauntlet Custom at the Thompson house. The spawn is a separate activity.
+portal	portal_01	og6_vice-city-portal-002	9.96	8.47	Same numbered LPL substation and step. Keep the route sequence.
+portal	portal_02	og6_vice-city-portal-003	8.76	9.35	Same numbered LPL substation and step. Keep the route sequence.
+portal	portal_03	og6_vice-city-portal-004	5.09	3.22	Same numbered LPL substation and step. Keep the route sequence.
+portal	portal_04	og6_vice-city-portal-005	2.92	2.21	Same numbered LPL substation and step. Keep the route sequence.
+portal	portal_05	og6_vice-city-portal-006	4.88	11.77	Same numbered LPL substation and step. Keep the route sequence.
+portal	portal_06	og6_vice-city-portal-007	8.88	9.00	Same numbered LPL substation and step. Keep the route sequence.
+portal	portal_07	og6_vice-city-portal-008	4.03	3.12	Same numbered LPL substation and step. Keep the route sequence.
+portal	portal_08	og6_vice-city-portal-009	3.72	0.97	Same numbered LPL substation and step. Keep the route sequence.
+portal	portal_09	og6_vice-city-portal-010	0.78	11.03	Same numbered LPL substation and step. Keep the route sequence.
+portal	portal_10	og6_vice-city-portal-011	14.56	1.49	Same numbered LPL substation and step. Keep the route sequence.
+portal	portal_11	og6_vice-city-portal-012	4.48	4.57	Same numbered LPL substation and step. Keep the route sequence.
+portal	portal_12	og6_vice-city-portal-013	1.92	5.46	Same numbered LPL substation and step. Keep the route sequence.
+portal	og6_vice-city-portal-001	og6_easter-egg-081	30.68	38.79	Badger tower, first portal switch.
+portal	og6_vice-city-portal-014	og6_easter-egg-085	41.79	5.93	Reactor 2, final portal step.

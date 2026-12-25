@@ -1,4 +1,4 @@
-import {mergeProfile,projection,updateWeb,linkedIndex,pinId} from './cloud.js';
+import {mergeProfile,projection,updateWeb,linkedIndex,pinId,markerNotes} from './cloud.js';
 const vmCloud={
  busy:false,online:true,timer:null,message:'',error:'',
  api:(mode,body=null)=>invoke('cloud_request',{mode,body})
@@ -111,7 +111,8 @@ async function vmExchange(first=null,choice=null){
    }else i=linkedIndex(state,link,user);
    const profile=list[i],remote=projection(profile,vmPoints,canonical);
    const local=vmSnapshot();
-   const next=mergeProfile(link?.base,local,remote,choice);
+   const base=link?.base?projection(link.base,vmPoints,canonical):null;
+   const next=mergeProfile(base,local,remote,choice);
    const updated=updateWeb(profile,next,vmPoints,canonical);
    updated.syncId=profile.syncId||crypto.randomUUID();
    if(Object.values(disk.otherRuns||{}).some(run=>run.data?.cloudLink?.syncId===updated.syncId&&run.data.cloudLink.owner===user.id))throw Error('linkedElsewhere');

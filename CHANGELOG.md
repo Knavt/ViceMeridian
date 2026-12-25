@@ -15,7 +15,9 @@
 
 ## Catalog v2.2 · 2026-12-26
 
-- [14,072 markers](docs/marker-updates.md) across 87 categories, including 419 SCOOP containers. Rechecked coordinates and retained old IDs on merged markers.
+- [13,762 markers](docs/marker-updates.md) across 87 categories in a fresh profile, including 419 SCOOP markers. The catalog version remains v2.2.
+- [310 more duplicate pairs](docs/marker-merges.tsv) now share a marker, bringing the total to 1,422 aliases. Both IDs remain valid. Personal position edits, notes and photos keep affected pairs separate.
+- The Frampton Islands bunker now has one marker at the northern entrance (`og6_easter-egg-064`, code `3612`). The floating garbage island west of Bobcat Key also has one marker. The landfill remains separate.
 - [102 locations in the code filter](docs/safe-codes.md). Door and safe combinations now appear separately at Black Eagle.
 - [Windows tracking](docs/progress.md) can recognize searched containers, 19 Randy deliveries and 11 more inventory matches. Update the VISE scripts. New action events were tested with simulated game responses.
 - New palm icon and transparent SVG markers for the desktop map and ViceNav. Both builds verify the [same catalog](docs/catalog-sync.md).

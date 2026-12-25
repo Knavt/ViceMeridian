@@ -6,6 +6,15 @@
  try{
    document.getElementById('lm-splash')?.dispatchEvent(new PointerEvent('pointerdown'));
    vmDlg.close();await sleep(600);
+   vmI.setLang('ru');
+   const remapped=(id)=>vmPoints.get(canonical(id));
+   const island=remapped('og6_easter-egg-308'),bunker=remapped('og6_easter-egg-068');
+   test(island?.id==='ec_trash_island_01a_-7797_-3407'&&placeTitle(island).includes('Остров из мусора'),'island title');
+   test(filterMember(island,'secretos')&&filterMember(island,'og6_easteregg'),'island categories');
+   test(bunker?.doorCode==='3612'&&bunker.x===-1799&&bunker.y===8522&&placeTitle(bunker).includes('клонированными телами'),'bunker door');
+   test(!vmPoints.has('og6_easter-egg-068')&&!vmPoints.has('og6_easter-egg-308'),'obsolete markers');
+   test(catalogSearch('Garbage Island').some(hit=>hit.poi===island),'island search');
+   result.merged=aliasMap.size;
    const sources=await invoke('save_sources');
    result.formats=sources.map(s=>s.format);
    const demo=sources.find(s=>s.id==='file-'+'4'.repeat(32));

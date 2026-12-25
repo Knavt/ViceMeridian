@@ -2,7 +2,11 @@
 
 Revision 1 combines the original 4,926 locations with 9,418 Open GTA 6 Map entries at startup. The clean catalog contains 13,526 locations after 804 cross-catalog matches and 14 safe and code pairs. Existing local notes, photos and position edits can prevent a merge. Both IDs are saved for checked pairs. Each pair counts once on the map.
 
-Revision 2 adds 812 points, 217 reviewed merges, 75 identical service rows consolidated, two redirected duplicate IDs and one withdrawn record for 14,043 locations. The v2.2 data pack adds 29 locations and adjusts 409 positions, bringing the clean total to 14,072. See CATALOG-RU.md and test-revision.mjs.
+Revision 2 adds 812 points. Its first pass merged 217 reviewed pairs, consolidated 75 identical service rows, redirected two duplicate IDs and withdrew one record. Together with revision 1, that accounts for 1,112 aliases.
+
+On 26 December 2026, [310 additional pairs](../../docs/marker-merges.tsv) were added to the `duplicates` table in [revision2.json](../../data/revision2.json). A clean profile now has 1,422 aliases and 13,733 locations before the pack. The v2.2 pack adds 29 locations and adjusts 409 positions, bringing the [total](../../data/catalog.lock.json) to 13,762 across 87 categories. The version stays at v2.2.
+
+Each reviewed pair maps an old ID to a primary marker. Both IDs remain valid. A local position edit, note or photo on either marker keeps that pair separate. The [catalog review](../../docs/marker-updates.md) documents the evidence and the limits of the checks. See also [CATALOG-RU.md](CATALOG-RU.md) and [test-revision.mjs](test-revision.mjs).
 
 Run from src/desktop with Node. The optional report contains public marker IDs, distances in metres and the decision reason. Omit the arguments for catalog and tracker tests alone.
 

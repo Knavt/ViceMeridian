@@ -12,12 +12,40 @@ function load(version,personal=new Set()){
  return {...result,db,byId:new Map(db.items.map(i=>[i.id,i]))};
 }
 const old=load(1),now=load(2);
-assert.equal(now.byId.size,14043);
+const duplicates=Object.entries(rev.duplicates);
+assert.equal(duplicates.length,310);
+assert.equal(now.byId.size,14043-duplicates.length);
 assert.equal(now.byId.size,now.db.total);
 assert.equal(old.byId.size,13526);
-assert.equal(now.aliases.size,1112);
+assert.equal(now.aliases.size,1112+duplicates.length);
 assert.equal(rev.audit.length,1062);
-assert.equal(now.ambiguous.length,875);
+assert.equal(now.ambiguous.length,778);
+const legacy=loadWithoutPairs();
+function loadWithoutPairs(){
+ const db=json('../../data/pois.json');
+ return applyRevision(db,merge(db,layer,weapons),{...rev,duplicates:{}});
+}
+for(const [id,target] of legacy.aliases)assert.equal(now.aliases.get(id),target,id);
+const protectedPairs=load(2,new Set(duplicates.map(([id])=>id)));
+const checklist=readFileSync(new URL('../../docs/marker-merges.tsv',import.meta.url),'utf8').trim().split(/\r?\n/).slice(1);
+assert.deepEqual(checklist.map(line=>line.split('\t').slice(1,3).reverse()),duplicates);
+for(const [id,target] of duplicates){
+ const primary=now.byId.get(target);
+ assert.equal(now.aliases.get(id),target,id);
+ assert.equal(primary.alt.id,id);
+ assert(primary.c===primary.alt.c||primary.extraCat===primary.alt.c,id);
+ assert(protectedPairs.byId.has(id)&&protectedPairs.byId.has(target),id);
+ assert.deepEqual([...resolveFound([id,target],now.aliases)],[target]);
+}
+for(let i=1;i<=12;i++){
+ const station=now.byId.get(now.aliases.get('og6_vice-city-portal-'+String(i+1).padStart(3,'0')));
+ assert.equal(station.step,i);
+ assert.equal(station.c,'portal');
+}
+assert.equal(now.aliases.get('og6_easter-egg-068'),'og6_easter-egg-064');
+assert.equal(now.aliases.get('og6_easter-egg-308'),'ec_trash_island_01a_-7797_-3407');
+assert.equal(json('safes.json')['og6_easter-egg-064'].door,'3612');
+assert(!now.byId.get('og6_scoop-container-312').img);
 for(const [a,b,,,,reason] of rev.audit){
  assert(old.ambiguous.some(x=>x[0]===a&&x[1]===b));
  assert(now.byId.has(a)&&now.byId.has(now.aliases.get(b)||b));

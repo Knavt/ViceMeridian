@@ -38,7 +38,7 @@ const protectedId=pack.moves[0].id;
 const kept=installPack(db,pack,new Set([protectedId]));
 assert.equal(kept,1);
 assert.deepEqual(db.items.find(p=>p.id===protectedId),index.get(protectedId));
-assert.equal(db.total,14043+pack.add.length);
+assert.equal(db.total,read('../../data/catalog.lock.json').points);
 assert.equal(db.items.filter(p=>p.c==='og6_scoop').length,419);
 assert.equal(new Set(db.items.map(p=>p.id)).size,db.total);
 for(const c of db.categories)assert.equal(c.count,db.items.filter(i=>i.c===c.id||i.extraCat===c.id).length);
