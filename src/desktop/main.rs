@@ -2269,8 +2269,22 @@ fn preview() -> bool { std::env::current_exe().ok().and_then(|p| p.parent().map(
 #[tauri::command]
 fn is_marker_preview() -> bool { preview() }
 
+// Explicit, read-only preview. Old VISE snapshots have no slot ID, so they
+// must never be consumed as an automatic update for the current playthrough.
+#[tauri::command]
+fn last_vise_stats(state: State<'_, Arc<SharedApp>>) -> Result<String, String> {
+    let path = state.vise_dir.lock().map_err(|_| "busy")?
+        .join("scripts").join(".data").join("leonida_stats.json");
+    let mut text = String::new();
+    fs::File::open(path).and_then(|f| f.take(1_000_001).read_to_string(&mut text))
+        .map_err(|_| "missing")?;
+    if text.len() > 1_000_000 { return Err("size".into()); }
+    Ok(text)
+}
+
 mod geometry;
 mod marker_feed;
+mod vicenav;
 include!("screens.inc");
 fn main() {
     let app_data_dir = resolve_app_data_dir();
@@ -2379,6 +2393,9 @@ fn main() {
             marker_feed::marker_state,
             marker_feed::save_marker_state,
             marker_feed::fetch_markers,
+            vicenav::cloud_request,
+            vicenav::tracker_export,
+            last_vise_stats,
             get_live_state,
             tracker::start_collections,
             set_waypoint,

@@ -109,7 +109,7 @@ function vmGoals(main){
    field.onchange=()=>{goals[i]=Math.min(goal,Math.max(0,Math.floor(+field.value||0)));field.value=goals[i];done.classList.toggle('accent',goals[i]===goal);refresh();writeProgress()};
  });
 }
-const vmBlank=()=>({found:[],markers:[],notes:{},trackedV2:{},tripList:[],activity:[],favorites:[],goals:{},queries:[],focusV1:{},views:[]});
+const vmBlank=()=>({found:[],markers:[],notes:{},trackedV2:{},tripList:[],activity:[],favorites:[],goals:{},queries:[],focusV1:{},views:[],cloudLink:null,saveLink:null});
 function vmProfileChange(root,id,name){
  const profiles=root.otherRuns??={},active=root.activeRun||'default';
  const old=Object.fromEntries(Object.entries(vmBlank()).map(([k,v])=>[k,root[k]??v]));
@@ -143,6 +143,9 @@ function vmCreate(host){
  },'accent');
 }
 async function vmProfiles(main){
+ const tools=vr(main);
+ vb(tools,vt(vmTabs.account),()=>vmOpen('account'),'accent');
+ vb(tools,vt(vmTabs.imports),()=>vmOpen('imports'));
  vx(main,'p',vt('Select the matching save manually. Progress, pins, notes and lists are separate. Photos, entrances and position edits are shared.|Выбирай профиль под сейв вручную. Прогресс, метки, заметки и списки раздельные. Фото, входы и правки координат общие.|手动匹配存档。进度、标记、笔记和列表独立。共享照片、入口和坐标修正。|Elige el perfil de la partida. Progreso, pines, notas y listas separados. Fotos, entradas y ajustes compartidos.'));
  const row=vr(main),name=vx(row,'input','','grow');name.value=disk.runName||vt('Default|Основной|默认|Principal');name.maxLength=42;
  vb(row,vt('Rename|Переименовать|重命名|Renombrar'),()=>{disk.runName=name.value.trim();writeProgress();vmOpen('profiles')});

@@ -35,7 +35,7 @@
     "src/desktop/packs.mjs": "36a9675f650b095fd6332867dc01c5cc034d4b03ee115af7ed4eec5bf1c0578f",
     "src/desktop/details.js": "49d137a60b9b8801c3916cd75be0eaef88f3107a9e46fc04514b1eec16f1b841",
     "src/desktop/symbols.mjs": "7801c1a59c9fdaca26e318f7d34df3b294abd738b2574a42b7bcf350469181fe",
-    "src/desktop/journal.js": "b7af38c7b1e086b6b051b9f4b1b0834fe427435bafe3a65d7135f8b0f24c6642",
+    "src/desktop/journal.js": "13de01b61a95a5cc973d35142fed6e41f9ced13d1dc56dcf9ce450b4d09eed83",
     "src/desktop/road-links.mjs": "14ba0b42a2688f6bad7a67579c1f281ac58a8c8e35e5240be6e52fd739fcd1cb",
     "src/desktop/portal.mjs": "2f05b583944e57db0fcdfe3cef04ef946fad661d2db3f6777fb43b52c69f7caa"
   }

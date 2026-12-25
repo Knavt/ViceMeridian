@@ -18,6 +18,7 @@ function flushProgress(){
  clearTimeout(progressTimer);
  const json=JSON.stringify({...disk,found:[...foundSet,...[...aliasMap].filter(([,id])=>foundSet.has(id)).map(([id])=>id)],cats:[...enabledCats],markers:customMarkers,notes:userNotes,hideFound,todMode,lang:window.LEONIDA_I18N.lang});
  writeChain=writeChain.catch(()=>{}).then(()=>invoke('save_progress',{json}));
+ if(disk.cloudLink)writeChain.then(vmQueueCloud,()=>{});
  return writeChain;
 }
 const originalSet=Storage.prototype.setItem;
@@ -38,5 +39,7 @@ async function startNativeSync(){
  await listen('leonida-live',e=>onLiveData(e.payload));
  await watchCollections();
  const snap=await invoke('get_live_state');onLiveData(snap);
+ vmStartAccount();
+ vmStartSaveImport();
 
 }

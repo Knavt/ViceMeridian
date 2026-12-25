@@ -1,5 +1,11 @@
 # ViceMeridian
 
+## Accounts and save import · 2026-12-26
+
+- Optional [ViceNav accounts](docs/accounts.md) with per-playthrough sync, backups, conflict review and separate guest profiles.
+- [Save import](docs/save-import.md) with local preview for collections, searched containers, inventory, activities, special vehicles and checklist counters.
+- Corrected yellow box coverage in the reference audit by excluding phone records.
+
 ## Catalog v2.2 · 2026-12-26
 
 - [14,072 markers](docs/marker-updates.md) across 87 categories, including 419 SCOOP containers. Rechecked coordinates and retained old IDs on merged markers.

@@ -68,6 +68,12 @@ Screens captured in the Windows app with an isolated demo profile. Select an ima
 | **F** | Set a waypoint |
 | **L** | Show or hide the filter drawer |
 
+## Accounts and saved progress
+
+Open **Settings → Account** to sign in to [ViceNav](https://vicenav.ru/) or register. Link a playthrough to sync finds, favorites, personal pins, notes, route stops and checklist values. Each local playthrough has its own link. Offline use remains available. [Account guide](docs/accounts.md)
+
+**Save import** previews supported open JSON exports, the last VISE snapshot or progress from a local LootGoblin Tracker Full instance. Select the correct save slot and review the matches before applying. Encrypted ASAV files cannot be imported directly. [Formats and limitations](docs/save-import.md)
+
 ## Keep your data
 
 Portable stores your data in `profile` next to the executable. Setup uses `%APPDATA%\ViceMeridian`. Close the app before copying the entire profile folder. Back up the destination first. The most recent 16 progress snapshots are kept locally. Photos and installed data packs live outside those snapshots.

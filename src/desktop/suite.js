@@ -19,6 +19,8 @@ function vmSelect(host,label,options,initial=''){
 const vmDlg=vx(document.body,'dialog','','vmx'),vmHeights=vx(document.body,'div');
 vmHeights.id='vmx-levels';
 let vmPage='',vmPoints=new Map(),vmSwitching=false,vmReady=false;
+vmTabs.account='Account|Аккаунт|账号|Cuenta';
+vmTabs.imports='Save import|Импорт сейва|导入存档|Importar partida';
 function vmOpen(page,title){
  vmPage=page;vmDlg.replaceChildren();
  const header=vx(vmDlg,'header'),left=vx(header,'div');
@@ -30,7 +32,7 @@ function vmOpen(page,title){
  }
  const main=vx(vmDlg,'main');
  if(!vmDlg.open)vmDlg.showModal();
- if(!title)Promise.resolve(({filters:vmFilters,stats:vmStats,history:vmHistory,goals:vmGoals,profiles:vmProfiles,setup:vmSetup,packs:vmPacks})[page](main)).catch(vmError);
+ if(!title)Promise.resolve(({filters:vmFilters,stats:vmStats,history:vmHistory,goals:vmGoals,profiles:vmProfiles,setup:vmSetup,packs:vmPacks,account:vmAccount,imports:vmImports})[page](main)).catch(vmError);
  return main;
 }
 window.addEventListener('keydown',e=>{if(vmDlg.open){e.stopImmediatePropagation();if(e.code==='Escape'){e.preventDefault();vmDlg.close()}}},true);
@@ -366,7 +368,7 @@ function initSuite(){
  const f=vb(null,'',()=>vmOpen('filters'),'vmx-link');f.id='vmx-filter';document.getElementById('fd-close').before(f);
  const stats=document.querySelector('.fd-prog-row');stats.setAttribute('role','button');stats.tabIndex=0;
  stats.title=vt(vmTabs.stats)+' · 100%';stats.onclick=()=>vmOpen('stats');stats.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stats.click()}};
- for(const [id,pages] of [['lang',['setup','profiles','stats']],['upd',['packs']]]){
+ for(const [id,pages] of [['lang',['setup','profiles','account','imports','stats']],['upd',['packs']]]){
    const row=vx(null,'div','','vmx-row');document.getElementById('set-tab-'+id).prepend(row);
    for(const page of pages)vb(row,'',()=>vmOpen(page),'vmx-link').dataset.vmx=page;
  }

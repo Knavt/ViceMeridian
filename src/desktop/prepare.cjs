@@ -70,6 +70,9 @@ const titles=loadJSON(path.join(root,'data/game-names.json'));
 fs.writeFileSync(path.join(output,'catalog.json'),JSON.stringify({layer,tracker,revision,patch,titles,itemLabels}));
 fs.copyFileSync(path.join(__dirname,'packs.mjs'),path.join(output,'packs.js'));
 fs.copyFileSync(path.join(__dirname,'sync.mjs'),path.join(output,'sync.js'));
+for(const file of ['cloud','save-import']){
+  fs.copyFileSync(path.join(__dirname,file+'.mjs'),path.join(output,file+'.js'));
+}
 fs.copyFileSync(path.join(__dirname,'collections.mjs'),path.join(output,'collections.js'));
 replace('const IS_ANDROID =',fs.readFileSync(path.join(__dirname,'collection-ui.js'),'utf8')+'\nconst IS_ANDROID =');
 replace('function catalogSettings(){',fs.readFileSync(path.join(__dirname,'updates.js'),'utf8')+'\nfunction catalogSettings(){');

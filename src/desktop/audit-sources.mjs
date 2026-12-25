@@ -83,7 +83,7 @@ const summary={
  open:{rows:external.size,matched:external.size-issues.length,issues,differentCategory,differentXY,noLongerListed,
    displayedElsewhere:projected.length},
  scoop:containers('og6_scoop','30c4edff75b22870',[...Object.values(loot.scoops),...Object.values(loot.observedScoops)]),
- boxes:containers('og6_loot','1beed6bac0323ac3',[...Object.values(loot.boxes),
+ boxes:containers('og6_loot','1beed6bac0323ac3',[...Object.values(loot.boxes).filter(v=>!String(v[0]).startsWith('yellow_phone_')),
    ...Object.entries(loot.additional).filter(([id])=>id.startsWith('yellow_box_')).map(([,v])=>v)]),
  hashes
 };

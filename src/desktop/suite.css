@@ -41,3 +41,9 @@
 .vm-place-panel button{justify-self:start}
 .vm-place-panel button:disabled{opacity:.55;cursor:default}
 #ic-set-wp{white-space:normal;line-height:1.25;min-width:0;overflow-wrap:anywhere}
+.vmx .vm-cloud{background:linear-gradient(110deg,#303252,#182939);border-color:#476071}
+.vmx .vm-cloud strong{font-size:17px}.vmx .vm-cloud b{color:#80fada}
+.vmx .vm-cloud-body,.vmx .vm-cloud-form{display:flex;flex-direction:column;gap:12px}
+.vmx .vm-cloud-form{padding:12px 0}.vmx .vm-cloud-body summary{cursor:pointer;color:#a4cafa}
+.vmx .vm-cloud-form label{min-width:min(190px,100%);flex:1}
+.vmx .vm-import-list{max-height:146px;overflow:auto;margin:0;padding:0 0 0 24px;color:#d2d7e7}

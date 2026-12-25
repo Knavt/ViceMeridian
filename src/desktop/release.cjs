@@ -5,7 +5,9 @@ module.exports=(html,read)=>{
  const flagged=[...new Set(review.flatMap(([reason,a,b])=>reason==='height'?[]:[a,b]).filter(id=>id&&id!=='-'))];
  edit('</head>','<style>'+read('suite.css')+'</style></head>');
  edit('function initTrips(){','const vmReview=new Set('+JSON.stringify(flagged)+');\n'+
-   ['suite.js','location-checks.js','journal.js','components.js'].map(read).join('\n')+'\nfunction initTrips(){');
+   ['suite.js','location-checks.js','journal.js','components.js','account.js','save-panel.js'].map(read).join('\n')+'\nfunction initTrips(){');
+ edit('<div class="pin-lbl">${m.name}</div>', '<div class="pin-lbl"></div>');
+ edit('    el.onclick = e => {\n      e.stopPropagation();\n      showInfoCard(m.name,','    el.firstElementChild.textContent=m.name;\n    el.onclick = e => {\n      e.stopPropagation();\n      showInfoCard(m.name,');
  html=html.replaceAll("T('⌖ Fijar en GTA VI', '⌖ Set in GTA VI')","markInGame()")
           .replaceAll("T('Fijar destino en GTA VI', 'Set GTA VI waypoint')","markInGame()");
  edit('initTrips();initLocalHelp();','initTrips();initLocalHelp();initSuite();');
@@ -61,5 +63,6 @@ module.exports=(html,read)=>{
  edit('if(!s.playing||s.baseline||result.removed.size)',"if(vmDlg.open&&['stats','history'].includes(vmPage)&&result.changed)vmOpen(vmPage);if(!s.playing||s.baseline||result.removed.size)");
  if(process.env.VM_SUITE_TEST==='1')edit(' readyToSave=true;',' readyToSave=true;\n'+read('test-suite.inc'));
  if(process.env.VM_JOURNEY_TEST==='1')edit(' readyToSave=true;',' readyToSave=true;\n'+read('test-journey.inc'));
+ if(process.env.VM_ACCOUNT_TEST==='1')edit(' vmStartAccount();','\n'+read('test-account.inc'));
  return html;
 };

@@ -144,5 +144,17 @@ export function makeProgressSync(disk,found,canonical,tables,available,collect){
    store();
    return {...finish(),metadata:before!==JSON.stringify(disk.trackedV2)};
  }
- return {manual:manualEdit,apply};
+ // Import is a positive observation for this playthrough only. An absent
+ // record cannot revoke a find; explicit manual exclusions always win.
+ function importSave(ids){
+   const added=[];
+   for(const raw of ids){
+     const id=canonical(raw);
+     if(!available.has(id)||excluded.has(id)||found.has(id))continue;
+     found.add(id);owned.set(id,['a:save']);added.push(id);
+   }
+   if(added.length)store();
+   return added;
+ }
+ return {manual:manualEdit,apply,importSave};
 }
