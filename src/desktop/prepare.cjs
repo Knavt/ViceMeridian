@@ -12,6 +12,12 @@ replace('<title>Leonida Map - Android</title>',`<title>Leonida Map ${release}</t
 replace('const IS_ANDROID =',`const vmApp=${JSON.stringify({release,version})};\nconst IS_ANDROID =`);
 replace('const IS_ANDROID =',fs.readFileSync(path.join(__dirname,"progress.js"),"utf8")+'\nconst IS_ANDROID =');
 replace("const DATA_BASE = IS_ANDROID ? 'https://appassets.androidplatform.net/data/' : '/data/';","const DATA_BASE = 'http://mapdata.localhost/';");
+// Standalone executable updates must not fall back to a previous installation's
+// tables. Only the large reference photos and geometry need the external data.
+for(const file of ['pois.json','labels_es.json','streets.json','county_borders.json','i18n_en.json']){
+  fs.copyFileSync(path.join(root,'data',file),path.join(output,file));
+  replace("fetch(DATA_BASE + '"+file+"')","fetch('./"+file+"')");
+}
 replace('href="/data/icons/leonida_logo.png"','href="data:image/png;base64,'+fs.readFileSync(path.join(__dirname,'icons/32x32.png')).toString('base64')+'"');
 replace("lanPostJson('/api/waypoint', { x, y, z, name: label })","invoke('set_waypoint',{x,y,z,name:label,clear:false})");
 replace("lanPostJson('/api/waypoint', { clear: true })","invoke('set_waypoint',{clear:true})");
@@ -49,6 +55,7 @@ const layer=loadJSON(path.join(root,'data/open-map.json'));
 const tracker=loadJSON(path.join(__dirname,'tracker/ids.json'));
 tracker.safes=loadJSON(path.join(__dirname,'safes.json'));
 tracker.weapons=loadJSON(path.join(__dirname,'tracker/weapons.json'));
+tracker.inventory=loadJSON(path.join(__dirname,'tracker/inventory.json'));
 const revision=loadJSON(path.join(root,'data/revision2.json'));
 delete revision.audit;
 const media=new Set(fs.readdirSync(path.join(source,'refs')));
@@ -70,7 +77,7 @@ replace('poiData = pRes;','await integrate(pRes); poiData = pRes;');
 replace('if (cat && cat.trackable) {','if (isTracked(it)) {');
 replace('catFoundCounts[it.c] =','if(it.extraCat)catFoundCounts[it.extraCat]=(catFoundCounts[it.extraCat]||0)+1;\n        catFoundCounts[it.c] =');
 
-replace('  filtersBadge.textContent = activeCount','  activeCount=poiItems.filter(p=>visibleInGroup(p)&&(inSubfilter(p,activeSubFilters.get(p.c))||enabledCats.has(p.extraCat))).length;\n  filtersBadge.textContent = activeCount');
+replace('  filtersBadge.textContent = activeCount','  activeCount=poiItems.filter(p=>visibleInGroup(p)&&(viewSubfilter(p,activeSubFilters.get(p.c))||enabledCats.has(p.extraCat))).length;\n  filtersBadge.textContent = activeCount');
 html=html.replaceAll('enabledCats.has(it.c)','visibleInGroup(it)').replaceAll('enabledCats.has(p.c) && (!sf','visibleInGroup(p) && (!sf')
  .replaceAll('!cat || !cat.trackable','!cat || !isTracked(it)')
  .replaceAll('if (it.c !== onlyCat)','if (it.c !== onlyCat && it.extraCat !== onlyCat)')
@@ -102,9 +109,17 @@ replace("const descTxt = poi.d || (cat && cat.guide ? cat.guide : '');","const d
 replace('${T_POI(poi.n)}${extraTags}', '${T_POI(poi.n)}${miniCode(poi)}${extraTags}');
 replace('class="pr-name">${T_POI(poi.n)}','class="pr-name">${T_POI(poi.n)}${miniCode(poi)}');
 
+fs.copyFileSync(path.join(__dirname,'symbols.mjs'),path.join(output,'symbols.js'));
+const legacyIcons=html.indexOf('// Official GTA VI blip PNG'),iconEnd=html.indexOf('let hoveredPoi = null;',legacyIcons);
+if(legacyIcons<0||iconEnd<0)throw Error('Marker renderer template');
+html=html.slice(0,legacyIcons)+fs.readFileSync(path.join(__dirname,'marker-ui.js'),'utf8')+'\n'+html.slice(iconEnd);
+replace('preloadIcons(pRes.categories, poiItems);','await preloadIcons(pRes.categories, poiItems);');
+html=html.replaceAll(/\$\{ICON_BASE\}\$\{(\w+(?:\.icon)?)\}/g,'${symbolSources[$1]}');
+replace('width:16px;height:16px;border-radius:4px;border:1px solid #161822;background:${fillT};','width:20px;height:20px;');
+replace('width:11px;height:11px;object-fit:contain;${inkT}', 'width:20px;height:20px;object-fit:contain;');
 html=require("./refinements.cjs")(html.replaceAll("\r\n","\n"));
 html=require("./stage8.cjs")(html);
 fs.writeFileSync(path.join(output,"index.html"),html);
-const db=JSON.parse(fs.readFileSync(path.join(source,"pois.json")));
+const db=loadJSON(path.join(output,'pois.json'));
 if(db.total!==db.items.length||new Set(db.items.map(i=>i.id)).size!==db.total)throw Error('POI integrity');
 console.log(db.total,'markers',db.categories.length,'categories');

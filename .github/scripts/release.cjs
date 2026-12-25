@@ -50,7 +50,7 @@ function run(command) {
   if (command === 'prepare') return prepare(app);
 
   assert.equal(process.env.GH_REPO, repo);
-  const names = [`ViceMeridian-${app.release}-Setup.exe`, `ViceMeridian-${app.release}-Portable.zip`, 'SHA256SUMS.txt', 'app.json'];
+  const names = [`ViceMeridian-${app.release}-Setup.exe`, `ViceMeridian-${app.release}-Portable.zip`, 'ViceMeridian.exe', 'SHA256SUMS.txt', 'app.json'];
   const view = () => JSON.parse(gh('release', 'view', tag, '--json', 'targetCommitish,isDraft,assets'));
   if (command === 'upload') {
     const dir = path.join('.build', 'releases', tag);
@@ -59,6 +59,8 @@ function run(command) {
     const notes = [
       '**Windows x64** · Setup / Portable · [SHA-256](' + url + '/releases/download/' + tag + '/SHA256SUMS.txt)',
       'Run Setup or extract the entire Portable ZIP to a writable folder. Back up your profile first. Microsoft Edge WebView2 is required. The binaries are unsigned.',
+      'ViceMeridian.exe is an update for an existing installation with the offline data folder. After replacing it, update the tracker scripts under Settings → Game connection.',
+      'Отдельный ViceMeridian.exe подходит для обновления установленной карты с папкой data. Обновите скрипты через «Настройки → Подключение к игре».',
       'Перед обновлением закройте программу и сохраните копию профиля. Выберите Setup или распакуйте Portable в новую папку.',
       `[Commit ${sha.slice(0,8)}](${url}/commit/${sha}) · [Build and tests](${url}/actions/runs/${process.env.GITHUB_RUN_ID}) · [Инструкция](${url}/blob/${tag}/docs/start-ru.md)`
     ].join('\n\n');

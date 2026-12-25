@@ -38,8 +38,8 @@ function data(file,from=path.join(source,file)){
  dirs.add(dir);
  remove.push('Delete "$INSTDIR\\'+name+'"');
 }
-data('pois.json','../../data/pois.json');
-for(const file of ['manifest.json','labels_es.json','county_borders.json','streets.json','i18n_en.json','data_version.txt'])data(file);
+for(const file of ['pois.json','manifest.json','labels_es.json','county_borders.json','streets.json','i18n_en.json'])data(file,'../../data/'+file);
+data('data_version.txt');
 const media=new Set(['../../data/pois.json','../../data/open-map.json','../../data/revision2.json'].flatMap(p=>JSON.parse(text(p)).items.map(i=>i.img).filter(Boolean)));
 for(const dir of ['base','bld','icons','refs','vendor']){
  for(const file of fs.readdirSync(path.join(source,dir),{recursive:true})){

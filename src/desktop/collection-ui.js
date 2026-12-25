@@ -1,4 +1,4 @@
-import {makeProgressSync} from './sync.js';
+import {makeProgressSync,makeActionIndex,lostEvidence} from './sync.js';
 import {merge,applyRevision,collect,resolveFound,inSubfilter} from './collections.js';
 const [bundle,translations]=await Promise.all([
  fetch('./catalog.json').then(r=>r.json()),
@@ -63,17 +63,23 @@ function catalogSettings(){
 const review={};
 let aliasMap=new Map(),availableIds=new Set();
 const canonical=id=>aliasMap.get(id)||id;
-// The explicit code filter spans the two safe catalogs. With any other
-// filter, preserve the independent category switches and progress counts.
+// A reviewed door can sit on an existing car, objective or landmark. Only
+// the dedicated code view spans categories, never the progress counters.
 function codeView(cat,sf){
  return cat==='cajas_fuertes'&&sf==='claves';
 }
 function filterMember(p,cat,sf){
- if(codeView(cat,sf))return lockCard(p)&&p.sf==='claves';
+ if(codeView(cat,sf))return codeFilterPoint(p);
  return (p.c===cat||p.extraCat===cat)&&inSubfilter(p,sf);
 }
+function codeViewActive(){
+ return enabledCats.has('cajas_fuertes')&&activeSubFilters.get('cajas_fuertes')==='claves';
+}
+function viewSubfilter(p,sf){
+ return inSubfilter(p,sf)||(!!p.doorCode&&codeViewActive());
+}
 function visibleInGroup(p){
- if(lockCard(p)&&enabledCats.has('cajas_fuertes')&&activeSubFilters.get('cajas_fuertes')==='claves')return p.sf==='claves';
+ if((lockCard(p)||p.doorCode)&&codeViewActive())return codeFilterPoint(p);
  return enabledCats.has(p.c)||(!!p.extraCat&&enabledCats.has(p.extraCat));
 }
 const isTracked=p=>catById.get(p.c)?.trackable||catById.get(p.extraCat)?.trackable;
@@ -92,6 +98,9 @@ async function integrate(db){
    }
  }
  aliasMap=result.aliases;
+ // These kit IDs confirm ownership only, not identity across catalogues.
+ Object.assign(tables.weapons,tables.inventory);
+ tables.actions=makeActionIndex(db.items);
  availableIds=new Set([...db.items.map(i=>i.id),...aliasMap.keys()]);
  review.merged=result.merged.length;
  review.pending=result.ambiguous.length;

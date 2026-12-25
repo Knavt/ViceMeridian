@@ -64,8 +64,7 @@ function buildBatch(dist,reset=false){
    const icon=it.ic||cat?.icon;
    const loaded=sz>=14&&icon&&getIconEntry(icon)?.canvas;
    const id=[sz,fill,loaded?icon:'',isFound,isPortal?it.step:''].join('|');
-   const isFullPin=sz>=14,ptrH=isFullPin?Math.round(sz*.24):0;
-   const offset=isFullPin?ptrH+sz*.5:0;
+   const offset=sz>=14?sz*.5:0;
    if(!slots.has(id)){
      const slot=slots.size;
      if(slot>=columns*columns){
@@ -73,7 +72,7 @@ function buildBatch(dist,reset=false){
        batchFull=true;return;
      }
      slots.set(id,slot);
-     const boxW=sz+2,boxH=sz,isHov=false,isSel=false;
+     const isHov=false,isSel=false;
      ctx.save();ctx.translate(slot%columns*cell,Math.floor(slot/columns)*cell);
      ctx.beginPath();ctx.rect(0,0,cell,cell);ctx.clip();ctx.scale(cell/40,cell/40);
      paintPin(ctx,20,20+offset,20+offset,20);ctx.restore();

@@ -1,4 +1,6 @@
 mod live;
+mod actions;
+pub use actions::Actions;
 use super::SharedApp;
 use std::{
     fs,
@@ -21,6 +23,7 @@ pub fn start_collections(app: tauri::AppHandle, state: State<'_, Arc<SharedApp>>
         let mut reader = live::LiveTracker::new();
         let mut prev = None;
         let mut last_counts = None;
+        shared.actions.lock().unwrap().clear();
         while GENERATION.load(Ordering::Relaxed) == generation {
             reader.poll();
             let mut events = vec![];
@@ -65,8 +68,10 @@ pub fn start_collections(app: tauri::AppHandle, state: State<'_, Arc<SharedApp>>
                     .filter(|(ids, _)| *ids == done).map(|(_, keys)| keys);
                 Some((done, checked))
             });
+            let actions = shared.actions.lock().unwrap().take(active && !reader.snapshot_baseline);
             let packet = serde_json::json!({
                 "playing":active, "denied":reader.access_denied, "found":reader.live_found_counts,
+                "actions":actions,
                 "events":events,"done":stats.as_ref().map(|s| &s.0), "checked":stats.as_ref().and_then(|s| s.1.as_ref()),
                 "ramValid":valid,"ramStable":stable,"baseline":reader.snapshot_baseline
             });

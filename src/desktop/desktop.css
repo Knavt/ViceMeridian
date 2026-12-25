@@ -13,6 +13,7 @@
   background:linear-gradient(108deg,#17423f99,#12303599);margin:0;padding:0 13px
 }
 .ic-code-banner{display:flex;align-items:center;justify-content:space-between;min-height:46px;gap:8px}
+.vm-code-hint{font-size:13px;line-height:1.4;color:#cee0e4;margin:6px 0 10px}
 .ic-code-lbl,.vm-lock-area{display:flex;gap:7px;align-items:center}
 .ic-code-lbl{color:inherit;font:700 11px/1.3 "Segoe UI",sans-serif;letter-spacing:.08em}
 .ic-code-lbl svg,.vm-lock-area svg,.vm-lock-star svg{

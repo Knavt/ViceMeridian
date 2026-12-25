@@ -136,7 +136,8 @@ export function collect(packet,tables,available){
    const hits=(multi[h]||Object.keys(known)).filter(id=>{
      const k=known[id];return available.has(id)&&k&&types.includes(k[0])&&Math.hypot(x-k[1],y-k[2])<=15;
    });
-   if(hits.length===1)add(hits[0]);
+   // A card or package counter does not prove its nearby container was searched.
+   if(hits.length===1&&!tables.actions?.isContainer(hits[0]))add(hits[0]);
  }
  return out;
 }
@@ -199,6 +200,21 @@ export function applyRevision(db,result,rev,personal=new Set()){
    if(!a.d&&b.d)a.d=b.d;
    result.merged.push([primary,id,Math.round(distance(a,b)),'reviewed']);
  }
+ // Withdrawals from the source are reviewed individually. Only redirect
+ // confirmed duplicates. A withdrawn pin without a successor must never
+ // mark another pin as collected. Personal edits keep the old pin visible.
+ const excluded=new Set();
+ for(const [id,target] of Object.entries(rev.withdrawn||{})){
+   const old=points.get(id),primary=result.aliases.get(target)||target;
+   if(!old||old.alt||personal.has(id)||result.aliases.has(id))continue;
+   if(primary){
+     const current=points.get(primary);
+     if(!current||personal.has(primary)||personal.has(target))continue;
+     result.aliases.set(id,primary);
+     result.merged.push([primary,id,Math.round(distance(old,current)),'duplicate']);
+   }else excluded.add(id);
+   cats.get(old.c).count--;
+ }
  // Collapse only byte-identical public service rows. Do not lose data tied to either ID.
  const signatures=new Map();
  for(const p of db.items){
@@ -211,7 +227,7 @@ export function applyRevision(db,result,rev,personal=new Set()){
    cats.get(p.c).count--;
  }
  result.ambiguous=result.ambiguous.filter(([,id])=>!result.aliases.has(id));
- db.items=db.items.filter(p=>!result.aliases.has(p.id));
+ db.items=db.items.filter(p=>!result.aliases.has(p.id)&&!excluded.has(p.id));
  db.total=db.items.length;
  return result;
 }

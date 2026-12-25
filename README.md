@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="src/desktop/icons/meridian.svg" width="92" alt="ViceMeridian compass">
+  <img src="src/desktop/icons/meridian.svg" width="92" alt="ViceMeridian palm">
   <h1>ViceMeridian</h1>
   <p><strong>A second screen for exploring Leonida in GTA VI.</strong><br>
   Plan a run, follow your position and see what you still need to collect.</p>
@@ -11,15 +11,15 @@
 
 **Pick the stops. Let the map keep track.** Turn on the categories you want or add individual places to a list. ViceMeridian orders the stops, draws the route and keeps the next destination on the right. With a compatible live tracker, a confirmed pickup can advance the in-game waypoint after the collected pin disappears from the map.
 
-| 13,506 locations | 87 categories | 2 map views | 4 languages |
+| 14,072 locations | 87 categories | 2 map views | 4 languages |
 | --- | --- | --- | --- |
-| Included in catalog v2.1 | From trading cards to stunt jumps | Offline vector 2D and 3D terrain, day and night | English, Russian, Simplified Chinese and Spanish |
+| Included in catalog v2.2 | From trading cards to stunt jumps | Offline vector 2D and 3D terrain, day and night | English, Russian, Simplified Chinese and Spanish |
 
 ## Get started
 
 [Download Setup, Portable and SHA-256 checksums](https://github.com/Knavt/ViceMeridian/releases/latest)
 
-1. **Install** with the file ending in `-Setup.exe` or extract the entire Portable ZIP to a writable folder and run `ViceMeridian.exe`. The app uses [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
+1. **Install** with the file ending in `-Setup.exe` or extract the entire Portable ZIP to a writable folder and run `ViceMeridian.exe`. For an existing installation with the offline data folder, you can also replace just **ViceMeridian.exe**. The app uses [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
 2. **Choose a language** and open the map. Browse offline, search for places, add personal pins and build a route without launching the game.
 3. **Connect GPS if you want live tracking.** Open **Settings → General → Game connection**, select the VISE folder and check GPS, statistics and Luau watch. Install or repair the two scripts when prompted. Existing files are backed up in `ViceMeridian-backups` inside the selected folder.
 4. **Choose a profile** for your playthrough. Click **My progress → Profiles** before changing saves. The tracker pauses when a large loss of confirmed items suggests a rollback.
@@ -44,13 +44,15 @@ Right-click a marker to mark it found. Right-clicking again keeps the check. Use
 
 The itinerary stays in ViceMeridian. Only **one waypoint at a time** can go to the game. With **Next GPS pin after pickup** enabled, the next pin requires fresh GPS, a confirmed pickup of the current target, a saved progress change and removal of the pin from the rendered map. Driving past a target, marking it manually or skipping it does not send the next pin.
 
+VISE can report looted SCOOP containers and yellow crates near the player, as well as 19 vehicle deliveries. Update the scripts after updating the app. [What counts as found](docs/progress.md)
+
 Automatic tracking depends on available game events and statistics. Some items require manual confirmation. Profile selection is manual. [Route details](docs/routes.md) · [Tracking coverage](src/desktop/COLLECTIONS.md)
 
 ## Gallery
 
-| Explore Vice City | Inspect a safe |
+| Find trading cards | Inspect a safe |
 | --- | --- |
-| [![Offline map with several categories](docs/screens/map.png)](docs/screens/map.png) | [![Compact safe card with keypad code](docs/screens/location.png)](docs/screens/location.png) |
+| [![Trading cards in the city](docs/screens/cards.png)](docs/screens/cards.png) | [![Compact safe card with keypad code](docs/screens/location.png)](docs/screens/location.png) |
 | **Save a set of filters** | **Review progress** |
 | [![Advanced filters and saved views](docs/screens/filters.png)](docs/screens/filters.png) | [![Category totals and counts by tracking method](docs/screens/progress.png)](docs/screens/progress.png) |
 
@@ -72,7 +74,7 @@ Portable stores your data in `profile` next to the executable. Setup uses `%APPD
 
 **Settings → Updates** checks the catalog on demand. Translations and reference photos have separate previews and rollbacks. Private GitHub checks require an authorized GitHub CLI. You can also import local JSON files. **Report** on a location card exports a proposal for review. It does not upload your profile.
 
-[Localization audit](docs/localization.md) · [Update formats](docs/components.md) · [Marker review](docs/marker-updates.md) · [Build guide and testing](ROADMAP-2.0.md) · [Changes](CHANGELOG.md)
+[Localization audit](docs/localization.md) · [Update formats](docs/components.md) · [Marker review](docs/marker-updates.md) · [Catalog sync](docs/catalog-sync.md) · [Build guide and testing](ROADMAP-2.0.md) · [Changes](CHANGELOG.md)
 
 <details>
 <summary><strong>Build the Windows app</strong></summary>

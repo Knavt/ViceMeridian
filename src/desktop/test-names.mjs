@@ -24,7 +24,7 @@ for(const p of items){
 }
 const missionTable=new Map(read('../../docs/mission-names.tsv').trim().split(/\r?\n/).slice(1).map(s=>s.split('\t')).map(([kind,key,...values])=>[key,values]));
 for(const p of items.filter(p=>p.c==='misiones'))assert.deepEqual(entry(p).slice(0,4),missionTable.get(entry(p)[5][0]));
-assert.equal(items.length,13506);
+assert.equal(items.length,14072);
 assert.equal(Object.keys(titles.ids).length,raw.length);
 for(const p of raw){
  const r=entry(p);
@@ -33,6 +33,7 @@ for(const p of raw){
  const id=p.id.match(/^v_0x([a-f0-9]{8})_/)?.[1];
  if(id)assert.equal(r[5][0].slice(-8),id,p.id);
  if(p.c==='veh_raros')assert.equal(r[6],'vehicle',p.id);
+ if(p.c==='og6_scoop')assert(r.slice(0,4).every(s=>/scoop/i.test(s)),p.id);
  if(p.id.startsWith('code_'))assert.ok(r.slice(0,4).every(s=>s.startsWith(p.n.split(' ')[1])),p.id);
  if(p.c==='misiones')assert.equal(r[6],'mission',p.id);
  if(p.c==='armas_unicas'||p.c==='og6_unique')assert.ok(['kit','weapon'].includes(r[6]),p.id);
@@ -59,6 +60,10 @@ assert.equal(catalogName(pete),'KZ-59 Пита');
 assert.equal(namedText('Lucía, Jason, Raúl, The Last Mile'),'Лусия, Джейсон, Рауль, Последняя миля');
 assert.equal(namedText('slam dunk'),'slam dunk');
 assert.equal(catalogName({id:'uw_sec_knife_hardin'}),'Проклятый нож');
+assert.equal(catalogName({id:'og6_scoop-container-320'}),'Контейнер SCOOP');
+assert.equal(catalogName({id:'og6_scoop-container-107'}),'Ящики SCOOP · 2');
+assert.equal(catalogName({id:'safe_-2610_1391'}),'Сейф на складе Black Eagle · Бальсеро');
+assert.equal(catalogName({id:'og6_safe-305'}),catalogName({id:'safe_-2610_1391'}));
 assert.equal(catalogName({id:'miss_cap4_raul_yacht_1'}),'556 Рауля для ограблений');
 assert.equal(catalogName({id:'miss_cap4_raul_yacht_2'}),'556 Рауля для ближнего боя');
 assert.equal(catalogName({id:'og6_hidden-package-005'}).replace(/\s+/g,' '),'Звезды NINE1NINE · Серена (серебряная)');

@@ -11,8 +11,8 @@ module.exports=(html,read)=>{
  edit('initTrips();initLocalHelp();','initTrips();initLocalHelp();initSuite();');
  edit('positionControls(poi);tripCard(poi);','compactLockCard(poi,dist);positionControls(poi);tripCard(poi);suiteCard(poi);');
  html=html.replaceAll("(sfId === 'all' || i.sf === sfId)","inSubfilter(i,sfId)")
-   .replaceAll("(!sf || sf === 'all' || p.sf === sf)","inSubfilter(p,sf)")
-   .replaceAll("sfActive && sfActive !== 'all' && it.sf !== sfActive","!inSubfilter(it,sfActive)")
+   .replaceAll("(!sf || sf === 'all' || p.sf === sf)","viewSubfilter(p,sf)")
+   .replaceAll("sfActive && sfActive !== 'all' && it.sf !== sfActive","!viewSubfilter(it,sfActive)")
    .replaceAll("onlySf && onlySf !== 'all' && it.sf !== onlySf","!inSubfilter(it,onlySf)");
  edit("i.c === c.id && inSubfilter(i,sfId)","filterMember(i,c.id,sfId)");
  edit("if (it.c !== onlyCat && it.extraCat !== onlyCat) continue;","if (!filterMember(it,onlyCat,onlySf)) continue;");

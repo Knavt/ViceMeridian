@@ -1,13 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-<defs>
- <linearGradient id="night" x2=".85" y2="1"><stop stop-color="#292044"/><stop offset="1" stop-color="#090e1f"/></linearGradient>
- <linearGradient id="sea" x2=".75" y2="1"><stop stop-color="#97ffe2"/><stop offset="1" stop-color="#20dbb9"/></linearGradient>
- <linearGradient id="sun" x2=".65" y2="1"><stop stop-color="#ffac84"/><stop offset="1" stop-color="#ff347c"/></linearGradient>
-</defs>
-<rect x="14" y="14" width="484" height="484" rx="116" fill="url(#night)" stroke="#433758" stroke-width="12"/>
-<circle cx="256" cy="248" r="156" fill="none" stroke="#58466e" stroke-width="9"/>
-<path d="M56 248H456M256 47V455" stroke="#685480" stroke-width="9"/>
-<path d="M82 125H164L256 315L347 125H430L256 435Z" fill="url(#sea)" stroke="#151327" stroke-width="12" stroke-linejoin="round"/>
-<path d="M256 69L320 157L256 276L192 157Z" fill="url(#sun)" stroke="#18142b" stroke-width="12" stroke-linejoin="round"/>
-<circle cx="256" cy="157" r="21" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 1240 1240">
+  <title>ViceMeridian</title>
+  <defs>
+    <clipPath id="coast"><circle cx="620" cy="620" r="612"/></clipPath>
+    <linearGradient id="sky" x2=".08" y2="1">
+      <stop stop-color="#600bb4"/><stop offset=".32" stop-color="#ec079f"/>
+      <stop offset=".64" stop-color="#ff2473"/><stop offset="1" stop-color="#ffb714"/>
+    </linearGradient>
+    <linearGradient id="bay" x2=".08" y2="1">
+      <stop stop-color="#06d2ce"/><stop offset="1" stop-color="#0385b0"/>
+    </linearGradient>
+    <linearGradient id="light" x2=".72" y2=".7">
+      <stop stop-color="#fff7ce"/><stop offset="1" stop-color="#ffdfa9"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#coast)">
+    <path fill="url(#sky)" d="M0 0h1240v900H0Z"/>
+    <circle cx="797" cy="426" r="241" fill="url(#light)"/>
+    <path fill="#38064f" d="M594 890Q668 852 774 860V760l52-10v-22q22-8 47 0v19l40 10v96h11V704l25-7v-34l21-6v-24q22-24 45 0v24l23 6v34l22 7v149h12V747l32-11v-25h62v21l51 14v149Z"/>
+    <path fill="#ff4a93" d="m773 785 110-14v96h-17v-21l-93 10v-16l93-10v-15l-93 11v-16l93-12v-11l-93 12ZM958 687h13v167h-13Zm28-58h12v225h-12Zm27 58h12v167h-12Zm75 72q44-13 83-9v18q-39-4-83 9Zm0 34q44-13 83-9v18q-39-4-83 9Zm0 34q44-13 83-9v18q-39-4-83 9Z"/>
+    <path fill="url(#bay)" d="M0 886h1240v354H0Z"/>
+    <path fill="#3ffefa" d="M145 974C318 921 440 977 624 989 391 984 353 955 154 1011ZM755 962C978 955 942 919 1217 956L1180 986C973 941 984 1007 755 962Z"/>
+    <path fill="#ff746e" d="M333 921C442 903 874 902 874 920S457 938 833 964C652 967 420 953 612 928ZM538 1116C967 1063 47 1067 568 1015Q791 995 1001 1020C274 1053 1133 1082 820 1107Q666 1117 538 1116Z"/>
+    <path fill="#350448" d="M75 1172Q107 783 249 527 209 543 186 574 212 489 347 365 265 348 187 420 187 390 210 352 167 383 148 431 125 445 106 471 108 407 130 373 85 418 68 470 18 496-4 596L-12 409Q129 193 346 302 309 244 216 236 264 220 303 231 248 184 163 195L271 66Q370 91 394 184L358 147Q388 189 392 244C429 55 651 20 788 151Q718 128 646 131 680 143 700 165 634 146 558 156 604 164 625 181 493 187 430 280C598 151 851 262 892 462Q849 409 784 388 760 337 740 310 762 356 766 403 715 367 649 351 632 327 608 311 623 334 627 359 544 298 426 337C621 344 736 492 727 691Q704 619 649 578 646 541 633 503 633 539 625 572L565 515 548 444Q549 489 543 523 510 469 454 409C541 557 439 677 377 739Q407 677 419 592L388 627Q401 556 423 497L388 537Q412 472 391 403 392 437 384 462 378 435 364 416C252 547 139 889 246 1052 493 1097 506 1228 840 1211L706 1293H100Z"/>
+  </g>
 </svg>

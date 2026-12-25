@@ -6,6 +6,9 @@ function trackingMode(p){
  if(ids.some(id=>directFlags.has(id)))return 'Collection flag';
  if(ids.some(id=>activities.has(id)))return 'Activity stat';
  if(ids.some(id=>tables.weapons[id]?.length))return 'Inventory check';
+ if(tables.actions?.containers.has(p.id))return tables.actions.blocked.has(p.id)?'Manual check':'Looted object';
+ if(ids.some(id=>tables.actions?.isContainer(id)))return 'Manual check';
+ if(tables.actions?.deliveries.has(p.id))return 'Vehicle delivery';
  if(ids.some(id=>eventKinds.has(tables.known[id]?.[0])))return 'Pickup event only';
  return 'Manual check';
 }
@@ -28,17 +31,28 @@ function applyCodes(items,categories=[]){
    }
    const data=tables.safes[p.id]||tables.safes[p.alt?.id];
    if(data){
-     const values=[...new Set([...codeOptions(p),...data.codes])];
-     p.code=values.join(' / ');
+     // A door can lead to a safe with its own keypad. Never present the
+     // entrance code as an alternative combination for the safe.
+     if(data.replaces&&p.code===data.replaces){
+       p.obsoleteCode=p.code;
+       delete p.code;
+     }
+     if(data.door&&/^\d{4,7}$/.test(data.door))p.doorCode=data.door;
+     const values=[...new Set([...codeOptions(p),...(data.codes||[])])];
+     if(values.length)p.code=values.join(' / ');
+     else if(p.doorCode)p.code=p.doorCode;
      p.safeSource=data.source;
      p.reportedCode=!!data.reported;
+     if(data.hint)p.codeHint=data.hint;
+     if(data.district)p.r=data.district;
    }
-   // Build the code filter after both catalogs and the installed patch have
-   // been applied. Shops, cards and weapons are not additional safes.
-   if(!lockCard(p)||!codeOptions(p).length)continue;
-   if(p.sf==='grandes')p.alsoSf='grandes';
-   p.sf='claves';
-   count++;
+   // Keep a car, objective or landmark in its own category. Its existing
+   // marker can represent a verified keypad without duplicating progress.
+   if(lockCard(p)&&codeOptions(p).length){
+     if(p.sf==='grandes')p.alsoSf='grandes';
+     p.sf='claves';
+   }
+   if(codeFilterPoint(p))count++;
  }
  const chip=categories.find(c=>c.id==='cajas_fuertes')?.subfilters?.find(s=>s.id==='claves');
  if(chip)chip.count=count;
@@ -47,6 +61,9 @@ function applyCodes(items,categories=[]){
 // Never infer one from a nearby POI, a category guide, prices or prose.
 function lockCard(p){
  return p.c==='cajas_fuertes'||p.c==='og6_safe';
+}
+function codeFilterPoint(p){
+ return !!p.doorCode||(lockCard(p)&&p.sf==='claves'&&!!p.code);
 }
 function codeOptions(p){
  if(p.code==null)return [];
@@ -64,14 +81,19 @@ function lockName(p,name){
 }
 function codePanel(p){
  const values=codeOptions(p);
- if(!values.length)return '';
+ const hint=p.codeHint?'<div class="vm-code-hint">'+labelHtml(vt(p.codeHint))+'</div>':'';
+ if(!values.length)return hint;
  const lock='<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>';
- if(values.length===1)return `<div class="ic-code-banner">
-   <span class="ic-code-lbl">${lock}${p.reportedCode?T('Posible código','Possible code'):T('Código','Code')}</span>
-   <span class="ic-code-val">${values[0]}</span>
+ const row=(label,value)=>`<div class="ic-code-banner">
+   <span class="ic-code-lbl">${lock}${label}</span>
+   <span class="ic-code-val">${value}</span>
  </div>`;
+ const door=/^\d{4,7}$/.test(p.doorCode)?row(vt('Door|Дверь|门|Puerta'),p.doorCode):'';
+ if(door&&p.doorCode===p.code)return door+hint;
+ if(values.length===1)return door+row(door?vt('Safe|Сейф|保险箱|Caja fuerte'):
+   p.reportedCode?T('Posible código','Possible code'):T('Código','Code'),values[0])+hint;
  const codes=values.map(code=>`<span class="ic-code-val">${code}</span>`).join('');
- return `<details class="vm-codes"><summary><span class="ic-code-lbl">${lock}${T('Variantes','Possible codes')} (${values.length})</span></summary><div>${codes}</div></details>`;
+ return door+`<details class="vm-codes"><summary><span class="ic-code-lbl">${lock}${T('Variantes','Possible codes')} (${values.length})</span></summary><div>${codes}</div></details>`+hint;
 }
 
 // Only the lock card uses this layout. The shared header is cleared by

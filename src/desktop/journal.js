@@ -161,13 +161,13 @@ async function vmProfiles(main){
 function vmLoss(s,saved){
  if(!s.playing)return 0;
  const checked=new Set(Array.isArray(s.done)?s.checked:[]),done=new Set(s.done||[]);
- return saved.filter(([,keys])=>keys.length&&keys.every(k=>{
-   const h=k.slice(1);return k[0]==='r'?s.ramStable&&s.ramValid&&!s.found[h]:checked.has(h)&&!done.has(h);
- })).length;
+ return saved.filter(([id,keys])=>lostEvidence(keys,s,checked,done,tables.weapons[canonical(id)])).length;
 }
 function vmGuard(s,status){
  if(vmSwitching)return true;
- const auto=disk.trackedV2?.auto||[],count=vmLoss(s,auto);
+ // One-way observations have no negative snapshot. Exclude them from both
+ // sides of the rollback ratio so they cannot mask a real save change.
+ const auto=(disk.trackedV2?.auto||[]).filter(([,keys])=>keys.some(k=>k[0]==='r'||k[0]==='v')),count=vmLoss(s,auto);
  if(vmPermit&&(!s.playing||s.ramValid&&s.ramStable&&count===0))vmPermit=false;
  if(vmPermit&&s.playing&&count>0){vmPermit=false;s.baseline=true;s.events=[];return false}
  if(!vmPause&&!vmHold&&(count<5||count<auto.length*.25))return false;

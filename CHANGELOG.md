@@ -1,5 +1,13 @@
 # ViceMeridian
 
+## Catalog v2.2 · 2026-12-26
+
+- [14,072 markers](docs/marker-updates.md) across 87 categories, including 419 SCOOP containers. Rechecked coordinates and retained old IDs on merged markers.
+- [102 locations in the code filter](docs/safe-codes.md). Door and safe combinations now appear separately at Black Eagle.
+- [Windows tracking](docs/progress.md) can recognize searched containers, 19 Randy deliveries and 11 more inventory matches. Update the VISE scripts. New action events were tested with simulated game responses.
+- New palm icon and transparent SVG markers for the desktop map and ViceNav. Both builds verify the [same catalog](docs/catalog-sync.md).
+- Windows releases include a replacement ViceMeridian.exe alongside Setup and Portable.
+
 ## [2.1.0](https://github.com/Knavt/ViceMeridian/releases/tag/v2.1.0) · 2026-12-23
 
 - Right-click a pin to mark it found. Repeated clicks leave progress intact and dragging still rotates the camera. Undo from the card or history.

@@ -341,6 +341,7 @@ struct FloatState {
 
 struct SharedApp {
     live_state: Mutex<LiveState>,
+    actions: Mutex<tracker::Actions>,
     vise_dir: Mutex<PathBuf>,
     watcher_reset: Mutex<bool>,
     data_dir: PathBuf,
@@ -715,6 +716,7 @@ fn start_vise_watcher(app_handle: tauri::AppHandle, shared: Arc<SharedApp>) {
                 let mut rst = shared.watcher_reset.lock().unwrap();
                 if *rst {
                     *rst = false;
+                    shared.actions.lock().unwrap().clear();
                     log_offset = None;
                     partial_line.clear();
                     speed_kmh = 0.0;
@@ -774,6 +776,7 @@ fn start_vise_watcher(app_handle: tauri::AppHandle, shared: Arc<SharedApp>) {
                 Some(mut off) => {
                     if file_len < off {
                         off = 0;
+                        shared.actions.lock().unwrap().clear();
                         partial_line.clear();
                         last_move = None;
                         speed_kmh = 0.0;
@@ -826,6 +829,9 @@ fn start_vise_watcher(app_handle: tauri::AppHandle, shared: Arc<SharedApp>) {
                 let mut dirty = false;
                 if !is_backlog {
                     for line in &lines {
+                        if line.contains("VM_ACTION ") && now.saturating_sub(mtime_ms) < 3000 {
+                            shared.actions.lock().unwrap().read(line);
+                        }
                         if let Some((id, found)) = parse_found_line(line) {
                             let _ = app_handle.emit("leonida-phone-found", PhoneFoundEvent { id, found });
                         }
@@ -2275,6 +2281,7 @@ fn main() {
 
     let shared = Arc::new(SharedApp {
         live_state: Mutex::new(LiveState::default()),
+        actions: Mutex::new(tracker::Actions::default()),
         vise_dir: Mutex::new(default_vise),
         watcher_reset: Mutex::new(false),
         data_dir: data_dir.clone(),

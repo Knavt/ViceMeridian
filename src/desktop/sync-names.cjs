@@ -528,6 +528,7 @@ function matchesMission(label){
 const storyExtra=rows.filter(r=>r[0].startsWith('core/0898/')&&
  (/^The Last Mile: /.test(r[2])||['Help Kirk Find Mr. Mangrove','No Paws Clause','Ring the Bell!'].includes(r[2])));
 for(const item of items)render(item);
+require('./review-labels.cjs')({ids,pool},items,english);
 const audit={};
 for(const [cat,values] of Object.entries(byCategory)){
  for(const [k,n] of Object.entries(values))audit[k]=(audit[k]||0)+n;

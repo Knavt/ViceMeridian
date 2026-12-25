@@ -1,3 +1,67 @@
+// These are request IDs, never the spawn or special-vehicle markers.
+const randyModels=new Map(Object.entries({
+ tempesta:'002',vitello:'006',paragon:'008',infernus2:'011',coquette4:'012',
+ zorrusso:'013',banshee:'014',furia:'015',gauntlet4:'016',dubsta:'017',
+ italirsx:'020',growler:'021',thrax:'022',mambagt:'023',windsor2:'024',
+ jubilee:'025',toros:'026',jugular:'027',baller8:'028'
+}).map(([model,n])=>[model,'og6_vehicle-request-'+n]));
+
+const objectTypes=new Map([['30c4edff75b22870','og6_scoop'],['1beed6bac0323ac3','og6_loot']]);
+// Multiple possible objects share these approximate pins, including stacks.
+const ambiguousContainers=new Set([
+ ...['226','227','235','236','245','298','392'].map(n=>'og6_scoop-container-'+n),
+ ...['172','182','219','592','637','638','690','739','741','760','822','927','928','1147'].map(n=>'og6_yellow-loot-box-'+n)
+]);
+export function makeActionIndex(items){
+ const targets=new Map([['og6_scoop',[]],['og6_loot',[]]]);
+ const requests=new Set(randyModels.values()),deliveries=new Set(),containers=new Set(),blocked=new Set(),aliases=new Set();
+ for(const p of items){
+   if(p.c==='og6_request'&&requests.has(p.id))deliveries.add(p.id);
+   const paired=p.extraCat==='og6_loot'&&p.alt?.c==='og6_loot';
+   if(paired)aliases.add(p.alt.id);
+   // Original chest markers sometimes supply the canonical ID. A combination
+   // safe, a door or a different type of container is not a yellow loot box.
+   const chest=paired&&p.sf==='cofres'&&!p.code&&!p.doorCode;
+   const group=targets.get(chest?p.extraCat:p.c);
+   if(!group)continue;
+   group.push(p);containers.add(p.id);
+   const original=chest?p.alt:p;
+   if(ambiguousContainers.has(original.id)||/контейнеры|ящики|containers|crates|loot boxes|[(][2-9][)]/i.test(original.n))blocked.add(p.id);
+ }
+ function match(a){
+   if(a?.kind==='randy'){
+     const id=randyModels.get(a.model);
+     return deliveries.has(id)?id:null;
+   }
+   if(a?.kind!=='loot'||typeof a.fresh!=='boolean'||![a.x,a.y,a.z].every(Number.isFinite)||(a.x===0&&a.y===0))return null;
+   const group=targets.get(objectTypes.get(a.model));
+   if(!group)return null;
+   // Use object coordinates, never the player's position. Approximate terrain
+   // elevations are not reliable on roofs. A captured gameZ can exclude a floor.
+   const radius=a.fresh?8:4;
+   let hit=null;
+   for(const p of group){
+     if(Math.hypot(a.x-p.x,a.y-p.y)>radius)continue;
+     if(Number.isFinite(p.gameZ)&&Math.abs(p.gameZ-a.z)>2)continue;
+     if(hit||blocked.has(p.id))return null;
+     hit=p.id;
+   }
+   return hit;
+ }
+ return {containers,blocked,deliveries,match,isContainer:id=>containers.has(id)||aliases.has(id)};
+}
+
+// A set needs every kit. For alternative independent sources all must be
+// disproved. Unreadable keys and one-way action observations never retract.
+export function lostEvidence(keys,s,verified,done,kits){
+ const missing=h=>verified.has(h)&&!done.has(h);
+ if(kits?.length>1&&keys.length&&keys.every(k=>k[0]==='v'&&kits.includes(k.slice(1))))return kits.some(missing);
+ return keys.length>0&&keys.every(key=>{
+   const h=key.slice(1);
+   return key[0]==='r'?s.ramStable&&s.ramValid&&!s.found[h]:key[0]==='v'&&missing(h);
+ });
+}
+
 // The visible set includes manual marks and confirmed tracker entries.
 // Only an authoritative negative from the source that supplied a mark can retract it.
 export function makeProgressSync(disk,found,canonical,tables,available,collect){
@@ -43,10 +107,7 @@ export function makeProgressSync(disk,found,canonical,tables,available,collect){
    }
    for(const [id,keys] of owned){
      if(!available.has(id)||current.has(id))continue;
-     const absent=keys.length>0&&keys.every(key=>{
-       const h=key.slice(1);
-       return key[0]==='r'?s.ramStable&&s.ramValid&&!raw[h]:verified.has(h)&&!done.has(h);
-     });
+     const absent=lostEvidence(keys,s,verified,done,tables.weapons[id]);
      if(absent){owned.delete(id);if(found.delete(id))removed.add(id)}
    }
    const decreased=lastRam&&Object.keys(lastRam).some(h=>(raw[h]||0)<lastRam[h]);
@@ -62,6 +123,18 @@ export function makeProgressSync(disk,found,canonical,tables,available,collect){
        if(eventKey&&lastRam&&seeded&&!decreased&&!s.baseline&&s.events.length===1&&
           raw[eventKey.slice(1)]>(lastRam[eventKey.slice(1)]||0))picked.add(id);
      }
+   }
+   // Action observations are additive. Leaving draw distance is not a negative
+   // reading, and rediscovering a looted object must never send a GPS waypoint.
+   const actions=s.actions||[];
+   if(!s.baseline&&!decreased)for(const a of actions){
+     const hit=tables.actions?.match(a);
+     if(!available.has(hit))continue;
+     const id=canonical(hit);
+     if(manual.has(id)||excluded.has(id)||found.has(id))continue;
+     found.add(id);added.add(id);
+     owned.set(id,['a:'+a.kind+':'+a.model]);
+     if(a.kind==='loot'&&a.fresh&&actions.length===1&&s.events.length===0&&seeded&&s.ramValid)picked.add(id);
    }
    if(s.ramStable&&s.ramValid&&!s.baseline)seeded=true;
    if(s.ramValid)lastRam=raw;

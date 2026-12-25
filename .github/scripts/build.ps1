@@ -18,6 +18,7 @@ if ((Get-FileHash $zip).Hash -ne '9B3C6C36DDDD16B98873372F38F9675BD77ACD63456D77
 7z x $zip 'data/*' '-x!data/atlas/*' '-o.build/offline' -y | Out-Null
 
 node .github/scripts/test-release.cjs
+node .github/scripts/catalog.mjs check
 Set-Location src/desktop
 node prepare.cjs $env:VM_RAW
 foreach ($test in Get-ChildItem 'test-*.mjs') {
@@ -35,13 +36,14 @@ if (!(Test-Path $nsis)) { choco install nsis -y --no-progress }
 & $nsis /V2 setup.nsi
 Move-Item "ViceMeridian-$version-Setup.exe" $out
 Rename-Item payload/vm-installed.flag portable.flag
+Copy-Item payload/ViceMeridian.exe $out
 New-Item payload/profile -ItemType Directory | Out-Null
 $portable = "$out/ViceMeridian-$version-Portable.zip"
 [IO.Compression.ZipFile]::CreateFromDirectory("$stage/payload", $portable)
 7z t $portable | Out-Null
 Copy-Item "$root/updates/app.json" $out
 Set-Location $out
-Get-FileHash ViceMeridian-*, app.json | ForEach-Object {
+Get-FileHash ViceMeridian-*, ViceMeridian.exe, app.json | ForEach-Object {
     "$($_.Hash)  $(Split-Path $_.Path -Leaf)"
 } | Set-Content -Encoding ascii SHA256SUMS.txt
 Get-Content SHA256SUMS.txt

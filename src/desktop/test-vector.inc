@@ -180,23 +180,33 @@
  hideInfoCard();enabledCats.clear();enabledCats.add('cajas_fuertes');hideFound=false;
  renderActiveSubfilterTray();
  const codeChip=fdSubTray.querySelector('[data-sf="claves"]');
- ok(codeChip&&codeChip.querySelector('.sf-n').textContent==='88','code chip '+codeChip?.textContent);
+ ok(codeChip&&codeChip.querySelector('.sf-n').textContent==='102','code chip '+codeChip?.textContent);
  codeChip.click();
  const filteredLocks=poiItems.filter(filterAllows);
  out.safeCodes=filteredLocks.length;
- ok(filteredLocks.length===88&&filteredLocks.every(p=>lockCard(p)&&p.code),'code filter count');
- ok(filteredLocks.filter(p=>codeOptions(p).length===1).length===74,'single codes');
+ ok(filteredLocks.length===102&&filteredLocks.every(p=>codeFilterPoint(p)&&p.code),'code filter count');
+ ok(filteredLocks.filter(lockCard).length===87,'coded lock markers');
+ ok(filteredLocks.filter(p=>codeOptions(p).length===1).length===88,'single codes');
+ ok(filteredLocks.some(p=>p.id==='og6_easter-egg-325'&&p.doorCode==='085355'),'new bunker hatch');
+ ok(!filteredLocks.some(p=>p.id==='og6_safe-006'),'office safe has no keypad');
  ok(filteredLocks.some(p=>p.id==='safe_-6368_3226'&&p.code==='0300'),'keypad included');
  ok(filteredLocks.some(p=>p.id==='og6_safe-109'&&p.code==='02605'),'secondary included');
  enabledCats.add('og6_safe');
- ok(poiItems.filter(filterAllows).length===88,'combined sources');
+ ok(poiItems.filter(filterAllows).length===102,'combined sources');
  enabledCats.delete('og6_safe');
- for(const [word,id] of [['92665','code_vanessa_lockup_92665'],['5710','og6_safe-062'],['5951','safe_-1176_1110'],['731997','og6_safe-045'],['0521','og6_safe-057'],['955214','og6_safe-102'],['02605','og6_safe-109'],['0072','safe_-3953_-4097'],['80085','safe_-8779_-6756']]){
+ for(const [word,id] of [['1010','code_1010_storage_61484'],['8554013','og6_waink-curiosity-059'],['0212','og6_hidden-package-331'],['92665','code_vanessa_lockup_92665'],['5710','og6_safe-062'],['5951','safe_-1176_1110'],['731997','og6_safe-045'],['0521','og6_safe-057'],['955214','og6_safe-102'],['02605','og6_safe-109'],['0072','safe_-3953_-4097'],['80085','safe_-8779_-6756']]){
    const match=vmSearch(word).find(m=>m.poi?.id===id);
    ok(match&&match.tag===word,'lookup '+word);
    openPoiCard(match.poi);
    ok(el('ic-body').querySelector('.ic-code-val')?.textContent===word,'card '+word);
  }
+ for(const word of ['789987','031462']){
+   const match=vmSearch(word).find(m=>m.poi?.id==='safe_-2610_1391');
+   ok(match?.tag===word,'Black Eagle search '+word);
+   openPoiCard(match.poi);
+   ok([...icBody.querySelectorAll('.ic-code-val')].map(n=>n.textContent).join(' ')==='789987 031462','separate door and safe');
+ }
+ ok(!vmSearch('61484').some(m=>m.poi?.id==='code_1010_storage_61484'),'old garage code');
  ok(!vmSearch('80085').some(m=>m.poi?.id==='safe_-3953_-4097'),'wrong lab result');
  const dock=poiItems.find(p=>p.id==='safe_-8354_-327');
  ok(!dock.code&&!/1578|8120|7654/.test(placeTitle(dock)),'discard crossed-out note');

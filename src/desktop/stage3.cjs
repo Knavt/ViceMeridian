@@ -12,9 +12,8 @@ module.exports=function desktop(html){
  .replace(/document.getElementById\('btn-portal-tour'\).onclick[\s\S]*?setInterval\(syncPortalBtn, 800\);/,'')
  .replaceAll('Leonida Map · Interactive Map','Leonida Interactive Map')
  .replaceAll('Leonida Map · Mapa Interactivo','Leonida · Mapa interactivo');
- // Reuse the ViceMeridian compass in both desktop dialogs.
- const compass=read('intro.html').match(/<svg class="vm-compass"[\s\S]*?<\/svg>/)[0].replace(' class="vm-compass"','').replace(' class="vm-needle"','');
- html=html.replace(/<span class="lm-ico"><svg[\s\S]*?<\/svg><\/span>/g,'<span class="lm-ico">'+compass+'</span>')
+ fs.copyFileSync(path.join(__dirname,'icons/meridian.svg'),path.join(__dirname,'ui/meridian.svg'));
+ html=html.replace(/<span class="lm-ico"><svg[\s\S]*?<\/svg><\/span>/g,'<span class="lm-ico"><img src="./meridian.svg" width="100%" height="100%" alt=""></span>')
    .replaceAll('Leonida · Mapa interactivo','ViceMeridian');
  edit(" + (player.hasPos ? ' de vos' : '')",'');
  edit("prompt('Nombre del marcador:', st || `Marcador ", "prompt(tripText('Pin name','Название метки','标记名称','Nombre del marcador'), st || `${tripText('Pin','Метка','标记','Marcador')} ");

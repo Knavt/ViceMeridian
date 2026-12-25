@@ -1,10 +1,47 @@
 # Коды сейфов и дверей
 
-Фильтр «С кодом» объединяет метки двух каталогов сейфов, включая кодовые двери и гаражи. Состав пересчитывается после объединения записей и применения пакета обновлений. Остальные фильтры и прогресс используют прежние категории. Метка магазина, оружия или карточки не считается отдельным сейфом только из-за подсказки с числом.
+## Сверка 25 декабря 2026 года
 
-## Сверка каталога 2.1
+В приложении выбери «Сейфы» → «С кодом». На сайте включи один из слоёв сейфов и фильтр «С кодами». При отключённых остальных слоях и фильтрах в чистом профиле получится **102 метки**. Если включены дополнительные категории, на сайте появятся также подсказки для товаров, машин и предметов из этих категорий.
 
-В базовой установке без личных правок в двух категориях 1 570 точек, включая 1 178 ящиков. Остальные 392 записи распределены так.
+- В двух каталогах сейфов 1 576 точек, в том числе 1 178 ящиков. Из 398 остальных меток у 87 есть комбинации. К ним добавляются 15 входов, отмеченных прямо на существующих объектах карты. Число меток и прогресс по машинам, заданиям и коллекциям из-за этой привязки не меняются.
+- У 88 из 102 точек указан один вариант для каждого замка, включая 12 с пометкой «Возможный код». Для 14 мест есть несколько вариантов. В Black Eagle два разных замка. Для них подписаны дверь и сейф.
+- Ещё 29 карточек показывают код как подсказку к предмету или месту. Итого в поиске 131 карточка с кодами. Подсказка на карточке предмета не создаёт новый сейф.
+
+Сверены все привязки из [таблицы кодов](../src/desktop/safes.json) с итоговой базой. В [обновлении Open GTA 6 Map](https://github.com/fbritoferreira/gta6/blob/7bbe9a61fbe80784319a262453da1a9705dc9459/public/data/locations.json) добавились шесть сейфов с номерами 337, 338, 340–343. Для 340 и 342 источник явно указывает, что комбинация не требуется. Для остальных четырёх цифр пока нет. У сейфа береговой охраны код ищи этажом ниже у видеозаписей, а в студии Капри осмотри комнату с синтезатором. [Береговая охрана](https://gtaafterdark.com/guides/safe-100/), [студия Капри](https://gtaafterdark.com/guides/safe-135/).
+
+### Исправленные привязки
+
+| Место | Код | Что проверили | Источники |
+| --- | --- | --- | --- |
+| Southside Storage, Salton | `1010` | После пяти фото муралов дождись сообщения со снимком гаража. Ошибочное `61484` осталось только в исходном идентификаторе и старом описании. | [GTA6 Land](https://gta6land.com/en/guides/gta-6-rainbow-cheetah-1010-cheetah), [Magic Game World](https://www.magicgameworld.com/gta-6-1010-murals-guide-all-five-photos-garage-code-and-cheetah/) |
+| Гараж Нэнси, Moreau | `6156` | Метка перенесена с лесопилки к гаражу рядом с домом Нэнси и Crawler. Опорная точка `ec_garage_-4551_7520` совпадает с окрестностями машины в Open GTA 6 Map. | [GTA Jim](https://gtajim.com/locations/place/standout-vehicle-006/), [GTA Registry](https://gtaregistry.com/location/nancys-garage) |
+| Паркинг полиции, Crosstown | `5270` | Раньше метка стояла у участка Теквесты. Теперь она у Vice-Dale Police Parking в Кросстауне рядом с Infernus по заявке Рэнди. Код открывает дверь к лестнице. | [AllThingsHow](https://allthings.how/gta-6-pegassi-infernus-location/), [GTA BOOM](https://www.gtaboom.com/gta-6-randys-wish-list-pegassi-infernus-location-code-and-payout-8bc2) |
+| Brooks Boatworks | `6823` | Код относится к верхнему этажу главного склада. Второй сейф западнее вскрывается силой. Убрали повторную привязку к офису. | [GTA6Karte](https://gta6karte.de/en/locations/brooks-boatworks/), [GTA6SafeCode](https://gta6safecode.com/safe/brooks-boatworks/) |
+| Штаб No Flusher | `8554013` | На обороте записки у панели семь цифр. В одной из записей сообщества была лишняя восьмёрка. | [GTA Boss](https://www.gtaboss.gg/gta-6/guides/gta-6-no-flusher-tags), [GameTa](https://gameta.gg/gta6/guides/the-final-flush/) |
+
+### Коды входов
+
+Метка показывает объект, для которого нужен доступ. Координаты гаража, здания или машины могут отличаться от положения самой клавиатуры. Для поисковых запросов сохраняются ведущие нули.
+
+| Где | Что открывает код | Источники |
+| --- | --- | --- |
+| Black Eagle, Balsero | `789987` открывает офис, `031462` открывает сейф с Kalinga .50 | [Vice City Hustle](https://www.vicecityhustle.com/guides/gta-6-safe-codes), [LeonidaTake](https://leonidatake.com/codes/) |
+| Pelican Valley | `0212` открывает лодочный ангар с сумкой. В лаборатории пароль компьютера `CLEAVES`, код сейфа `0072` | [Vice City Hustle](https://www.vicecityhustle.com/guides/gta-6-safe-codes), [GTA6SafeCode](https://gta6safecode.com/) |
+| Cigar Import Front | `1426` открывает дверь за магазином или у кассы | [GTA Playbook](https://gtaplaybook.com/gta6/answers/gang-hideouts/), [GTA6Smash](https://gta6smash.com/guides/gta-6-cigar-import-front-safe-code-loot/) |
+| Kitty Litter, North Balsero | `1999` открывает ворота лаборатории | [GamesRadar](https://www.gamesradar.com/games/grand-theft-auto/gta-6-kitty-litter-labs/), [VICE](https://www.vice.com/en/article/balsero-lab-gta-6-garage-code/) |
+| Заявка Мозеса, Grayson | `2727` открывает боковую дверь гаража с Vamos | [GamesRadar](https://www.gamesradar.com/games/grand-theft-auto/gta-6-declasse-vamos-code/), [VGC](https://www.videogameschronicle.com/guide/gta-6-moses-declasse-vamos-door-code/) |
+| Другие гаражи | `120113` у Emancipator Stallion, `092319` у Spiderweb Coquette, `360782` у Applesauce Bobcat | [Vice City Hustle](https://www.vicecityhustle.com/guides/gta-6-safe-codes), [GTA6SafeCode](https://gta6safecode.com/) |
+| Бункеры | `3612` во Фрэмптоне, `010317` на Шарктуте, `085355` на люке в Биг-Пайн. У сейфа на Шарктуте остаётся `2975` | [GTA6SafeCode](https://gta6safecode.com/), [Open GTA 6 Map](https://github.com/fbritoferreira/gta6/blob/7bbe9a61fbe80784319a262453da1a9705dc9459/public/data/locations.json) |
+| Hamlet | `8651` открывает офис с ящиком на полке | [GTA Town](https://gtatown.com/locations/cash-box-office-code-8651), [ExploreGTA6](https://exploregta6.com/locations/hidden-package/cash-box-office-code-8651) |
+| Evergreen Cabin и Moonstone Boutique | `7304` нужен на втором этаже после фотографирования двух писем, `0420` нужен в задании Lab Fees | [SixStash](https://sixstash.com/g/safe-codes-robberies), [Vice City Hustle](https://www.vicecityhustle.com/guides/gta-6-safe-codes) |
+| Вышка на горе Калага | `69185` открывает сарай. Подсказка на фиолетовой записке наверху | [Every Easter Egg](https://everyeasteregg.com/egg/fire-tower-shed-code-69185), [Vice City Hustle](https://www.vicecityhustle.com/guides/gta-6-safe-codes) |
+
+Сообщения о кодах при повторных ограблениях расходятся. Для Prairie Court проверь записку у ноутбука, на Catalan Key проверь записку у входа. Если есть несколько вариантов или только сообщение игрока, подсказка в самой игре надёжнее. [Vice City Hustle](https://www.vicecityhustle.com/guides/gta-6-safe-codes), [LeonidaTake](https://leonidatake.com/codes/), [GTA6 Land](https://gta6land.com/en/guides/gta-6-safe-codes).
+
+## Архив сверки каталога 2.1
+
+В базовой установке 2.1 без личных правок в двух категориях было 1 570 точек, включая 1 178 ящиков. Остальные 392 записи распределялись так.
 
 - У 88 точек есть комбинации. У 74 указана одна, включая два случая с пометкой «Возможный код». У 14 источники дают несколько вариантов.
 - У 131 точки в описании прямо сказано, что код не нужен или его нет. Места с несколькими сейфами, один из которых требует код, сюда не входят.
@@ -29,4 +66,4 @@
 
 Сверка сделана по открытым руководствам и локальным данным. Коды не проверялись вводом в игре. Ведущие нули входят в комбинацию. Если у точки нет кода в базе, это само по себе ничего не говорит о наличии клавиатуры.
 
-Для проверки каталога запусти `node test-details.mjs` из `src/desktop`. Тест интерфейса также проверяет число меток, поиск, отображение цифр и возврат к обычным категориям.
+Для проверки каталога запусти `node test-details.mjs` и `node test-safe-links.mjs` из `src/desktop`. Тест интерфейса также проверяет число меток, поиск, отображение цифр и возврат к обычным категориям. В веб-версии `web/tests/check.mjs` сверяет сжатую базу после сборки.

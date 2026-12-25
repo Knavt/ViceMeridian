@@ -3,15 +3,21 @@ import geometry from './geometry.cjs';
 import fs from 'node:fs';
 import {surfaceAt} from './heights.mjs';
 import {merge,applyRevision} from './collections.mjs';
+import {validatePack,installPack} from './packs.mjs';
 import assert from 'node:assert/strict';
 const [dir,data]=process.argv.slice(2);
 const read=f=>JSON.parse(fs.readFileSync(f,'utf8'));
 const db=read('data/pois.json'),layer=read('data/open-map.json'),rev=read('data/revision2.json');
 const tracker=read('src/desktop/tracker/ids.json'),weapons=read('src/desktop/tracker/weapons.json');
-const orig=[...db.items,...layer.items,...rev.items].map(p=>({...p}));
+const pack=process.argv.includes('--current')?read('updates/catalog-v2.json'):null;
+const orig=[...db.items,...layer.items,...rev.items,...(pack?.add||[])].map(p=>({...p}));
 const ids=new Map(orig.map(p=>[p.id,p]));
 assert.equal(ids.size,orig.length);
 const result=merge(db,layer,weapons);applyRevision(db,result,rev);
+if(pack){
+ validatePack(pack,new Map(db.items.map(p=>[p.id,p])));
+ installPack(db,pack,new Set());
+}
 const lookup={...tracker.lookup,...rev.lookup};
 const tiles=read(data+'/manifest.json'), meshes=new Map();
 function load(tile){
@@ -27,16 +33,20 @@ assert.equal(index.size,db.items.length);
 for(const [id,parent] of result.aliases)assert(ids.has(id)&&index.has(parent)&&!index.has(id));
 const view=id=>index.get(result.aliases.get(id)||id);
 const external=read(dir+'/open.json');
-const report={raw:ids.size,markers:index.size,merged:result.aliases.size,pending:result.ambiguous.length,
+const report={packVersion:pack?.version??0,raw:ids.size,markers:index.size,merged:result.aliases.size,pending:result.ambiguous.length,
  sourceRows:external.length,sourceMatches:0,sourceChanges:[],missing:[],cards:[],unmappedCards:[],weapons:[],nearby:[],heights:[],noSurface:[],media:[]};
-const types={scoop:'og6_scoop',event:'og6_event',building:'og6_building',vehicle:'og6_special',easteregg:'og6_easteregg'};
+const types={scoop:'og6_scoop',event:'og6_event',building:'og6_building',vehicle:'og6_special',easteregg:'og6_easteregg',
+ card:'og6_card',safe:'og6_safe'};
+const externalIds=new Set();
 for(const p of external){
  const id='og6_'+p.id,x=+(32*(p.x-512)).toFixed(3),y=+(32*(512-p.y)).toFixed(3),q=ids.get(id);
+ assert(!externalIds.has(id)&&[x,y].every(Number.isFinite),id);
+ externalIds.add(id);
  if(q){
    if(distance(q,{x,y})>.2)report.sourceChanges.push([id,x,y,q.x,q.y]);
    else report.sourceMatches++;
  }else{
-   const c=types[p.kind],z=await surfaceAt(x,y,all,load);
+   const c=p.type==='Weapon pickup'?'og6_pickup':types[p.kind],z=await surfaceAt(x,y,all,load);
    const nearby=db.items.filter(t=>distance({x,y},t)<12).map(t=>[t.id,t.n]);
    report.missing.push({id,c,n:p.name,x,y,z,nearby});
  }

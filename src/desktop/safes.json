@@ -13,10 +13,8 @@
     "source": "GTAVIMap"
   },
   "og6_safe-006": {
-    "codes": [
-      "6823"
-    ],
-    "source": "Open GTA 6 Map"
+    "source": "GTA6Karte / GTA6SafeCode",
+    "hint": "Break open this safe. Use 6823 upstairs in the main warehouse.|Этот сейф вскрывается силой. Код 6823 нужен наверху в главном складе.|直接撬开此保险箱。主仓库楼上的密码是 6823。|Fuerza esta caja. Usa 6823 en la planta alta del almacén principal."
   },
   "og6_safe-009": {
     "codes": [
@@ -119,7 +117,8 @@
     "codes": [
       "0072"
     ],
-    "source": "GTAVIMap"
+    "source": "GTAVIMap",
+    "hint": "Computer password: CLEAVES. The boathouse has a separate door code (0212).|Пароль компьютера CLEAVES. У двери лодочного ангара отдельный код 0212.|电脑密码为 CLEAVES。船库门的独立密码为 0212。|La contraseña del ordenador es CLEAVES. La puerta del cobertizo usa 0212."
   },
   "og6_safe-105": {
     "codes": [
@@ -131,25 +130,29 @@
     "codes": [
       "3476"
     ],
-    "source": "Open GTA 6 Map"
+    "source": "Open GTA 6 Map",
+    "reported": true
   },
   "og6_safe-108": {
     "codes": [
       "5107"
     ],
-    "source": "Open GTA 6 Map"
+    "source": "Open GTA 6 Map",
+    "reported": true
   },
   "og6_safe-117": {
     "codes": [
       "1237"
     ],
-    "source": "Open GTA 6 Map"
+    "source": "Open GTA 6 Map",
+    "reported": true
   },
   "og6_safe-118": {
     "codes": [
       "9665"
     ],
-    "source": "Open GTA 6 Map"
+    "source": "Open GTA 6 Map",
+    "reported": true
   },
   "og6_safe-115": {
     "codes": [
@@ -161,19 +164,22 @@
     "codes": [
       "3562"
     ],
-    "source": "Open GTA 6 Map"
+    "source": "Open GTA 6 Map",
+    "reported": true
   },
   "og6_safe-123": {
     "codes": [
       "8668"
     ],
-    "source": "Open GTA 6 Map"
+    "source": "Open GTA 6 Map",
+    "reported": true
   },
   "og6_safe-140": {
     "codes": [
       "9010"
     ],
-    "source": "Open GTA 6 Map"
+    "source": "Open GTA 6 Map",
+    "reported": true
   },
   "og6_safe-146": {
     "codes": [
@@ -300,7 +306,8 @@
     "codes": [
       "031462"
     ],
-    "source": "GTAVIMap"
+    "source": "GTAVIMap / Vice City Hustle",
+    "door": "789987"
   },
   "og6_safe-306": {
     "codes": [
@@ -318,7 +325,8 @@
     "codes": [
       "2025"
     ],
-    "source": "Open GTA 6 Map"
+    "source": "Open GTA 6 Map",
+    "reported": true
   },
   "og6_safe-336": {
     "codes": [
@@ -360,7 +368,8 @@
     "codes": [
       "1046"
     ],
-    "source": "GTAVIMap"
+    "source": "GTAVIMap",
+    "reported": true
   },
   "og6_safe-112": {
     "codes": [
@@ -450,7 +459,9 @@
     "codes": [
       "4567"
     ],
-    "source": "Open GTA 6 Map"
+    "source": "Open GTA 6 Map / LeonidaTake",
+    "hint": "Check the note by the entrance downstairs.|Проверь записку у входа на первом этаже.|查看一楼入口处的纸条。|Mira la nota junto a la entrada, en la planta baja.",
+    "reported": true
   },
   "og6_safe-080": {
     "codes": [
@@ -487,21 +498,170 @@
     "codes": [
       "5710"
     ],
-    "source": "Heist Homie / TechWiser",
-    "reported": true
+    "source": "Heist Homie / TechWiser / Vice City Hustle",
+    "reported": true,
+    "hint": "Check the note by the laptop for your combination.|Проверь комбинацию на записке у ноутбука.|请查看笔记本电脑旁的纸条。|Consulta la nota junto al portátil."
   },
   "og6_safe-137": {
     "codes": [
       "5951"
     ],
     "source": "Heist Homie / TechWiser",
-    "reported": true
+    "reported": true,
+    "hint": "Check the note by the desk in the back room.|Проверь записку у стола в подсобке.|查看后屋桌旁的纸条。|Mira la nota junto al escritorio de la trastienda."
   },
   "og6_safe-132": {
     "codes": [
       "3681",
       "2702"
     ],
-    "source": "AllThingsHow"
+    "source": "AllThingsHow",
+    "hint": "Check the note by the register.|Проверь записку у кассы.|查看收银台旁的纸条。|Mira la nota junto a la caja registradora."
+  },
+  "og6_gang-operation-029": {
+    "door": "1426",
+    "source": "GTA Playbook / GTA6Smash"
+  },
+  "og6_vehicle-request-001": {
+    "door": "2727",
+    "district": "Grayson",
+    "source": "GamesRadar / VGC"
+  },
+  "og6_standout-vehicle-028": {
+    "door": "120113",
+    "source": "Open GTA 6 Map / Vice City Hustle"
+  },
+  "og6_standout-vehicle-107": {
+    "door": "092319",
+    "source": "GTA6SafeCode / Vice City Hustle"
+  },
+  "og6_standout-vehicle-294": {
+    "door": "360782",
+    "source": "GTA6SafeCode / Vice City Hustle"
+  },
+  "og6_kitty-litter-lab-008": {
+    "door": "1999",
+    "source": "GamesRadar / VICE"
+  },
+  "og6_easter-egg-064": {
+    "door": "3612",
+    "source": "Open GTA 6 Map / Vice City Hustle"
+  },
+  "og6_easter-egg-151": {
+    "door": "010317",
+    "source": "Open GTA 6 Map / GTA6SafeCode"
+  },
+  "og6_waink-curiosity-059": {
+    "door": "8554013",
+    "source": "GTA Boss / GameTa"
+  },
+  "og6_hidden-package-331": {
+    "door": "0212",
+    "source": "Open GTA 6 Map / Vice City Hustle"
+  },
+  "v_0xc4a0fdad_-1881_7021": {
+    "door": "7304",
+    "source": "GTA6SafeCode / Vice City Hustle",
+    "hint": "Photograph both emails before trying the upstairs door.|Сфотографируй оба письма, затем поднимись к двери на втором этаже.|先拍下两封电子邮件，再去楼上的门。|Fotografía los dos correos antes de probar la puerta de arriba."
+  },
+  "v_0xf8678e0e_-4253_6547": {
+    "door": "69185",
+    "source": "Every Easter Egg / Vice City Hustle",
+    "hint": "Check the purple note in the tower for the shed code.|Код от сарая указан на фиолетовой записке наверху вышки.|棚屋密码在塔顶的紫色纸条上。|El código del cobertizo está en la nota morada de la torre."
+  },
+  "v_0xf5c6217f_-2947_-6377": {
+    "door": "0420",
+    "source": "SixStash / Vice City Hustle"
+  },
+  "og6_hidden-package-502": {
+    "door": "8651",
+    "source": "Open GTA 6 Map / GTA Town"
+  },
+  "og6_easter-egg-325": {
+    "door": "085355",
+    "source": "Open GTA 6 Map / GTA6SafeCode"
+  },
+  "og6_random-event-846": {
+    "codes": [
+      "6943"
+    ],
+    "source": "Open GTA 6 Map",
+    "reported": true
+  },
+  "og6_meteorite-092": {
+    "codes": [
+      "80085"
+    ],
+    "source": "Open GTA 6 Map"
+  },
+  "og6_card-los-santos-panic-013": {
+    "codes": [
+      "4242"
+    ],
+    "source": "Open GTA 6 Map"
+  },
+  "og6_clothing-pickups-073": {
+    "codes": [
+      "0521"
+    ],
+    "source": "Open GTA 6 Map"
+  },
+  "og6_standout-vehicle-006": {
+    "district": "Moreau",
+    "codes": [
+      "6156"
+    ],
+    "source": "Open GTA 6 Map / GTA Jim"
+  },
+  "og6_vehicle-request-011": {
+    "codes": [
+      "5270"
+    ],
+    "source": "GTA BOOM / AllThingsHow"
+  },
+  "og6_vehicle-spawn-030": {
+    "codes": [
+      "1010"
+    ],
+    "source": "GTA6 Land / Magic Game World"
+  },
+  "og6_garage-017": {
+    "codes": [
+      "1010"
+    ],
+    "source": "GTA6 Land / Magic Game World"
+  },
+  "og6_garage-016": {
+    "codes": [
+      "92665"
+    ],
+    "source": "Open GTA 6 Map"
+  },
+  "og6_card-liberty-city-penetrators-006": {
+    "codes": [
+      "2727"
+    ],
+    "source": "Open GTA 6 Map"
+  },
+  "code_1010_storage_61484": {
+    "district": "Salton",
+    "replaces": "61484",
+    "codes": [
+      "1010"
+    ],
+    "source": "GTA6 Land / Magic Game World",
+    "hint": "Photograph all five 1010 murals and wait for the garage photo.|Сфотографируй все пять муралов 1010 и дождись сообщения с фото гаража.|拍摄全部五幅 1010 壁画，等到收到车库照片。|Fotografía los cinco murales de 1010 y espera el mensaje con la foto del garaje."
+  },
+  "og6_safe-100": {
+    "source": "Open GTA 6 Map / GTA After Dark",
+    "hint": "Look downstairs beside the video recorder for the upstairs safe code.|Код от сейфа наверху ищи этажом ниже, у оборудования для удаления видеозаписей.|楼上保险箱的密码在楼下的录像设备旁。|Busca el código de la caja de arriba junto al equipo de vídeo de la planta baja."
+  },
+  "og6_safe-110": {
+    "source": "Open GTA 6 Map",
+    "hint": "Look for the PIN inside the house.|Поищи PIN в этом же доме.|在这栋房子里找密码。|Busca el PIN dentro de la casa."
+  },
+  "og6_safe-135": {
+    "source": "Open GTA 6 Map / GTA After Dark",
+    "hint": "Search the hidden room with the synthesizer for the code.|Поищи код в тайной комнате с синтезатором.|在放有合成器的密室里找密码。|Busca el código en la sala secreta con el sintetizador."
   }
 }

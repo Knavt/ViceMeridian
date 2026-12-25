@@ -11,7 +11,7 @@ module.exports=function(html){
  edit('if (!RADAR_PRIORITY_CATS.has(it.c) && !visibleInGroup(it)) continue;', 'if (!filterAllows(it)) continue;');
  edit('function checkProximityRadar',`function filterAllows(p){
    const sf=activeSubFilters.get(p.c);
-   return visibleInGroup(p)&&(enabledCats.has(p.extraCat)||inSubfilter(p,sf));
+   return visibleInGroup(p)&&(enabledCats.has(p.extraCat)||viewSubfilter(p,sf));
  }
  function setRadarMuted(value){
    disk.radarMuted=radarMuted=value;
@@ -74,7 +74,7 @@ module.exports=function(html){
  const staticPins=document.createElement('canvas'),pinLayer=staticPins.getContext('2d');
  const sprites=new Map();
  let frameKey='',pinVersion=0;`);
- edit('rec.ok = true;', 'rec.ok = true; pinVersion++;');
+ edit('const ptrH = isFullPin ? Math.round(sz * 0.24) : 0;', 'const ptrH = 0;');
  edit('function updateProgressUI() {', 'function updateProgressUI() { pinVersion++; if(readyToSave && lastRadarPoiId)checkProximityRadar(true);');
  edit('place(p,sourcePoints.get(p.id),edit);','place(p,sourcePoints.get(p.id),edit); pinVersion++;');
  edit('function renderCountyBorders(W, H, dist)', 'function renderCountyBorders(W, H, dist, poiCtx)');
@@ -104,7 +104,7 @@ module.exports=function(html){
  const a=html.indexOf('    if (!isFullPin) {',html.indexOf('function drawPins('));
  const b=html.indexOf('    poiCtx.restore();\n  }\n}',a);
  if(a<0||b<0||b-a>5000)throw Error('sprite');
- const body=html.slice(a,b).trimEnd();
+ const body='      drawSymbol(poiCtx,sx,cy,sz,it.ic||cat?.icon,fill,isPortal&&it.step,isSel||isHov,isFound);';
  html=html.slice(0,a)+`    // Reuse pre-rendered icons while panning. A missing icon is never cached.
     if(mediumZoom&&!isSel&&!isHov&&!isPortal){
       const icon=it.ic||cat?.icon;

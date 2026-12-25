@@ -9,6 +9,12 @@ applyRevision(db,result,read('../../data/revision2.json'));
 const index=new Map(db.items.map(p=>[p.id,{...p}]));
 const change=fn=>{const p=structuredClone(pack);fn(p);return p};
 assert.equal(previewPack(pack,empty,index).length,pack.moves.length+pack.add.length);
+// Recheck the actual v2.1 -> v2.2 upgrade. An existing profile keeps its
+// installed overlay until the user accepts the proposed move.
+const v21=change(p=>{p.version=1;p.moves=p.moves.filter(m=>m.id!=='og6_card-right-wing-005')});
+assert.equal(v21.moves.length,408);
+assert.deepEqual(previewPack(pack,v21,index).map(m=>m.p.id),['og6_card-right-wing-005']);
+assert.deepEqual(loadPacks(JSON.stringify({active:v21,previous:empty}),pack,index).active,v21);
 for(const bad of [
  p=>p.base='old',p=>p.moves[0].x=NaN,p=>p.moves[0].x+=125,
  p=>p.moves.push(p.moves[0]),p=>p.moves[0].id='missing',p=>delete p.moves[0].z,
@@ -32,7 +38,8 @@ const protectedId=pack.moves[0].id;
 const kept=installPack(db,pack,new Set([protectedId]));
 assert.equal(kept,1);
 assert.deepEqual(db.items.find(p=>p.id===protectedId),index.get(protectedId));
-assert.equal(db.total,13477+pack.add.length);
+assert.equal(db.total,14043+pack.add.length);
+assert.equal(db.items.filter(p=>p.c==='og6_scoop').length,419);
 assert.equal(new Set(db.items.map(p=>p.id)).size,db.total);
 for(const c of db.categories)assert.equal(c.count,db.items.filter(i=>i.c===c.id||i.extraCat===c.id).length);
 console.log('PASS marker pack, preview, corrupted data, rollback, protected positions',db.total);

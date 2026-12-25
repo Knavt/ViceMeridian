@@ -174,7 +174,7 @@ function pinStrip(group,current){
      cv.width=cv.height=48;
      cv.getContext('2d').drawImage(ent.canvas,0,0,48,48);
    }else if(icon){
-     const img=vx(b,'img','','ink');img.alt='';img.src=ICON_BASE+icon;
+     const img=vx(b,'img');img.alt='';img.src=symbolSources[icon];
    }else b.textContent=b.title.slice(0,1);
  }
  vx(bar,'span',(i+1)+' / '+n);
@@ -194,7 +194,10 @@ function vmFilters(main){
  add('r','District|Район|街区|Barrio',districts);
  add('ch','Story chapter|Глава сюжета|章节|Capítulo',[...new Set(poiItems.map(vmCh).filter(Boolean))].sort().map(v=>[v,v]));
  add('mode','Tracking|Отслеживание|追踪|Seguimiento',[
-  ['Collection flag','Collection flag|Коллекции|收藏标记|Colecciones'],['Activity stat','Activity stat|Статистика|活动统计|Estadística'],['Inventory check','Inventory|Инвентарь|库存|Inventario'],['Pickup event only','On pickup|При подборе|拾取时|Al recoger'],['Manual check','Manual|Вручную|手动|Manual']
+  ['Collection flag','Collection flag|Коллекции|收藏标记|Colecciones'],['Activity stat','Activity stat|Статистика|活动统计|Estadística'],['Inventory check','Inventory|Инвентарь|库存|Inventario'],['Pickup event only','On pickup|При подборе|拾取时|Al recoger'],
+  ['Looted object','Container searched|При обыске контейнера|搜刮容器|Al saquear el contenedor'],
+  ['Vehicle delivery','Delivered to Randy|При сдаче машины Рэнди|交车给兰迪|Entrega a Randy'],
+  ['Manual check','Manual|Вручную|手动|Manual']
  ].map(([k,s])=>[k,vt(s)]));
  add('quality','Coordinates|Координаты|坐标|Coordenadas',Object.entries(vmQualities).map(([k,s])=>[k,vt(s)]));
  const row=vr(main);
@@ -254,7 +257,15 @@ function vmTypo(a,b){
 let vmWords;
 function vmSearch(q){
  const matches=[...districtSearch(q),...streetSearch(q)].sort((a,b)=>a.score-b.score),numeric=/^\d+$/.test(q),alias=vmAliases.find(a=>a.includes(q));
- if(numeric)for(const p of poiItems)if(p.code!=null&&normPlace(p.code)===q)matches.unshift({name:placeTitle(p),tag:String(p.code),poi:p,x:p.x,y:p.y,dist:700});
+ if(numeric){
+   const locks=[],related=[];
+   for(const p of poiItems){
+     if(p.code==null)continue;
+     const value=p.doorCode===q?q:codeOptions(p).find(code=>normPlace(code)===q);
+     if(value)(codeFilterPoint(p)?locks:related).push({name:placeTitle(p),tag:value,poi:p,x:p.x,y:p.y,dist:700});
+   }
+   matches.unshift(...locks,...related);
+ }
  const names=catalogSearch(q,alias);
  const taken=new Set(matches.map(m=>m.poi));
  const fresh=names.filter(hit=>!taken.has(hit.poi));

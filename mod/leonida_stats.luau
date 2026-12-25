@@ -1,11 +1,13 @@
 --!strict
--- GTAVIMap sync for VISE v0.4.x (GTA VI 1.0.2.1). Read-only: it only reads game stats.
+-- ViceMeridian sync for VISE (GTA VI 1.0.2.1). Read-only game telemetry.
 -- Reads the per-location completion stats for robberies, stunt jumps / knife flights /
 -- under-the-bridge flights and gang operations, and which unique weapons the player owns
 -- (inventory queries, as LootGoblinTracker does), and stores the ids that are done in
 -- scripts/.data/leonida_stats.json ("done_json"). GTAVIMap maps each id to its pin.
 -- Ids: robberies and gang operations from NotHGM/gta6-hash-database (MIT); stunt ids from
 -- jeanropke's GTAVIMap native data. Stat id layout verified live: { u32 base, u32 item, u32 scope }.
+-- New log events describe searched objects and observed deliveries. They do
+-- not enter the inventory snapshot or replay from storage on the next save.
 
 local READS_PER_TICK = 8
 local STORY = 0x5B5EEFFE -- story000
@@ -167,7 +169,7 @@ local function owns_kit(ped: string, kit: number): boolean?
     return nil
 end
 
-local function read_done(w: { number }): boolean?
+local function read_stat(w: { number }): number?
     buffer.writeu32(sid, 0, w[1])
     buffer.writeu32(sid, 4, w[2])
     buffer.writeu32(sid, 8, w[3])
@@ -176,7 +178,112 @@ local function read_done(w: { number }): boolean?
     if not ok or got ~= true then
         return nil
     end
-    return buffer.readi32(out, 0) ~= 0
+    return buffer.readi32(out, 0)
+end
+
+-- Model references and the Randy stat are documented in docs/progress.md.
+-- Use the VISE body_prop signature. Query one nearby model per tick interval,
+-- never enumerate the entire object pool. Recheck the returned model and flag.
+local MODELS = { "30c4edff75b22870", "1beed6bac0323ac3" }
+local RANDY = { 0x3A9437FC, 0xDD245B9C, 0xC71DBE0E } -- fenced.vehicle/Randy
+local requests: { [string]: string } = {}
+for _, name in { "tempesta", "vitello", "paragon", "infernus2", "coquette4",
+    "zorrusso", "banshee", "furia", "gauntlet4", "dubsta", "italirsx",
+    "growler", "thrax", "mambagt", "windsor2", "jubilee", "toros",
+    "jugular", "baller8" } do
+    local ok, model = pcall(vise.mm3_64, name)
+    if ok and type(model) == "string" then requests[string.lower(model)] = name end
+end
+
+type Observation = { handle: string, position: string, looted: boolean, opened: boolean, since: number }
+local observations: { [string]: Observation } = {}
+local last_ped: string? = nil
+local last_count: number? = nil
+local driven: string? = nil
+local drove_at, elapsed, interval, turn = 0, 0, 0, 0
+local function reset_actions(ped: string?)
+    last_ped, last_count, driven = ped, nil, nil
+    observations = {}
+    drove_at, elapsed, interval, turn = 0, 0, 0, 0
+end
+
+local function valid(h: any): boolean
+    if type(h) ~= "string" or h == "" or h == "0" then return false end
+    if type(vise.native.handle_valid) == "function" then return vise.native.handle_valid(h) end
+    return string.find(h, "[^%z%s]") ~= nil
+end
+
+local function probe_container(ped: string, model: string): Observation?
+    local call = vise.native.call
+    local ok, x, y, z = pcall(call, "ENTITY::GET_ENTITY_COORDS", "h,b->v3", ped, true)
+    if not ok or type(x) ~= "number" or type(y) ~= "number" or type(z) ~= "number" then return nil end
+    local target = "0x" .. model
+    local found, obj = pcall(call, "OBJECT::GET_CLOSEST_OBJECT_OF_TYPE", "v3,f32,u64,u64,b->h",
+        x, y, z, 12, target, 0, false)
+    if not found or not valid(obj) then return nil end
+    local exists, yes = pcall(call, "ENTITY::DOES_ENTITY_EXIST", "h->b", obj)
+    if not exists or yes ~= true then return nil end
+    local got, hash = pcall(call, "ENTITY::GET_ENTITY_MODEL", "h->u64", obj)
+    if not got or type(hash) ~= "string" or string.lower(hash) ~= target then return nil end
+    local pos, ox, oy, oz = pcall(call, "ENTITY::GET_ENTITY_COORDS", "h,b->v3", obj, true)
+    if not pos or type(ox) ~= "number" or type(oy) ~= "number" or type(oz) ~= "number" then return nil end
+    if (ox == 0 and oy == 0) or (ox-x)^2 + (oy-y)^2 + (oz-z)^2 > 144 then return nil end
+    local checked_ok, looted = pcall(call, "ENTITY::_IS_ENTITY_FULLY_LOOTED", "h->b", obj)
+    if not checked_ok or type(looted) ~= "boolean" then return nil end
+    local point = string.format("%.2f %.2f %.2f", ox, oy, oz)
+    local prev = observations[model]
+    local same = prev ~= nil and prev.handle == obj and prev.position == point
+    local opened = same and looted and not prev.looted
+    local since = if same and prev.looted == looted then prev.since else elapsed
+    -- Confirm twice. A previously searched object may be observed again after
+    -- opening the map or changing profiles, but is never a fresh pickup.
+    if looted and same and prev.looted and (prev.opened or elapsed - since >= 0.3) then
+        vise.log("VM_ACTION LOOT " .. model .. " " .. point .. (if prev.opened then " opened" else " seen"))
+        since = elapsed + 14
+    end
+    return { handle = obj, position = point, looted = looted, opened = opened, since = since }
+end
+
+local function probe_delivery(ped: string)
+    local count = read_stat(RANDY)
+    if not count or count < 0 then last_count, driven = nil, nil return end
+    local call = vise.native.call
+    local ok, car = pcall(call, "PED::GET_VEHICLE_PED_IS_USING", "h,b->h", ped, false)
+    if not ok then last_count, driven = nil, nil return end
+    local previous = driven
+    if valid(car) then
+        driven = nil
+        local seated, driver = pcall(call, "VEHICLE::GET_PED_IN_VEHICLE_SEAT", "h,i32->h", car, -1)
+        if seated and driver == ped then
+            local got, hash = pcall(call, "ENTITY::GET_ENTITY_MODEL", "h->u64", car)
+            if got and type(hash) == "string" then
+                driven = requests[string.lower(hash)]
+                drove_at = elapsed
+            end
+        end
+    end
+    if last_count and count ~= last_count then
+        if count == last_count + 1 and driven and previous == driven and elapsed - drove_at <= 15 then
+            vise.log("VM_ACTION RANDY " .. driven)
+        end
+        driven = nil
+    end
+    last_count = count
+end
+
+local function update_actions(ped: string, dt: number)
+    if ped ~= last_ped or dt < 0 or dt > 1 then reset_actions(ped) end
+    elapsed += dt
+    interval += dt
+    if interval < 0.2 then return end
+    interval = 0
+    turn = turn % 3 + 1
+    if turn == 3 then
+        probe_delivery(ped)
+    else
+        local model = MODELS[turn]
+        observations[model] = probe_container(ped, model)
+    end
 end
 
 local function encode(values)
@@ -214,14 +321,17 @@ local sweep_ok = true
 local reported = false
 vise.on_tick(function(dt)
     if not vise.native.available() then
+        if last_ped then reset_actions(nil) end
         restart()
         return
     end
     local ok, ped = pcall(vise.native.call, "PLAYER::PLAYER_PED_ID", "->h")
-    if not ok or type(ped) ~= "string" or ped == "" or ped == "0" then
+    if not ok or not valid(ped) then
+        if last_ped then reset_actions(nil) end
         restart()
         return
     end
+    if type(dt) == "number" then update_actions(ped, dt) end
     if cursor == 1 then
         sweep_ok = true
         refresh_inventories(ped)
@@ -232,7 +342,8 @@ vise.on_tick(function(dt)
         if w[1] == 0 then
             done = owns_kit(ped, w[2])
         else
-            done = read_done(w)
+            local count = read_stat(w)
+            done = if count == nil then nil else count ~= 0
         end
         if done ~= nil then
             checked[w[4]] = true

@@ -1,0 +1,42 @@
+{
+  "version": "2.2",
+  "points": 14072,
+  "categories": 87,
+  "aliases": 1112,
+  "symbols": 121,
+  "codes": 131,
+  "codeFilter": 102,
+  "digest": "5c61ce1013de4d3e1dffeda774a8f9efa7320fae7f7e73deb8f99143db082116",
+  "data": {
+    "data/pois.json": "a08defb608416e3ca54d1ca643c9eb873cfc9048438e1b25c9eb37e11c49d589",
+    "data/open-map.json": "b5187b78ba7b89d78bd38e63bf6fc4f477c01457c9ba9d77337d6a9aa2018356",
+    "data/revision2.json": "8444e29fca176f77802bf2a0a0008e67b312b61171a8fa62f4386ea70aeb64c0",
+    "data/descriptions.json": "79e31907eee5bc5fd0ec8b83abeba9f713450f38a5a0452cefef9d14b91da9b8",
+    "data/game-names.json": "a2f5063f1c239b2ef7b174761ea66cd366dcdd529e1fbbc0f3669c25ce6dec06",
+    "data/labels_es.json": "8e0dd7040984b1f3d94e5be1477775e1ec008e06ecac5a438dd49a59bc365674",
+    "data/streets.json": "1c9b3e71845f45039aa06ec53c60debe6989d3cefce41cac0fd8c163c2699e98",
+    "data/county_borders.json": "ca223389afcd0070c3dbc542d7ef26a5f08ca776aa6e38f8a10381a75200c2c5",
+    "data/manifest.json": "d5dc35e73ab9a65c5fbeb1220bac2ceac3e72272e8694e6383074ec4c7506d10",
+    "data/i18n_en.json": "48427a697642cb191ad205aba8f10b8ecfc9c84930baaa1e6890231409ba3089",
+    "updates/catalog-v2.json": "2407aea00d3e42398d9b5d48488c13c0f2991cefe0caa439be88d1dc38a04162",
+    "src/desktop/categories.txt": "785e3f66767537dff396d0ccb664b0c86fa0eced728ba792a473d30e8ed40238",
+    "src/desktop/districts.txt": "15d98e1f3b788dc9768b48e176671808588d0aea8151bf99a58830963eb27a04",
+    "src/desktop/item-labels.txt": "0ba922aa4b38654db9a74a721ada9f6270ab408652ed77fae0fc105627ed71a8",
+    "src/desktop/labels.txt": "6e82924631c8ca525e743f6faa96d1b531f3c74de83281775442c76ebecfbacd",
+    "src/desktop/streets.txt": "ae0a1fe402d3b6047dd7cd2a0bc7660eb87c41a250da55b7afd78398fa8b2938",
+    "src/desktop/safes.json": "723e88b042b3a1ab7ce6d1f2945c58b47e2dfd24b68b10f76d5aef99666b5f13",
+    "src/desktop/tracker/ids.json": "3aa4adf52ddc8a0c78b8375a4c906cd376e945a83a87d03b3efde8abd4914a6e",
+    "src/desktop/tracker/weapons.json": "a3c286175a2441a218cad0cb17fb58685207bdb206582739c4cdfae52900e186",
+    "src/desktop/tracker/inventory.json": "d874740a72020c1a8d9840f0bfd326560abeb86c11abd1f35ff643bd51d82191"
+  },
+  "logic": {
+    "data/mobile_ui.html": "5cadbbf15e94055b62332965e07a645ab54a57629705c71faafed2b6e2bad965",
+    "src/desktop/collections.mjs": "a6d0446f462d0362d354ee23aed17af6e6c135da47f1df6385608d514ad267c0",
+    "src/desktop/packs.mjs": "36a9675f650b095fd6332867dc01c5cc034d4b03ee115af7ed4eec5bf1c0578f",
+    "src/desktop/details.js": "49d137a60b9b8801c3916cd75be0eaef88f3107a9e46fc04514b1eec16f1b841",
+    "src/desktop/symbols.mjs": "7801c1a59c9fdaca26e318f7d34df3b294abd738b2574a42b7bcf350469181fe",
+    "src/desktop/journal.js": "b7af38c7b1e086b6b051b9f4b1b0834fe427435bafe3a65d7135f8b0f24c6642",
+    "src/desktop/road-links.mjs": "14ba0b42a2688f6bad7a67579c1f281ac58a8c8e35e5240be6e52fd739fcd1cb",
+    "src/desktop/portal.mjs": "2f05b583944e57db0fcdfe3cef04ef946fad661d2db3f6777fb43b52c69f7caa"
+  }
+}

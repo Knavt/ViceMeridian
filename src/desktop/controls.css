@@ -30,6 +30,13 @@
 #filter-drawer .fd-cat.on{background:#29394c;color:#fff}
 #filter-drawer .fd-cat:hover,.lm-lay:hover{background:#354660;color:white}
 #filter-drawer .fd-cat:not(.on) .fd-ico-wrap{opacity:.78}
+.fd-ico-wrap,.pr-ico,.vm-lock-icon,.vm-pins .vm-pin-icon{
+  background:transparent!important;border:0!important;box-shadow:none;
+}
+.fd-ico-wrap img,.pr-ico img,.vm-pins .vm-pin-icon canvas,.vm-pins .vm-pin-icon img{width:24px;height:24px}
+.vm-lock-icon img{width:34px;height:34px}
+.vm-pins .vm-pin-icon[aria-pressed=true]{box-shadow:0 0 0 2px #81f4dc}
+.ic-badge-ico{width:20px;height:20px}
 #filter-drawer .fd-group-name{color:#ccd6e7}
 #filter-drawer .fd-cnt{font-variant-numeric:tabular-nums}
 #filter-drawer .fd-gact{color:#c5d3e9;padding:3px 4px}

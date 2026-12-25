@@ -76,7 +76,7 @@ function catalogSearch(term,alias){
 let detailIndex=new WeakMap(),detailLang;
 function catalogDetails(p,q){
  // A code query must not match other shops listed in a hint.
- if(/^\d{4,6}$/.test(q)&&(p.c==='cajas_fuertes'||p.c==='og6_safe'))return codeOptions(p).includes(q);
+ if(/^\d{4,7}$/.test(q)&&(lockCard(p)||p.doorCode))return p.doorCode===q||codeOptions(p).includes(q);
  if(detailLang!==vmI.lang){detailLang=vmI.lang;detailIndex=new WeakMap()}
  if(!detailIndex.has(p)){
    const terms=[p.code,p.d,p.h,p.alt?.d,p.alt?.h];

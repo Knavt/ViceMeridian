@@ -1,6 +1,6 @@
 {
   "base": "vm-2.0.0-1",
-  "version": 1,
+  "version": 2,
   "moves": [
     {
       "id": "og6_card-americas-next-top-hooker-002",
@@ -1243,6 +1243,12 @@
       "x": -4099.837,
       "y": -2358.66,
       "z": 31.468
+    },
+    {
+      "id": "og6_card-right-wing-005",
+      "x": -6380.614,
+      "y": 4198.927,
+      "z": 17.598
     },
     {
       "id": "og6_card-right-wing-007",

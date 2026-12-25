@@ -6,7 +6,14 @@ function installMarkers(db,personal,aliases){
  personalIds=personal;
  markerState=loadPacks(savedMarkers,bundle.patch,markerIndex);
  review.patch=markerState.active.version;
+ const firstAddition=db.items.length;
  review.protected=installPack(db,markerState.active,personal);
+ // A marker-only feed cannot carry translations. Bundled descriptions
+ // remain available by stable ID, including the 20 earlier SCOOP additions.
+ for(const p of db.items.slice(firstAddition)){
+   const i=translations.textIndex[p.id]?.[0];
+   if(i!=null)p.d=translations.descriptions[i][0];
+ }
 }
 const savedMarkers=useRevision2?await invoke('marker_state'):null;
 async function requestPack(){
