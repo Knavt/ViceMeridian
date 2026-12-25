@@ -688,6 +688,17 @@ mod drive_tests {
         assert_eq!(parse_wp_ack_line("LEONIDA_WP_OK 20 CLEAR"), Some(("20".into(), "CLEAR".into())));
         assert!(build_waypoint_luau("21", false, 9., 2., 0., "gps").contains("local TARGET_Z = 0.00"));
     }
+    #[test]
+    fn restart_during_pause() {
+        let mut log = String::from("LEONIDA_WP 11 20 3\nLEONIDA_TIME 02 10\nleonida_tracker: bidirectional sync active\n");
+        assert!(gps_backlog(log.as_bytes(), false).is_empty());
+        log.push_str("LEONIDA_WP OFF\nLEONIDA_TIME 18 23\nVM_ACTION RANDY tempesta\n");
+        log.push_str(&"LEONIDA_POS 1 2 3 0\n".repeat(5000));
+        log.push_str("LEONIDA_POS 11 -16 0 1\nLEONIDA_TIME 21 1");
+        let lines = gps_backlog(log.as_bytes(), false);
+        assert_eq!(lines, ["LEONIDA_POS 11 -16 0 1", "LEONIDA_TIME 18 23", "LEONIDA_WP OFF"]);
+        assert!(gps_backlog(b"LEONIDA_TIME 01 00\n", true).is_empty());
+    }
 }
 
 fn parse_time_line(line: &str) -> Option<(i32, i32)> {
@@ -700,6 +711,29 @@ fn parse_time_line(line: &str) -> Option<(i32, i32)> {
     } else {
         None
     }
+}
+
+// The clock and waypoint may not change for thousands of position reports.
+// Recover the latest complete sample of each kind, never actions or old acks.
+fn gps_backlog(bytes: &[u8], partial_first: bool) -> Vec<String> {
+    let mut lines = bytes.split(|&c| c == b'\n');
+    lines.next_back();
+    if partial_first { lines.next(); }
+    let mut samples = [false; 3];
+    let mut found = Vec::new();
+    for raw in lines.rev() {
+        if raw.len() > 1024 { continue; }
+        let Ok(line) = std::str::from_utf8(raw) else { continue };
+        if line.contains("leonida_tracker: bidirectional sync active") { break; }
+        let index = if !samples[0] && parse_pos_line(line).is_some() { 0 }
+            else if !samples[1] && parse_time_line(line).is_some() { 1 }
+            else if !samples[2] && parse_wp_line(line).is_some() { 2 }
+            else { continue };
+        samples[index] = true;
+        found.push(line.to_owned());
+        if found.len() == 3 { break; }
+    }
+    found
 }
 
 fn start_vise_watcher(app_handle: tauri::AppHandle, shared: Arc<SharedApp>) {
@@ -717,6 +751,8 @@ fn start_vise_watcher(app_handle: tauri::AppHandle, shared: Arc<SharedApp>) {
                 if *rst {
                     *rst = false;
                     shared.actions.lock().unwrap().clear();
+                    *shared.live_state.lock().unwrap() = LiveState::default();
+                    let _ = app_handle.emit("leonida-live", LiveState::default());
                     log_offset = None;
                     partial_line.clear();
                     speed_kmh = 0.0;
@@ -726,6 +762,18 @@ fn start_vise_watcher(app_handle: tauri::AppHandle, shared: Arc<SharedApp>) {
 
             let vise_log = shared.vise_dir.lock().unwrap().join("vise.log");
             let now = now_ms();
+            // VISE can keep logging unrelated messages while GPS is paused.
+            {
+                let mut st = shared.live_state.lock().unwrap();
+                if st.live && now.saturating_sub(st.updated_at) > 2500 {
+                    st.live = false;
+                    st.speed_kmh = 0.0;
+                    speed_kmh = 0.0;
+                    let snap = st.clone();
+                    drop(st);
+                    let _ = app_handle.emit("leonida-live", snap);
+                }
+            }
 
             let meta = match fs::metadata(&vise_log) {
                 Ok(m) if m.is_file() => m,
@@ -750,19 +798,19 @@ fn start_vise_watcher(app_handle: tauri::AppHandle, shared: Arc<SharedApp>) {
             let is_backlog = log_offset.is_none();
             let (lines_opt, is_fresh) = match log_offset {
                 None => {
-                    let start = file_len.saturating_sub(49_152);
-                    log_offset = Some(file_len);
+                    let start = file_len.saturating_sub(16 * 1024 * 1024);
                     let to_read = (file_len - start) as usize;
                     if to_read == 0 {
+                        log_offset = Some(0);
                         (None, false)
                     } else if let Ok(mut f) = File::open(&vise_log) {
                         if f.seek(SeekFrom::Start(start)).is_ok() {
                             let mut buf = vec![0u8; to_read];
-                            if let Ok(n) = f.read(&mut buf) {
-                                let txt = String::from_utf8_lossy(&buf[..n]);
-                                let lines: Vec<String> = txt.lines().map(|s| s.to_string()).collect();
-                                let fresh = now.saturating_sub(mtime_ms) < 3000;
-                                (Some(lines), fresh)
+                            if f.read_exact(&mut buf).is_ok() {
+                                log_offset = Some(file_len);
+                                let lines = gps_backlog(&buf, start != 0);
+                                // Reading a previous sample must never authorize automatic GPS.
+                                (Some(lines), false)
                             } else {
                                 (None, false)
                             }
@@ -776,6 +824,8 @@ fn start_vise_watcher(app_handle: tauri::AppHandle, shared: Arc<SharedApp>) {
                 Some(mut off) => {
                     if file_len < off {
                         off = 0;
+                        *shared.live_state.lock().unwrap() = LiveState::default();
+                        let _ = app_handle.emit("leonida-live", LiveState::default());
                         shared.actions.lock().unwrap().clear();
                         partial_line.clear();
                         last_move = None;
@@ -783,15 +833,6 @@ fn start_vise_watcher(app_handle: tauri::AppHandle, shared: Arc<SharedApp>) {
                     }
                     if file_len == off {
                         log_offset = Some(off);
-                        let mut st = shared.live_state.lock().unwrap();
-                        if st.live && now.saturating_sub(st.updated_at) > 2500 {
-                            st.live = false;
-                            st.speed_kmh = 0.0;
-                            speed_kmh = 0.0;
-                            let snap = st.clone();
-                            drop(st);
-                            let _ = app_handle.emit("leonida-live", snap);
-                        }
                         continue;
                     }
 
@@ -2284,6 +2325,7 @@ fn last_vise_stats(state: State<'_, Arc<SharedApp>>) -> Result<String, String> {
 
 mod geometry;
 mod marker_feed;
+mod open_save;
 mod vicenav;
 include!("screens.inc");
 fn main() {
@@ -2395,9 +2437,13 @@ fn main() {
             marker_feed::fetch_markers,
             vicenav::cloud_request,
             vicenav::tracker_export,
+            open_save::save_sources,
+            open_save::choose_open_save,
+            open_save::read_open_save,
             last_vise_stats,
             get_live_state,
             tracker::start_collections,
+            tracker::vise_history,
             set_waypoint,
             get_mod_status,
             pick_vise_folder,

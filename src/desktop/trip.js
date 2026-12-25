@@ -20,9 +20,9 @@ function tripCard(p){
  };
  render();
 }
-function freshStart(){
+function freshStart(forPlanning=false){
  const {x,y,z,updatedAt}=player,age=Date.now()-updatedAt;
- if(player.hasPos&&player.live&&age>=0&&age<=2500&&Number.isFinite(x)&&Number.isFinite(y)){
+ if(player.hasPos&&((player.live&&age>=0&&age<=2500)||(forPlanning&&holdFix(player,vmGameSession)))&&Number.isFinite(x)&&Number.isFinite(y)){
    return {x,y,z:Number.isFinite(z)?z:0,gps:true};
  }
  return {gps:false};
@@ -151,7 +151,7 @@ function initTrips(){
      (trip?t('Rebuild','Перестроить','重新规划','Recalcular'):t('Plan route','Построить','规划路线','Calcular'))+' · '+pending.length;
    build.disabled=busy||!pending.length;
    reset.hidden=!running;reset.textContent=t('Stop','Сбросить','停止','Detener');
-   const gps=trip?trip.start.gps:fromPlayer.checked&&freshStart().gps;
+   const gps=trip?trip.start.gps:fromPlayer.checked&&freshStart(true).gps;
    const source=gps?t('Player GPS','От игрока · GPS','玩家定位','GPS del jugador'):
      t('Start at the first pin','Старт с первой метки','从第一个标记出发','Salida desde la primera marca');
    const first=nextLeg();
@@ -182,7 +182,7 @@ function initTrips(){
  function planTrip(stops,permit=null){
    cancel();running=true;prior=stops;lastSource=sourceKey();
    if(!stops.length){message=t('Route complete','Маршрут завершён','路线完成','Ruta terminada');update();return}
-   const fix=fromPlayer.checked?freshStart():null;
+   const fix=fromPlayer.checked?freshStart(true):null;
    busy=true;update();
    const id=generation;
    const fail=()=>{if(id!==generation)return;stop();message=t('Route unavailable','Ошибка расчёта','路线不可用','Ruta no disponible');update()};

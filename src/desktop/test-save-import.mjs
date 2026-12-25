@@ -130,9 +130,15 @@ for(const [i,cap] of caps.entries())assert.equal(goals[i],i===27?undefined:cap);
 
 const done=['a8151ff9','95ce7b6c','a9d4522f','0179139d'];
 const vise={done_json:JSON.stringify(done),verified_json:JSON.stringify([done,done])};
+const checkedGoals={...vise,goals_json:'{"0":1,"1":15,"13":1,"27":1,"29":301,"34":91}',goals_rev:'20'};
+assert.deepEqual(run(checkedGoals).goals,{0:1,1:15,34:91});
+assert.deepEqual(run({...checkedGoals,goals_rev:'0'}).goals,{});
+assert.deepEqual(run({...checkedGoals,verified_json:undefined}).goals,{});
+assert.deepEqual(run(checkedGoals,{goals:{0:1,1:28,34:100}}).goals,{});
 assert(run(vise).ids.includes('og6_weapon-spawn-066'));
 assert(!run({done_json:'["a8151ff9"]'}).ids.includes('og6_weapon-spawn-066'));
 const live={playing:true,found:{[0x69818e68]:1},ramValid:true,done,events:[],actions:[{kind:'randy',model:'tempesta'}]};
+assert.deepEqual(run({playing:true,found:{},events:[],actions:Array(4096).fill(live.actions[0])}).ids,['og6_vehicle-request-002']);
 assert(run(live).ids.includes(card)&&run(live).ids.includes('og6_vehicle-request-002'));
 assert(!run({...live,ramValid:false}).ids.includes(card));
 assert(!run({...live,baseline:true}).ids.includes('og6_vehicle-request-002'));

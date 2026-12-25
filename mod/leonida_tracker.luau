@@ -34,8 +34,10 @@ vise.on_tick(function()
                     ))
                 end
 
-                -- Every 500 ms: sync in-game GPS waypoint & in-game clock
+                -- Repeat both values every ten seconds even when the clock is
+                -- frozen, so reopening the app can recover a still waypoint.
                 if tick % 5 == 0 then
+                    local refresh = tick % 100 == 0
                     local ok_a, active = pcall(vise.native.call, "MAP::IS_WAYPOINT_ACTIVE", "->b")
                     if ok_a then
                         if active == true then
@@ -43,7 +45,7 @@ vise.on_tick(function()
                             if ok_w and (wx ~= 0 or wy ~= 0) then
                                 local dx = wx - last_wx
                                 local dy = wy - last_wy
-                                if (not wp_known) or (not last_wp_active) or (dx * dx + dy * dy > 4.0) then
+                                if refresh or (not wp_known) or (not last_wp_active) or (dx * dx + dy * dy > 4.0) then
                                     wp_known = true
                                     last_wp_active = true
                                     last_wx, last_wy = wx, wy
@@ -51,7 +53,7 @@ vise.on_tick(function()
                                 end
                             end
                         else
-                            if (not wp_known) or last_wp_active then
+                            if refresh or (not wp_known) or last_wp_active then
                                 wp_known = true
                                 last_wp_active = false
                                 last_wx, last_wy = 0.0, 0.0
@@ -64,7 +66,7 @@ vise.on_tick(function()
                     local ok_ch, gh = pcall(vise.native.call, "CLOCK::GET_CLOCK_HOURS", "->i32")
                     local ok_cm, gm = pcall(vise.native.call, "CLOCK::GET_CLOCK_MINUTES", "->i32")
                     if ok_ch and ok_cm and gh >= 0 and gh <= 23 and gm >= 0 and gm <= 59 then
-                        if gh ~= last_h or gm ~= last_m then
+                        if refresh or gh ~= last_h or gm ~= last_m then
                             last_h, last_m = gh, gm
                             vise.log(string.format("LEONIDA_TIME %02d %02d", gh, gm))
                         end

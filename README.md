@@ -38,13 +38,15 @@ Right-click a marker to mark it found. Right-clicking again keeps the check. Use
 | Track a collection | Hide found items and keep collecting. Supported items can update in hidden categories without a notification. The progress panel groups items by tracking method. |
 | Remember a clue | Read a safe code, open a reference photo full screen, attach your own screenshot or leave a note. |
 | Check a save | Review automatic and manual marks by county or category. Undo a recent change or restore a local backup. |
-| Plan for 100% | Use a separate manual checklist for 35 objectives based on the [PowerPyx completion guide](https://www.powerpyx.com/gta-6-100-completion-checklist-guide/). A single card and a complete set count differently. |
+| Plan for 100% | Track 35 objectives based on the [PowerPyx completion guide](https://www.powerpyx.com/gta-6-100-completion-checklist-guide/). VISE can update up to 26 from game statistics. You can edit every value. A single card and a complete set count differently. |
 
 ### How live navigation works
 
 The itinerary stays in ViceMeridian. Only **one waypoint at a time** can go to the game. With **Next GPS pin after pickup** enabled, the next pin requires fresh GPS, a confirmed pickup of the current target, a saved progress change and removal of the pin from the rendered map. Driving past a target, marking it manually or skipping it does not send the next pin.
 
-VISE can report looted SCOOP containers and yellow crates near the player, as well as 19 vehicle deliveries. Update the scripts after updating the app. [What counts as found](docs/progress.md)
+When the app shows **GPS paused**, route planning can use the last known position from the current game session. Automatic waypoint changes wait for fresh GPS.
+
+VISE can report looted SCOOP containers and yellow crates near the player, as well as 19 vehicle deliveries. After updating the app, update the scripts under **Game connection**. Check **100% → Read goals from GTA via VISE** to enable live checklist updates. [What counts as found](docs/progress.md)
 
 Automatic tracking depends on available game events and statistics. Some items require manual confirmation. Profile selection is manual. [Route details](docs/routes.md) · [Tracking coverage](src/desktop/COLLECTIONS.md)
 
@@ -72,7 +74,9 @@ Screens captured in the Windows app with an isolated demo profile. Select an ima
 
 Open **Settings → Account** to sign in to [ViceNav](https://vicenav.ru/) or register. Link a playthrough to sync finds, favorites, personal pins, notes, route stops and checklist values. Each local playthrough has its own link. Offline use remains available. [Account guide](docs/accounts.md)
 
-**Save import** previews supported open JSON exports, the last VISE snapshot or progress from a local LootGoblin Tracker Full instance. Select the correct save slot and review the matches before applying. Encrypted ASAV files cannot be imported directly. [Formats and limitations](docs/save-import.md)
+Open **Save import → Local saves** to review a detected VODKA slot, a plain JSAV v3 file or a supported JSON export. Choose **Add to this playthrough** for a one-time import. **Sync changes automatically** applies the preview and watches that source for updates. Both options create a backup before adding progress. These features run locally without a separate tracker.
+
+For protected ASAV slots, load the save in the game and use live tracking. ViceMeridian only identifies the ASAV format. To check past SCOOP searches, review the VISE log or a supported open export. Only recorded searches can be recovered this way. The last VISE snapshot and log have no slot ID, so verify the active playthrough before importing. LootGoblin Tracker Full remains an optional source under **Other sources**. [Formats and limitations](docs/save-import.md)
 
 ## Keep your data
 

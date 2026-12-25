@@ -11,6 +11,13 @@ module.exports=(html,read)=>{
  html=html.replaceAll("T('⌖ Fijar en GTA VI', '⌖ Set in GTA VI')","markInGame()")
           .replaceAll("T('Fijar destino en GTA VI', 'Set GTA VI waypoint')","markInGame()");
  edit('initTrips();initLocalHelp();','initTrips();initLocalHelp();initSuite();');
+ // Keep the last valid session on screen without faking fresh telemetry.
+ edit('const useGame = player.live && player.gameHour !== null && player.gameMin !== null;',
+   'const useGame=hasClock(player,vmGameSession);');
+ edit("? (player.live ? T('Mapa automático", "? (hasClock(player,vmGameSession) ? T('Mapa automático");
+ edit('!radarEnabled || !player.live || !player.hasPos', '!radarEnabled || (!player.live&&!holdFix(player,vmGameSession)) || !player.hasPos');
+ edit("  if (player.live) {\n    const sp = Math.round(player.speedKmh);",
+   "  if(holdFix(player,vmGameSession)){liveTxt.textContent=[tripText('GPS paused','GPS на паузе','GPS 已暂停','GPS en pausa'),zone].filter(Boolean).join(' · ')}else if (player.live) {\n    const sp = Math.round(player.speedKmh);");
  edit('positionControls(poi);tripCard(poi);','compactLockCard(poi,dist);positionControls(poi);tripCard(poi);suiteCard(poi);');
  html=html.replaceAll("(sfId === 'all' || i.sf === sfId)","inSubfilter(i,sfId)")
    .replaceAll("(!sf || sf === 'all' || p.sf === sf)","viewSubfilter(p,sf)")

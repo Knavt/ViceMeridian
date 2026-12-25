@@ -23,6 +23,11 @@ async function submitDestination(wp,label='',liveOnly=false){
 function setGameWaypoint(x,y,z=10,label='',liveOnly=false){return submitDestination({x,y,z},label,liveOnly)}
 function clearGameWaypoint(){return submitDestination(null)}
 function onLiveData(d) {
+ if(d?.hasPos===false&&d.updatedAt===0){
+   player.hasPos=false;player.updatedAt=0;player.gameHour=null;player.gameMin=null;
+   checkProximityRadar(true);
+ }
+ if(d?.hasPos&&vmGameSession&&d.updatedAt<vmGameSession)return;
  if(d?.wpAckSeq&&pendingWpAck?.seq===d.wpAckSeq){
    const t=tripText;
    clearTimeout(wpTimeout);

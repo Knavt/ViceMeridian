@@ -97,19 +97,26 @@ const vmTargets=[
  [50,'Standard weapons|Обычное оружие|普通武器|Armas estándar'],
  [100,'Animals studied|Изученные животные|研究动物|Animales estudiados']
 ];
+let vmUpdateCounters=()=>{};
 function vmGoals(main){
+ const counters=[];
  const goals=disk.goals??={},score=vx(main,'strong','','metric');
  const refresh=()=>score.textContent=vmTargets.filter(([goal],i)=>goals[i]>=goal).length+' / '+vmTargets.length+' · '+vt('objectives|целей|目标|objetivos');
  refresh();
- vx(main,'p',vt('Manual checklist based on PowerPyx. Use the game counters. This is separate from map progress.|Ручной список по гайду PowerPyx. Вводи счётчики из игры. Прогресс меток считается отдельно.|根据 PowerPyx 手动记录游戏计数。与地图进度分开。|Lista manual según PowerPyx. Introduce los contadores del juego. El mapa se cuenta aparte.'));
+ vx(main,'p',vt('Confirmed game counters can increase these goals. You can also edit them. Map finds are counted separately.|Игра может повысить подтверждённые счётчики. Остальные можно заполнить вручную. Метки карты считаются отдельно.|已验证的游戏计数器可提高目标值，也可手动填写。地图进度单独统计。|Los contadores confirmados aumentan los objetivos. Puedes editar el resto. Las marcas se cuentan aparte.'));
+ const option=vr(main),auto=vx(option,'input');auto.type='checkbox';auto.id='vm-live-goals';auto.checked=disk.liveGoals!==false;
+ const label=vx(option,'label',vt('Read goals from GTA via VISE|Читать цели из GTA через VISE|通过 VISE 读取 GTA 目标|Leer objetivos de GTA con VISE'));label.htmlFor=auto.id;
+ auto.onchange=()=>{disk.liveGoals=auto.checked;writeProgress()};
  vmTargets.forEach(([goal,title],i)=>{
    const row=vr(main);row.classList.add('log');vx(row,'span',vt(title));
    const field=vx(row,'input');field.type='number';field.min=0;field.max=goal;field.value=goals[i]||0;field.ariaLabel=vt(title);
    vx(row,'small','/ '+goal);const done=vb(row,'✓',()=>{field.value=goal;field.onchange()});done.classList.toggle('accent',+field.value===goal);
    field.onchange=()=>{goals[i]=Math.min(goal,Math.max(0,Math.floor(+field.value||0)));field.value=goals[i];done.classList.toggle('accent',goals[i]===goal);refresh();writeProgress()};
+   counters.push(()=>{if(field!==document.activeElement)field.value=goals[i]||0;done.classList.toggle('accent',goals[i]===goal)});
  });
+ vmUpdateCounters=()=>{if(main.isConnected){refresh();counters.forEach(update=>update())}};
 }
-const vmBlank=()=>({found:[],markers:[],notes:{},trackedV2:{},tripList:[],activity:[],favorites:[],goals:{},queries:[],focusV1:{},views:[],cloudLink:null,saveLink:null});
+const vmBlank=()=>({found:[],markers:[],notes:{},trackedV2:{},tripList:[],activity:[],favorites:[],goals:{},queries:[],focusV1:{},views:[],cloudLink:null,saveLink:null,liveGoals:true});
 function vmProfileChange(root,id,name){
  const profiles=root.otherRuns??={},active=root.activeRun||'default';
  const old=Object.fromEntries(Object.entries(vmBlank()).map(([k,v])=>[k,root[k]??v]));

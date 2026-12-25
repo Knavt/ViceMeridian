@@ -1,5 +1,12 @@
 # ViceMeridian
 
+## Local saves and live objectives
+
+- [Save import](docs/save-import.md) now detects VODKA story slots and can watch a plain JSAV v3 file or a supported JSON file after confirmation. Protected ASAV slots are identified by their header. Load them in the game for live tracking.
+- Review previously logged SCOOP searches, yellow crates and Randy deliveries before importing them into a playthrough. Old events never advance the game waypoint.
+- The updated [VISE script](docs/progress.md) checks 25 objective counters and the story ending. Automated tests cover all 26 fields using simulated responses. Availability still needs verification in a live game.
+- When GPS pauses, the map keeps the last position and time from the current game session for planning. Automatic waypoint changes require fresh GPS.
+
 ## Accounts and save import · 2026-12-26
 
 - Optional [ViceNav accounts](docs/accounts.md) with per-playthrough sync, backups, conflict review and separate guest profiles.

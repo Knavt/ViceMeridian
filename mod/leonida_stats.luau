@@ -124,6 +124,38 @@ for _, id in STUNTS do table.insert(WATCH, { STAT_COMPLETION, id, STORY, id }) e
 for _, id in GANGS do table.insert(WATCH, { STAT_GANG_CLEARED, 0, id, id }) end
 for _, id in WEAPON_KITS do table.insert(WATCH, { 0, id, 0, id }) end
 
+-- Same (base, qualifier, owner) as readStats in save-import.mjs. The last
+-- two fields are the zero-based checklist row and its cap, never a pin ID.
+-- The story percentage is a float. Only an exact 100 confirms the finale.
+local GOALS: { { number } } = {
+    { 0xD3526971, 0xAE6E9C22, STORY, 0, 1 },
+    { 0x2494118A, 0,          STORY, 1, 100 },
+    { 0x66C83505, 0x336165A1, STORY, 2, 39 },
+    { 0x85209C63, 0xFF8E60AB, STORY, 3, 22 },
+    { 0x85209C63, 0x394A10CC, STORY, 4, 7 },
+    { 0x85209C63, 0x03DB1CA3, STORY, 5, 34 },
+    { 0x85209C63, 0x9FD5C77F, STORY, 6, 50 },
+    { 0xD5188146, 0x986F9D9B, STORY, 7, 100000 },
+    { 0xD5188146, 0x830D57D1, STORY, 8, 100000 },
+    { 0xD5188146, 0xF2100F6E, STORY, 9, 250000 },
+    { 0x06907D0C, 0,          STORY, 10, 8 },
+    { 0xD5188146, 0x45D2D4C4, STORY, 11, 200000 },
+    { 0xE07DDDC2, 0,          STORY, 17, 15 },
+    { 0xD70BB3FC, 0,          STORY, 21, 30 },
+    { 0x523F038C, 0x785B43AA, STORY, 22, 10 },
+    { 0x3568F5FE, 0,          STORY, 23, 42 },
+    { 0x40AF8ECA, 0,     0xE92206E3, 24, 4 },
+    { 0xE63546FD, 0xDA956BAB, STORY, 25, 5 },
+    { 0xEF2D00A2, 0,          STORY, 26, 2 },
+    { 0xED95C41D, 0,          STORY, 28, 42 },
+    { 0x44C9B543, 0x0A1A8FE7, STORY, 29, 300 },
+    { 0xA1A4B648, 0,          STORY, 30, 70 },
+    { 0xA49F352B, 0,          STORY, 31, 15 },
+    { 0x7AFE7032, 0x2B12592F, STORY, 32, 200 },
+    { 0x7AFE7032, 0x8DC8C123, STORY, 33, 50 },
+    { 0x7AFE7032, 0x75FA4D0C, STORY, 34, 100 },
+}
+
 local sid = buffer.create(12)
 local out = buffer.create(8)
 local cursor = 1
@@ -132,8 +164,14 @@ local last_json = nil
 local last_verified = nil
 local previous_read = nil
 local checked: { [number]: boolean } = {}
+local goals: { string } = {}
+local previous_goals, last_goals = nil, nil
+local heartbeat, revision = 0, 0
 local function restart()
+    if last_verified and last_verified ~= "[]" then vise.storage.set("verified_json", "[]") end
+    if last_goals and last_goals ~= "{}" then vise.storage.set("goals_json", "{}") end
     cursor, sweep, checked = 1, {}, {}
+    goals, previous_goals, last_goals, heartbeat = {}, nil, nil, 0
     previous_read, last_json, last_verified = nil, nil, nil
 end
 
@@ -169,16 +207,25 @@ local function owns_kit(ped: string, kit: number): boolean?
     return nil
 end
 
-local function read_stat(w: { number }): number?
+local function read_stat(w: { number }, as_float: boolean?): number?
     buffer.writeu32(sid, 0, w[1])
     buffer.writeu32(sid, 4, w[2])
     buffer.writeu32(sid, 8, w[3])
     buffer.writeu32(out, 0, 0)
-    local ok, got = pcall(vise.native.call, "STATS::STAT_ID_GET_INT", "buf,buf->b", sid, out)
+    local native = if as_float then "STATS::STAT_ID_GET_FLOAT" else "STATS::STAT_ID_GET_INT"
+    local ok, got = pcall(vise.native.call, native, "buf,buf->b", sid, out)
     if not ok or got ~= true then
         return nil
     end
-    return buffer.readi32(out, 0)
+    return if as_float then buffer.readf32(out, 0) else buffer.readi32(out, 0)
+end
+
+local function read_goal(w: { number })
+    local index = w[4]
+    local value = read_stat(w, index == 0)
+    if not value or value <= 0 or value % 1 ~= 0 then return end
+    if index == 0 and value ~= 100 then return end
+    table.insert(goals, string.format('"%d":%d', index, math.min(value, w[5])))
 end
 
 -- Model references and the Randy stat are documented in docs/progress.md.
@@ -306,16 +353,32 @@ local function finish_sweep()
     -- Unreadable stat IDs and unavailable inventories never count as zero.
     local verified = if previous_read == pair then pair else "[]"
     previous_read = pair
-    if verified ~= last_verified then
-        last_verified = verified
-        vise.storage.set("verified_json", verified)
+    local snapshot = "{" .. table.concat(goals, ",") .. "}"
+    local stable = if verified ~= "[]" and previous_goals == snapshot then snapshot else "{}"
+    previous_goals = snapshot
+    -- Disable the old pair before changing the data. Publish the new pair
+    -- last so even consumers reading between writes cannot mix two sweeps.
+    if verified ~= last_verified and verified == "[]" then
+        vise.storage.set("verified_json", "[]")
+    end
+    if stable ~= last_goals then
+        vise.storage.set("goals_json", stable)
     end
     if json ~= last_json then
         last_json = json
         vise.storage.set("done_json", json)
         vise.log("ViceMeridian: refreshed stats and inventory")
     end
-    sweep, checked = {}, {}
+    if verified ~= last_verified and verified ~= "[]" then
+        vise.storage.set("verified_json", verified)
+    end
+    if verified ~= "[]" and (verified ~= last_verified or stable ~= last_goals or heartbeat >= 12) then
+        heartbeat = 0
+        revision += 1
+        vise.storage.set("goals_rev", tostring(revision))
+    end
+    last_verified, last_goals = verified, stable
+    sweep, checked, goals = {}, {}, {}
 end
 local sweep_ok = true
 local reported = false
@@ -331,28 +394,37 @@ vise.on_tick(function(dt)
         restart()
         return
     end
-    if type(dt) == "number" then update_actions(ped, dt) end
+    if type(dt) == "number" then
+        if ped ~= last_ped or dt < 0 or dt > 1 then restart() end
+        if dt > 0 and dt <= 1 then heartbeat += dt end
+        update_actions(ped, dt)
+    end
     if cursor == 1 then
         sweep_ok = true
         refresh_inventories(ped)
     end
     for _ = 1, READS_PER_TICK do
-        local w = WATCH[cursor]
-        local done
-        if w[1] == 0 then
-            done = owns_kit(ped, w[2])
+        -- Share the existing per-frame budget. A goal costs one native read.
+        if cursor > #WATCH then
+            read_goal(GOALS[cursor - #WATCH])
         else
-            local count = read_stat(w)
-            done = if count == nil then nil else count ~= 0
-        end
-        if done ~= nil then
-            checked[w[4]] = true
-            if done then sweep[w[4]] = true end
-        else
-            sweep_ok = false
+            local w = WATCH[cursor]
+            local done
+            if w[1] == 0 then
+                done = owns_kit(ped, w[2])
+            else
+                local count = read_stat(w)
+                done = if count == nil then nil else count ~= 0
+            end
+            if done ~= nil then
+                checked[w[4]] = true
+                if done then sweep[w[4]] = true end
+            else
+                sweep_ok = false
+            end
         end
         cursor += 1
-        if cursor > #WATCH then
+        if cursor > #WATCH + #GOALS then
             cursor = 1
             if not reported then vise.log("Leonida stats full sweep: " .. tostring(sweep_ok)) reported = true end
             if next(checked) ~= nil then finish_sweep() else restart() end

@@ -6,6 +6,32 @@
  try{
    document.getElementById('lm-splash')?.dispatchEvent(new PointerEvent('pointerdown'));
    vmDlg.close();await sleep(600);
+   const sources=await invoke('save_sources');
+   result.formats=sources.map(s=>s.format);
+   const demo=sources.find(s=>s.id==='file-'+'4'.repeat(32));
+   if(demo){
+     const parsed=vmPreview(await vmReadSource(demo));
+     test(parsed.format==='containers'&&parsed.slotId==='preview','direct read');
+     result.read=true;
+   }
+   const start=Date.now()-10000;
+   const point=poiItems.find(it=>it.c==='og6_card'&&isTracked(it)&&!foundSet.has(it.id));
+   enabledCats.add(point.c);radarEnabled=true;todMode='auto';
+   vmTrackSession({gameRunning:true,gameSession:start});
+   const fix={hasPos:true,live:true,x:point.x,y:point.y,z:10,heading:0,updatedAt:Date.now(),gameHour:7,gameMin:23};
+   onLiveData(fix);checkProximityRadar(true);
+   const id=lastRadarPoiId;
+   test(id&&proxRadarEl.classList.contains('show')&&freshStart().gps,'live radar');
+   applyLocalWaypoint({x:point.x+10,y:point.y,z:10});lastLocalWpSendAt=0;
+   const paused={...fix,live:false,updatedAt:Date.now()-5000,gameHour:null,gameMin:null,waypoint:null};
+   onLiveData(paused);checkProximityRadar(true);
+   test(clkSrc.textContent==='GTA VI'&&clkTime.textContent==='07:23','pause clock');
+   test(lastRadarPoiId===id&&proxRadarEl.classList.contains('show')&&waypoint&&!freshStart().gps&&freshStart(true).gps,'pause radar');
+   onLiveData({...fix,gameMin:24,updatedAt:Date.now()});
+   test(clkTime.textContent==='07:24'&&freshStart().gps,'resume');
+   onLiveData(paused);vmTrackSession({gameRunning:false,gameSession:null});
+   test(clkSrc.textContent==='PC'&&!freshStart(true).gps&&!proxRadarEl.classList.contains('show'),'exit');
+   applyLocalWaypoint(null);result.pause=true;
    const user={id:101,username:'preview',role:'user'};
    let remote={revision:0,user,state:null};
    vmCloud.api=async(mode,body)=>{

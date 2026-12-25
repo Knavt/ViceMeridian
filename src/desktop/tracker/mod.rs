@@ -1,9 +1,9 @@
 mod live;
 mod actions;
-pub use actions::Actions;
+mod stats;
+pub use actions::{Action, Actions};
 use super::SharedApp;
 use std::{
-    fs,
     sync::{
         atomic::{AtomicU64, Ordering},
         Arc,
@@ -15,12 +15,20 @@ use tauri::{Emitter, State};
 
 static GENERATION: AtomicU64 = AtomicU64::new(0);
 
+// Manual preview only. VISE log entries have no save slot.
+#[tauri::command]
+pub fn vise_history(state: State<'_, Arc<SharedApp>>) -> Result<Vec<Action>, String> {
+    let path = state.vise_dir.lock().map_err(|_| "busy")?.join("vise.log");
+    actions::history(&path).map_err(|_| "missing".into())
+}
+
 #[tauri::command]
 pub fn start_collections(app: tauri::AppHandle, state: State<'_, Arc<SharedApp>>) {
     let generation = GENERATION.fetch_add(1, Ordering::Relaxed) + 1;
     let shared = state.inner().clone();
     thread::spawn(move || {
         let mut reader = live::LiveTracker::new();
+        let mut stats_feed = stats::StatsFeed::default();
         let mut prev = None;
         let mut last_counts = None;
         shared.actions.lock().unwrap().clear();
@@ -56,23 +64,14 @@ pub fn start_collections(app: tauri::AppHandle, state: State<'_, Arc<SharedApp>>
             let valid = active && reader.snapshot_read;
             let stable = valid && !reader.snapshot_baseline && last_counts.as_ref() == Some(&reader.live_found_counts);
             last_counts = valid.then(|| reader.live_found_counts.clone());
-            let stats = reader.session_started_at.and_then(|start| {
-                if !active || fs::metadata(&file).ok()?.modified().ok()? < start {
-                    return None;
-                }
-                let json: serde_json::Value =
-                    serde_json::from_slice(&fs::read(&file).ok()?).ok()?;
-                let done = serde_json::from_str::<Vec<String>>(json.get("done_json")?.as_str()?).ok()?;
-                let checked = json.get("verified_json").and_then(|v| v.as_str())
-                    .and_then(|s| serde_json::from_str::<(Vec<String>, Vec<String>)>(s).ok())
-                    .filter(|(ids, _)| *ids == done).map(|(_, keys)| keys);
-                Some((done, checked))
-            });
+            let stats = stats_feed.read(&file, reader.session_started_at, active, reader.snapshot_baseline);
             let actions = shared.actions.lock().unwrap().take(active && !reader.snapshot_baseline);
             let packet = serde_json::json!({
                 "playing":active, "denied":reader.access_denied, "found":reader.live_found_counts,
                 "actions":actions,
-                "events":events,"done":stats.as_ref().map(|s| &s.0), "checked":stats.as_ref().and_then(|s| s.1.as_ref()),
+                "gameRunning":reader.game_running, "gameSession":stats::game_session(reader.session_started_at),
+                "events":events,"done":stats.as_ref().map(|s| &s.done), "checked":stats.as_ref().and_then(|s| s.checked.as_ref()),
+                "goals":stats.as_ref().and_then(|s| s.goals.as_ref()),
                 "ramValid":valid,"ramStable":stable,"baseline":reader.snapshot_baseline
             });
             if prev.as_ref() != Some(&packet) && app.emit("leonida-collections", &packet).is_ok() {

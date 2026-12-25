@@ -1,4 +1,16 @@
 import {makeProgressSync,makeActionIndex,lostEvidence} from './sync.js';
+import {holdFix,hasClock,raiseGoals} from './session.js';
+let vmGameSession=null;
+function vmTrackSession(s){
+ if(typeof s.gameRunning!=='boolean')return;
+ const start=s.gameRunning&&Number.isSafeInteger(s.gameSession)?s.gameSession:null;
+ if(vmGameSession===start)return;
+ vmGameSession=start;
+ if(!start||player.updatedAt<start){
+   player.gameHour=null;player.gameMin=null;player.live=false;
+ }
+ updateLiveUI();updateClock();checkProximityRadar(true);markRenderDirty();
+}
 import {merge,applyRevision,collect,resolveFound,inSubfilter} from './collections.js';
 const [bundle,translations]=await Promise.all([
  fetch('./catalog.json').then(r=>r.json()),
@@ -115,7 +127,12 @@ async function watchCollections(){
  let refreshStatus=()=>{};
  window.LEONIDA_I18N.onChange(()=>refreshStatus());
  await listen('leonida-collections',async ({payload:s})=>{
+   vmTrackSession(s);
    const result=progressSync.apply(s);
+   if(useRevision2&&s.playing&&!s.baseline&&s.goals&&disk.liveGoals!==false&&raiseGoals(disk.goals??={},s.goals,vmTargets)){
+     result.metadata=true;
+     if(vmDlg.open&&vmPage==='goals')vmUpdateCounters();
+   }
    const renderStatus=()=>status.textContent=s.denied?T('Sin acceso al juego','Game access denied'):!s.playing?T('Esperando partida','Waiting for game'):
      '● '+T('Sincronización','Sync')+' · '+result.matched+(s.done===null?' · '+tripText('No progress data','Нет данных о прогрессе','暂无进度数据','Sin datos de progreso'):'');
    refreshStatus=renderStatus;renderStatus();
@@ -130,7 +147,8 @@ async function watchCollections(){
      updateProgressUI();markRenderDirty();
      await saved;
    }else if(result.metadata)writeProgress();
-   await invoke('preview_status',{details:JSON.stringify({...review,tracker:true,playing:s.playing,inventory:s.done?.length??null,records:Object.keys(s.found).length,matched:result.matched,markers:poiItems.length,found:foundSet.size,categories:poiData.categories.length,live:player.live,webgl:!!renderer.getContext()})});
+   await invoke('preview_status',{details:JSON.stringify({...review,tracker:true,playing:s.playing,inventory:s.done?.length??null,records:Object.keys(s.found).length,matched:result.matched,markers:poiItems.length,found:foundSet.size,categories:poiData.categories.length,live:player.live,webgl:!!renderer.getContext(),
+     session:!!vmGameSession,gameClock:hasClock(player,vmGameSession),held:holdFix(player,vmGameSession),counters:Object.keys(s.goals||{}).length})});
  });
  await invoke('start_collections');
 }

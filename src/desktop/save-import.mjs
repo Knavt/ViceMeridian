@@ -258,7 +258,7 @@ export function previewSaveImport(input,{items,tables,canonical=id=>id,collect,s
        for(const id of collect({playing:true,found:eventFlags,events,done:[]},tables,available))add(id,'collectibles');
      }
    }
-   if(!data.baseline)for(const action of limit(data.actions??[],2000)){
+   if(!data.baseline)for(const action of limit(data.actions??[],4096)){
      const id=tables.actions?.match(action);
      add(id,action?.kind==='randy'?'stats':action?.model===scoop?'scoop':'loot');
    }
@@ -379,6 +379,13 @@ export function previewSaveImport(input,{items,tables,canonical=id=>id,collect,s
      if(pair.length!==2||!Array.isArray(pair[0])||JSON.stringify(pair[0])!==JSON.stringify(values))fail('UNSUPPORTED');
      const checked=new Set(limit(pair[1]));
      if(values.some(h=>!checked.has(h)))fail('UNSUPPORTED');
+     if(typeof data.goals_json==='string'&&/^[1-9]\d*$/.test(data.goals_rev)){
+       const snapshot=read(data.goals_json);
+       if(object(snapshot))for(const [k,v] of Object.entries(snapshot)){
+         if(!/^(?:[0-9]|1[017]|2[1-689]|3[0-4])$/.test(k))continue;
+         if(Number.isSafeInteger(v)&&v>0&&v<=targets[k][1])goal(+k,v);
+       }
+     }
    }
    readDone(values);
  }else if(format==='live')readLive();
