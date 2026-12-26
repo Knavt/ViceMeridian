@@ -67,7 +67,7 @@ const art = {
 };
 
 const categories = {
-  portal:'bolt',perdibles:'warning',armas_unicas:'gun',saltos:'ramp',vuelo:'plane',saltos_base:'chute',
+  portal:'bolt',perdibles:'warning',armas_unicas:'gun',saltos:'ramp',helipads:'plane',saltos_base:'chute',
   secretos:'secret',submarino:'diving',pistas:'meteor',cajas_fuertes:'safe',guaridas:'gang',veh_raros:'car',
   pesca_caza:'fish',atms:'atm',arcades:'arcade',armerias:'gun',bancos:'bank',empeno:'jewel',talleres:'wrench',
   propiedades:'house',ropa:'shirt',barberias:'scissors',tatuajes:'heart',gimnasios:'gym',bares_comida:'burger',
@@ -120,7 +120,8 @@ const gameCategories=new Map([
   ['activity_gym','gimnasios'],
   ['location_gang_hideout','guaridas og6_gang'],
   ['index_story','misiones'],
-  ['activity_bridge_flight','og6_bridge vuelo'],
+  ['activity_bridge_flight','og6_bridge'],
+  ['location_helipad','helipads'],
   ['collectible_card','og6_card'],
   ['ambient_collectible_doubloons','og6_doubloon'],
   ['secret','og6_easteregg secretos'],
@@ -242,7 +243,7 @@ function group(color,ids,blips=''){
   for(const id of ids.split(' '))layers.set(id,color);
   for(const name of blips.split(' '))if(name)masks.set('blip_'+name+'.png',color);
 }
-group(purple,'saltos vuelo saltos_base og6_stunt og6_knife og6_bridge og6_basejump',
+group(purple,'saltos saltos_base og6_stunt og6_knife og6_bridge og6_basejump',
   'activity_stunt_jump activity_bridge_flight');
 group(purple,'submarino pesca_caza og6_underwater og6_hunting og6_fishing og6_bret og6_kittylab og6_meditation og6_event',
   'ambient_collectible_underwater collectible_kentons_treasure');
@@ -252,7 +253,7 @@ group(yellow,'og6_card og6_meteorite og6_doubloon og6_package og6_scoop og6_maga
   'collectible_card ambient_collectible_meteorite ambient_collectible_doubloons ambient_collectible discoverables');
 group(yellow,'guaridas og6_gang veh_raros og6_special','location_gang_hideout');
 group(gold,'armas_unicas og6_unique og6_loot','ambient_treasure_chest');
-group(teal,'propiedades botes og6_safehouse','ambient_house house location_dock location_helipad waypoint');
+group(teal,'propiedades botes og6_safehouse helipads','ambient_house house location_dock location_helipad waypoint');
 group(pink,'portal misiones og6_streetart og6_mural','index_story mission_unknown collectible_photo_op');
 group(pink,'ropa tatuajes barberias og6_clothing','store_barber store_clothes store_shoe store_tattoo');
 group(money,'bancos og6_bank og6_payday og6_smash og6_store og6_towatm','location_bank store_jewelry');

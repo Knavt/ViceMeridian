@@ -38,7 +38,6 @@ module.exports=function polish(html,read){
  edit('function saveCats() {','function saveCats() {tripUi?.progress();');
  edit('  renderPoiCanvas(W, H, dist, now);','  renderPoiCanvas(W, H, dist, now);tripPaint++;');
 
- edit("T('Ir al más cercano sin encontrar de esta categoría y fijar GPS', 'Jump to nearest unfound in this category & set GPS')","tripText('Show nearest unfound','Показать ближайшую ненайденную точку','显示最近未找到的地点','Ver el pendiente más cercano')");
  edit('  const term=normPlace(q);',`  const term=normPlace(q);
   const escHtml=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');`);
  edit('best = l.name;', 'best = districtName(l.name);');
@@ -49,7 +48,6 @@ module.exports=function polish(html,read){
  cut('  if (autoWp) {',"}\ndocument.getElementById('btn-nearest-unfound').onclick", "  showWpToast(tripText('Nearest','Ближайшая точка','最近','Más cercano')+' · '+placeTitle(best)+' ('+dTxt+')','ok');\n");
  edit('goToNearestUnfound(onlyCat = null, onlySf = \'all\', autoWp = false)',"goToNearestUnfound(onlyCat = null, onlySf = 'all')");
  edit("goToNearestUnfound(null, 'all', false)","goToNearestUnfound()");
- edit("goToNearestUnfound(c.id, curSf, true)","goToNearestUnfound(c.id, curSf)");
  edit("    showWpToast(\n      hideFound\n        ? `Encontrados ocultos del mapa (${foundSet.size})`\n        : `Mostrando todos los encontrados en el mapa (${foundSet.size})`,",`    showWpToast((hideFound?tripText('Found hidden','Найденные скрыты','已隐藏找到的标记','Encontrados ocultos'):tripText('Found shown','Найденные показаны','已显示找到的标记','Encontrados visibles'))+' · '+foundSet.size,`);
  edit("showWpToast(`✓ ${poi.n} oculto del mapa (tecla H para volver a verlo)`, 'ok');","showWpToast('✓ '+placeTitle(poi)+' · '+tripText('Found','Найдено','已找到','Encontrado'), 'ok');");
  return html;

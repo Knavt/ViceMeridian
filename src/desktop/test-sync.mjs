@@ -7,6 +7,21 @@ const disk={},found=new Set(['card']);
 let state=makeProgressSync(disk,found,x=>x,tables,all,collect);
 const packet=(found,extra={})=>state.apply({playing:true,events:[],found,ramValid:true,done:null,...extra});
 const hit=k=>({events:[[k,0,0,[]]]});
+
+// A corrected flight stat only retracts an automatic mark after a verified read.
+{
+ const old='og6_knife-flight-031',next='og6_knife-flight-028';
+ const flags={...tables,stat:{27:next,28:old}},ids=new Set([old,next]);
+ for(const mode of ['auto','manual','save']){
+   const markers=new Set([old]),profile={trackedV2:{auto:mode==='manual'?[]:[[old,[mode==='save'?'a:save':'v0000001b']]],manual:mode==='manual'?[old]:[]}};
+   const sync=makeProgressSync(profile,markers,id=>id,flags,ids,collect);
+   const read=checked=>sync.apply({playing:true,events:[],found:{},ramValid:false,done:['0000001b'],checked});
+   read([]);assert(markers.has(old)&&markers.has(next));
+   read(['0000001b','0000001c']);
+   assert.equal(markers.has(old),mode!=='auto');assert(markers.has(next));
+ }
+}
+
 const stats=['0000001b','00900aaa'];
 const initial=packet({10:1},{baseline:true,done:stats});
 assert.deepEqual([...initial.picked],[]);

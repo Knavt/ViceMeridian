@@ -535,3 +535,45 @@ clubes	v_0x3abbfc43_-3488_-4485	v_0x17137020_-3479_-4494	12.73	1.50	Sunrise RV P
 clubes	v_0x559abacd_-2491_-3373	v_0x8d0f205e_-2497_-3337	36.17	0.10	Nova Auto Junkyard in Hamlet. Same proper name in all four languages and same lot. Keep the marker by Nova Auto Repair and the M7 yard.
 secrets	og6_hidden-package-018	og6_easter-egg-036	22.74	0.10	Same Pelican Valley lab puzzle. Keep the instructions for restoring power and the 0072 code. The giant crab itself is separate.
 weapon	uw_sec_smg_blood	og6_weapon-spawn-024	25.25	15.40	Crabshack VF5 in Pelican Valley. Same unique variant on the pickup photo. Use GTAVIMap weapon_crabshack_vf5 and retain inventory check 9da186b7.
+helipad	og6_helipad-015	flt_2477476511_-7632_1927	4.90	2.46	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-057	flt_3263324085_-4995_1670	2.77	2.48	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-002	flt_600883605_-3985_-2474	13.27	2.13	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-001	flt_2180999008_-2945_4452	4.18	2.53	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-011	flt_4026432225_-2213_-753	3.83	2.12	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-012	flt_1492113908_-2213_-792	10.58	2.02	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-003	flt_345053629_-2037_-5150	2.98	1.55	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-054	flt_2255846839_-1972_-3555	6.17	2.73	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-055	flt_180369223_-1710_-2298	2.04	2.35	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-052	flt_2644014351_-1353_-2093	1.03	1.73	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-059	flt_118413870_-1158_-1977	4.27	2.33	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-047	flt_3429965230_-1115_-1203	1.77	2.35	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-005	flt_2157250406_-1111_-1458	4.62	1.61	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-007	flt_1294906797_-1032_974	0.60	4.40	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-030	flt_167761302_-909_62	0.41	0.32	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-028	flt_768069184_-903_295	1.20	2.66	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-031	flt_3111528695_-887_-135	1.34	2.22	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-039	flt_4276541032_-871_-832	1.14	2.07	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-036	flt_3995714742_-802_-430	0.71	1.79	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-045	flt_4042633680_-797_-1121	1.98	3.72	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-025	flt_2742428317_-786_767	1.35	2.40	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-046	flt_2377726503_-769_-1243	0.10	3.22	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-043	flt_906425047_-752_-989	1.98	2.78	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-032	flt_3841968170_-745_-165	2.50	2.75	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-029	flt_38875222_-744_286	0.50	2.63	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-044	flt_2139454150_-627_-928	1.43	1.93	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-040	flt_287581871_-617_-785	1.57	1.75	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-037	flt_3410346309_-572_-557	0.81	2.35	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-027	flt_4024339556_-513_562	1.60	2.21	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-041	flt_3667888891_-507_-795	1.94	2.02	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-042	flt_2216382746_-481_-854	0.78	2.09	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-033	flt_3479610919_-475_-165	1.00	2.30	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-038	flt_2388519878_-399_-512	1.14	2.72	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-049	flt_1581021718_46_-1076	1.25	1.68	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-051	flt_4105608524_1037_2119	2.57	2.12	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-006	flt_84924243_1505_383	1.46	2.06	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-024	flt_1248199126_1623_2513	1.42	2.08	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-023	flt_3292281175_1707_2257	4.00	2.01	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-022	flt_732059682_1865_1947	0.86	2.18	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-014	flt_2214324434_1959_-1227	0.60	1.91	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-021	flt_1710427132_1982_-326	1.22	2.42	Same pad and roof, separate from aerial stunts.
+helipad	og6_helipad-056	flt_222969016_1987_1396	1.03	2.23	Same pad and roof, separate from aerial stunts.

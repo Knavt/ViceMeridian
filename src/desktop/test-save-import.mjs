@@ -145,7 +145,7 @@ assert(!run({...live,baseline:true}).ids.includes('og6_vehicle-request-002'));
 const all={playing:true,ramValid:true,found:Object.fromEntries(Object.keys(tables.lookup).map(k=>[k,1])),events:[],
  done:[...Object.keys(tables.stat).filter(k=>!/^og6_(unique-weapon|weapon-spawn)-/.test(tables.stat[k]))
  .map(k=>(+k).toString(16).padStart(8,'0')),...Object.values(tables.weapons).flat()]};
-assert.equal(run(all).ids.length,2002);
+assert.equal(run(all).ids.length,2009);
 for(const [input,code] of [['{','INVALID_JSON'],[{},'UNSUPPORTED'],[[track,track],'UNSUPPORTED'],
  [{...vise,verified_json:'[]'},'UNSUPPORTED'],[{CodeSaveBlock:{Collectibles_2:{UniqueCollectibles:{keys:[2],stateFlags:[]}}}},'UNSUPPORTED']]){
  assert.throws(()=>run(input),e=>e.code===code);

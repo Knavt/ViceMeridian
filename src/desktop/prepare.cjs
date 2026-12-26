@@ -91,7 +91,6 @@ if(countStart<0||countEnd<countStart||countEnd-countStart>800)throw Error('Progr
 replace(html.slice(countStart,countEnd),'  const {trackTotal,trackFound,catFoundCounts}=spatial.counts(foundSet);\n');
 replace('    portalItems = poiItems.filter', '    spatial=makeMapIndex(poiItems,isTracked);\n    portalItems = poiItems.filter');
 replace("  fdList.innerHTML = '';", "  categoryRows.clear();fdList.innerHTML = '';");
-replace('      gDiv.appendChild(row);','      categoryRows.set(c.id,row);gDiv.appendChild(row);');
 replace('const row = fdList.querySelector(`.fd-cat[data-cat="${cat.id}"]`);','const row = categoryRows.get(cat.id);');
 replace('  let activeCount = 0;', '  const activeCount=countActive();');
 replace('    if (on) activeCount += shownCatTotal;', '');

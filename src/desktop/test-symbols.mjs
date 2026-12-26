@@ -37,7 +37,7 @@ assert.equal(symbolColor('blip_ambient_treasure_chest.png','#123456'),'#fab708')
 assert.equal(symbolColor('unknown.png','#123456'),'#123456');
 assert.equal(read('ui/native-icons.js').toString(),'export default '+JSON.stringify(native)+';');
 const categories=['og6_card','og6_flamingo','og6_scoop','og6_loot','cajas_fuertes','og6_shop','og6_food','og6_event','og6_stunt',
-  'saltos','vuelo','og6_bridge','og6_knife','og6_basejump','saltos_base','atms','og6_towatm','submarino','og6_treasure',
+  'saltos','helipads','og6_bridge','og6_knife','og6_basejump','saltos_base','atms','og6_towatm','submarino','og6_treasure',
   'og6_special','og6_bank','og6_payday','og6_safehouse','og6_race','misiones'].map(id=>({id}));
 const items=[{c:'og6_shop',id:'og6_haircut-002'},{c:'og6_food',id:'og6_food-and-drink-016'},{c:'cajas_fuertes',sf:'cofres'},{c:'og6_event',ic:'custom_ufo.svg'}];
 items.push({c:'og6_special',id:'og6_vehicle-spawn-001'},{c:'og6_special',id:'og6_standout-vehicle-001'},
@@ -48,7 +48,7 @@ for(const cat of categories){
   assert.equal(symbolColor(cat.icon),cat.color,cat.id);
   assert(files[displaySymbol(cat.icon,true)],cat.id);
 }
-for(const id of ['saltos','og6_stunt','vuelo','og6_bridge','og6_knife','og6_basejump','saltos_base']){
+for(const id of ['saltos','og6_stunt','og6_bridge','og6_knife','og6_basejump','saltos_base']){
   assert.equal(symbolColor(displaySymbol(icon(id),false)),'#aa81de');
   assert.equal(symbolColor(displaySymbol(icon(id),true)),'#f9f9f9');
 }
@@ -56,6 +56,7 @@ for(const id of ['og6_bank','og6_payday']){
   assert.equal(symbolColor(icon(id)),'#49ac59');
   assert.equal(symbolColor(displaySymbol(icon(id),true)),'#b9e6b9');
 }
+assert.equal(icon('helipads'),'blip_location_helipad.png');
 assert.equal(symbolColor(icon('og6_scoop')),'#ffd464');
 assert.equal(symbolColor(icon('misiones')),'#ff74a6');
 assert.equal(symbolColor(icon('og6_safehouse')),'#22e8cd');

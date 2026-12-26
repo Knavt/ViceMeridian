@@ -145,6 +145,13 @@ export function collect(packet,tables,available){
 // Apply reviewed pairs after the original matching pass so new rows cannot
 // silently change the decisions of revision 1.
 export function applyRevision(db,result,rev,personal=new Set()){
+ // Keep the two actual flight challenges next to the jumps in both maps.
+ const flights=['og6_bridge','og6_knife'].map(id=>db.categories.find(c=>c.id===id));
+ const slot=db.categories.findIndex(c=>c.id==='saltos');
+ if(slot>=0&&flights.every(Boolean)){
+   db.categories=db.categories.filter(c=>!flights.includes(c));
+   db.categories.splice(slot+1,0,...flights);
+ }
  const points=new Map(db.items.map(p=>[p.id,p]));
  const cats=new Map(db.categories.map(c=>[c.id,c]));
  for(const p of rev.items){

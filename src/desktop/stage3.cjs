@@ -83,7 +83,16 @@ module.exports=function desktop(html){
  edit('isEn ? enTip : I18N_TIPS_ES.get(id)','T(I18N_TIPS_ES.get(id),enTip)');
  edit('isEn ? enVal : _andEsCache.get(k)','window.LEONIDA_I18N.t(_andEsCache.get(k),enVal)');
  edit('A[k][en ? 1 : 0]', 'I.t(A[k][0],A[k][1])');
- edit('function buildFilterDrawer() {',read('groups.js')+'\nfunction buildFilterDrawer() {');
+ // The desktop drawer owns its category rows and their inline subfilters.
+ cut('  #fd-sub-tray {','  .fd-nearest-btn {','');
+ edit('  <div id="fd-sub-tray"></div>','');
+ edit("  ['#btn-nearest-unfound span:first-child', 'text', 'Nearest unfound'],",'');
+ cut('const fdSubTray =','function buildFilterDrawer() {',read('groups.js'));
+ cut('      const isOn = enabledCats.has(c.id);','      gDiv.appendChild(row);','');
+ edit('      gDiv.appendChild(row);','      appendCategory(gDiv,c);');
+ edit("      row.classList.toggle('on', on);","      syncCategory(row,cat,on,activeSf);");
+ edit('  renderActiveSubfilterTray();','');
+ edit("  btnFilters.classList.toggle('active', !closed);","  fdDrawer.inert=closed;btnFilters.setAttribute('aria-expanded',!closed);btnFilters.classList.toggle('active',!closed);");
  edit('fdList.appendChild(gDiv);','groupButtons(gDiv,g);fdList.appendChild(gDiv);');
  edit("photoLightbox.classList.add('open');","showPhoto();");
  edit("if (photoLightbox) photoLightbox.onclick = () => photoLightbox.classList.remove('open');",read('viewer.js'));

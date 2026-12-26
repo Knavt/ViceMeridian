@@ -107,7 +107,11 @@ export function makeProgressSync(disk,found,canonical,tables,available,collect){
    }
    for(const [id,keys] of owned){
      if(!available.has(id)||current.has(id))continue;
-     const absent=lostEvidence(keys,s,verified,done,tables.weapons[id]);
+     // A flight flag formerly attached to a neighbouring passage must not
+     // keep that old passage checked after its own stat was read as absent.
+     const flight=/^og6_(knife-flight|under-the-bridge)-/.test(id);
+     const proof=flight&&keys.length&&keys.every(k=>k[0]==='v')?sources.get(id)||keys:keys;
+     const absent=!manual.has(id)&&lostEvidence(proof,s,verified,done,tables.weapons[id]);
      if(absent){owned.delete(id);if(found.delete(id))removed.add(id)}
    }
    const decreased=lastRam&&Object.keys(lastRam).some(h=>(raw[h]||0)<lastRam[h]);

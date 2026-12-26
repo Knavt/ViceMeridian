@@ -122,6 +122,13 @@ function countActive(){
 }
 const isTracked=p=>catById.get(p.c)?.trackable||catById.get(p.extraCat)?.trackable;
 async function integrate(db){
+ // Old filters named this layer after both flight challenges.
+ if(enabledCats.delete('vuelo')){
+   enabledCats.add('og6_bridge');enabledCats.add('og6_knife');
+ }
+ for(const view of disk.views||[]){
+   if(view.cats?.includes('vuelo'))view.cats=[...new Set(view.cats.flatMap(id=>id==='vuelo'?['og6_bridge','og6_knife']:[id]))];
+ }
  const personal=new Set([...Object.keys(userNotes),...corrections.keys(),...Object.keys(disk.entrances||{}),...Object.keys(disk.placeChecks||{})]);
  for(const key of initialPhotos)personal.add(key);
  const result=merge(db,bundle.layer,tables.weapons,personal);
@@ -144,9 +151,7 @@ async function integrate(db){
 }
 let progressSync=null;
 async function watchCollections(){
- const status=document.createElement('span');
- status.style.cssText='display:block;font-size:11px;color:#8ce4cf;margin:4px 0';
- document.getElementById('fd-prog-val').parentElement.after(status);
+ const status=vx(fdDrawer.querySelector('.fd-prog-tools'),'span','','fd-sync');
  progressSync=makeProgressSync(disk,foundSet,canonical,tables,availableIds,collect);
  let refreshStatus=()=>{};
  window.LEONIDA_I18N.onChange(()=>refreshStatus());

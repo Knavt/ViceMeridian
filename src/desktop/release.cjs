@@ -19,11 +19,9 @@ module.exports=(html,read)=>{
  edit("  if (player.live) {\n    const sp = Math.round(player.speedKmh);",
    "  if(holdFix(player,vmGameSession)){liveTxt.textContent=[tripText('GPS paused','GPS на паузе','GPS 已暂停','GPS en pausa'),zone].filter(Boolean).join(' · ')}else if (player.live) {\n    const sp = Math.round(player.speedKmh);");
  edit('positionControls(poi);tripCard(poi);','compactLockCard(poi);positionControls(poi);tripCard(poi);suiteCard(poi);');
- html=html.replaceAll("(sfId === 'all' || i.sf === sfId)","inSubfilter(i,sfId)")
-   .replaceAll("(!sf || sf === 'all' || p.sf === sf)","viewSubfilter(p,sf)")
+ html=html.replaceAll("(!sf || sf === 'all' || p.sf === sf)","viewSubfilter(p,sf)")
    .replaceAll("sfActive && sfActive !== 'all' && it.sf !== sfActive","!viewSubfilter(it,sfActive)")
    .replaceAll("onlySf && onlySf !== 'all' && it.sf !== onlySf","!inSubfilter(it,onlySf)");
- edit("i.c === c.id && inSubfilter(i,sfId)","filterMember(i,c.id,sfId)");
  edit("if (it.c !== onlyCat && it.extraCat !== onlyCat) continue;","if (!filterMember(it,onlyCat,onlySf)) continue;");
  edit('if (!inSubfilter(it,onlySf)) continue;', '');
  edit('if (e.button === 2 || e.ctrlKey) manualPitch = true;', 'if (e.ctrlKey && e.button !== 2) manualPitch = true;');
