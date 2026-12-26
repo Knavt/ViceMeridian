@@ -1,18 +1,18 @@
 {
   "version": "2.5",
-  "points": 12234,
+  "points": 12231,
   "categories": 70,
-  "aliases": 2796,
+  "aliases": 2797,
   "symbols": 108,
   "codes": 131,
   "codeFilter": 102,
-  "digest": "3fb4c924c807950febb3ecc16c455849446869ba00acb6c748a777bd634dab4f",
+  "digest": "3a7416e0516bb6cd26700bb2383415ab9a08e907b895c571054f87e484486575",
   "data": {
     "data/pois.json": "e64c3e788d0e8ece7d2dab2bcae38f0b0a183bd437f9618a4dda697888b32863",
-    "data/open-map.json": "eca5dba75f163f0b5331197b7e8577b4f0783bcc5a7e307baa1677ab76f743b9",
-    "data/revision2.json": "fe5a0e7eefc523586bf829f0dca2f3b0c238084088bc346b4d8ed1a8801576c6",
-    "data/descriptions.json": "d2676724f430462bd049fdd1b13f13793f88af83c07def9c89f2d63f6ea4eabf",
-    "data/game-names.json": "1e8edb59df607b158598cdbf0a17f3e05378f63281aa5b5d09894d84c4005d01",
+    "data/open-map.json": "d9a0780e513df172cee5c54c8047c8090e4f531fe727cc2a8f1b6fec8d673294",
+    "data/revision2.json": "248fbc047e59f91857bab00836ac7dd1e612134d6b6b3b599ed1965af65d2626",
+    "data/descriptions.json": "031f60fd0ea6954072a079c1d8044b3cffc61e9dca710712cd8d8cafb919e413",
+    "data/game-names.json": "f2092b80738852f9905e05303e7fc118f17564dd1bea5d764c388443aed87ba2",
     "data/labels_es.json": "8e0dd7040984b1f3d94e5be1477775e1ec008e06ecac5a438dd49a59bc365674",
     "data/streets.json": "1c9b3e71845f45039aa06ec53c60debe6989d3cefce41cac0fd8c163c2699e98",
     "data/county_borders.json": "ca223389afcd0070c3dbc542d7ef26a5f08ca776aa6e38f8a10381a75200c2c5",
@@ -41,7 +41,7 @@
     "src/desktop/portal.mjs": "6b5ad9fd0d8287f56869237fb2abbe4e20fefb2eb606973f3c8fe0aaf1d72f2b"
   },
   "published": {
-    "updates/map-db.json": "346cf189d015043d4f3275c3843185201c1fcffd114f9acecf07eeeccc712c18",
-    "updates/map-db.br": "cffab5dde195986a665b425b8091f271f6028c03f7b8fbf8796537a29ca4b7bd"
+    "updates/map-db.json": "569753919d63ec3d548577845450e519668866954c9bbe3b45b4f2bdec722264",
+    "updates/map-db.br": "fa9e2af265c7e0b32d7e63708bd976e7ed17f41f44fa81eafd21d3ce3de960d1"
   }
 }

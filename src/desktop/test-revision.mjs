@@ -15,14 +15,20 @@ const old=load(1),now=load(2);
 const duplicates=Object.entries(rev.duplicates);
 assert.equal(duplicates.length,1071);
 const sites=Object.entries(rev.sites);
-assert.equal(sites.length,639);
+assert.equal(sites.length,640);
+assert.equal(now.aliases.get('og6_random-event-032'),'og6_easter-egg-005');
+for(const id of ['ec_circle_hell_spire_01_-7516_6468','ec_circle_hell_spire_03_-7506_6535']){
+ assert.equal(rev.withdrawn[id],null);
+ assert(!now.byId.has(id)&&!now.aliases.has(id));
+}
+assert.equal(now.byId.get('og6_easter-egg-005').img,'og6_random-event-032.webp');
 const protectedSites=load(2,new Set(Object.keys(rev.sites)));
 for(const [id,primary] of sites){
  assert.equal(now.aliases.get(id),primary);
  assert(protectedSites.byId.has(id)&&protectedSites.byId.has(primary));
 }
 const reviewed=duplicates.length+sites.length;
-assert.equal(now.byId.size,13917-reviewed);
+assert.equal(now.byId.size,13915-reviewed);
 assert.equal(now.byId.size,now.db.total);
 assert.equal(old.byId.size,13528);
 assert.equal(now.aliases.size,1084+reviewed+now.db.packAliases.size);
