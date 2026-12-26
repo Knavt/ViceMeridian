@@ -8,18 +8,20 @@
  out.labels=labelObjs.length;out.streets=streetNames.length;
  const gl=renderer.getContext();
  out.samples=gl.getParameter(gl.SAMPLES);
- for(const id of ['og6_card','og6_meteorite']){
-   const file=catById.get(id).icon,canvas=getIconEntry(file).canvas;
+ for(const [id,r,g,b,done] of [['og6_card',255,212,100],['og6_meteorite',255,212,100],
+    ['saltos',170,129,222],['og6_stunt',249,249,249,true],['og6_safehouse',34,232,205],
+    ['og6_towatm',73,172,89],['og6_scoop',255,212,100],['og6_knife',249,249,249,true]]){
+   const file=displaySymbol(catById.get(id).icon,done),canvas=getIconEntry(file).canvas;
    const rgba=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
-   let yellow=0,outline=0,clear=0;
+   let tinted=0,outline=0,clear=0;
    for(let i=0;i<rgba.length;i+=4){
      if(!rgba[i+3])clear++;
      if(rgba[i+3]<240)continue;
-     if(rgba[i]>235&&rgba[i+1]>195&&rgba[i+2]<55)yellow++;
+     if(Math.max(Math.abs(rgba[i]-r),Math.abs(rgba[i+1]-g),Math.abs(rgba[i+2]-b))<6)tinted++;
      if(rgba[i]<50&&rgba[i+1]<50&&rgba[i+2]<55)outline++;
    }
-   ok(yellow>1000&&outline>100&&clear>1000,'yellow blip with outline '+id);
-   out[id]={yellow,outline,clear};
+   ok(tinted>450&&outline>100&&clear>1000,'tinted blip with outline '+id+' '+[tinted,outline,clear]);
+   out[id]={tinted,outline,clear};
  }
  vmI.setLang('ru');enabledCats.clear();buildFilterDrawer();updateProgressUI();force2D=true;
  ok(!el('vm-flat'),'legacy setting');
@@ -334,8 +336,18 @@
  foundSet.clear();for(const id of prior)foundSet.add(id);
  enabledCats.clear();enabledCats.add('og6_card');enabledCats.add('og6_meteorite');
  buildFilterDrawer();updateProgressUI();
- await shot(9,-979,564,2300,1);
+ for(const id of ['og6_stunt','saltos','og6_drone','og6_race','og6_safehouse','og6_flamingo','og6_towatm','og6_scoop','og6_streetart','propiedades','bancos','og6_gang','og6_safe','og6_bridge'])enabledCats.add(id);
+ buildFilterDrawer();updateProgressUI();
+ await shot(9,-979,564,2300,0);
  ok(!batchFull&&batchOn&&batchHits.length&&gl.getError()===gl.NO_ERROR,'redraw after growth');
+ const jump=poiItems.find(p=>p.c==='og6_stunt'&&!foundSet.has(p.id));
+ const color=()=>pinFillForItem(jump,catById.get(jump.c).color);
+ ok(color()==='#aa81de','incomplete stunt');
+ openPoiCard(jump);el('ic-toggle-found').click();
+ ok(color()==='#f9f9f9'&&icBody.querySelector('.ic-badge-ico').dataset.ico===pinIcon(jump,catById.get(jump.c)),'completed stunt card');
+ el('ic-toggle-found').click();ok(color()==='#aa81de','undo stunt');
+ hideInfoCard();
+ await shot(8,-979,564,1590,1,.79,.22);
  out.test='passed';
  }catch(e){out.error=String(e);out.stack=e.stack?.slice(0,500)}
  await invoke('preview_status',{details:JSON.stringify(out)});return;

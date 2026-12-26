@@ -26,7 +26,6 @@ module.exports=(html,read)=>{
  edit("i.c === c.id && inSubfilter(i,sfId)","filterMember(i,c.id,sfId)");
  edit("if (it.c !== onlyCat && it.extraCat !== onlyCat) continue;","if (!filterMember(it,onlyCat,onlySf)) continue;");
  edit('if (!inSubfilter(it,onlySf)) continue;', '');
- edit("'cajas_fuertes::claves':", "'og6_safe::claves': '#34d399', 'cajas_fuertes::claves':");
  edit('if (e.button === 2 || e.ctrlKey) manualPitch = true;', 'if (e.ctrlKey && e.button !== 2) manualPitch = true;');
  edit("    openPoiCard(hit.poi);", "    openHitCard(hit);");
  edit('renderPoiCanvas(W, H, dist, now);tripPaint++;','renderPoiCanvas(W, H, dist, now);tripPaint++;vmLevels(dist,now);');

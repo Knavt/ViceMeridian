@@ -130,9 +130,21 @@ replace('class="pr-name">${T_POI(poi.n)}','class="pr-name">${T_POI(poi.n)}${mini
 
 fs.writeFileSync(path.join(output,'native-icons.js'),'export default '+JSON.stringify(require('./native-icons.cjs')())+';');
 fs.copyFileSync(path.join(__dirname,'symbols.mjs'),path.join(output,'symbols.js'));
-const legacyIcons=html.indexOf('// Official GTA VI blip PNG'),iconEnd=html.indexOf('let hoveredPoi = null;',legacyIcons);
-if(legacyIcons<0||iconEnd<0)throw Error('Marker renderer template');
-html=html.slice(0,legacyIcons)+fs.readFileSync(path.join(__dirname,'marker-ui.js'),'utf8')+'\n'+html.slice(iconEnd);
+// Use the shared palette and keep only the vehicle method labels from the mobile template.
+const palette=html.indexOf('const GTA_PIN_FILL ='),labels=html.indexOf('const VEH_METHOD_INFO ='),
+  labelEnd=html.indexOf('const SUBFILTER_PIN_FILL ='),iconEnd=html.indexOf('let hoveredPoi = null;',labelEnd);
+if(palette<0||labels<palette||labelEnd<labels||iconEnd<labelEnd)throw Error('Marker renderer template');
+html=html.slice(0,palette)+html.slice(labels,labelEnd).replace(/fill: '#[a-f0-9]{6}', /g,'')+
+  fs.readFileSync(path.join(__dirname,'marker-ui.js'),'utf8')+'\n'+html.slice(iconEnd);
+html=html.replaceAll('pinFillFor(c.id, c.color)','c.color')
+  .replaceAll('poi.ic || cat.icon','pinIcon(poi,cat)');
+replace("poi.ic || (cat ? cat.icon : '')",'pinIcon(poi,cat)');
+replace('const fill = pinFillForItem(it, cat ? cat.color : \'#f5f6fa\');',
+  'const icon=pinIcon(it,cat,isFound),fill=symbolColor(icon,it.fill||cat?.color);');
+replace('background: var(--accent-pink); border: 2px solid #fff;', 'background: #ff74a6; border: 2px solid #101626;');
+replace('background: #b45cff;', 'background: #22e8cd;');
+replace('color: 0xb45cff','color: 0x22e8cd');
+replace('color: 0xd07cff','color: 0x22e8cd');
 replace('preloadIcons(pRes.categories, poiItems);','await preloadIcons(pRes.categories, poiItems);');
 html=html.replaceAll(/\$\{ICON_BASE\}\$\{(\w+(?:\.icon)?)\}/g,'${symbolSources[$1]}');
 replace('width:16px;height:16px;border-radius:4px;border:1px solid #161822;background:${fillT};','width:20px;height:20px;');

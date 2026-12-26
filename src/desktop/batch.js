@@ -64,10 +64,10 @@ function buildBatch(dist,reset=false){
    const cat=catById.get(it.c),isPortal=it.c==='portal';
    const dense=it.c==='cajas_fuertes'||it.c==='lugares'||it.c==='bares_comida'||it.c==='atms';
    const sz=isPortal?(level===2?20:25):level===2?(dense?8:16):level?(dense?16:21):25;
-   const fill=pinFillForItem(it,cat?.color||'#f5f6fa');
-   const icon=it.ic||cat?.icon;
+   const icon=pinIcon(it,cat,isFound);
+   const fill=symbolColor(icon,it.fill||cat?.color);
    const loaded=sz>=14&&icon&&getIconEntry(icon)?.canvas;
-   const art=loaded&&!isPortal?icon:symbolColor(icon,fill);
+   const art=loaded&&!isPortal?icon:fill;
    const id=[sz,art,isFound,isPortal?it.step:''].join('|');
    const offset=sz>=14?sz*.5:0;
    if(!slots.has(id)){

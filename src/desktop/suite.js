@@ -175,7 +175,7 @@ function pinStrip(group,current){
  arrow(-1,'vm-prev','Previous marker|Предыдущая метка|上一个标记|Marcador anterior');
  const start=Math.max(0,Math.min(n-4,i-1));
  for(let k=start;k<Math.min(n,start+4);k++){
-   const p=group[k],cat=catById.get(p.c),icon=p.ic||cat?.icon;
+   const p=group[k],cat=catById.get(p.c),icon=pinIcon(p,cat);
    const b=vb(bar,'',()=>choose(k,'[aria-pressed=true]'),'vm-pin-icon');
    b.title=placeTitle(p);b.ariaLabel=b.title;
    b.setAttribute('aria-pressed',String(p===current));

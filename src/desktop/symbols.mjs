@@ -17,22 +17,22 @@ const art = {
   book:['M2 6Q10 4 16 9 22 4 30 6V25Q23 23 16 28 9 23 2 25Z','M16 9v18M6 11l5 1M6 16l5 1M21 12l5-1','M21 17l5-1'],
   magazine:['M8 2 28 7 23 30 3 25Z','M11 9l12 3-2 6-12-3ZM8 20l7 2','M11 6l12 3'],
   music:['M11 7 27 3V22C27 28 16 30 16 24Q16 19 22 19V11L15 13V25C15 31 3 32 3 26Q3 21 11 21Z','','M14 9l9-2'],
-  art:['M7 12H23V29H7ZM9 12 12 7H19L21 12ZM13 7V3H18V7','M8 18h14M12 21v4M24 5l5-2M25 9l4 1','M10 15h9'],
+  art:['M7 12H23V29H7ZM9 12 12 7H19L21 12ZM13 7V3H18V7','M8 18h14M12 21v4','M10 15h9','M24 5l5-2M25 9l4 1'],
   mural:['M5 4H27V28H5Z','M5 21l7-9 7 9 4-5 4 4M21 9h.1','M9 8h4'],
-  scan:['M2 16Q16-3 30 16 16 35 2 16Z','M16 10a6 6 0 1 1-.01 0M2 9V4h6M24 4h6v5M2 23v5h6M24 28h6v-5','M14 14h.1'],
+  scan:['M2 16Q16-3 30 16 16 35 2 16Z','M16 10a6 6 0 1 1-.01 0','M14 14h.1','M2 9V4h6M24 4h6v5M2 23v5h6M24 28h6v-5'],
   meteor:['M29 3 24 21C21 33 3 31 3 19Q3 13 10 10Z','M12 13a6 6 0 1 1-.01 0M18 10l5-3M22 15l3-4','M8 18l2-2'],
   secret:['M16 3C23 3 28 11 28 18A12 11 0 0 1 4 18C4 11 10 3 16 3Z','M5 17l5-3 5 5 6-5 6 3','M10 10l3-3'],
   alien:['M3 12C3-1 29-1 29 12Q29 22 16 29 3 22 3 12Z','M8 12q5 1 5 6-5-1-5-6M24 12q-5 1-5 6 5-1 5-6M15 23h2','M9 8l4-2'],
-  flamingo:['M3 14Q9 16 17 13L16 8Q16 2 23 2 29 2 29 10L24 8 21 8Q26 22 14 22 6 22 3 14Z','M11 21v8M16 22l5 2-5 5M23 5h.1','M9 17h5'],
+  flamingo:['M3 14Q9 16 17 13L16 8Q16 2 23 2 29 2 29 10L24 8 21 8Q26 22 14 22 6 22 3 14Z','M23 5h.1','M9 17h5','M11 19v10M16 20l6 4-5 5'],
   fish:['M3 9 10 13Q21 1 30 16 21 31 10 19L3 24Z','M22 10q-5 6 0 12M25 15h.1','M12 15l4-2'],
   hunt:['M10 12H22L29 10 25 17H22L19 27H13L10 17H7L3 10Z','M12 12 7 7V3M8 8 3 6M20 12l5-5V3M24 8l5-2M16 23h.1','M14 15h4'],
   anchor:['M14 12a5 5 0 1 1 4 0V22L23 20 21 17 29 15 28 22 26 21Q23 27 16 29 9 27 6 21L4 22 3 15 11 17 9 20 14 22Z','M16 7h.1M10 14h12'],
   diving:['M2 9Q15 6 26 9V16Q26 25 18 23L14 19 10 23Q2 24 2 16Z','M29 4v17q0 7-7 7h-5M5 14h18','M7 17v1M20 17v1'],
   plane:['M2 15 13 11 14 4 16 2 18 4 19 11 30 15V19L19 17 18 24 23 27V30L16 28 9 30V27L14 24 13 17 2 19Z','','M16 8v6'],
-  chute:['M2 15A14 12 0 0 1 30 15Q26 12 22 15 16 12 10 15 6 12 2 15ZM12 24H20V30H12Z','M10 14q0-7 6-11 6 4 6 11M3 15l10 9M29 15l-10 9M10 15l5 9M22 15l-5 9'],
+  chute:['M2 15A14 12 0 0 1 30 15Q26 12 22 15 16 12 10 15 6 12 2 15ZM12 24H20V30H12Z','M10 14q0-7 6-11 6 4 6 11','','M3 14l11 11M29 14 18 25M16 13v11'],
   ramp:['M3 25 24 14V25ZM6 8 21 5 20 2 29 6 23 14 22 10 7 13Z','','M15 22l6-3'],
-  flag:['M6 4Q11 1 17 5T29 5V19Q23 23 17 19T6 18Z','M5 3v26M5 10q7-2 12 2t12 0M12 4v13M22 7v13'],
-  drone:['M10 12H22V20H10ZM7 3a4 4 0 1 1-.01 0M25 3a4 4 0 1 1-.01 0M7 21a4 4 0 1 1-.01 0M25 21a4 4 0 1 1-.01 0','M10 10l3 3M22 10l-3 3M10 22l3-3M22 22l-3-3','M15 16h2'],
+  flag:['M6 4Q11 1 17 5T29 5V19Q23 23 17 19T6 18Z','M5 10q7-2 12 2t12 0M12 4v13M22 7v13','','M5 4v25'],
+  drone:['M10 12H22V20H10ZM7 3a4 4 0 1 1-.01 0M25 3a4 4 0 1 1-.01 0M7 21a4 4 0 1 1-.01 0M25 21a4 4 0 1 1-.01 0','','M15 16h2','M7 7l18 18M25 7 7 25'],
   ball:['M16 3A13 13 0 1 1 15.99 3','M3 16h26M16 3v26M6 7q11 9 0 18M26 7q-11 9 0 18'],
   yoga:['M16 3a4 4 0 1 1-.01 0M12 13H20L28 21 23 24Q31 28 22 29H10Q1 28 9 24L4 21Z','M11 20l-2 4 10 3M21 20l2 4-6 1'],
   lab:['M11 3H21V7H20V12L29 26Q30 29 26 29H6Q2 29 3 26L12 12V7H11Z','M9 18h14M13 23h.1M19 25h.1','M15 9v5'],
@@ -100,8 +100,10 @@ const overrides = {
 
 export function symbolSvg(name, color) {
   if(!Object.hasOwn(art,name)||!/^#[0-9a-f]{6}$/i.test(color))throw Error('Invalid map symbol '+name+' '+color);
-  const [shape,detail,light]=art[name];
+  const [shape,detail,light,lines]=art[name];
   return '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="-1 -1 34 34" stroke-linejoin="round" stroke-linecap="round" stroke="#101626">'+
+    // Thin parts outside the silhouette need both coloured ink and an outline.
+    (lines?'<path d="'+lines+'" fill="none" stroke-width="4.4"/><path d="'+lines+'" fill="none" stroke="'+color+'" stroke-width="2"/>':'')+
     '<path d="'+shape+'" fill="'+color+'" stroke-width="2.6"/>'+
     (detail?'<path d="'+detail+'" fill="none" stroke-width="2.4"/>':'')+
     (light?'<path d="'+light+'" fill="none" stroke="white" stroke-width="2" opacity=".9"/>':'')+'</svg>';
@@ -228,11 +230,87 @@ const preferDrawing=new Set([
   'og6_street-food-190'
  ]);
 
-// The two collectible blips ship as monochrome masks. The same tint is used
-// for overview dots and full-size symbols, regardless of the parent layer.
+// Normal HUD colours: https://kerosene.gg/research/world/blip-styles/
+// Specific uses on the map take precedence over generic styles. The last
+// accents are for guide-only places, alerts and codes with no distinct blip.
+const purple='#aa81de',blue='#9eb6f4',pink='#ff74a6',teal='#22e8cd',
+  yellow='#ffd464',gold='#fab708',service='#d9e6f9',white='#f9f9f9',
+  money='#49ac59',mint='#b9e6b9',car='#5ecdff',secret='#a6edaf',
+  code='#54edb1',landmark='#ffad79',flamingo='#ff80b7';
+const layers=new Map(),masks=new Map();
+function group(color,ids,blips=''){
+  for(const id of ids.split(' '))layers.set(id,color);
+  for(const name of blips.split(' '))if(name)masks.set('blip_'+name+'.png',color);
+}
+group(purple,'saltos vuelo saltos_base og6_stunt og6_knife og6_bridge og6_basejump',
+  'activity_stunt_jump activity_bridge_flight');
+group(purple,'submarino pesca_caza og6_underwater og6_hunting og6_fishing og6_bret og6_kittylab og6_meditation og6_event',
+  'ambient_collectible_underwater collectible_kentons_treasure');
+group(blue,'gimnasios arcades og6_arcade og6_race og6_drone og6_hoop og6_leisure og6_range',
+  'activity_gym ambient_arcade store_gun_range');
+group(yellow,'og6_card og6_meteorite og6_doubloon og6_package og6_scoop og6_magazine og6_treasure og6_bottle og6_bookswap og6_playlist og6_watch',
+  'collectible_card ambient_collectible_meteorite ambient_collectible_doubloons ambient_collectible discoverables');
+group(yellow,'guaridas og6_gang veh_raros og6_special','location_gang_hideout');
+group(gold,'armas_unicas og6_unique og6_loot','ambient_treasure_chest');
+group(teal,'propiedades botes og6_safehouse','ambient_house house location_dock location_helipad waypoint');
+group(pink,'portal misiones og6_streetart og6_mural','index_story mission_unknown collectible_photo_op');
+group(pink,'ropa tatuajes barberias og6_clothing','store_barber store_clothes store_shoe store_tattoo');
+group(money,'bancos og6_bank og6_payday og6_smash og6_store og6_towatm','location_bank store_jewelry');
+group(mint,'empeno og6_fence cajas_fuertes og6_safe','store_pawn robbery_safe ambient_safe');
+group(service,'armerias talleres bares_comida comercios combustible clubes atms og6_food og6_shop',
+  'ambient_atm location_charge_station location_hotel location_nightclub location_strip_club store_bar store_convenience store_electronics store_food store_food_burgershot store_food_pollodiablo store_food_tacobomb store_gas_station store_gun store_liquor store_mall store_mod_bike store_mod_boat store_mod_vehicle store_paynspray');
+group(white,'og6_transport og6_pickup','impounded marker_diamond');
+group(car,'og6_spawn og6_request');
+group(secret,'secretos og6_easteregg','secret');
+group(landmark,'lugares og6_building og6_civic','location_monument location_police_station');
+group(flamingo,'og6_flamingo');
+group('#ff8189','perdibles');
+group('#70daf1','pistas og6_waink');
+group('#bdcde1','zonas_poi og6_other');
+
+// A single mask may represent both an ordinary ATM and a towable one, or
+// a dive site and a treasure. Include the tint in the cache key in that case.
+const variant=(file,color)=>file.replace(/(-[0-9a-f]{6})?\./,'-'+color.slice(1)+'.');
+const completed=new Map();
+for(const file of ['blip_activity_stunt_jump.png','blip_activity_bridge_flight.png',
+  variant('plane.svg',purple),variant('chute.svg',purple),variant('ramp.svg',purple)]){
+  completed.set(file,variant(file,white));
+}
+for(const file of ['blip_location_bank.png',variant('cash.svg',money)]){
+  completed.set(file,variant(file,mint));
+}
+export function displaySymbol(file,found){
+  return found&&completed.get(file)||file;
+}
 export function symbolColor(file,fallback){
-  return file==='blip_collectible_card.png'||file==='blip_ambient_collectible_meteorite.png'
-    ? '#ffda29' : fallback;
+  if(!file)return fallback;
+  const color=masks.get(file);
+  if(color)return color;
+  const hex=/-([0-9a-f]{6})\.(?:svg|png)$/.exec(file);
+  if(!hex)return fallback;
+  masks.set(file,'#'+hex[1]);
+  return '#'+hex[1];
+}
+
+function itemColor(p,file,name,base){
+  if(file==='blip_ambient_atm.png'&&p.c==='og6_towatm')return money;
+  if(file==='blip_collectible_kentons_treasure.png'&&p.c==='og6_treasure')return yellow;
+  if(file==='blip_store_convenience.png'&&p.c==='og6_store')return money;
+  if(file==='blip_robbery_safe.png'&&p.sf==='claves')return code;
+  if(file==='blip_store_pawn.png'&&(p.c==='og6_smash'||p.alt?.id?.startsWith('og6_smash-n-grab-')))return money;
+  if(file)return symbolColor(file,base);
+  if(name==='flamingo')return flamingo;
+  if(name==='alien')return secret;
+  if(name==='package')return yellow;
+  if(p.c==='pesca_caza'&&p.sf==='legendario')return gold;
+  if(p.c==='og6_special'&&p.id.startsWith('og6_vehicle-spawn-'))return car;
+  if(p.c==='og6_other'){
+    if(/^og6_(car-meet|shipwreck|strangers)-/.test(p.id))return purple;
+    if(p.id.startsWith('og6_wyman-car-'))return car;
+    if(p.id.startsWith('og6_car-dealership-'))return service;
+    if(p.id.startsWith('og6_waink-'))return layers.get('og6_waink');
+  }
+  return base;
 }
 
 // The catalog contains 64px transparent blips, some with their own outline.
@@ -245,23 +323,18 @@ export function symbolCanvas(img,file){
   ctx.drawImage(img,0,0,size,size);
   if(!file.endsWith('.png'))return canvas;
   const pixels=ctx.getImageData(0,0,size,size),rgba=pixels.data;
-  const color=symbolColor(file);
-  if(color){
-    // Multiply the grayscale artwork so black seams and alpha survive.
-    const tint=parseInt(color.slice(1),16);
-    const green=((tint>>8)&255)/255,blue=(tint&255)/255;
-    for(let i=0;i<rgba.length;i+=4){
-      rgba[i+1]*=green;
-      rgba[i+2]*=blue;
-    }
-    ctx.putImageData(pixels,0,0);
-  }
+  const color=symbolColor(file),tint=color?parseInt(color.slice(1),16):0xffffff;
+  const r=(tint>>16)/255,g=((tint>>8)&255)/255,b=(tint&255)/255;
   let dark=0,light=0;
   for(let i=0;i<rgba.length;i+=4){
-    if(rgba[i+3]<140)continue;
-    if(rgba[i]<55)dark++;
-    if(rgba[i]>180)light++;
+    // Check the original ink, before teal or purple reduces the red channel.
+    if(rgba[i+3]>=140){
+      if(rgba[i]<55)dark++;
+      if(rgba[i]>180)light++;
+    }
+    rgba[i]*=r;rgba[i+1]*=g;rgba[i+2]*=b;
   }
+  if(color)ctx.putImageData(pixels,0,0);
   if(dark>45&&light>20)return canvas;
   const mask=document.createElement('canvas');
   mask.width=mask.height=size;
@@ -289,12 +362,13 @@ function nativeItem(p){
   return type(p.id)||type(p.alt?.id)||gameCategories.get(p.c);
 }
 
-export function assignSymbols(db,categoryFill,itemFill,native) {
+export function assignSymbols(db,native) {
   const icons=Object.create(null), cats=new Map();
   function register(file,name,fill){
     if(file&&Object.hasOwn(native,file)){
-      icons[file]=native[file];
-      return file;
+      const key=fill===symbolColor(file,fill)?file:variant(file,fill);
+      icons[key]=native[file];
+      return key;
     }
     const key=name+'-'+fill.slice(1)+'.svg';
     icons[key]??='data:image/svg+xml;base64,'+btoa(symbolSvg(name,fill));
@@ -302,19 +376,29 @@ export function assignSymbols(db,categoryFill,itemFill,native) {
   }
   const override=file=>overrides[file?.replace(/^(blip|custom)_|\.(png|svg)$/g,'')];
   for(const cat of db.categories){
-    const name=categories[cat.id],color=categoryFill(cat.id,cat.color);
+    const name=categories[cat.id],color=layers.get(cat.id)??cat.color;
+    cat.color=color;
     cat.icon=register(gameCategories.get(cat.id),name,color);
     cats.set(cat.id,{name,color,icon:cat.icon});
   }
   for(const p of db.items){
     const cat=cats.get(p.c);
-    const fill=p.c==='og6_safe'&&p.sf==='claves'?'#34d399':itemFill(p,cat.color);
     const file=nativeItem(p);
-    const key=register(file,override(p.ic)||cat.name,fill);
+    const name=override(p.ic)||cat.name;
+    const fill=itemColor(p,file,name,cat.color);
+    const key=register(file,name,fill);
+    if(fill!==cat.color)p.fill=fill;
+    else delete p.fill;
     if(key!==cat.icon)p.ic=key;
     else delete p.ic;
-    if(p.inc)p.inc=p.inc.map(file=>register(file,override(file)||'pin',fill));
+    if(p.inc)p.inc=p.inc.map(file=>register(file,override(file)||'pin',symbolColor(file,fill)));
   }
-  register('blip_waypoint.png','pin','#5aeafa');
+  register('blip_waypoint.png','pin',teal);
+  // Only a handful of icons change colour with progress. Prepare each once.
+  for(const [file,done] of completed){
+    if(!icons[file])continue;
+    if(file.endsWith('.png'))icons[done]=icons[file];
+    else register(null,file.split('-')[0],symbolColor(done));
+  }
   return icons;
 }

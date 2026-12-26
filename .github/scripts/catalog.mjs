@@ -30,9 +30,9 @@ const files=(list,dir)=>Object.fromEntries(list.map(f=>[f,sha(read(f,dir))]));
 
 // Stable shape shared with web/tests/check.mjs. Normalize null and omitted values.
 export function fingerprint({items,categories,aliases,icons}){
-  const points=items.map(p=>[p.id,p.c,p.extraCat,p.x,p.y,p.z,p.step,p.ic,p.codes,
+  const points=items.map(p=>[p.id,p.c,p.extraCat,p.x,p.y,p.z,p.step,p.ic,p.fill,p.codes,
     p.doorCode,p.codeHint,!!p.codeFilter]);
-  const groups=categories.map(c=>[c.id,c.icon]);
+  const groups=categories.map(c=>[c.id,c.icon,c.color]);
   return sha(JSON.stringify([points,groups,Object.entries(aliases).sort(),Object.entries(icons).sort()]));
 }
 function snapshot(){
@@ -45,9 +45,7 @@ function snapshot(){
   const ctx=vm.createContext({tables});
   vm.runInContext(read('src/desktop/details.js'),ctx);
   ctx.applyCodes(db.items,db.categories);
-  const html=read('data/mobile_ui.html');
-  vm.runInContext(html.slice(html.indexOf('const GTA_PIN_FILL ='),html.indexOf('// Official GTA VI blip PNG')),ctx);
-  const icons=assignSymbols(db,ctx.pinFillFor,ctx.pinFillForItem,nativeIcons());
+  const icons=assignSymbols(db,nativeIcons());
   const ids=new Set();
   for(const p of db.items){
     assert(p.id&&!ids.has(p.id)&&Number.isFinite(p.x)&&Number.isFinite(p.y),p.id);

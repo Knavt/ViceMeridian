@@ -71,10 +71,9 @@ module.exports=function(html){
  const a=html.indexOf('    if (!isFullPin) {',html.indexOf('function drawPins('));
  const b=html.indexOf('    poiCtx.restore();\n  }\n}',a);
  if(a<0||b<0||b-a>5000)throw Error('sprite');
- const body='      drawSymbol(poiCtx,sx,cy,sz,it.ic||cat?.icon,fill,isPortal&&it.step,isSel||isHov,isFound);';
+ const body='      drawSymbol(poiCtx,sx,cy,sz,icon,fill,isPortal&&it.step,isSel||isHov,isFound);';
  html=html.slice(0,a)+`    // Reuse pre-rendered icons while panning. A missing icon is never cached.
     if(mediumZoom&&!isSel&&!isHov&&!isPortal){
-      const icon=it.ic||cat?.icon;
       const key=[sz,fill,icon,isFound].join('|');
       let sprite=sprites.get(key);
       if(!sprite){
