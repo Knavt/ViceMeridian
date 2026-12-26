@@ -34,7 +34,7 @@
     "src/desktop/collections.mjs": "78b913640bd3faf5ddce4e5a68a71db3d7da61a90b8d5a032e1c39d890f8256d",
     "src/desktop/packs.mjs": "36a9675f650b095fd6332867dc01c5cc034d4b03ee115af7ed4eec5bf1c0578f",
     "src/desktop/details.js": "94d1a36c3b8b1a7be7cb77642d33c276b653345b4ef1b94a8129159bcbd7bdf8",
-    "src/desktop/symbols.mjs": "a1a44b9cd1fa0c71bfa567e516ce1bf87fe781737dd87c907da60c340b5f1033",
+    "src/desktop/symbols.mjs": "a8f3b082c357796ff41e3b6c6d33048cab55ea1092b21628050a801f98ab31fe",
     "src/desktop/native-icons.cjs": "10258fbdf6182a96b53c4374cec3643e50ca90e7af6da44ae374e82781f82371",
     "src/desktop/journal.js": "f7b3474b06e1150f74ffde6d8b6ae6b45ac9f3ee0c4dc08f8edef94fb2845714",
     "src/desktop/road-links.mjs": "14ba0b42a2688f6bad7a67579c1f281ac58a8c8e35e5240be6e52fd739fcd1cb",

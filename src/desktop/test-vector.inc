@@ -8,6 +8,19 @@
  out.labels=labelObjs.length;out.streets=streetNames.length;
  const gl=renderer.getContext();
  out.samples=gl.getParameter(gl.SAMPLES);
+ for(const id of ['og6_card','og6_meteorite']){
+   const file=catById.get(id).icon,canvas=getIconEntry(file).canvas;
+   const rgba=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+   let yellow=0,outline=0,clear=0;
+   for(let i=0;i<rgba.length;i+=4){
+     if(!rgba[i+3])clear++;
+     if(rgba[i+3]<240)continue;
+     if(rgba[i]>235&&rgba[i+1]>195&&rgba[i+2]<55)yellow++;
+     if(rgba[i]<50&&rgba[i+1]<50&&rgba[i+2]<55)outline++;
+   }
+   ok(yellow>1000&&outline>100&&clear>1000,'yellow blip with outline '+id);
+   out[id]={yellow,outline,clear};
+ }
  vmI.setLang('ru');enabledCats.clear();buildFilterDrawer();updateProgressUI();force2D=true;
  ok(!el('vm-flat'),'legacy setting');
  if(el('btn-filters').classList.contains('active'))el('btn-filters').click();
@@ -297,6 +310,32 @@
  const v=batchData.version;markRenderDirty();await sleep(160);
  ok(batchData.version===v&&pick()===firstId&&firstId,'reuse positions and picking');
  out.reuse=true;
+ const redraw=()=>drawBatch(innerWidth,innerHeight,distanceNow,performance.now());
+ for(const mode of ['hover','selection']){
+   hoveredPoi=mode==='hover'?anchor.poi:null;
+   selectedPoi=mode==='selection'?anchor.poi:null;
+   redraw();
+   const version=batchData.version,number=batchHits.length;
+   const hit=batchHits.find(h=>h.poi===anchor.poi);
+   ok(hit,mode+' visible');
+   const before=pickBatch(hit.sx,hit.sy)?.poi;
+   redraw();
+   ok(batchData.version===version&&batchHits.length===number&&before===anchor.poi&&
+     pickBatch(hit.sx,hit.sy)?.poi===before,mode+' cache and hit grid');
+ }
+ hoveredPoi=selectedPoi=null;
+ out.atlasMiB=batchAtlas.width*batchAtlas.height*4/1048576;
+ enabledCats.clear();activeSubFilters.clear();hideFound=false;
+ for(const c of poiData.categories)enabledCats.add(c.id);
+ for(let i=0;i<poiItems.length;i+=2)foundSet.add(poiItems[i].id);
+ pinVersion++;redraw();
+ ok(!batchFull&&slots.size>128&&slots.size<=columns*atlasGrid.y&&gl.getError()===gl.NO_ERROR,'grow atlas');
+ out.expandedMiB=batchAtlas.width*batchAtlas.height*4/1048576;
+ foundSet.clear();for(const id of prior)foundSet.add(id);
+ enabledCats.clear();enabledCats.add('og6_card');enabledCats.add('og6_meteorite');
+ buildFilterDrawer();updateProgressUI();
+ await shot(9,-979,564,2300,1);
+ ok(!batchFull&&batchOn&&batchHits.length&&gl.getError()===gl.NO_ERROR,'redraw after growth');
  out.test='passed';
  }catch(e){out.error=String(e);out.stack=e.stack?.slice(0,500)}
  await invoke('preview_status',{details:JSON.stringify(out)});return;

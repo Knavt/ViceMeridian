@@ -1,5 +1,5 @@
 import nativeIcons from './native-icons.js';
-import {assignSymbols,symbolCanvas} from './symbols.js';
+import {assignSymbols,symbolCanvas,symbolColor} from './symbols.js';
 const REF_BASE=DATA_BASE+'refs/';
 
 let symbolSources;
@@ -34,7 +34,7 @@ function drawSymbol(ctx,x,y,size,file,fill,step,active,found){
     ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(step,x,y+.5);
   }else if(full&&iconCache.has(file)){
     ctx.drawImage(iconCache.get(file).canvas,x-size/2,y-size/2,size,size);
-  }else disc(x,y,size*.38,fill,'#101626',1.1);
+  }else disc(x,y,size*.38,symbolColor(file,fill),'#101626',1.1);
   if(found&&full){
     const cx=x+size*.37,cy=y-size*.37,r=Math.max(4.5,size*.21);
     disc(cx,cy,r,'#101626','#edfffb',1.1);

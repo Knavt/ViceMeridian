@@ -40,7 +40,10 @@ module.exports=function vector(html,read){
  // A stationary desktop with no live animations doesn't need to redraw
  // every refresh. Keep rendering on input, loading, movement and GPS updates.
  edit('if (IS_MOBILE_UI) {\n    const camKey =','{\n    const camKey =');
- edit('const isMoving = !!anim', 'const isMoving = player.live || wpGroup.visible || !!hoveredPoi || !!anim');
+ // A hover changes the highlight once. Holding the pointer over a marker
+ // doesn't animate it and should not keep the entire map at full frame rate.
+ edit('const camKey = (camera.position.x|0)', "const camKey = (hoveredPoi?.id||'')+'|'+(camera.position.x|0)");
+ edit('const isMoving = !!anim', 'const isMoving = player.live || wpGroup.visible || !!anim');
  edit('function markRenderDirty(ms = 900) {', "window.addEventListener('keydown',()=>markRenderDirty());\nwindow.addEventListener('resize',()=>markRenderDirty());\nfunction markRenderDirty(ms = 900) {");
  edit('const modeStr = pitchDeg > 82', 'const modeStr = flatActive');
  html=html.replaceAll('.project(camera)', '.project(mapProjection)')

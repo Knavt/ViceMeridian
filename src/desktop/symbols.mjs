@@ -228,6 +228,13 @@ const preferDrawing=new Set([
   'og6_street-food-190'
  ]);
 
+// The two collectible blips ship as monochrome masks. The same tint is used
+// for overview dots and full-size symbols, regardless of the parent layer.
+export function symbolColor(file,fallback){
+  return file==='blip_collectible_card.png'||file==='blip_ambient_collectible_meteorite.png'
+    ? '#ffda29' : fallback;
+}
+
 // The catalog contains 64px transparent blips, some with their own outline.
 // Add contrast only to silhouettes that otherwise disappear over roads.
 export function symbolCanvas(img,file){
@@ -237,7 +244,18 @@ export function symbolCanvas(img,file){
   const ctx=canvas.getContext('2d');
   ctx.drawImage(img,0,0,size,size);
   if(!file.endsWith('.png'))return canvas;
-  const rgba=ctx.getImageData(0,0,size,size).data;
+  const pixels=ctx.getImageData(0,0,size,size),rgba=pixels.data;
+  const color=symbolColor(file);
+  if(color){
+    // Multiply the grayscale artwork so black seams and alpha survive.
+    const tint=parseInt(color.slice(1),16);
+    const green=((tint>>8)&255)/255,blue=(tint&255)/255;
+    for(let i=0;i<rgba.length;i+=4){
+      rgba[i+1]*=green;
+      rgba[i+2]*=blue;
+    }
+    ctx.putImageData(pixels,0,0);
+  }
   let dark=0,light=0;
   for(let i=0;i<rgba.length;i+=4){
     if(rgba[i+3]<140)continue;

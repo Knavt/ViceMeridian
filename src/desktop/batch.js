@@ -1,14 +1,18 @@
 // One instanced quad draw per overview frame. All markers stay independently pickable.
 const batchScene=new THREE.Scene(),batchVP=new THREE.Matrix4();
 const batchAtlas=document.createElement('canvas'),cell=64,columns=32;
-batchAtlas.width=batchAtlas.height=cell*columns;
+// Allocate only four rows initially. Keep the original cell resolution and
+// grow the texture on demand when more marker variants become visible.
+const atlasGrid=new THREE.Vector2(columns,4);
+batchAtlas.width=cell*columns;batchAtlas.height=cell*atlasGrid.y;
 const batchTex=new THREE.CanvasTexture(batchAtlas);
 batchTex.flipY=false;batchTex.generateMipmaps=false;batchTex.minFilter=THREE.LinearFilter;
 const batchMat=new THREE.ShaderMaterial({
- uniforms:{atlas:{value:batchTex},viewport:{value:new THREE.Vector2()}},
+ uniforms:{atlas:{value:batchTex},grid:{value:atlasGrid},viewport:{value:new THREE.Vector2()}},
  transparent:true,depthTest:false,depthWrite:false,
  vertexShader:`
   uniform vec2 viewport;
+  uniform vec2 grid;
   attribute vec4 pin;
   varying vec2 tex;
   varying float opacity;
@@ -16,7 +20,7 @@ const batchMat=new THREE.ShaderMaterial({
     vec2 corner=vec2(position.x,-position.y);
     vec2 pixel=pin.xy+corner*40.;
     gl_Position=vec4(pixel/viewport*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);
-    tex=(vec2(mod(pin.z,32.),floor(pin.z/32.)) + corner+.5)/32.;
+    tex=(vec2(mod(pin.z,grid.x),floor(pin.z/grid.x)) + corner+.5)/grid;
     opacity=pin.w;
   }`,
  fragmentShader:`
@@ -36,7 +40,7 @@ pinMesh.frustumCulled=false;batchScene.add(pinMesh);
 let batchData,batchKey='',batchList=[],batchFull=false,hitGrid=new Map(),batchOn=false;
 const batchHits=[];
 const slots=new Map(),lastProjection=new THREE.Matrix4();
-let atlasLevel=-1,lastPins=null,lastWidth=0,lastHeight=0,lastFlat=false;
+let atlasLevel=-1,lastPins=null,lastWidth=0,lastHeight=0,lastFlat=false,lastSelected,lastHovered;
 function buildBatch(dist,reset=false){
  const level=dist>6200?2:dist>2600?1:0;
  const key=[level,poiItems.length,pinVersion,hideFound,foundSet.size,...enabledCats,...activeSubFilters].join('|');
@@ -63,13 +67,18 @@ function buildBatch(dist,reset=false){
    const fill=pinFillForItem(it,cat?.color||'#f5f6fa');
    const icon=it.ic||cat?.icon;
    const loaded=sz>=14&&icon&&getIconEntry(icon)?.canvas;
-   const id=[sz,fill,loaded?icon:'',isFound,isPortal?it.step:''].join('|');
+   const art=loaded&&!isPortal?icon:symbolColor(icon,fill);
+   const id=[sz,art,isFound,isPortal?it.step:''].join('|');
    const offset=sz>=14?sz*.5:0;
    if(!slots.has(id)){
      const slot=slots.size;
-     if(slot>=columns*columns){
+     if(slot>=columns*atlasGrid.y){
        if(initialSize)return buildBatch(dist,true);
-       batchFull=true;return;
+       if(atlasGrid.y>=columns){batchFull=true;return}
+       batchTex.dispose();
+       atlasGrid.y*=2;
+       batchAtlas.height=cell*atlasGrid.y;
+       return buildBatch(dist,true);
      }
      slots.set(id,slot);
      const isHov=false,isSel=false;
@@ -89,13 +98,13 @@ function drawBatch(W,H,dist,now){
  batchVP.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
  // A live player, a GPS trail or a waypoint can animate over a stationary
  // map. Reuse projected pins and their hit grid until the view changes.
- const plain=!hoveredPoi&&!selectedPoi;
- if(plain&&batchList===lastPins&&W===lastWidth&&H===lastHeight&&lastFlat===flatActive&&lastProjection.equals(batchVP)){
+ if(lastHovered===hoveredPoi&&lastSelected===selectedPoi&&batchList===lastPins&&
+    W===lastWidth&&H===lastHeight&&lastFlat===flatActive&&lastProjection.equals(batchVP)){
    if(batchGeo.instanceCount)renderPinMesh();
    drawPins(W,H,dist,now,poiCtx,true);visibleScreenPois=batchHits;
    return true;
  }
- lastPins=plain?batchList:null;
+ lastPins=batchList;lastHovered=hoveredPoi;lastSelected=selectedPoi;
  lastWidth=W;lastHeight=H;lastFlat=flatActive;lastProjection.copy(batchVP);
  const m=batchVP.elements,data=batchData.array;
  hitGrid.clear();batchHits.length=0;

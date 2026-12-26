@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import nativeIcons from './native-icons.cjs';
-import {symbolSvg,assignSymbols} from './symbols.mjs';
+import {symbolSvg,assignSymbols,symbolColor} from './symbols.mjs';
 
 const read=name=>fs.readFileSync(new URL(name,import.meta.url));
 const ico=read('icons/icon.ico');
@@ -28,6 +28,11 @@ assert(html.includes('const REF_BASE=')&&html.includes('await preloadIcons('));
 assert.throws(()=>symbolSvg('card','red"/><script>'));
 assert.throws(()=>symbolSvg('unknown','#abc123'));
 const native=nativeIcons();
+const yellow=['blip_ambient_collectible_meteorite.png','blip_collectible_card.png'];
+assert.deepEqual(Object.keys(native).filter(file=>symbolColor(file)),yellow);
+for(const file of yellow)assert.equal(symbolColor(file,'#fff'),'#ffda29');
+assert.equal(symbolColor('meteor-d8b8ff.svg','#d8b8ff'),'#d8b8ff');
+assert.equal(symbolColor('blip_ambient_treasure_chest.png','#123456'),'#123456');
 assert.equal(read('ui/native-icons.js').toString(),'export default '+JSON.stringify(native)+';');
 const categories=['og6_card','og6_flamingo','og6_scoop','og6_loot','cajas_fuertes','og6_shop','og6_food','og6_event','og6_stunt'].map(id=>({id}));
 const items=[{c:'og6_shop',id:'og6_haircut-002'},{c:'og6_food',id:'og6_food-and-drink-016'},{c:'cajas_fuertes',sf:'cofres'},{c:'og6_event',ic:'custom_ufo.svg'}];
