@@ -96,6 +96,10 @@ function appendCategory(group,c){
    const option=vb(list,sf?vmI.sfLabel(sf):vt(vmNames.all),()=>selectSubcategory(c,sf),'fd-sub-option');
    option.dataset.sf=sf?.id||'all';
    vx(option,'span',sf?.count??c.count,'sf-n');
+   if(c.id==='og6_card'){
+     option.title=vt('Locations|Мест на карте|地图位置|Ubicaciones')+' · '+(sf?.count??c.count);
+     option.dataset.size=sf?sf.size:c.size;
+   }
  }
  if(c.trackable){
    const near=vb(list,vt(nearestCaption),()=>goToNearestUnfound(c.id,activeSubFilters.get(c.id)||'all'),'fd-sf-near');
@@ -116,6 +120,16 @@ function syncCategory(row,c,on,active){
  list.hidden=!open;
  if(open)for(const option of list.querySelectorAll('[data-sf]')){
    option.setAttribute('aria-pressed',option.dataset.sf===active);
+ }
+ if(c.id==='og6_card'){
+   const counts=cardProgress(poiItems,foundSet);
+   const selected=c.subfilters.find(s=>s.id===active);
+   const score=(id,size)=>size?(counts.get(id)||0)+'/'+size:String(selected?.count??c.count);
+   if(open)for(const option of list.querySelectorAll('[data-sf]')){
+     const size=Number(option.dataset.size);
+     if(size)option.querySelector('.sf-n').textContent=score(option.dataset.sf,size);
+   }
+   return score(active,selected?selected.size:c.size);
  }
 }
 function groupButtons(el,g){

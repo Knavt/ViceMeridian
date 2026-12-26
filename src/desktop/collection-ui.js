@@ -11,7 +11,7 @@ function vmTrackSession(s){
  }
  updateLiveUI();updateClock();checkProximityRadar(true);markRenderDirty();
 }
-import {merge,applyRevision,collect,resolveFound,inSubfilter} from './collections.js';
+import {merge,applyRevision,collect,resolveFound,inSubfilter,cardProgress,searchTerms} from './collections.js';
 const [bundle,translations,savedMarkers,initialPhotos]=await Promise.all([
  fetch('./catalog.json').then(r=>r.json()),
  fetch('./descriptions.json').then(r=>r.json()),
@@ -112,6 +112,48 @@ function visibleInGroup(p){
  return enabledCats.has(p.c)||(!!p.extraCat&&enabledCats.has(p.extraCat));
 }
 import {markerIndex as makeMapIndex} from './map-index.js';
+function questLinks(poi){
+ const group=document.getElementById('vm-steps');
+ if(!group)return;
+ if(poi.rewardFor){
+   const cat=catById.get(poi.rewardFor);
+   const n=poi.requires.filter(id=>foundSet.has(id)).length;
+   const b=document.createElement('button');
+   b.className='ic-btn';
+   b.textContent=vmI.catName(cat)+' · '+n+'/'+poi.requires.length;
+   b.onclick=()=>{
+     enabledCats.add(cat.id);activeSubFilters.delete(cat.id);
+     refreshCategories();goToNearestUnfound(cat.id,'all');
+   };
+   group.append(b);
+ }
+ const add=(ids,heading)=>{
+   let host=group;
+   if(ids?.length>2){
+     host=document.createElement('details');
+     const summary=document.createElement('summary');
+     summary.textContent=vt(heading)+' · '+ids.filter(id=>foundSet.has(id)).length+'/'+ids.length;
+     host.append(summary);group.append(host);
+   }
+   for(const id of ids||[]){
+     const target=poiItems.find(p=>p.id===id);
+     if(!target)continue;
+     const button=document.createElement('button');
+     button.className='ic-btn';
+     button.dataset.step=id;
+     button.textContent=(foundSet.has(id)?'✓ ':'')+(host===group?vt(heading)+' · ':'')+placeTitle(target);
+     button.onclick=()=>{
+       enabledCats.add(target.c);
+       if(!inSubfilter(target,activeSubFilters.get(target.c)))activeSubFilters.delete(target.c);
+       saveCats();updateProgressUI();markRenderDirty();
+       force2D=false;flyTo(target.x,target.y,700,null,0,720);openPoiCard(target);
+     };
+     host.append(button);
+   }
+ };
+ if(!poi.rewardFor)add(poi.requires,'First|Сначала|先完成|Antes');
+ add(poi.unlocks,'Next|Дальше|下一步|Después');
+}
 const categoryRows=new Map();
 let spatial,activeKey,activeTotal;
 function countActive(){

@@ -89,6 +89,43 @@ function catalogDetails(p,q){
  }
  return detailIndex.get(p).includes(q);
 }
+function matchWords(raw){
+ const words=searchTerms(raw);
+ if(!words.length||/^\d+$/.test(raw))return [];
+ const names=[],places=[],notes=[];
+ for(const row of catalogIndex){
+   const {p}=row;
+   if(row.key===undefined){
+     const cat=catById.get(p.c);
+     const series=p.cardKey||p.c==='og6_card'?revision.cards?.sets[p.sf]:null;
+     row.key=[...row.names,...row.extra].join(' ');
+     row.area=[p.r,districtName(p.r||''),...series||[],vmI.catName(cat)].filter(Boolean).map(catalogKey).join(' ');
+     row.loc=vmI.lang;
+   }
+   if(row.loc!==vmI.lang){
+     row.loc=vmI.lang;
+     row.area=[p.r,districtName(p.r||''),...(p.c==='og6_card'?revision.cards?.sets[p.sf]||[]:[]),vmI.catName(catById.get(p.c))].filter(Boolean).map(catalogKey).join(' ');
+     row.hint=undefined;
+   }
+   let area=false,desc=false,pass=true;
+   for(const word of words){
+     if(row.key.includes(word))continue;
+     if(row.area.includes(word)){area=true;continue}
+     if(word.length<3||/^\d{4,}$/.test(word)){pass=false;break}
+     if(row.hint===undefined){
+       const source=[p.d,p.h,p.d&&descriptionFor(p),p.h&&descriptionFor(p,'h')];
+       row.hint=source.filter(Boolean).map(catalogKey).join(' ');
+     }
+     if(!row.hint.includes(word)&&!catalogKey(userNotes[p.id]||'').includes(word)){pass=false;break}
+     desc=true;
+   }
+   if(!pass)continue;
+   const list=desc?notes:area?places:names;
+   if(list.length<16)list.push({name:placeTitle(p),tag:searchTag(p),poi:p,x:p.x,y:p.y,dist:700});
+   if(names.length===16)break;
+ }
+ return [...names,...places,...notes].slice(0,16);
+}
 function labelHtml(text){
  return String(text??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 }

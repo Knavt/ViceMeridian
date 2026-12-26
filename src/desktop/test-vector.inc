@@ -99,6 +99,25 @@
  out.dimensions=64;searchEl.value='';
  // Check that an elevated marker and the ground share exactly the same pixel.
  enabledCats.add('og6_card');buildFilterDrawer();updateProgressUI();
+ const cardRow=categoryRows.get('og6_card');
+ if(cardRow.lastElementChild.getAttribute('aria-expanded')!=='true')cardRow.lastElementChild.click();
+ const seriesList=cardRow.nextElementSibling;
+ ok(seriesList.querySelectorAll('[data-sf]').length===20,'18 card sets, unknown and all');
+ const club=seriesList.querySelector('[data-sf="clubfutbol"]');
+ ok(club.querySelector('.sf-n').textContent.endsWith('/30'),'card edition count');
+ club.click();
+ ok(poiItems.filter(p=>p.c==='og6_card'&&filterAllows(p)).every(p=>p.sf==='clubfutbol'),'card set filter');
+ seriesList.querySelector('[data-sf="all"]').click();
+ cardRow.lastElementChild.click();
+ out.cardSets=true;
+ for(const [query,id] of [['пей н спрей амброзия','v_0xbed5a563_-2704_4013'],['башни доски трейлер','og6_random-event-862']]){
+   ok(vmSearch(normPlace(query),query).some(x=>x.poi?.id===id),'word search '+query);
+ }
+ openPoiCard(poiItems.find(p=>p.id==='og6_random-event-862'));
+ const firstStep=document.querySelector('#vm-steps [data-step="og6_random-event-922"]');
+ ok(firstStep,'previous quest step');firstStep.click();
+ ok(selectedPoi.id==='og6_random-event-922','go to prerequisite');
+ hideInfoCard();enabledCats.delete('og6_event');out.questSearch=true;
  await shot(7,-820,425,2000,1,0,.2);
  const pin=visibleScreenPois.find(h=>h.sx>120&&h.sx<innerWidth-120&&h.sy>120&&h.sy<innerHeight-120);
  ok(pin,'visible pins');
@@ -257,7 +276,7 @@
  enabledCats.clear();enabledCats.add('og6_loot');
  activeSubFilters.set('og6_loot','yellow');
  const boxes=poiItems.filter(filterAllows);
- ok(boxes.length===1153&&boxes.every(p=>p.c==='og6_loot'&&!codeFilterPoint(p)),'yellow boxes only');
+ ok(boxes.length===1157&&boxes.every(p=>p.c==='og6_loot'&&!codeFilterPoint(p)),'yellow boxes only');
  activeSubFilters.clear();enabledCats.add('cajas_fuertes');buildFilterDrawer();updateProgressUI();
  flyTo(-289,2214,750,0,0,300);await sleep(1200);
  openPoiCard(crate);

@@ -81,43 +81,31 @@ id vs source label	v_0x9ac9035d_-3634_751	Tienda Xero en el pantano de Buckskin	
 id vs source label	v_0x8909dfdf_-3560_835	Tienda Xero en el pantano de Buckskin	Xero – Болото Бакскин	-3560	834.5
 id vs source label	v_0x4f734575_-4489_224	Gasolinera 247 al oeste del condado de Vice-Dale	Xero – юг округа Келли	-4488.6	224.2
 id vs source label	v_0x1bbe2197_159_4041	Tienda Xero en Waning Sands	Xero – Уэйнинг-Сэндс	159.2	4040.7
-verify position	miss_cap4_raul_yacht_1	Rifle de Asalto Modificado de Raúl (Armería del Yate)	556 Рауля для ограблений	-781.5	-1988.7
-verify position	miss_cap4_raul_yacht_2	Rifle de Asalto de Emergencia de Raúl (Yate)	556 Рауля для ближнего боя	619	3711
+verify position	miss_cap4_raul_yacht_1	Rifle de Asalto Modificado de Raúl (Armería del Yate)	556 Рауля для ограблений	1274.886	-14.556
+verify position	miss_cap4_raul_yacht_2	Rifle de Asalto de Emergencia de Raúl (Yate)	556 Рауля для ближнего боя	1274.886	-14.556
 verify position	uw_sec_knife_hardin	Cuchillo con Símbolos Extraños	Проклятый нож	839.4	5495.8
 verify position	uw_sec_smg_yacht_wreck	Subametralladora Oxidada (Yate Hundido)	Vatra «Предатель»	-5753	-2975
-card identification	og6_hidden-package-004	Баскетбольная карточка	Баскетбольная карточка	2003.2	400
 card identification	og6_hidden-package-007	Карточка Vice City Club De Fútbol	Vice City Club de Fútbol	-3280	6297.6
 model unknown	og6_weapon-spawn-003	Легендарный дробовик	Легендарный дробовик	-6115.2	-5920
 model unknown	og6_weapon-spawn-004	Дом оружейного фаната	Дом оружейного фаната	-2784	-6502.4
-card identification	og6_collectible-card-108	Карточка The Legends of Ratface	Легенды о Крысоморде	-3555.2	-2873.6
-card identification	og6_collectible-card-110	Футбольная карточка	Карточка по американскому футболу	-4944	-2934.4
 model unknown	og6_weapon-spawn-015	Помповый дробовик	Помповый дробовик	-2758.4	-6092.8
 card identification	og6_card-vice-city-manatees-004	Карточка Vice City Manatees	Vice City Manatees	-6403.2	-6374.4
 model unknown	og6_weapon-spawn-019	Бейсбольная бита Los Santos Corkers	Бейсбольная бита Los Santos Corkers	-2086.4	-5686.4
 card identification	og6_card-vice-city-club-de-futbol-001	Карточка Vice City Club De Fútbol: The Whizz-Kid	Vice City Club de Fútbol · The Whizz-Kid	-7606.4	4694.4
 model unknown	og6_weapon-spawn-025	Золотой револьвер	Золотой револьвер	-3571.2	-4080
-card identification	og6_collectible-card-113	Карточка Dunks Exclusive: Quinton	Карточка Dunks Exclusive: Quinton	-4080	2038.4
 model unknown	og6_weapon-spawn-029	Гранатомёт	Гранатомёт	-6342.4	2723.2
 model unknown	og6_weapon-spawn-034	556 Shortcut	556 Shortcut	-6524	4329
 model unknown	og6_weapon-spawn-038	Пистолет .50	Пистолет .50	-1825	-2881
-card identification	og6_card-vice-city-club-de-futbol-005	Карточка Vice City Club De Fútbol	Vice City Club de Fútbol	-6834	3617
-card identification	og6_collectible-card-116	Коллекционная карточка	Коллекционная карточка	-6769	3896
 card identification	og6_card-delights-013	Карточка Delights	Звезды «Восторга»	-1252	7454
 card identification	og6_collectible-card-118	Коллекционная карточка	Коллекционная карточка	-2695	7536
-card identification	og6_card-liberty-city-wrath-010	Карточка Liberty City Wrath	Liberty City Wrath	-5479	6896
 card identification	og6_card-liberty-city-swingers-007	Карточка Liberty City Swingers	Liberty City Swingers	-4743	-3344
-card identification	og6_collectible-card-120	Коллекционная карточка (золотая)	Коллекционная карточка · Золото	76	3679
-card identification	og6_card-americas-next-top-hooker-017	Карточка America's Next Top Hooker	Следующая американская топ-шлюха	-6350	-24
 model unknown	og6_weapon-spawn-068	Сигнальный пистолет	Сигнальный пистолет	-4311	4046
-card identification	og6_card-los-santos-panic-012	Карточка Los Santos Panic (золотая)	Los Santos Panic · Золото	186	4869
 model unknown	og6_weapon-spawn-082	Сигнальный пистолет	Сигнальный пистолет	-6020	-2443
 model unknown	og6_weapon-spawn-089	Оружие в двух припаркованных машинах	Оружие в двух припаркованных машинах	-2694	-3186
 model unknown	og6_weapon-spawn-094	Гранатомёт и бронежилет	Гранатомёт и бронежилет	-6856	3975
 model unknown	og6_weapon-spawn-098	Дом с тайником оружия	Дом с тайником оружия	-2241	-5391
-card identification	og6_card-legends-of-ratface-022	Карточка Legends Of Ratface: The Vermin Vigilante	Легенды о Крысоморде · The Vermin Vigilante	-7473	355
 model unknown	og6_weapon-spawn-123	2 ящика (Focus)	2 ящика (Focus)	-8412	4854
 model unknown	og6_weapon-spawn-126	Малая охотничья винтовка (на крыше)	Малокалиберная винтовка (на крыше)	-6516	4033
-card identification	og6_card-vice-city-manatees-024	Карточка Vice City Manatees: Junior Taufua (зелёная)	Vice City Manatees · Junior Taufua · Зеленый	-5371	6978.2
 model unknown	og6_weapon-spawn-135	Бейсбольная бита Smasher	Бейсбольная бита Smasher	-6407	4001
 card identification	og6_card-vice-city-narcos-030	Карточка и наличные в жёлтом контейнере	Карточка и деньги в жёлтом контейнере	-3688	6946
 model unknown	og6_weapon-spawn-157	Обрезанная лопата	Обрезанная лопата	-6392	4223

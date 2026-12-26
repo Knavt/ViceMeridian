@@ -58,8 +58,14 @@
 #filter-drawer .sf-n{font-variant-numeric:tabular-nums;font-size:10px}
 #filter-drawer .fd-sf-near{color:var(--vm-go)}
 #filter-drawer .fd-sf-near::after{content:"→"}
+#fd-sub-og6_card .fd-sub-option{text-align:left;white-space:normal}
+#fd-sub-og6_card .sf-n{flex-shrink:0}
 #filter-drawer .fd-sub-option[aria-pressed=true]{background:#214a47;color:#92ffe0}
 #filter-drawer :is(.fd-expand,.fd-sub-option,.fd-sf-near):hover{background:var(--vm-hover);color:white}
+#vm-steps{display:grid;gap:4px;margin:6px 0}
+#vm-steps summary{cursor:pointer;color:var(--vm-go);padding:4px 0}
+#vm-steps .ic-btn{width:100%;white-space:normal;text-align:left;justify-content:flex-start;overflow-wrap:anywhere;color:var(--vm-go)}
+#search-results .sr-item.focused{color:var(--vm-go);background:#214a47}
 #filter-drawer .fd-cat.on{background:#29394c;color:#fff}
 #filter-drawer .fd-cat:hover,.lm-lay:hover{background:#354660;color:white}
 #filter-drawer .fd-cat:not(.on) .fd-ico-wrap{opacity:.78}

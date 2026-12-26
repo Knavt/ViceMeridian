@@ -1,4 +1,4 @@
-import {portalOrder,portalStep} from './portal.mjs';
+import {portalOrder,portalStep,prerequisiteOrder} from './portal.mjs';
 import {roadLinks} from './road-links.mjs';
 
 // Shortest open path from a fixed start. Roads are undirected in streets.json.
@@ -254,7 +254,8 @@ export function plan(start,stops,segs=[]){
      matrix[i][j]=matrix[j][i]=Number.isFinite(d)?d:gap(points[i],points[j]);
    }
  }
- const order=fixed?chain:orderStops(n,cost,chain);
+ const proposed=fixed?chain:orderStops(n,cost,chain);
+ const order=prerequisiteOrder(proposed,i=>points[i]);
  let from=0,total=0;
  for(const i of order){
    const a=roads?.links[from],b=roads?.links[i];
@@ -273,7 +274,7 @@ export function plan(start,stops,segs=[]){
    total+=meters;
    legs.push({index:indices[pinned?i:i-1],meters,path});from=i;
  }
- return {legs,total,exact:fixed||n<=14,network};
+ return {legs,total,exact:(fixed||n<=14)&&order.every((v,i)=>v===proposed[i]),network};
 }
 if(typeof self!=='undefined'&&typeof document==='undefined'){
  self.onmessage=({data:{start,stops,roads}})=>{

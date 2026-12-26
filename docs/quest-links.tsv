@@ -1,0 +1,336 @@
+marker	requires	evidence
+portal_01	og6_vice-city-portal-001	https://gta6briefing.com/guides/gta-6-vice-city-portal
+portal_02	portal_01	https://gta6briefing.com/guides/gta-6-vice-city-portal
+portal_03	portal_02	https://gta6briefing.com/guides/gta-6-vice-city-portal
+portal_04	portal_03	https://gta6briefing.com/guides/gta-6-vice-city-portal
+portal_05	portal_04	https://gta6briefing.com/guides/gta-6-vice-city-portal
+portal_06	portal_05	https://gta6briefing.com/guides/gta-6-vice-city-portal
+portal_07	portal_06	https://gta6briefing.com/guides/gta-6-vice-city-portal
+portal_08	portal_07	https://gta6briefing.com/guides/gta-6-vice-city-portal
+portal_09	portal_08	https://gta6briefing.com/guides/gta-6-vice-city-portal
+portal_10	portal_09	https://gta6briefing.com/guides/gta-6-vice-city-portal
+portal_11	portal_10	https://gta6briefing.com/guides/gta-6-vice-city-portal
+portal_12	portal_11	https://gta6briefing.com/guides/gta-6-vice-city-portal
+og6_vice-city-portal-014	portal_12	https://gta6briefing.com/guides/gta-6-vice-city-portal
+og6_easter-egg-082	og6_vice-city-portal-001	https://gta6briefing.com/guides/gta-6-vice-city-portal
+og6_easter-egg-083	portal_02	https://gta6briefing.com/guides/gta-6-vice-city-portal
+og6_random-event-916	og6_random-event-922	https://www.powerpyx.com/gta-6-gellhorns-missing-tourists-walkthrough/
+og6_random-event-044	og6_random-event-922	https://www.powerpyx.com/gta-6-gellhorns-missing-tourists-walkthrough/
+og6_random-event-862	og6_random-event-922	https://www.powerpyx.com/gta-6-gellhorns-missing-tourists-walkthrough/
+og6_random-event-687	og6_random-event-916 og6_random-event-044 og6_random-event-862	https://www.powerpyx.com/gta-6-gellhorns-missing-tourists-walkthrough/
+og6_random-event-1118	og6_random-event-687	og6_random-event-1118
+og6_clothing-pickups-094	og6_random-event-687	og6_clothing-pickups-094
+og6_random-event-121	v_0x91e56ead_-6438_3692	og6_random-event-121
+og6_unique-weapon-084	v_0x94e786df_-6402_3926	og6_unique-weapon-084
+og6_hidden-package-415	v_0x94e786df_-6402_3926	og6_hidden-package-415
+og6_vehicle-spawn-604	v_0x21d03e4f_-2741_-6418	og6_vehicle-spawn-604
+og6_unique-weapon-097	og6_random-event-319	og6_unique-weapon-097
+og6_clothing-pickups-091	v_0xc14e510a_-2170_-1969	og6_clothing-pickups-091
+og6_collectible-card-023	v_0xf7fabd00_-6361_3589	https://www.powerpyx.com/gta-6-delights-dancers-collectible-card-set-locations/
+v_0x03da4607_-1739_-4256	v_0x62131f35_-1783_-1913	https://www.powerpyx.com/gta-6-gone-fishing-walkthrough/
+v_0xcc31ef42_-2145_-5531	v_0x03da4607_-1739_-4256	https://www.powerpyx.com/gta-6-gear-up-pick-up-another-gun-walkthrough/
+v_0x2d7d2164_-2950_-6374	v_0x03da4607_-1739_-4256	https://www.powerpyx.com/gta-6-lab-fees-collect-brians-rent-walkthrough/
+v_0x349c946f_-3090_-6606	v_0x03da4607_-1739_-4256	https://www.powerpyx.com/gta-6-just-a-scratch-fix-your-car-walkthrough/
+v_0x5ae70594_-1487_-4756	v_0x03da4607_-1739_-4256	https://www.powerpyx.com/gta-6-unwanted-attention-go-see-cal-walkthrough/
+v_0xc8513199_-2214_-5454	v_0xcc31ef42_-2145_-5531 v_0x2d7d2164_-2950_-6374 v_0x349c946f_-3090_-6606 v_0x5ae70594_-1487_-4756	https://www.powerpyx.com/gta-6-pipework-collect-mandys-rent-walkthrough/
+v_0x0eb9c7e8_-2479_-5973	v_0xcc31ef42_-2145_-5531 v_0x2d7d2164_-2950_-6374 v_0x349c946f_-3090_-6606 v_0x5ae70594_-1487_-4756	https://www.powerpyx.com/gta-6-get-shirleys-rum-walkthrough/
+v_0x21d03e4f_-2741_-6418	v_0xc8513199_-2214_-5454	https://www.powerpyx.com/gta-6-hey-arnold-meet-brian-walkthrough/
+v_0x617a1865_-2012_-5711	v_0x21d03e4f_-2741_-6418	https://www.powerpyx.com/gta-6-island-dreams-work-for-kenton-walkthrough/
+v_0x2f494854_-2351_-5527	v_0x617a1865_-2012_-5711	https://www.powerpyx.com/gta-6-feng-shui-meet-cal-walkthrough/
+v_0xf51ef13e_-2929_-6367	v_0x2f494854_-2351_-5527	https://www.powerpyx.com/gta-6-buy-flowers-walkthrough/
+v_0x55224cae_-3205_-6682	v_0x2f494854_-2351_-5527	https://www.powerpyx.com/gta-6-get-the-chop-walkthrough/
+v_0x97628e9f_-2692_-2952	v_0x2f494854_-2351_-5527	https://www.powerpyx.com/gta-6-coming-home-lucias-release-walkthrough/
+v_0x07560abe_-2689_-6150	v_0x97628e9f_-2692_-2952	https://www.powerpyx.com/gta-6-buck-me-set-up-bank-account-walkthrough/
+v_0x4cb8cc47_-2548_-5863	v_0x07560abe_-2689_-6150	https://www.powerpyx.com/gta-6-down-to-earth-walkthrough/
+v_0xa4f1724d_-2247_-5274	v_0x4cb8cc47_-2548_-5863	https://www.powerpyx.com/gta-6-day-release-meet-mattia-kat-walkthrough/
+v_0xfe5bfe97_-6347_-6678	v_0x4cb8cc47_-2548_-5863	https://www.powerpyx.com/gta-6-clear-skies-join-donnie-on-a-job-walkthrough/
+v_0x69342474_-2350_-5536	v_0xfe5bfe97_-6347_-6678	https://www.powerpyx.com/gta-6-building-a-life-walkthrough/
+v_0x30f17e42_-2542_-5829	v_0xa4f1724d_-2247_-5274 v_0x69342474_-2350_-5536	https://www.powerpyx.com/gta-6-swamped-walkthrough/
+v_0x10be4c94_-2684_-6050	v_0x30f17e42_-2542_-5829	https://www.powerpyx.com/gta-6-don-gone-head-to-donnies-trailer-walkthrough/
+v_0x420623af_-2352_-5529	v_0x30f17e42_-2542_-5829	https://www.powerpyx.com/gta-6-recalibration-talk-to-lucia-walkthrough/
+v_0x1a05c1ab_-2351_-5523	v_0x420623af_-2352_-5529	https://www.powerpyx.com/gta-6-home-sweet-home-walkthrough/
+v_0xf59bc26a_-1098_938	v_0x1a05c1ab_-2351_-5523	https://www.powerpyx.com/gta-6-discharge-time-walkthrough/
+v_0x3c9b93b4_-5368_3482	v_0xf59bc26a_-1098_938	https://www.powerpyx.com/gta-6-whats-in-the-bag-walkthrough/
+v_0xa3e62b5f_-5363_3483	v_0x3c9b93b4_-5368_3482	https://www.powerpyx.com/gta-6-take-care-of-jason-walkthrough/
+v_0xe5de4b4d_-5340_3509	v_0x3c9b93b4_-5368_3482	https://www.powerpyx.com/gta-6-overnight-charges-see-linda-the-manager-walkthrough/
+v_0x145c5b23_-5282_3589	v_0x3c9b93b4_-5368_3482	https://www.powerpyx.com/gta-6-just-moved-in-walkthrough/
+v_0x80c53aad_-5350_3460	v_0xe5de4b4d_-5340_3509 v_0x145c5b23_-5282_3589	https://www.powerpyx.com/gta-6-girls-trip-find-painkillers-walkthrough/
+v_0x6b92d0ba_-6438_3280	v_0x80c53aad_-5350_3460	https://www.powerpyx.com/gta-6-moses-take-a-vehicle-to-moses-walkthrough/
+v_0x635cc097_-6325_3285	v_0x80c53aad_-5350_3460	https://www.powerpyx.com/gta-6-new-look-walkthrough/
+v_0xd5c39cb8_-5059_3654	v_0x3c9b93b4_-5368_3482	https://www.powerpyx.com/gta-6-ambulance-chaser-move-the-ambulance-walkthrough/
+v_0x0bda9996_-5340_3509	v_0xe5de4b4d_-5340_3509	https://www.powerpyx.com/gta-6-behind-on-payments-walkthrough/
+v_0x91e56ead_-6438_3692	v_0x6b92d0ba_-6438_3280 v_0x635cc097_-6325_3285 v_0xd5c39cb8_-5059_3654	https://www.powerpyx.com/gta-6-slam-dunk-walkthrough/
+v_0xbcb712d0_-6340_4491	v_0x6b92d0ba_-6438_3280	https://www.powerpyx.com/gta-6-daily-driver-steal-the-crawler-for-moses-walkthrough/
+v_0x9b42c930_-5367_3480	v_0x91e56ead_-6438_3692	https://www.powerpyx.com/gta-6-breakfast-run-check-on-jason-walkthrough/
+v_0x94e786df_-6402_3926	v_0x03cdad54_-4820_4349	https://www.powerpyx.com/gta-6-twist-wrist-smash-grab-join-billy-on-a-job-walkthrough/
+v_0xa3bc7019_-2788_7371	v_0x9b42c930_-5367_3480	https://www.powerpyx.com/gta-6-veteran-hunted-meet-bret-walkthrough/
+v_0xf7fabd00_-6361_3589	v_0x9b42c930_-5367_3480	https://www.powerpyx.com/gta-6-afternoon-delight-rob-vickis-boss-walkthrough/
+v_0x0a2f20f8_-5369_3482	v_0xf7fabd00_-6361_3589 v_0xbcb712d0_-6340_4491	https://www.powerpyx.com/gta-6-checking-out-move-to-vice-city-walkthrough/
+v_0x44457a80_-1325_-1300	v_0x0a2f20f8_-5369_3482	https://www.powerpyx.com/gta-6-welcome-to-vice-city-walkthrough/
+v_0xd1e3e73e_-690_1206	v_0x44457a80_-1325_-1300	https://www.powerpyx.com/gta-6-dealers-choice-go-see-drequan-walkthrough/
+v_0x07134551_-1219_-1813	v_0xd1e3e73e_-690_1206	https://www.powerpyx.com/gta-6-mami-knows-best-catch-up-with-mia-walkthrough/
+v_0xce6ef82c_-679_1226	v_0xd1e3e73e_-690_1206	https://www.powerpyx.com/gta-6-boobie-time-talk-to-boobie-walkthrough/
+v_0xb68ccbec_-475_1237	v_0xd1e3e73e_-690_1206	https://www.powerpyx.com/gta-6-meet-the-heders-walkthrough/
+v_0x3d8b5d44_-1178_14	v_0xd1e3e73e_-690_1206	https://www.powerpyx.com/gta-6-bumper-to-bumper-mentor-yago-walkthrough/
+v_0xff79e6ec_-679_1242	v_0xb68ccbec_-475_1237	https://www.powerpyx.com/gta-6-top-billing-watch-the-real-dimez-walkthrough/
+v_0xe0b68a56_436_204	v_0xb68ccbec_-475_1237	https://www.powerpyx.com/gta-6-first-impressions-meeting-with-raul-walkthrough/
+v_0x75c603d9_-359_1694	v_0xb68ccbec_-475_1237	https://www.powerpyx.com/gta-6-credit-check-meet-rauls-crew-walkthrough/
+v_0x73bfc775_-686_1238	v_0x75c603d9_-359_1694	https://www.powerpyx.com/gta-6-ride-or-die-meet-drequan-walkthrough/
+v_0x1fb50a82_-939_-1250	v_0x75c603d9_-359_1694	https://www.powerpyx.com/gta-6-sinfrontera-national-bank-scope-out-the-bank-walkthrough/
+v_0x5288aa0f_-55_3621	v_0x1fb50a82_-939_-1250	https://www.powerpyx.com/gta-6-security-expert-walkthrough/
+v_0x5c5386eb_-476_1231	v_0xce6ef82c_-679_1226 v_0xe0b68a56_436_204	https://www.powerpyx.com/gta-6-caught-slipping-walkthrough/
+v_0xee41dcf6_-2595_-3884	v_0x5288aa0f_-55_3621	https://www.powerpyx.com/gta-6-company-property-walkthrough/
+v_0x2b2ca2c9_-351_1677	v_0xee41dcf6_-2595_-3884	https://www.powerpyx.com/gta-6-safe-word-steal-the-practice-safe-walkthrough/
+v_0xb9f57af0_-5282_-2947	v_0xee41dcf6_-2595_-3884	https://www.powerpyx.com/gta-6-the-missing-link-meet-andrea-walkthrough/
+v_0x845ad609_1829_-94	v_0x94e786df_-6402_3926	https://www.powerpyx.com/gta-6-mall-rats-walkthrough/
+v_0x028f9e1c_-1154_16	v_0x3d8b5d44_-1178_14	https://www.powerpyx.com/gta-6-brother-to-brother-back-up-yago-walkthrough/
+v_0xb5c5cbea_-625_955	v_0x73bfc775_-686_1238	https://www.powerpyx.com/gta-6-cooties-shoot-the-music-video-walkthrough/
+v_0x6bf5fc36_-341_1675	v_0xee41dcf6_-2595_-3884 v_0xb5c5cbea_-625_955	https://www.powerpyx.com/gta-6-hidden-charges-walkthrough/
+v_0xef2899ea_-473_1237	v_0x6bf5fc36_-341_1675	https://www.powerpyx.com/gta-6-bricked-up-return-to-the-apartment-walkthrough/
+v_0x02a29f45_-2592_-3177	v_0x07134551_-1219_-1813	https://www.powerpyx.com/gta-6-south-leonida-real-estate-meet-mia-walkthrough/
+v_0xe9816d77_-330_1670	v_0x6bf5fc36_-341_1675 v_0x2b2ca2c9_-351_1677 v_0xb9f57af0_-5282_-2947	https://www.powerpyx.com/gta-6-the-cartel-heist-walkthrough/
+v_0x2625203a_-473_1238	v_0xe9816d77_-330_1670	https://www.powerpyx.com/gta-6-ocean-beach-walkthrough/
+v_0x641c4974_1953_1574	v_0x2625203a_-473_1238	https://www.powerpyx.com/gta-6-company-cars-speak-to-the-concierge-walkthrough/
+v_0x41183694_-549_189	v_0x2625203a_-473_1238	https://www.powerpyx.com/gta-6-lawyer-up-meet-abe-gonzalez-walkthrough/
+v_0xc78679a8_-611_740	v_0x41183694_-549_189	https://www.powerpyx.com/gta-6-heavy-lifting-bring-raul-the-hard-drive-walkthrough/
+v_0xf8869e20_-2698_-79	v_0x41183694_-549_189	https://www.powerpyx.com/gta-6-party-hard-work-personal-security-walkthrough/
+v_0xb8033a30_-850_-1538	v_0xf8869e20_-2698_-79	https://www.powerpyx.com/gta-6-photoshoot-shoot-a-promo-walkthrough/
+v_0x0aabbf63_-1106_6479	v_0xf8869e20_-2698_-79	https://www.powerpyx.com/gta-6-bad-driver-find-felipe-walkthrough/
+v_0x5184743f_-331_1668	v_0xc78679a8_-611_740	https://www.powerpyx.com/gta-6-making-gainz-walkthrough/
+v_0x489055b6_1408_1765	v_0x5184743f_-331_1668	https://www.powerpyx.com/gta-6-blood-sweat-and-gear-work-out-walkthrough/
+v_0xc9bb6db9_-1901_-552	v_0x5184743f_-331_1668	https://www.powerpyx.com/gta-6-too-much-baggage-scope-out-the-airport-walkthrough/
+v_0xd39f75a7_1538_2088	v_0x5184743f_-331_1668	https://www.powerpyx.com/gta-6-watch-it-walkthrough/
+v_0x1b5b1c56_2020_395	v_0x489055b6_1408_1765	https://www.powerpyx.com/gta-6-cash-injections-hang-out-with-nate-walkthrough/
+v_0x6f300b0f_-336_1681	v_0xc9bb6db9_-1901_-552 v_0x1b5b1c56_2020_395	https://www.powerpyx.com/gta-6-dirty-work-deal-with-raina-walkthrough/
+v_0x87ea06e1_659_360	v_0x5184743f_-331_1668	https://www.powerpyx.com/gta-6-adventures-in-babysitting-work-security-for-andres-walkthrough/
+v_0x71431e6f_-694_1224	v_0xd39f75a7_1538_2088 v_0x87ea06e1_659_360	https://www.powerpyx.com/gta-6-fresh-evidence-walkthrough/
+v_0x766ee092_-476_-294	v_0x71431e6f_-694_1224	https://www.powerpyx.com/gta-6-childs-play-rescue-rafa-from-kidnappers-walkthrough/
+v_0x404ec96f_-1264_-426	v_0x766ee092_-476_-294	https://www.powerpyx.com/gta-6-power-play-help-kordells-crew-walkthrough/
+v_0x0a980553_1853_773	v_0x404ec96f_-1264_-426	https://www.powerpyx.com/gta-6-close-surveillance-spy-on-the-bodybuilders-walkthrough/
+v_0x3d819159_-351_1677	v_0x404ec96f_-1264_-426	https://www.powerpyx.com/gta-6-delivery-method-help-andrea-walkthrough/
+v_0xe3b184f3_1435_1740	v_0x404ec96f_-1264_-426	https://www.powerpyx.com/gta-6-team-building-meet-kordell-walkthrough/
+v_0x58fb9d4b_-3290_54	v_0x404ec96f_-1264_-426	https://www.powerpyx.com/gta-6-fully-catered-steal-a-catering-truck-walkthrough/
+v_0x125aa80e_1965_1166	v_0x0a980553_1853_773 v_0x3d819159_-351_1677 v_0xe3b184f3_1435_1740 v_0x58fb9d4b_-3290_54	https://www.powerpyx.com/gta-6-headliners-help-with-the-launch-party-walkthrough/
+v_0x37108ffc_-351_1677	v_0x125aa80e_1965_1166 v_0x0a980553_1853_773 v_0x3d819159_-351_1677 v_0xe3b184f3_1435_1740 v_0x58fb9d4b_-3290_54	https://www.powerpyx.com/gta-6-vcia-takedown-walkthrough/
+v_0x56fa677a_1707_1121	v_0x37108ffc_-351_1677	https://www.powerpyx.com/gta-6-thats-where-the-money-is-wait-at-the-cafe-walkthrough/
+v_0x10a6af1b_1960_1588	v_0x37108ffc_-351_1677	https://www.powerpyx.com/gta-6-sunset-stop-by-the-front-desk-walkthrough/
+v_0x34a82283_-2174_-1875	v_0x10a6af1b_1960_1588	https://www.powerpyx.com/gta-6-starting-from-zero-walkthrough/
+v_0x5f04e6e1_4_-949	v_0x34a82283_-2174_-1875	https://www.powerpyx.com/gta-6-bird-in-the-hand-walkthrough/
+v_0x74367573_-8_-918	v_0x5f04e6e1_4_-949	https://www.powerpyx.com/gta-6-taking-liberties-walkthrough/
+v_0xdd0de1f0_-15_-929	v_0x74367573_-8_-918	https://www.powerpyx.com/gta-6-vc-baby-talk-to-mattia-walkthrough/
+v_0xb55619a6_-549_189	v_0xdd0de1f0_-15_-929	https://www.powerpyx.com/gta-6-honest-abe-negotiate-a-deal-with-abe-walkthrough/
+v_0x7acf21d1_-549_189	v_0xb55619a6_-549_189	https://www.powerpyx.com/gta-6-protective-custody-walkthrough/
+v_0x408331e8_-2874_4255	v_0x845ad609_1829_-94	https://www.powerpyx.com/gta-6-the-impaler-steal-the-impaler-walkthrough/
+v_0x5efd1f79_-3779_4916	v_0x408331e8_-2874_4255	https://www.powerpyx.com/gta-6-hometown-heroes-walkthrough/
+v_0xd06a1205_-1187_2707	v_0x0018a952_-1435_2988	https://www.powerpyx.com/gta-6-peach-join-the-cellerica-initiation-walkthrough/
+v_0xcef46b49_-486_2294	v_0xd06a1205_-1187_2707	https://www.powerpyx.com/gta-6-read-the-label-retrieve-the-cellerica-van-walkthrough/
+v_0xb16a68e5_-1005_2921	v_0xcef46b49_-486_2294	https://www.powerpyx.com/gta-6-puff-puff-pass-meet-at-the-warehouse-walkthrough/
+v_0xe8e69f02_1732_-1491	v_0xe3d0f7e5_537_2291	https://www.powerpyx.com/gta-6-mansion-thrax-steal-the-truffade-thrax-walkthrough/
+v_0x69804b7d_-2642_826	v_0xe3d0f7e5_537_2291 v_0xe8e69f02_1732_-1491	https://www.powerpyx.com/gta-6-delivery-day-meet-randy-walkthrough/
+v_0xc8f8c028_-1073_1497	v_0xe6001b17_1574_-357	https://www.powerpyx.com/gta-6-trial-by-tire-meet-the-audacity-engineer-walkthrough/
+v_0x512baeb5_-1127_-2036	v_0xc8f8c028_-1073_1497	https://www.powerpyx.com/gta-6-quit-your-job-sell-your-house-help-papa-audacity-walkthrough/
+v_0x45a85dea_-858_-800	v_0x612225c1_-878_4477	https://www.powerpyx.com/gta-6-the-audacity-attend-the-launch-party-walkthrough/
+v_0x4ac3eb03_-780_4374	v_0x2625203a_-473_1238	https://www.powerpyx.com/gta-6-the-last-mile-passing-the-torch-recover-petes-plane-walkthrough/
+v_0x143ade4f_-4840_-3402	v_0xc14e510a_-2170_-1969 v_0xdfdfe85f_17_-1841	https://www.powerpyx.com/gta-6-twin-flames-shut-down-the-fracking-site-walkthrough/
+v_0x42c1fe07_-4086_2557	v_0x143ade4f_-4840_-3402	https://www.powerpyx.com/gta-6-dodo-rise-meet-with-the-dodos-contact-walkthrough/
+v_0x8b35b6cc_-3406_-6843	v_0x420623af_-2352_-5529	https://www.powerpyx.com/gta-6-tourist-trap-take-up-mattias-offer-walkthrough/
+v_0x8b35b6cc_-2352_-5528	v_0x420623af_-2352_-5529	https://www.powerpyx.com/gta-6-tourist-trap-take-up-mattias-offer-walkthrough/
+v_0xf17f1279_-6846_176	v_0xd1e3e73e_-690_1206	https://www.powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough/
+v_0x5c00d590_-625_732	v_0xd1e3e73e_-690_1206	https://www.powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough/
+v_0x5c00d590_-471_1234	v_0xd1e3e73e_-690_1206	https://www.powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough/
+v_0x8c6fadd2_-1042_1633	v_0xb68ccbec_-475_1237	https://www.powerpyx.com/gta-6-crosstown-traffic-meet-raul-walkthrough/
+v_0xa10e570f_-366_1723	v_0xb68ccbec_-475_1237	https://www.powerpyx.com/gta-6-crosstown-traffic-meet-raul-walkthrough/
+v_0x050f6e37_-10_-941	v_0xdd0de1f0_-15_-929	https://www.powerpyx.com/gta-6-operation-savage-glory-walkthrough/
+v_0x3e56d9e3_1160_69	v_0xdd0de1f0_-15_-929	https://www.powerpyx.com/gta-6-operation-savage-glory-walkthrough/
+v_0x16437c4f_-2545_-5815	v_0x7acf21d1_-549_189	https://www.powerpyx.com/gta-6-the-end-of-the-road-walkthrough/
+v_0x99d28373_-1576_635	v_0x7acf21d1_-549_189	https://www.powerpyx.com/gta-6-the-end-of-the-road-walkthrough/
+v_0x22ceb912_-150_-916	v_0x7acf21d1_-549_189	https://www.powerpyx.com/gta-6-the-end-of-the-road-walkthrough/
+v_0x2f8acfa0_-1054_-882	v_0x512baeb5_-1127_-2036	https://www.powerpyx.com/gta-6-audacity-stunts-walkthrough/
+v_0x2f8acfa0_-523_1581	v_0x512baeb5_-1127_-2036	https://www.powerpyx.com/gta-6-audacity-stunts-walkthrough/
+v_0x2f8acfa0_1155_1912	v_0x512baeb5_-1127_-2036	https://www.powerpyx.com/gta-6-audacity-stunts-walkthrough/
+v_0x2f8acfa0_1833_787	v_0x512baeb5_-1127_-2036	https://www.powerpyx.com/gta-6-audacity-stunts-walkthrough/
+v_0x2f8acfa0_1898_-1476	v_0x512baeb5_-1127_-2036	https://www.powerpyx.com/gta-6-audacity-stunts-walkthrough/
+v_0x07acfa38_-510_-458	v_0x2f8acfa0_-1054_-882 v_0x2f8acfa0_-523_1581 v_0x2f8acfa0_1155_1912 v_0x2f8acfa0_1833_787 v_0x2f8acfa0_1898_-1476	https://www.powerpyx.com/gta-6-audacity-stunts-walkthrough/
+v_0xdaf120c1_-3764_-421	v_0x2f8acfa0_-1054_-882 v_0x2f8acfa0_-523_1581 v_0x2f8acfa0_1155_1912 v_0x2f8acfa0_1833_787 v_0x2f8acfa0_1898_-1476	https://www.powerpyx.com/gta-6-audacity-stunts-walkthrough/
+v_0x612225c1_-878_4477	v_0x07acfa38_-510_-458 v_0xdaf120c1_-3764_-421	https://www.powerpyx.com/gta-6-catching-a-whale-help-papa-audacity-walkthrough/
+v_0x62d61024_-7208_3478	v_0x4ac3eb03_-780_4374	https://www.powerpyx.com/gta-6-the-last-mile-backseat-pilot-deliver-packages-walkthrough/
+v_0x62d61024_-4370_5581	v_0x62d61024_-7208_3478	https://www.powerpyx.com/gta-6-petes-deliveries-southpoint-airfield-avery-allen-co-walkthrough/
+v_0x62d61024_-2795_-4517	v_0x62d61024_-7208_3478	https://www.powerpyx.com/gta-6-petes-deliveries-southpoint-airfield-avery-allen-co-walkthrough/
+v_0x62d61024_-785_4369	v_0x62d61024_-4370_5581 v_0x62d61024_-2795_-4517	https://www.powerpyx.com/gta-6-petes-deliveries-southpoint-airfield-avery-allen-co-walkthrough/
+v_0xc14e510a_-2170_-1969	og6_random-event-187	https://www.powerpyx.com/gta-6-bring-out-the-chimp-help-save-the-chimps-walkthrough/
+v_0xdfdfe85f_17_-1841	og6_strangers-011	https://www.powerpyx.com/gta-6-sisters-of-the-sea-help-free-the-orca-walkthrough/
+v_0x03fbded1_1774_1021	v_0xce6ef82c_-679_1226	https://www.powerpyx.com/gta-6-yasmanis-jewelry-jobs-walkthrough/
+v_0x06d00625_-682_-100	v_0xce6ef82c_-679_1226	https://www.powerpyx.com/gta-6-yasmanis-jewelry-jobs-walkthrough/
+v_0xc483b298_-1215_-1714	v_0xce6ef82c_-679_1226	https://www.powerpyx.com/gta-6-yasmanis-jewelry-jobs-walkthrough/
+v_0xf469c81b_-2414_462	v_0x75c603d9_-359_1694 v_0x03fbded1_1774_1021 v_0x06d00625_-682_-100 v_0xc483b298_-1215_-1714	https://www.powerpyx.com/gta-6-yasmanis-atm-jobs-walkthrough/
+v_0xf492c869_-1276_-694	v_0x75c603d9_-359_1694 v_0x03fbded1_1774_1021 v_0x06d00625_-682_-100 v_0xc483b298_-1215_-1714	https://www.powerpyx.com/gta-6-yasmanis-atm-jobs-walkthrough/
+v_0x06ce6ce4_-712_1161	v_0x75c603d9_-359_1694 v_0x03fbded1_1774_1021 v_0x06d00625_-682_-100 v_0xc483b298_-1215_-1714	https://www.powerpyx.com/gta-6-yasmanis-atm-jobs-walkthrough/
+v_0x2efceea2_-1151_1013	v_0x75c603d9_-359_1694 v_0x03fbded1_1774_1021 v_0x06d00625_-682_-100 v_0xc483b298_-1215_-1714	https://www.powerpyx.com/gta-6-yasmanis-payday-loan-jobs-walkthrough/
+v_0xaa064e57_-1653_-2047	v_0x75c603d9_-359_1694 v_0x03fbded1_1774_1021 v_0x06d00625_-682_-100 v_0xc483b298_-1215_-1714	https://www.powerpyx.com/gta-6-yasmanis-payday-loan-jobs-walkthrough/
+v_0xe362c837_-1296_1005	v_0x75c603d9_-359_1694 v_0x03fbded1_1774_1021 v_0x06d00625_-682_-100 v_0xc483b298_-1215_-1714	https://www.powerpyx.com/gta-6-yasmani-steal-the-gold-blammer-walkthrough/
+og6_target-deck-001	v_0xa3bc7019_-2788_7371	https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/
+og6_target-deck-002	og6_target-deck-001	https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/
+og6_target-deck-003	og6_target-deck-002	https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/
+og6_target-deck-004	og6_target-deck-003	https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/
+og6_target-deck-005	og6_target-deck-004	https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/
+og6_target-deck-006	og6_target-deck-005	https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/
+og6_target-deck-007	og6_target-deck-006	https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/
+og6_target-deck-008	og6_target-deck-007	https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/
+og6_target-deck-009	og6_target-deck-008	https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/
+og6_target-deck-010	og6_target-deck-009	https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/
+og6_target-deck-011	og6_target-deck-010	https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/
+og6_target-deck-012	og6_target-deck-011	https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/
+og6_hunting-091	og6_target-deck-012	https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/
+og6_hunting-062	og6_hunting-091	https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/
+og6_hunting-063	og6_hunting-062	https://www.powerpyx.com/gta-6-all-brets-target-decks-locations-brets-hunts/
+og6_standout-vehicle-318	og6_hunting-063	og6_standout-vehicle-318
+og6_vehicle-request-007	v_0xbcb712d0_-6340_4491	https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/
+og6_vehicle-request-003	og6_vehicle-request-007	https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/
+og6_vehicle-request-009	og6_vehicle-request-003	https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/
+og6_vehicle-request-010	og6_vehicle-request-009	https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/
+og6_vehicle-request-001	og6_vehicle-request-010	https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/
+og6_vehicle-request-005	og6_vehicle-request-001	https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/
+og6_vehicle-request-004	v_0x6b92d0ba_-6438_3280	https://www.powerpyx.com/gta-6-daily-driver-steal-the-crawler-for-moses-walkthrough/
+og6_wyman-car-001	uveh_dominatorbuggy_pv_preset1_-3989_-3002	https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/
+og6_wyman-car-002	uveh_dominatorbuggy_pv_preset1_-3989_-3002	https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/
+og6_wyman-car-003	uveh_dominatorbuggy_pv_preset1_-3989_-3002	https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/
+og6_wyman-car-004	og6_wyman-car-001 og6_wyman-car-002 og6_wyman-car-003	https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/
+og6_wyman-car-005	og6_wyman-car-001 og6_wyman-car-002 og6_wyman-car-003	https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/
+og6_wyman-car-006	og6_wyman-car-001 og6_wyman-car-002 og6_wyman-car-003	https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/
+og6_wyman-car-007	og6_wyman-car-004 og6_wyman-car-005 og6_wyman-car-006	https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/
+og6_wyman-car-008	og6_wyman-car-004 og6_wyman-car-005 og6_wyman-car-006	https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/
+og6_wyman-car-009	og6_wyman-car-004 og6_wyman-car-005 og6_wyman-car-006	https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/
+og6_wyman-car-010	og6_wyman-car-004 og6_wyman-car-005 og6_wyman-car-006	https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/
+og6_wyman-car-011	og6_wyman-car-007 og6_wyman-car-008 og6_wyman-car-009 og6_wyman-car-010	https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/
+og6_wyman-car-012	og6_wyman-car-007 og6_wyman-car-008 og6_wyman-car-009 og6_wyman-car-010	https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/
+og6_wyman-car-013	og6_wyman-car-007 og6_wyman-car-008 og6_wyman-car-009 og6_wyman-car-010 og6_scoop-container-005	https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/
+og6_wyman-car-014	og6_wyman-car-007 og6_wyman-car-008 og6_wyman-car-009 og6_wyman-car-010	https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/
+og6_wyman-car-015	og6_wyman-car-007 og6_wyman-car-008 og6_wyman-car-009 og6_wyman-car-010	https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/
+uveh_transgressor_excon_projectcars_p_-5986_-170	og6_wyman-car-001 og6_wyman-car-002 og6_wyman-car-003	https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/
+v_0xe43aa821_-6014_-194	og6_wyman-car-004 og6_wyman-car-005 og6_wyman-car-006	https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/
+uveh_riataclassic_excon_projectcars_p_-6015_-197	og6_wyman-car-004 og6_wyman-car-005 og6_wyman-car-006	https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/
+v_0xa9ada678_-6014_-194	og6_wyman-car-007 og6_wyman-car-008 og6_wyman-car-009 og6_wyman-car-010	https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/
+uveh_mambagt_excon_projectcars_preset_-6015_-196	og6_wyman-car-007 og6_wyman-car-008 og6_wyman-car-009 og6_wyman-car-010	https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/
+v_0x4e937275_-6014_-194	og6_wyman-car-011 og6_wyman-car-012 og6_wyman-car-013 og6_wyman-car-014 og6_wyman-car-015	https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/
+uveh_wymankitcar_excon_projectcars_pr_-6015_-197	og6_wyman-car-011 og6_wyman-car-012 og6_wyman-car-013 og6_wyman-car-014 og6_wyman-car-015	https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/
+v_0x35d2b794_-5982_-177	og6_wyman-car-011 og6_wyman-car-012 og6_wyman-car-013 og6_wyman-car-014 og6_wyman-car-015	https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/
+uveh_deviant_excon_projectcars_preset_-5990_-183	og6_wyman-car-011 og6_wyman-car-012 og6_wyman-car-013 og6_wyman-car-014 og6_wyman-car-015	https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/
+og6_easter-egg-074	og6_easter-egg-073	https://www.powerpyx.com/gta-6-ghost-ship-easter-egg-walkthrough/
+og6_unique-weapon-076	og6_easter-egg-074	https://www.powerpyx.com/gta-6-ghost-ship-easter-egg-walkthrough/
+og6_easter-egg-075	og6_unique-weapon-076	https://www.powerpyx.com/gta-6-ghost-ship-easter-egg-walkthrough/
+og6_hunting-018	og6_hidden-package-018	og6_hunting-018
+og6_easter-egg-268	v_0xd4f31cf4_-1207_-1214	og6_easter-egg-268
+og6_easter-egg-287	v_0xd4f31cf4_-1207_-1214	og6_easter-egg-287
+v_0x03cdad54_-4820_4349	v_0x9b42c930_-5367_3480	https://www.powerpyx.com/gta-6-thrillbillies-check-out-the-mud-club-walkthrough/
+v_0xe5a812fe_-2778_-3032	v_0x2f494854_-2351_-5527	https://www.powerpyx.com/gta-6-coming-home-lucias-release-walkthrough/
+v_0x11ce1ee2_-2692_-2952	v_0x2f494854_-2351_-5527	https://www.powerpyx.com/gta-6-coming-home-lucias-release-walkthrough/
+v_0xfe5bfe97_-6329_-6592	v_0x4cb8cc47_-2548_-5863	https://www.powerpyx.com/gta-6-clear-skies-join-donnie-on-a-job-walkthrough/
+v_0x0a980553_1820_805	v_0x404ec96f_-1264_-426	https://www.powerpyx.com/gta-6-close-surveillance-spy-on-the-bodybuilders-walkthrough/
+v_0x8d56c37d_-1076_1579	v_0xb68ccbec_-475_1237	https://www.powerpyx.com/gta-6-crosstown-traffic-meet-raul-walkthrough/
+v_0xff9d7107_-388_1742	v_0xc78679a8_-611_740	https://www.powerpyx.com/gta-6-its-a-date-walkthrough/
+v_0x30f17e42_-2454_-5834	v_0xa4f1724d_-2247_-5274 v_0x69342474_-2350_-5536	https://www.powerpyx.com/gta-6-swamped-walkthrough/
+v_0x408331e8_-2899_4321	v_0x845ad609_1829_-94	https://www.powerpyx.com/gta-6-the-impaler-steal-the-impaler-walkthrough/
+uveh_sultan_workshop_rbshaw_preset3_-6435_3276	og6_vehicle-request-005	https://www.powerpyx.com/gta-6-collect-moses-gift-walkthrough/
+og6_vehicle-request-013	v_0xb68ccbec_-475_1237	https://www.powerpyx.com/gta-6-clonin-keys-makin-gs-steal-the-zorrusso-for-randy-walkthrough/
+og6_vehicle-request-002	og6_vehicle-request-013	https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/
+og6_vehicle-request-006	og6_vehicle-request-013	https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/
+og6_vehicle-request-008	og6_vehicle-request-013	https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/
+og6_vehicle-request-011	og6_vehicle-request-013	https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/
+og6_vehicle-request-012	og6_vehicle-request-013	https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/
+og6_vehicle-request-014	og6_vehicle-request-013	https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/
+og6_vehicle-request-015	og6_vehicle-request-013	https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/
+og6_vehicle-request-016	og6_vehicle-request-013	https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/
+og6_vehicle-request-017	og6_vehicle-request-013	https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/
+og6_vehicle-request-020	og6_vehicle-request-013	https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/
+og6_vehicle-request-021	og6_vehicle-request-013	https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/
+og6_vehicle-request-022	v_0xe3d0f7e5_537_2291	https://www.powerpyx.com/gta-6-mansion-thrax-steal-the-truffade-thrax-walkthrough/
+og6_vehicle-request-023	og6_vehicle-request-013	https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/
+og6_vehicle-request-024	og6_vehicle-request-013	https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/
+og6_vehicle-request-025	og6_vehicle-request-013	https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/
+og6_vehicle-request-026	og6_vehicle-request-013	https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/
+og6_vehicle-request-027	og6_vehicle-request-013	https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/
+og6_vehicle-request-028	og6_vehicle-request-013	https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/
+v_0x25b4b9ec_-1633_3498	og6_vehicle-request-013	https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/
+v_0xe9ca2331_578_3744	og6_vehicle-request-013	https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/
+v_0xe3d0f7e5_537_2291	og6_vehicle-request-013	https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/
+miss_cap4_tempesta_raul	v_0x69804b7d_-2642_826	https://www.powerpyx.com/gta-6-collect-the-tempesta-walkthrough/
+uveh_tempesta_mis_robber_gtvhcl_after_-1825_442	v_0x69804b7d_-2642_826	https://www.powerpyx.com/gta-6-collect-the-tempesta-walkthrough/
+miss_cap2_tyrone_smg	v_0x11609837_-5159_6904	https://www.powerpyx.com/gta-6-collect-tyrones-gift-walkthrough/
+v_0x8037df2a_-1283_3704	og6_random-event-105	https://www.powerpyx.com/gta-6-collect-chemicals-for-kyle-walkthrough/
+v_0xd1d619dd_-3988_4038	v_0x8037df2a_-1283_3704	https://www.powerpyx.com/gta-6-buddy-check-on-kyle-walkthrough/
+v_0xd1d619dd_-4007_4126	v_0x8037df2a_-1283_3704	https://www.powerpyx.com/gta-6-buddy-check-on-kyle-walkthrough/
+og6_easter-egg-107	v_0x8037df2a_-1283_3704	https://www.powerpyx.com/gta-6-buddy-check-on-kyle-walkthrough/
+og6_random-event-420	v_0xd1d619dd_-3988_4038	og6_random-event-420
+og6_unique-weapon-079	og6_random-event-377	og6_unique-weapon-079
+og6_random-event-055	v_0xcc35fe30_-3820_-3405	https://www.powerpyx.com/gta-6-search-for-tree-effigies-locations-walkthrough/
+og6_random-event-056	v_0xcc35fe30_-3820_-3405	https://www.powerpyx.com/gta-6-search-for-tree-effigies-locations-walkthrough/
+og6_random-event-057	v_0xcc35fe30_-3820_-3405	https://www.powerpyx.com/gta-6-search-for-tree-effigies-locations-walkthrough/
+og6_random-event-077	v_0xcc35fe30_-3820_-3405	https://www.powerpyx.com/gta-6-search-for-tree-effigies-locations-walkthrough/
+og6_random-event-097	v_0xcc35fe30_-3820_-3405	https://www.powerpyx.com/gta-6-search-for-tree-effigies-locations-walkthrough/
+og6_random-event-130	v_0xcc35fe30_-3820_-3405	https://www.powerpyx.com/gta-6-search-for-tree-effigies-locations-walkthrough/
+og6_random-event-131	v_0xcc35fe30_-3820_-3405	https://www.powerpyx.com/gta-6-search-for-tree-effigies-locations-walkthrough/
+og6_random-event-132	v_0xcc35fe30_-3820_-3405	https://www.powerpyx.com/gta-6-search-for-tree-effigies-locations-walkthrough/
+og6_random-event-133	v_0xcc35fe30_-3820_-3405	https://www.powerpyx.com/gta-6-search-for-tree-effigies-locations-walkthrough/
+og6_random-event-134	v_0xcc35fe30_-3820_-3405	https://www.powerpyx.com/gta-6-search-for-tree-effigies-locations-walkthrough/
+og6_random-event-441	v_0xcc35fe30_-3820_-3405	https://www.powerpyx.com/gta-6-search-for-tree-effigies-locations-walkthrough/
+og6_random-event-1186	v_0xcc35fe30_-3820_-3405	https://www.powerpyx.com/gta-6-search-for-tree-effigies-locations-walkthrough/
+og6_random-event-1206	v_0xcc35fe30_-3820_-3405	https://www.powerpyx.com/gta-6-search-for-tree-effigies-locations-walkthrough/
+v_0xcb69e1a3_-3171_-5206	v_0xcc35fe30_-3820_-3405	https://www.powerpyx.com/gta-6-help-kirk-find-mr-mangrove-walkthrough/
+og6_unique-weapon-073	v_0xcb69e1a3_-3171_-5206	https://www.powerpyx.com/gta-6-help-kirk-find-mr-mangrove-walkthrough/
+og6_unique-weapon-040	og6_easter-egg-151	https://www.videogameschronicle.com/guide/gta-6-presidents-bunker-questline-walkthrough-all-locations-codes-puzzles-and-rewards/0/
+v_0xf2f946ce_-2336_1285	v_0xde98146c_-2336_1285	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0x3d44d3f8_-2336_1285	v_0xf2f946ce_-2336_1285	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0xf13a851b_-2446_1401	v_0xa8fcef9d_-2386_1363	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0x38c8582d_-2446_1401	v_0xf13a851b_-2446_1401	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0x61c161ff_-2446_1401	v_0x38c8582d_-2446_1401	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0x47d13515_-2333_1330	v_0xaac6b747_-2333_1330	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0xef6a41ad_-2333_1330	v_0x47d13515_-2333_1330	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0xde0a55f6_-2354_1342	v_0xc9ff9c99_-2354_1342	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0x44a819e4_-2354_1342	v_0xde0a55f6_-2354_1342	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0xa8fcef9d_-2386_1363	v_0xde98146c_-2336_1285	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0x67d828fd_-2386_1363	v_0xa8fcef9d_-2386_1363	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0xc1052419_-2386_1363	v_0x67d828fd_-2386_1363	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0x93b277a0_-2504_1457	v_0xf13a851b_-2446_1401	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0x7e601faf_-2504_1457	v_0x93b277a0_-2504_1457	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0xdc9ae9b3_-2504_1457	v_0x7e601faf_-2504_1457	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0xcaf924e0_-5943_4614	v_0xb28f1318_-5948_4530	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0xb5750f94_-5943_4614	v_0xcaf924e0_-5943_4614	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0x30defd2a_-5943_4614	v_0xb5750f94_-5943_4614	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0xa4725f9b_-5943_4614	v_0x30defd2a_-5943_4614	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0x864803cd_-5933_4556	v_0x31e8ced0_-5933_4556	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0xe62839c4_-5933_4556	v_0x864803cd_-5933_4556	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0xf89fd0c7_-5933_4556	v_0xe62839c4_-5933_4556	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0x8d2202ab_-5963_4504	v_0xa9bbcfe6_-5963_4504	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0xa80ad240_-5963_4504	v_0x8d2202ab_-5963_4504	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0xf1bed0cf_-5963_4504	v_0xa80ad240_-5963_4504	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0x99724c24_-5995_4558	v_0xf110b8f0_-5995_4558	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0x79c3c978_-5995_4558	v_0x99724c24_-5995_4558	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0xa1c7e16b_-5995_4558	v_0x79c3c978_-5995_4558	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0x4a454b5e_-5982_4483	v_0xa9bbcfe6_-5963_4504	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0x66cd8e9a_-5982_4483	v_0x4a454b5e_-5982_4483	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0x5f1de22f_-5982_4483	v_0x66cd8e9a_-5982_4483	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0xe566fc77_-5982_4483	v_0x5f1de22f_-5982_4483	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0x1c99de40_-5948_4530	v_0xb28f1318_-5948_4530	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0x50373d42_-5948_4530	v_0x1c99de40_-5948_4530	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0x90f0b164_-5948_4530	v_0x50373d42_-5948_4530	https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/
+v_0xc4a0fdad_-1881_7021	og6_easter-egg-022 og6_easter-egg-322 v_0x0a2f20f8_-5369_3482	https://www.videogameschronicle.com/guide/how-to-open-the-evergreen-cabin-and-get-the-tallaloko-knife-in-gta-6/
+uw_sec_knife_occult	v_0xc4a0fdad_-1881_7021	https://www.videogameschronicle.com/guide/how-to-open-the-evergreen-cabin-and-get-the-tallaloko-knife-in-gta-6/
+og6_hidden-package-272	v_0xc4a0fdad_-1881_7021	https://www.videogameschronicle.com/guide/how-to-open-the-evergreen-cabin-and-get-the-tallaloko-knife-in-gta-6/
+og6_card-vice-city-club-de-futbol-023	v_0xc4a0fdad_-1881_7021	og6_card-vice-city-club-de-futbol-023
+og6_standout-vehicle-306	v_0xc4a0fdad_-1881_7021	og6_standout-vehicle-306
+og6_unique-weapon-012	og6_easter-egg-325	og6_unique-weapon-012
+og6_unique-weapon-071	og6_easter-egg-325	og6_unique-weapon-071
+og6_standout-vehicle-063	og6_easter-egg-325	og6_standout-vehicle-063
+og6_weapon-spawn-267	og6_easter-egg-325	og6_weapon-spawn-267
+uw_sec_bunker_bigpine	og6_easter-egg-325	uw_sec_bunker_bigpine
+og6_unique-weapon-072	og6_easter-egg-043	og6_unique-weapon-072
+og6_vehicle-spawn-671	v_0x408331e8_-2874_4255	og6_vehicle-spawn-671
+og6_meditation-010	v_0xf86abe86_-3060_7141 v_0x15187901_-5179_5097 v_0x2fff33f2_402_4888 v_0x801fd042_-8692_1086 v_0xd47c7bc2_-3803_1639 v_0xe6ea3151_-4054_7405 v_0xd8f106eb_-2275_7634 v_0x1ff61108_-4354_1978	https://maggta.com/collectibles/gta-6-meditation-spots/
+og6_easter-egg-227	v_0x028f9e1c_-1154_16	og6_easter-egg-227
+og6_weapon-spawn-072	og6_random-event-154	og6_weapon-spawn-072
+uveh_sanchez_activity_stuntjump_berse_-812_4409	all og6_stunt	https://www.gtalab.gg/en/guides/berserker-sanchez
+uveh_mallard_knifefight_blackdragon_p_-804_4390	all og6_knife	https://www.gtalab.gg/en/guides/black-dragon-mallard
+uveh_maverick_stunts_underthebridge_p_-814_4400	all og6_bridge	https://www.magicgameworld.com/gta-6-black-dragon-maverick-unlock-after-all-202-bridge-flights/
+og6_standout-vehicle-307	all og6_streetart	https://gta6-japan.com/en/guides/ahol-street-art-locations-blista/
+og6_vehicle-spawn-030	all og6_mural	og6_vehicle-spawn-030
+v_0xd831fcbc_-1411_-1281	all og6_mural	v_0xd831fcbc_-1411_-1281

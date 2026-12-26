@@ -6,7 +6,12 @@ const json=p=>JSON.parse(readFileSync(new URL(p,import.meta.url)));
 const db=json('../../data/pois.json');
 const originals=new Map(db.items.map(p=>[p.id,{...p}]));
 const result=merge(db,json('../../data/open-map.json'),json('tracker/weapons.json'));
-applyRevision(db,result,json('../../data/revision2.json'));
+const revision=json('../../data/revision2.json');
+for(const p of db.items.filter(p=>p.safeLabel)){
+ const raw=originals.get(p.id);
+ assert.equal(p.mapZ,raw.mapZ??raw.z);
+}
+applyRevision(db,result,revision);
 const pairs=result.merged.filter(m=>m[3]==='safe-code');
 assert.equal(pairs.length,14);
 const points=new Map(db.items.map(p=>[p.id,p]));
@@ -14,7 +19,7 @@ for(const [id,key] of pairs){
  const a=originals.get(id),b=originals.get(key),p=points.get(id);
  assert.deepEqual([a.x,a.y,a.code],[b.x,b.y,b.code]);
  assert.equal(p.safeLabel.id,key);
- assert.equal(p.mapZ,a.mapZ??a.z);
+ assert.equal(p.mapZ,revision.positions[id]?.z??a.mapZ??a.z);
  assert.ok(!points.has(key)&&p.code===a.code&&p.n===b.n);
  assert.ok(inSubfilter(p,'claves')&&inSubfilter(p,'grandes')&&inSubfilter(p,'all'));
  assert.ok(!inSubfilter(p,'cofres'));

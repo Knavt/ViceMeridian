@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {validatePack,installPack,previewPack,loadPacks,empty,currentLayers,currentView} from './packs.mjs';
-import {merge,applyRevision} from './collections.mjs';
+import {merge,applyRevision,cardProgress} from './collections.mjs';
 const read=f=>JSON.parse(readFileSync(new URL(f,import.meta.url)));
 const db=read('../../data/pois.json'),pack=read('../../updates/catalog-v2.json');
 const result=merge(db,read('../../data/open-map.json'),read('tracker/weapons.json'));
@@ -9,15 +9,15 @@ applyRevision(db,result,read('../../data/revision2.json'));
 const index=new Map(db.items.map(p=>[p.id,{...p}]));
 const change=fn=>{const p=structuredClone(pack);fn(p);return p};
 assert.equal(previewPack(pack,empty,index).length,pack.moves.length+pack.add.length);
-// Recheck both v2.1 -> v2.2 and v2.2 -> v2.3. An existing profile keeps its
+// Recheck both v2.1 -> v2.2 and v2.2 -> v2.4. An existing profile keeps its
 // installed overlay until the user accepts the proposed move.
 const v22=change(p=>{p.version=2;p.moves=p.moves.slice(0,409)});
 Object.assign(v22.add.find(p=>p.id==='og6_scoop-container-417'),{x:1969,y:-1034,z:0.18});
 const v21=structuredClone(v22);
 v21.version=1;v21.moves=v21.moves.filter(m=>m.id!=='og6_card-right-wing-005');
-assert.equal(pack.version,3);
+assert.equal(pack.version,4);
 const moved=previewPack(pack,v22,index);
-assert.equal(moved.length,1485);
+assert.equal(moved.length,2003);
 assert(moved.some(({p})=>p.id==='og6_scoop-container-417'));
 assert.equal(v21.moves.length,408);
 assert.deepEqual(previewPack(v22,v21,index).map(m=>m.p.id),['og6_card-right-wing-005']);
@@ -69,6 +69,59 @@ currentView(view);
 assert.deepEqual(view,{cats:['og6_loot','cajas_fuertes'],sub:[['pistas','snapmatic']]});
 assert.deepEqual(currentLayers(['vuelo','og6_bridge','saltos']),['og6_bridge','og6_knife','og6_stunt']);
 assert(!db.items.some(p=>p.extraCat===p.c));
+const cards=db.items.filter(p=>p.c==='og6_card'),cardCat=db.categories.find(c=>c.id==='og6_card');
+const sets=cardCat.subfilters.filter(sf=>sf.size);
+assert.equal(sets.length,18);
+assert.equal(cardCat.size,480);
+assert.equal(cards.length,614);
+assert.equal(cards.filter(p=>p.cardKey).length,482);
+assert.equal(cards.filter(p=>p.sf==='unassigned').length,1);
+const flags={...read('tracker/ids.json').lookup,...read('../../data/revision2.json').lookup};
+const rows=readFileSync(new URL('../../docs/card-collections.tsv',import.meta.url),'utf8').trim().split(/\r?\n/).slice(1);
+assert.equal(rows.length,480);
+const allCards=new Set();
+for(const line of rows){
+ const [series,edition,flag,id,x,y]=line.split('\t');
+ const card=cards.find(p=>p.id===id);
+ assert.equal(flags[Number(flag)],id);
+ const position=id===protectedId?index.get(id):{x:+x,y:+y};
+ assert.deepEqual([card.sf,card.cardKey,card.x,card.y],[series,edition,position.x,position.y]);
+ allCards.add(id);
+}
+assert.equal(allCards.size,480);
+for(const sf of sets){
+ assert.equal(sf.names.length,4);
+ assert.equal(cards.filter(p=>p.sf===sf.id).length,sf.count);
+ assert.equal(cardProgress(cards,allCards).get(sf.id),sf.size);
+}
+assert.equal(cardProgress(cards,new Set(cards.map(p=>p.id))).get('all'),480);
+assert.equal(cardProgress(cards,new Set(['og6_card-right-wing-004','og6_card-right-wing-035'])).get('all'),1);
+assert.equal(cardProgress(cards,new Set(['og6_collectible-card-118'])).get('all'),0);
+assert.equal(db.items.filter(p=>p.sf==='paynspray').length,19);
+assert(!db.items.some(p=>p.c==='lugares'&&/Pay.*Spray/.test(p.n)));
+const ambrosia=db.items.find(p=>p.id==='v_0xbed5a563_-2704_4013');
+assert(Math.hypot(ambrosia.x+2699.8,ambrosia.y-4014.7)<.1);
+const pointsById=new Map(db.items.map(p=>[p.id,p]));
+const visiting=new Set(),verified=new Set();
+function visit(p){
+ assert(!visiting.has(p.id),p.id);
+ if(verified.has(p.id))return;
+ visiting.add(p.id);
+ for(const id of p.requires||[]){
+   const start=pointsById.get(id);
+   assert(start,id);
+   if(!p.rewardFor)assert(start.unlocks?.includes(p.id),p.id);
+   else assert.equal(start.c,p.rewardFor);
+   visit(start);
+ }
+ visiting.delete(p.id);verified.add(p.id);
+}
+for(const p of db.items)visit(p);
+assert.equal(db.items.filter(p=>p.rewardFor).length,6);
+assert.equal(db.items.filter(p=>p.requires&&!p.rewardFor).length,329);
+assert.deepEqual(pointsById.get('og6_random-event-862').requires,['og6_random-event-922']);
+assert.equal(pointsById.get('og6_random-event-687').requires.length,3);
+assert.equal(pointsById.get('uveh_maverick_stunts_underthebridge_p_-814_4400').requires.length,202);
 const vehicles=db.items.filter(p=>p.c==='veh_raros');
 for(const sf of db.categories.find(c=>c.id==='veh_raros').subfilters)
  assert.equal(sf.count,vehicles.filter(p=>p.sf===sf.id).length);

@@ -64,6 +64,9 @@ module.exports=(html,read)=>{
  html=html.slice(0,start)+
    '    if(categoryHits.has(p.c)||categoryHits.has(p.extraCat)||districtHit(p,term)||catalogDetails(p,q)){\n      const pN=placeTitle(p);\n'+html.slice(stop);
  edit('if(!s.playing||s.baseline||result.removed.size)',"if(vmDlg.open&&['stats','history'].includes(vmPage)&&result.changed)vmOpen(vmPage);if(!s.playing||s.baseline||result.removed.size)");
+ edit('const matches=vmSearch(term),shown','const matches=vmSearch(term,q),shown');
+ edit('if (!enabledCats.has(m.poi.c)) {','if (!enabledCats.has(m.poi.c)||!inSubfilter(m.poi,activeSubFilters.get(m.poi.c))) { activeSubFilters.delete(m.poi.c);');
+ edit('escHtml(m.tag)',"escHtml([m.tag,m.poi?.r&&districtName(m.poi.r)].filter(Boolean).join(' · '))");
  if(process.env.VM_SUITE_TEST==='1')edit(' readyToSave=true;',' readyToSave=true;\n'+read('test-suite.inc'));
  if(process.env.VM_JOURNEY_TEST==='1')edit(' readyToSave=true;',' readyToSave=true;\n'+read('test-journey.inc'));
  if(process.env.VM_ACCOUNT_TEST==='1')edit(' vmStartAccount();','\n'+read('test-account.inc'));

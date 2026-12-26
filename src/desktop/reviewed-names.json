@@ -1,0 +1,3047 @@
+{
+ "og6_hidden-package-004": [
+  "Los Santos Pounders · Dravy Mease (Yellow)",
+  "Los Santos Pounders · Дравей Миз (желтая)",
+  "洛圣都捣蛋者队 · 德拉维·米斯（黄）",
+  "Los Santos Pounders · Dravy Mease (amarillo)",
+  [
+   "Collectible Card",
+   "Коллекционная карточка",
+   "收藏卡",
+   "Cromo coleccionable",
+   "Card basketball",
+   "Basketball card",
+   "Баскетбольная карточка",
+   "篮球卡",
+   "Carta de baloncesto",
+   "Dravy Mease - Yellow",
+   "Дравей Миз – желтая",
+   "德拉维·米斯：黄",
+   "Dravy Mease: amarillo"
+  ],
+  [
+   "core/0898/99b4cbde",
+   "story/0615/06bf69d4"
+  ],
+  "edition"
+ ],
+ "og6_collectible-card-093": [
+  "Los Santos Corkers · Anthony Herndon (Bronze)",
+  "Los Santos Corkers · Энтони Эрндон (бронзовая)",
+  "洛圣都群星队 · 安东尼·赫恩登（铜）",
+  "Los Santos Corkers · Anthony Herndon (bronce)",
+  [
+   "Los Santos Corkers card: Anthony Herndon",
+   "Anthony Herndon - Bronze",
+   "Энтони Эрндон – бронзовая",
+   "安东尼·赫恩登：铜",
+   "Anthony Herndon: bronce"
+  ],
+  [
+   "core/0898/120e3a54",
+   "story/0615/b385d7a9"
+  ],
+  "edition"
+ ],
+ "og6_collectible-card-023": [
+  "Delights Dancers · Officer XXX",
+  "Звезды «Восторга» · Офицер ХХХ",
+  "快感歌舞舞者 · XXX警官",
+  "Bailarines del Delights · Agente XXX",
+  [
+   "Jason",
+   "Джейсон",
+   "杰森",
+   "Jason Duval",
+   "Джейсон Дюваль",
+   "杰森·杜瓦",
+   "Delights card: Jason (Standard)",
+   "Delights Dancers · Jason - Standard",
+   "Звезды «Восторга» · Джейсон – стандартная",
+   "快感歌舞舞者 · 杰森：标准",
+   "Bailarines del Delights · Jason: estándar",
+   "Officer XXX - Standard"
+  ],
+  [
+   "core/0898/f172d0a1",
+   "core/0898/bae85d3d"
+  ],
+  "card"
+ ],
+ "og6_collectible-card-091": [
+  "Vice City Manatees · Georgie Macklerath (Silver)",
+  "Vice City Manatees · Джорджи Маклерат (серебряная)",
+  "罪恶城海牛队 · 乔吉·麦克勒拉斯（银）",
+  "Vice City Manatees · Georgie Macklerath (plateado)",
+  [
+   "Vice City Manatees card: Georgie Macklerath",
+   "Georgie Macklerath - Silver",
+   "Джорджи Маклерат – серебряная",
+   "乔吉·麦克勒拉斯：银",
+   "Georgie Macklerath: plateado"
+  ],
+  [
+   "core/0898/3d4092f7",
+   "story/0615/3e0199ef"
+  ],
+  "edition"
+ ],
+ "og6_comics-001": [
+  "ED Comics Universe · Fornicator (Orange)",
+  "Вселенная ED Comics · Форникатор (оранжевая)",
+  "ED漫画宇宙 · 淫乱者（橙）",
+  "Universo ED Comics · Fornicator (naranja)",
+  [
+   "Ed Comics Universe card: The Fornicator",
+   "Fornicator - Orange",
+   "Форникатор – оранжевая",
+   "淫乱者：橙",
+   "Fornicator: naranja"
+  ],
+  [
+   "core/0898/845ad05b",
+   "story/0615/8115cc32"
+  ],
+  "edition"
+ ],
+ "og6_collectible-card-101": [
+  "Liberty City Penetrators · Remy Herbert - Bright Orange",
+  "Liberty City Penetrators · Реми Херберт – ярко-оранжевая",
+  "自由市侵略者队 · 雷米·赫伯特：亮橙",
+  "Liberty City Penetrators · Remy Herbert: naranja brillante",
+  [
+   "Liberty City Penetrators card: Remy Herbert"
+  ],
+  [
+   "core/0898/b918a5d2",
+   "story/0615/3e31c434"
+  ],
+  "edition"
+ ],
+ "og6_collectible-card-104": [
+  "ED Comics Universe · General Surgeon (Pink)",
+  "Вселенная ED Comics · Главврач (розовая)",
+  "ED漫画宇宙 · 军医大将（粉）",
+  "Universo ED Comics · Cirujano general (rosa)",
+  [
+   "Ed Comics Universe card: General Surgeon",
+   "General Surgeon - Pink",
+   "Главврач – розовая",
+   "军医大将：粉",
+   "Cirujano general: rosa"
+  ],
+  [
+   "core/0898/845ad05b",
+   "story/0615/4e7aa0dd"
+  ],
+  "edition"
+ ],
+ "og6_collectible-card-106": [
+  "Liberty City Penetrators · Noah Marcus (Gold)",
+  "Liberty City Penetrators · Ноа Маркус (золотая)",
+  "自由市侵略者队 · 诺亚·马库斯（金）",
+  "Liberty City Penetrators · Noah Marcus (dorado)",
+  [
+   "Liberty City Penetrators card: Noah Marcus",
+   "Noah Marcus - Gold",
+   "Ноа Маркус – золотая",
+   "诺亚·马库斯：金",
+   "Noah Marcus: dorado"
+  ],
+  [
+   "core/0898/b918a5d2",
+   "story/0615/2ef04c62"
+  ],
+  "edition"
+ ],
+ "og6_collectible-card-107": [
+  "Right Wing: America's Hero · Right Wing vs Left Wing (Blue)",
+  "Правое Крыло: герой Америки · Правое Крыло против Левого Крыла (синяя)",
+  "《右翼侠：美国英雄》 · 右翼侠对决左翼侠（蓝）",
+  "Right Wing: el héroe de América · Right Wing contra Left Wing (azul)",
+  [
+   "Right Wing: America's Hero card: Right Wing vs Left Wing (Blue)",
+   "Right Wing: America's Hero · Right vs. Left · Blue",
+   "Правое Крыло: герой Америки · Правое против Левого · Синий",
+   "《右翼侠：美国英雄》 · 右翼对左翼 · 蓝色",
+   "Right Wing: el héroe de América · Derecha contra izquierda · Azul",
+   "Right vs. Left - Blue",
+   "Right Wing vs Left Wing - Blue",
+   "Правое Крыло против Левого Крыла – синяя",
+   "右翼侠对决左翼侠：蓝",
+   "Right Wing contra Left Wing: azul"
+  ],
+  [
+   "core/0898/f4292f0a",
+   "story/0615/270e582b"
+  ],
+  "edition"
+ ],
+ "og6_collectible-card-108": [
+  "The Legends of Ratface · Ratface (Blue)",
+  "Легенды о Крысоморде · Крысоморд (синяя)",
+  "《鼠脸侠传奇》 · 鼠脸侠（蓝）",
+  "Leyendas de Ratface · Ratface (azul)",
+  [
+   "The Legends of Ratface card",
+   "Ratface - Blue",
+   "Крысоморд – синяя",
+   "鼠脸侠：蓝",
+   "Ratface: azul"
+  ],
+  [
+   "core/0898/66a442e8",
+   "story/0615/63a48f65"
+  ],
+  "edition"
+ ],
+ "og6_collectible-card-110": [
+  "Los Santos Pounders · Granian Beach - Standard",
+  "Los Santos Pounders · Граниан Бич – стандартная",
+  "洛圣都捣蛋者队 · 格拉尼安·比奇：标准",
+  "Los Santos Pounders · Granian Beach: estándar",
+  [
+   "Collectible Card",
+   "Коллекционная карточка",
+   "收藏卡",
+   "Cromo coleccionable",
+   "Football card",
+   "Карточка по американскому футболу",
+   "橄榄球卡",
+   "Carta de fútbol americano"
+  ],
+  [
+   "core/0898/99b4cbde",
+   "story/0615/2f50cf90"
+  ],
+  "edition"
+ ],
+ "og6_card-los-santos-pounders-001": [
+  "Los Santos Pounders · Laki Maivia (Bronze)",
+  "Los Santos Pounders · Лаки Маивиа (бронзовая)",
+  "洛圣都捣蛋者队 · 拉基·马伊维亚（铜）",
+  "Los Santos Pounders · Laki Maivia (bronce)",
+  [
+   "Los Santos Pounders card: Laki Maivia",
+   "Los Santos Pounders · Лаки Майвиа",
+   "Laki Maivia - Bronze",
+   "Лаки Маивиа – бронзовая",
+   "拉基·马伊维亚：铜",
+   "Laki Maivia: bronce"
+  ],
+  [
+   "core/0898/99b4cbde",
+   "story/0615/4e673289"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-manatees-001": [
+  "Vice City Manatees · Anthony Ross (Green)",
+  "Vice City Manatees · Энтони Росс (зеленая)",
+  "罪恶城海牛队 · 安东尼·罗斯（绿）",
+  "Vice City Manatees · Anthony Ross (verde)",
+  [
+   "Vice City Manatees card: Anthony Ross",
+   "Anthony Ross - Green",
+   "Энтони Росс – зеленая",
+   "安东尼·罗斯：绿",
+   "Anthony Ross: verde"
+  ],
+  [
+   "core/0898/3d4092f7",
+   "story/0615/070fd854"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-narcos-002": [
+  "Vice City Narcos · Leroy Rook (Silver)",
+  "Vice City Narcos · Лерой Рук (серебряная)",
+  "罪恶城篮枭队 · 勒罗伊·鲁克（银）",
+  "Vice City Narcos · Leroy Rook (plateado)",
+  [
+   "Vice City Narcos card: Leroy Rook",
+   "Leroy Rook - Silver",
+   "Лерой Рук – серебряная",
+   "勒罗伊·鲁克：银",
+   "Leroy Rook: plateado"
+  ],
+  [
+   "core/0898/1ae66970",
+   "story/0615/7752286b"
+  ],
+  "edition"
+ ],
+ "og6_collectible-card-111": [
+  "ED Comics Universe · Vaccerine - Light Blue",
+  "Вселенная ED Comics · Вакцерин – светло-синяя",
+  "ED漫画宇宙 · 疫苗侠：浅蓝",
+  "Universo ED Comics · Vacunador: azul claro",
+  [
+   "Ed Comics Universe card: Vaccerine"
+  ],
+  [
+   "core/0898/845ad05b",
+   "story/0615/f33d98b8"
+  ],
+  "edition"
+ ],
+ "og6_card-americas-next-top-hooker-002": [
+  "America's Next Top Hooker · Drake (Silver)",
+  "Следующая американская топ-шлюха · Дрейк (серебряная)",
+  "《全美超妓大赛》 · 德雷克（银）",
+  "America's Next Top Hooker · Drake (plateado)",
+  [
+   "America's Next Top Hooker card: Drake",
+   "Drake - Silver",
+   "Дрейк – серебряная",
+   "德雷克：银",
+   "Drake: plateado"
+  ],
+  [
+   "core/0898/607042b2",
+   "story/0615/a6ee4bf7"
+  ],
+  "edition"
+ ],
+ "og6_card-right-wing-003": [
+  "Right Wing: America's Hero · The Educated Woman (White)",
+  "Правое Крыло: герой Америки · Просвещенная Женщина (белая)",
+  "《右翼侠：美国英雄》 · 高知女（白）",
+  "Right Wing: el héroe de América · La Mujer Culta (blanco)",
+  [
+   "Right Wing: America's Hero card: The Educated Woman",
+   "The Educated Woman - White",
+   "Просвещенная Женщина – белая",
+   "高知女：白",
+   "La Mujer Culta: blanco"
+  ],
+  [
+   "core/0898/f4292f0a",
+   "story/0615/67a81994"
+  ],
+  "edition"
+ ],
+ "og6_card-ed-comics-001": [
+  "ED Comics Universe · Funny Bones (Orange)",
+  "Вселенная ED Comics · Весельчак (оранжевая)",
+  "ED漫画宇宙 · 搞笑骨头（橙）",
+  "Universo ED Comics · Hueso de la Risa (naranja)",
+  [
+   "Ed Comics Universe card: Funny Bones",
+   "Funny Bones - Orange",
+   "Весельчак – оранжевая",
+   "搞笑骨头：橙",
+   "Hueso de la Risa: naranja"
+  ],
+  [
+   "core/0898/845ad05b",
+   "story/0615/e7646ddd"
+  ],
+  "edition"
+ ],
+ "og6_card-legends-of-ratface-002": [
+  "The Legends of Ratface · Illuminaughty (Blue)",
+  "Легенды о Крысоморде · Иллюминетто (синяя)",
+  "《鼠脸侠传奇》 · 淘气光照派（蓝）",
+  "Leyendas de Ratface · Illuminatiti (azul)",
+  [
+   "The Legends of Ratface card: Illuminaughty",
+   "Leyendas de Ratface · Iluminatiti",
+   "Illuminaughty - Blue",
+   "Иллюминетто – синяя",
+   "淘气光照派：蓝",
+   "Illuminatiti: azul"
+  ],
+  [
+   "core/0898/66a442e8",
+   "story/0615/26775503"
+  ],
+  "edition"
+ ],
+ "og6_card-liberty-city-wrath-001": [
+  "Liberty City Wrath · Robbie Stine (Gold)",
+  "Liberty City Wrath · Робби Стин (золотая)",
+  "自由市怒汉队 · 罗比·斯泰恩（金）",
+  "Liberty City Wrath · Robbie Stine (dorado)",
+  [
+   "Liberty City Wrath card: Robbie Stine",
+   "Robbie Stine - Gold",
+   "Робби Стин – золотая",
+   "罗比·斯泰恩：金",
+   "Robbie Stine: dorado"
+  ],
+  [
+   "core/0898/adddf430",
+   "story/0615/e90a38c5"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-flamingos-002": [
+  "Vice City Flamingos · Angel Cienfuegos (Pink)",
+  "Vice City Flamingos · Анхель Сьенфуэгос (розовая)",
+  "罪恶城火烈鸟队 · 安吉尔·西恩富戈斯（粉）",
+  "Vice City Flamingos · Ángel Cienfuegos (rosa)",
+  [
+   "Vice City Flamingos card: Angel Cienfuegos",
+   "Angel Cienfuegos - Pink",
+   "Анхель Сьенфуэгос – розовая",
+   "安吉尔·西恩富戈斯：粉",
+   "Ángel Cienfuegos: rosa"
+  ],
+  [
+   "core/0898/9c8b4f48",
+   "story/0615/92ed3d80"
+  ],
+  "edition"
+ ],
+ "og6_card-ed-comics-002": [
+  "ED Comics Universe · General Surgeon (Orange)",
+  "Вселенная ED Comics · Главврач (оранжевая)",
+  "ED漫画宇宙 · 军医大将（橙）",
+  "Universo ED Comics · Cirujano general (naranja)",
+  [
+   "Ed Comics Universe card: General Surgeon",
+   "General Surgeon - Orange",
+   "Главврач – оранжевая",
+   "军医大将：橙",
+   "Cirujano general: naranja"
+  ],
+  [
+   "core/0898/845ad05b",
+   "story/0615/70f8b8a4"
+  ],
+  "edition"
+ ],
+ "og6_card-liberty-city-penetrators-001": [
+  "Liberty City Penetrators · Alexander Avain - Navy Blue",
+  "Liberty City Penetrators · Александр Авейн – темно-синяя",
+  "自由市侵略者队 · 亚历山大·阿瓦因：海军蓝",
+  "Liberty City Penetrators · Alexander Avain: azul marino",
+  [
+   "Liberty City Penetrators card: Alexander Avain"
+  ],
+  [
+   "core/0898/b918a5d2",
+   "story/0615/32f7896b"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-narcos-003": [
+  "Vice City Narcos · Kyle Lewicki (Silver)",
+  "Vice City Narcos · Кайл Левики (серебряная)",
+  "罪恶城篮枭队 · 凯尔·莱维茨基（银）",
+  "Vice City Narcos · Kyle Lewicki (plateado)",
+  [
+   "Vice City Narcos card: Kyle Lewicki",
+   "Kyle Lewicki - Silver",
+   "Кайл Левики – серебряная",
+   "凯尔·莱维茨基：银",
+   "Kyle Lewicki: plateado"
+  ],
+  [
+   "core/0898/1ae66970",
+   "story/0615/1b57e31c"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-narcos-005": [
+  "Vice City Narcos · Beck R. Heffer (Silver)",
+  "Vice City Narcos · Бек Р. Хеффер (серебряная)",
+  "罪恶城篮枭队 · 贝克·R·赫弗（银）",
+  "Vice City Narcos · Beck R. Heffer (plateado)",
+  [
+   "Vice City Narcos card: Back R. Heffer",
+   "Beck R. Heffer - Silver",
+   "Бек Р. Хеффер – серебряная",
+   "贝克·R·赫弗：银",
+   "Beck R. Heffer: plateado"
+  ],
+  [
+   "core/0898/1ae66970",
+   "story/0615/fcc9bdd4"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-narcos-006": [
+  "Vice City Narcos · Nicky McVee (Gold)",
+  "Vice City Narcos · Ники Макви (золотая)",
+  "罪恶城篮枭队 · 尼基·麦维（金）",
+  "Vice City Narcos · Nicky McVee (dorado)",
+  [
+   "Vice City Narcos card: Nicky McVee",
+   "Nicky McVee - Gold",
+   "Ники Макви – золотая",
+   "尼基·麦维：金",
+   "Nicky McVee: dorado"
+  ],
+  [
+   "core/0898/1ae66970",
+   "story/0615/c2a34e9c"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-narcos-004": [
+  "Vice City Narcos · Otis Adams (Silver)",
+  "Vice City Narcos · Отис Адамс (серебряная)",
+  "罪恶城篮枭队 · 奥蒂斯·亚当斯（银）",
+  "Vice City Narcos · Otis Adams (plateado)",
+  [
+   "Otis Adams - Silver",
+   "Отис Адамс – серебряная",
+   "奥蒂斯·亚当斯：银",
+   "Otis Adams: plateado"
+  ],
+  [
+   "core/0898/1ae66970",
+   "story/0615/ff5532c0"
+  ],
+  "edition"
+ ],
+ "og6_card-legends-of-ratface-003": [
+  "The Legends of Ratface · Swallow (Purple)",
+  "Легенды о Крысоморде · Ласточка (фиолетовая)",
+  "《鼠脸侠传奇》 · 吞燕侠（紫）",
+  "Leyendas de Ratface · Swallow (morado)",
+  [
+   "The Legends of Ratface card: Swallow",
+   "Swallow - Purple",
+   "Ласточка – фиолетовая",
+   "吞燕侠：紫",
+   "Swallow: morado"
+  ],
+  [
+   "core/0898/66a442e8",
+   "story/0615/074e6adc"
+  ],
+  "edition"
+ ],
+ "og6_card-los-santos-pounders-004": [
+  "Los Santos Pounders · Dravy Mease - Deep Red",
+  "Los Santos Pounders · Дравей Миз – насыщенная красная",
+  "洛圣都捣蛋者队 · 德拉维·米斯：深红",
+  "Los Santos Pounders · Dravy Mease: rojo oscuro",
+  [
+   "Los Santos Pounders card: Dravy Mease"
+  ],
+  [
+   "core/0898/99b4cbde",
+   "story/0615/dd7f8869"
+  ],
+  "edition"
+ ],
+ "og6_collectible-card-112": [
+  "Liberty City Penetrators · Demario Richardson (Gold)",
+  "Liberty City Penetrators · Демарио Ричардсон (золотая)",
+  "自由市侵略者队 · 德马里奥·理查德森（金）",
+  "Liberty City Penetrators · Demario Richardson (dorado)",
+  [
+   "Liberty City Penetrators card: Demario Richardson (Signed)",
+   "Liberty City Penetrators · Demario Richardson · Signed",
+   "Liberty City Penetrators · Демарио Ричардсон · С автографом",
+   "自由市侵略者队 · 德马里奥·理查德森 · 签名版",
+   "Liberty City Penetrators · Demario Richardson · Firmada",
+   "Demario Richardson - Gold",
+   "Демарио Ричардсон – золотая",
+   "德马里奥·理查德森：金",
+   "Demario Richardson: dorado"
+  ],
+  [
+   "core/0898/b918a5d2",
+   "story/0615/8c3c5245"
+  ],
+  "edition"
+ ],
+ "og6_card-right-wing-005": [
+  "Right Wing: America's Hero · Great Uncle Sam & President Blunt (White)",
+  "Правое Крыло: герой Америки · Старикан Дядя Сэм и президент Блант (белая)",
+  "《右翼侠：美国英雄》 · 山姆大爷和布朗特总统（白）",
+  "Right Wing: el héroe de América · Tío Abuelo Sam y Presidente Blunt (blanco)",
+  [
+   "Right Wing: America's Hero card: Red White & Boom",
+   "Right Wing: America's Hero · Red White & Boom",
+   "Правое Крыло: герой Америки · Звездно-полосатый бум",
+   "《右翼侠：美国英雄》 · 红白与轰隆",
+   "Right Wing: el héroe de América · Rojo, blanco y bum",
+   "Red White & Boom - White",
+   "Great Uncle Sam & President Blunt - White",
+   "Старикан Дядя Сэм и президент Блант – белая",
+   "山姆大爷和布朗特总统：白",
+   "Tío Abuelo Sam y Presidente Blunt: blanco"
+  ],
+  [
+   "core/0898/f4292f0a",
+   "story/0615/b6d2df72"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-club-de-futbol-003": [
+  "Vice City Club de Fútbol · Emma Croydon - Dusty Pink",
+  "Vice City Club de Fútbol · Эмма Кройдон – пыльно-розовая",
+  "罪恶城足球俱乐部 · 艾玛·克罗伊登：雾霾粉",
+  "Vice City Club de Fútbol · Emma Croydon: rosa empolvado",
+  [
+   "Vice City Club De Fútbol card: Emma Groydon"
+  ],
+  [
+   "core/0898/d32bd231",
+   "story/0615/fedde7d3"
+  ],
+  "edition"
+ ],
+ "og6_card-americas-next-top-hooker-006": [
+  "America's Next Top Hooker · Sapphire (Bronze)",
+  "Следующая американская топ-шлюха · Сапфира (бронзовая)",
+  "《全美超妓大赛》 · 萨菲尔（铜）",
+  "America's Next Top Hooker · Sapphire (bronce)",
+  [
+   "America's Next Top Hooker card: Sapphire",
+   "Sapphire - Bronze",
+   "Сапфира – бронзовая",
+   "萨菲尔：铜",
+   "Sapphire: bronce"
+  ],
+  [
+   "core/0898/607042b2",
+   "story/0615/2de54fca"
+  ],
+  "edition"
+ ],
+ "og6_card-legends-of-ratface-004": [
+  "The Legends of Ratface · The Ratster (Purple)",
+  "Легенды о Крысоморде · Крысмобиль (фиолетовая)",
+  "《鼠脸侠传奇》 · 老鼠精（紫）",
+  "Leyendas de Ratface · Ratmóvil (morado)",
+  [
+   "Legends of Ratface card: Ratster",
+   "The Ratster - Purple",
+   "Крысмобиль – фиолетовая",
+   "老鼠精：紫",
+   "Ratmóvil: morado"
+  ],
+  [
+   "core/0898/66a442e8",
+   "story/0615/9564785a"
+  ],
+  "edition"
+ ],
+ "og6_card-right-wing-006": [
+  "Right Wing: America's Hero · Right Wing vs Left Wing (Red)",
+  "Правое Крыло: герой Америки · Правое Крыло против Левого Крыла (красная)",
+  "《右翼侠：美国英雄》 · 右翼侠对决左翼侠（红）",
+  "Right Wing: el héroe de América · Right Wing contra Left Wing (rojo)",
+  [
+   "Right Wing: America's Hero card: Right Wing vs Left Wing",
+   "Right Wing: America's Hero · Right vs. Left",
+   "Правое Крыло: герой Америки · Правое против Левого",
+   "《右翼侠：美国英雄》 · 右翼对左翼",
+   "Right Wing: el héroe de América · Derecha contra izquierda",
+   "Right vs. Left - Red",
+   "Right Wing vs Left Wing - Red",
+   "Правое Крыло против Левого Крыла – красная",
+   "右翼侠对决左翼侠：红",
+   "Right Wing contra Left Wing: rojo"
+  ],
+  [
+   "core/0898/f4292f0a",
+   "story/0615/4ca59147"
+  ],
+  "edition"
+ ],
+ "og6_card-ed-comics-004": [
+  "ED Comics Universe · Side Effect - Light Blue",
+  "Вселенная ED Comics · Побочный Эффект – светло-синяя",
+  "ED漫画宇宙 · 副作用侠：浅蓝",
+  "Universo ED Comics · Efecto secundario: azul claro",
+  [
+   "Ed Comics Universe card: Side Effect"
+  ],
+  [
+   "core/0898/845ad05b",
+   "story/0615/577d19cf"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-club-de-futbol-004": [
+  "Vice City Club de Fútbol · Ellie Burke (Silver)",
+  "Vice City Club de Fútbol · Элли Бёрк (серебряная)",
+  "罪恶城足球俱乐部 · 爱利·伯克（银）",
+  "Vice City Club de Fútbol · Ellie Burke (plateado)",
+  [
+   "Vice City Club De Fútbol card: Ellie Burke",
+   "Ellie Burke - Silver",
+   "Элли Бёрк – серебряная",
+   "爱利·伯克：银",
+   "Ellie Burke: plateado"
+  ],
+  [
+   "core/0898/d32bd231",
+   "story/0615/b05f8772"
+  ],
+  "edition"
+ ],
+ "og6_card-right-wing-007": [
+  "Right Wing: America's Hero · President Quinn (Red)",
+  "Правое Крыло: герой Америки · Президент Куинн (красная)",
+  "《右翼侠：美国英雄》 · 奎恩总统（红）",
+  "Right Wing: el héroe de América · Presidenta Quinn (rojo)",
+  [
+   "Right Wing: America's Hero card: President Quinn",
+   "President Quinn - Red",
+   "Президент Куинн – красная",
+   "奎恩总统：红",
+   "Presidenta Quinn: rojo"
+  ],
+  [
+   "core/0898/f4292f0a",
+   "story/0615/45414248"
+  ],
+  "edition"
+ ],
+ "og6_card-right-wing-008": [
+  "ED Comics Universe · Right Wing (Bronze)",
+  "Вселенная ED Comics · Правое Крыло (бронзовая)",
+  "ED漫画宇宙 · 右翼侠（铜）",
+  "Universo ED Comics · Right Wing (bronce)",
+  [
+   "Right Wing: America's Hero card: Right Wing (Bronze)",
+   "Right Wing: America's Hero · Right Wing (Bronze)",
+   "Правое Крыло: герой Америки · Правое Крыло (бронзовая)",
+   "《右翼侠：美国英雄》 · 右翼侠（铜）",
+   "Right Wing: el héroe de América · Right Wing (bronce)",
+   "Right Wing - Bronze",
+   "Правое Крыло – бронзовая",
+   "右翼侠：铜",
+   "Right Wing: bronce"
+  ],
+  [
+   "core/0898/845ad05b",
+   "story/0615/0e4e4a7a"
+  ],
+  "edition"
+ ],
+ "og6_collectible-card-113": [
+  "Los Santos Panic · Quinton Allen (Gold)",
+  "Los Santos Panic · Куинтон Аллен (золотая)",
+  "洛圣都颤栗队 · 昆顿·艾伦（金）",
+  "Los Santos Panic · Quinton Allen (dorado)",
+  [
+   "Dunks Exclusive card: Quinton",
+   "Карточка Dunks Exclusive: Quinton",
+   "Quinton Allen - Gold",
+   "Куинтон Аллен – золотая",
+   "昆顿·艾伦：金",
+   "Quinton Allen: dorado"
+  ],
+  [
+   "core/0898/8d424e26",
+   "story/0615/f840167a"
+  ],
+  "edition"
+ ],
+ "og6_card-ed-comics-006": [
+  "ED Comics Universe · Dr. Placebo - Light Blue",
+  "Вселенная ED Comics · Доктор Плацебо – светло-синяя",
+  "ED漫画宇宙 · 安慰剂博士：浅蓝",
+  "Universo ED Comics · Dr. Placebo: azul claro",
+  [
+   "Ed Comics Universe card: Dr. Placebo"
+  ],
+  [
+   "core/0898/845ad05b",
+   "story/0615/ebb7da48"
+  ],
+  "edition"
+ ],
+ "og6_card-legends-of-ratface-008": [
+  "The Legends of Ratface · The Ratster (Maroon)",
+  "Легенды о Крысоморде · Крысмобиль (бордовая)",
+  "《鼠脸侠传奇》 · 老鼠精（褐红）",
+  "Leyendas de Ratface · Ratmóvil (granate)",
+  [
+   "Legends of Ratface card: Ratster",
+   "The Ratster - Maroon",
+   "Крысмобиль – бордовая",
+   "老鼠精：褐红",
+   "Ratmóvil: granate"
+  ],
+  [
+   "core/0898/66a442e8",
+   "story/0615/dc1a0443"
+  ],
+  "edition"
+ ],
+ "og6_card-los-santos-pounders-005": [
+  "Los Santos Pounders · Randolph Topolski (Silver)",
+  "Los Santos Pounders · Рэндольф Топольски (серебряная)",
+  "洛圣都捣蛋者队 · 伦道夫·托波尔斯基（银）",
+  "Los Santos Pounders · Randolph Topolski (plateado)",
+  [
+   "Los Santos Pounders card: Randolph Topolski",
+   "Los Santos Pounders · Рэндольф Топольский",
+   "Randolph Topolski - Silver",
+   "Рэндольф Топольски – серебряная",
+   "伦道夫·托波尔斯基：银",
+   "Randolph Topolski: plateado"
+  ],
+  [
+   "core/0898/99b4cbde",
+   "story/0615/daeb1ec6"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-club-de-futbol-005": [
+  "Vice City Club de Fútbol · Ayokunumi Kasimu - Standard",
+  "Vice City Club de Fútbol · Айокунуми Касиму – стандартная",
+  "罪恶城足球俱乐部 · 阿约库努米·卡西穆：标准",
+  "Vice City Club de Fútbol · Ayokunumi Kasimu: estándar",
+  [
+   "Vice City Club De Fútbol card"
+  ],
+  [
+   "core/0898/d32bd231",
+   "story/0615/26c82620"
+  ],
+  "edition"
+ ],
+ "og6_collectible-card-116": [
+  "Los Santos Pounders · Bingo Johnson - Standard",
+  "Los Santos Pounders · Бинго Джонсон – стандартная",
+  "洛圣都捣蛋者队 · 宾果·约翰逊：标准",
+  "Los Santos Pounders · Bingo Johnson: estándar",
+  [
+   "Collectible Card",
+   "Коллекционная карточка",
+   "收藏卡",
+   "Cromo coleccionable"
+  ],
+  [
+   "core/0898/99b4cbde",
+   "story/0615/c705b52d"
+  ],
+  "edition"
+ ],
+ "og6_card-ed-comics-007": [
+  "ED Comics Universe · Vaccerine (Pink)",
+  "Вселенная ED Comics · Вакцерин (розовая)",
+  "ED漫画宇宙 · 疫苗侠（粉）",
+  "Universo ED Comics · Vacunador (rosa)",
+  [
+   "Ed Comics Universe card: Vaccerine",
+   "Vaccerine - Pink",
+   "Вакцерин – розовая",
+   "疫苗侠：粉",
+   "Vacunador: rosa"
+  ],
+  [
+   "core/0898/845ad05b",
+   "story/0615/cacef28a"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-club-de-futbol-006": [
+  "Vice City Club de Fútbol · Ellie Burke (Teal)",
+  "Vice City Club de Fútbol · Элли Бёрк (бирюзовая)",
+  "罪恶城足球俱乐部 · 爱利·伯克（蓝绿）",
+  "Vice City Club de Fútbol · Ellie Burke (turquesa)",
+  [
+   "Vice City Club De Fútbol card: Ellie Burke",
+   "Ellie Burke - Teal",
+   "Элли Бёрк – бирюзовая",
+   "爱利·伯克：蓝绿",
+   "Ellie Burke: turquesa"
+  ],
+  [
+   "core/0898/d32bd231",
+   "story/0615/d2aa4139"
+  ],
+  "edition"
+ ],
+ "og6_card-los-santos-pounders-008": [
+  "Los Santos Pounders · Sione Apa (Silver)",
+  "Los Santos Pounders · Сионе Апа (серебряная)",
+  "洛圣都捣蛋者队 · 锡奥内·阿帕（银）",
+  "Los Santos Pounders · Sione Apa (plateado)",
+  [
+   "Los Santos Pounders card: Sione Apa",
+   "Sione Apa - Silver",
+   "Сионе Апа – серебряная",
+   "锡奥内·阿帕：银",
+   "Sione Apa: plateado"
+  ],
+  [
+   "core/0898/99b4cbde",
+   "story/0615/bac8190a"
+  ],
+  "edition"
+ ],
+ "og6_card-americas-next-top-hooker-013": [
+  "America's Next Top Hooker · Beverly (Bronze)",
+  "Следующая американская топ-шлюха · Беверли (бронзовая)",
+  "《全美超妓大赛》 · 比弗利（铜）",
+  "America's Next Top Hooker · Beverly (bronce)",
+  [
+   "America's Next Top Hooker card: Beverly",
+   "Beverly - Bronze",
+   "Беверли – бронзовая",
+   "比弗利：铜",
+   "Beverly: bronce"
+  ],
+  [
+   "core/0898/607042b2",
+   "story/0615/5758cec0"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-narcos-011": [
+  "Vice City Narcos · Kyle Lewicki (Teal)",
+  "Vice City Narcos · Кайл Левики (бирюзовая)",
+  "罪恶城篮枭队 · 凯尔·莱维茨基（蓝绿）",
+  "Vice City Narcos · Kyle Lewicki (turquesa)",
+  [
+   "Vice City Narcos card: Kyle Lewicki",
+   "Kyle Lewicki - Teal",
+   "Кайл Левики – бирюзовая",
+   "凯尔·莱维茨基：蓝绿",
+   "Kyle Lewicki: turquesa"
+  ],
+  [
+   "core/0898/1ae66970",
+   "story/0615/bd8c7757"
+  ],
+  "edition"
+ ],
+ "og6_card-ed-comics-008": [
+  "ED Comics Universe · MR.I (Pink)",
+  "Вселенная ED Comics · М-Р Т (розовая)",
+  "ED漫画宇宙 · 核磁侠（粉）",
+  "Universo ED Comics · MR. I (rosa)",
+  [
+   "Ed Comics Universe card: Mr. I",
+   "ED漫画宇宙 · 核磁先生",
+   "Universo ED Comics · MIR",
+   "MR.I - Pink",
+   "М-Р Т – розовая",
+   "核磁侠：粉",
+   "MR. I: rosa"
+  ],
+  [
+   "core/0898/845ad05b",
+   "story/0615/acdfdcf9"
+  ],
+  "edition"
+ ],
+ "og6_card-liberty-city-penetrators-009": [
+  "Liberty City Penetrators · Noah Marcus (Bronze)",
+  "Liberty City Penetrators · Ноа Маркус (бронзовая)",
+  "自由市侵略者队 · 诺亚·马库斯（铜）",
+  "Liberty City Penetrators · Noah Marcus (bronce)",
+  [
+   "Liberty City Penetrators card: Noah Marcus",
+   "Noah Marcus - Bronze",
+   "Ноа Маркус – бронзовая",
+   "诺亚·马库斯：铜",
+   "Noah Marcus: bronce"
+  ],
+  [
+   "core/0898/b918a5d2",
+   "story/0615/930ac9c9"
+  ],
+  "edition"
+ ],
+ "og6_card-los-santos-panic-007": [
+  "Los Santos Panic · Chibuike Bello (Bronze)",
+  "Los Santos Panic · Чибуике Белло (бронзовая)",
+  "洛圣都颤栗队 · 奇布伊克 贝洛（铜）",
+  "Los Santos Panic · Chibuike Bello (bronce)",
+  [
+   "Los Santos Panic card: Chibuike Bello",
+   "洛圣都颤栗队 · 奇布伊克·贝洛",
+   "Chibuike Bello - Bronze",
+   "Чибуике Белло – бронзовая",
+   "奇布伊克 贝洛：铜",
+   "Chibuike Bello: bronce"
+  ],
+  [
+   "core/0898/8d424e26",
+   "story/0615/82d05041"
+  ],
+  "edition"
+ ],
+ "og6_card-ed-comics-009": [
+  "ED Comics Universe · Capsule (Pink)",
+  "Вселенная ED Comics · Капсула (розовая)",
+  "ED漫画宇宙 · 胶囊侠（粉）",
+  "Universo ED Comics · Cápsula (rosa)",
+  [
+   "Ed Comics Universe card: Capsule",
+   "Capsule - Pink",
+   "Капсула – розовая",
+   "胶囊侠：粉",
+   "Cápsula: rosa"
+  ],
+  [
+   "core/0898/845ad05b",
+   "story/0615/f538d54a"
+  ],
+  "edition"
+ ],
+ "og6_card-liberty-city-penetrators-010": [
+  "Liberty City Penetrators · Remy Herbert - Navy Blue",
+  "Liberty City Penetrators · Реми Херберт – темно-синяя",
+  "自由市侵略者队 · 雷米·赫伯特：海军蓝",
+  "Liberty City Penetrators · Remy Herbert: azul marino",
+  [
+   "Liberty City Penetrators card: Remy Herbert (Standard)",
+   "Liberty City Penetrators · Remy Herbert · Standard",
+   "Liberty City Penetrators · Реми Херберт · Стандартный",
+   "自由市侵略者队 · 雷米·赫伯特 · 标准",
+   "Liberty City Penetrators · Remy Herbert · Estándar"
+  ],
+  [
+   "core/0898/b918a5d2",
+   "story/0615/9975b46e"
+  ],
+  "edition"
+ ],
+ "og6_card-liberty-city-wrath-009": [
+  "Liberty City Wrath · Anthony Poke II - Deep Red",
+  "Liberty City Wrath · Энтони Поук II – насыщенная красная",
+  "自由市怒汉队 · 安东尼·波克二世：深红",
+  "Liberty City Wrath · Anthony Poke II: rojo oscuro",
+  [
+   "Liberty City Wrath card: Anthony Poke II"
+  ],
+  [
+   "core/0898/adddf430",
+   "story/0615/63b264b3"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-manatees-009": [
+  "Vice City Manatees · Dominic Brizzolato (Bronze)",
+  "Vice City Manatees · Доминик Бриццолато (бронзовая)",
+  "罪恶城海牛队 · 多米尼克·布里佐拉托（铜）",
+  "Vice City Manatees · Dominic Brizzolato (bronce)",
+  [
+   "Vice City Manatees card: Dominic Brizzolato",
+   "Dominic Brizzolato - Bronze",
+   "Доминик Бриццолато – бронзовая",
+   "多米尼克·布里佐拉托：铜",
+   "Dominic Brizzolato: bronce"
+  ],
+  [
+   "core/0898/3d4092f7",
+   "story/0615/a653e21f"
+  ],
+  "edition"
+ ],
+ "og6_card-los-santos-panic-008": [
+  "Los Santos Panic · Terrance Ericks (Bronze)",
+  "Los Santos Panic · Терренс Эрикс (бронзовая)",
+  "洛圣都颤栗队 · 特伦斯·埃里克斯（铜）",
+  "Los Santos Panic · Terrance Ericks (bronce)",
+  [
+   "Los Santos Panic card: Terrance Ericks",
+   "Terrance Ericks - Bronze",
+   "Терренс Эрикс – бронзовая",
+   "特伦斯·埃里克斯：铜",
+   "Terrance Ericks: bronce"
+  ],
+  [
+   "core/0898/8d424e26",
+   "story/0615/dbc7f3e5"
+  ],
+  "edition"
+ ],
+ "og6_card-right-wing-013": [
+  "Right Wing: America's Hero · Flamer (White)",
+  "Правое Крыло: герой Америки · Манерный (белая)",
+  "《右翼侠：美国英雄》 · 打火基（白）",
+  "Right Wing: el héroe de América · Incendiario (blanco)",
+  [
+   "Right Wing: America's Hero card: Flamer",
+   "Flamer - White",
+   "Манерный – белая",
+   "打火基：白",
+   "Incendiario: blanco"
+  ],
+  [
+   "core/0898/f4292f0a",
+   "story/0615/ab0a9559"
+  ],
+  "edition"
+ ],
+ "og6_card-liberty-city-wrath-010": [
+  "Liberty City Wrath · Thien Trinh (Bronze)",
+  "Liberty City Wrath · Тьен Трин (бронзовая)",
+  "自由市怒汉队 · 钱·郑（铜）",
+  "Liberty City Wrath · Thien Trinh (bronce)",
+  [
+   "Liberty City Wrath card",
+   "Thien Trinh - Bronze",
+   "Тьен Трин – бронзовая",
+   "钱·郑：铜",
+   "Thien Trinh: bronce"
+  ],
+  [
+   "core/0898/adddf430",
+   "story/0615/d0dc4976"
+  ],
+  "edition"
+ ],
+ "og6_collectible-card-119": [
+  "America's Next Top Hooker · Drake (Gold)",
+  "Следующая американская топ-шлюха · Дрейк (золотая)",
+  "《全美超妓大赛》 · 德雷克（金）",
+  "America's Next Top Hooker · Drake (dorado)",
+  [
+   "Player's Player of the Year card: Drake",
+   "Player's Player of the Year · Drake",
+   "Player's Player of the Year · Дрейк",
+   "Player's Player of the Year · 德雷克",
+   "Drake - Gold",
+   "Дрейк – золотая",
+   "德雷克：金",
+   "Drake: dorado"
+  ],
+  [
+   "core/0898/607042b2",
+   "story/0615/36f796da"
+  ],
+  "edition"
+ ],
+ "og6_card-right-wing-010": [
+  "Right Wing: America's Hero · Flamer (Red)",
+  "Правое Крыло: герой Америки · Манерный (красная)",
+  "《右翼侠：美国英雄》 · 打火基（红）",
+  "Right Wing: el héroe de América · Incendiario (rojo)",
+  [
+   "Right Wing: America's Hero card: Flamer",
+   "Flamer - Red",
+   "Манерный – красная",
+   "打火基：红",
+   "Incendiario: rojo"
+  ],
+  [
+   "core/0898/f4292f0a",
+   "story/0615/3047528c"
+  ],
+  "edition"
+ ],
+ "og6_card-ed-comics-010": [
+  "ED Comics Universe · Femi-Nemesis (Gold)",
+  "Вселенная ED Comics · Феми-Немезида (золотая)",
+  "ED漫画宇宙 · 红粉宿敌（金）",
+  "Universo ED Comics · Feminémesis (oro)",
+  [
+   "Ed Comics Universe card: Femi-Nemesis",
+   "Вселенная ED Comics · Фем-Немезида",
+   "Femi-Nemesis - Gold",
+   "Феми-Немезида – золотая",
+   "红粉宿敌：金",
+   "Feminémesis: oro"
+  ],
+  [
+   "core/0898/845ad05b",
+   "story/0615/1ec14bbe"
+  ],
+  "edition"
+ ],
+ "og6_card-right-wing-011": [
+  "Right Wing: America's Hero · President Blunt (Blue)",
+  "Правое Крыло: герой Америки · Президент Блант (синяя)",
+  "《右翼侠：美国英雄》 · 布朗特总统（蓝）",
+  "Right Wing: el héroe de América · Presidente Blunt (azul)",
+  [
+   "Right Wing: America's Hero card: President Blunt",
+   "President Blunt - Blue",
+   "Президент Блант – синяя",
+   "布朗特总统：蓝",
+   "Presidente Blunt: azul"
+  ],
+  [
+   "core/0898/f4292f0a",
+   "story/0615/55b932f5"
+  ],
+  "edition"
+ ],
+ "og6_card-liberty-city-penetrators-012": [
+  "Liberty City Penetrators · Lev Volkov (Silver)",
+  "Liberty City Penetrators · Лев Волков (серебряная)",
+  "自由市侵略者队 · 列夫·沃尔科夫（银）",
+  "Liberty City Penetrators · Lev Volkov (plateado)",
+  [
+   "Liberty City Penetrators card: Lev Volkov",
+   "Lev Volkov - Silver",
+   "Лев Волков – серебряная",
+   "列夫·沃尔科夫：银",
+   "Lev Volkov: plateado"
+  ],
+  [
+   "core/0898/b918a5d2",
+   "story/0615/995ba806"
+  ],
+  "edition"
+ ],
+ "og6_collectible-card-120": [
+  "Liberty City Swingers · Ichiro Yamada (Gold)",
+  "Liberty City Swingers · Итиро Ямада (золотая)",
+  "自由市放荡者队 · 山田一郎（金）",
+  "Liberty City Swingers · Ichiro Yamada (dorado)",
+  [
+   "Collectible Card (Gold)",
+   "Collectible Card · Gold",
+   "Коллекционная карточка · Золото",
+   "收藏卡 · 金牌",
+   "Cromo coleccionable · Oro",
+   "Ichiro Yamada - Gold",
+   "Итиро Ямада – золотая",
+   "山田一郎：金",
+   "Ichiro Yamada: dorado"
+  ],
+  [
+   "core/0898/8ecd33cc",
+   "story/0615/2e69b56b"
+  ],
+  "edition"
+ ],
+ "og6_collectible-card-121": [
+  "Right Wing: America's Hero · The Educated Woman (Red)",
+  "Правое Крыло: герой Америки · Просвещенная Женщина (красная)",
+  "《右翼侠：美国英雄》 · 高知女（红）",
+  "Right Wing: el héroe de América · La Mujer Culta (rojo)",
+  [
+   "Right Wing: America's Hero card: The Educated Woman",
+   "The Educated Woman - Red",
+   "Просвещенная Женщина – красная",
+   "高知女：红",
+   "La Mujer Culta: rojo"
+  ],
+  [
+   "core/0898/f4292f0a",
+   "story/0615/8926c2b1"
+  ],
+  "edition"
+ ],
+ "og6_card-los-santos-corkers-014": [
+  "Los Santos Corkers · Anthony Herndon (Gold)",
+  "Los Santos Corkers · Энтони Эрндон (золотая)",
+  "洛圣都群星队 · 安东尼·赫恩登（金）",
+  "Los Santos Corkers · Anthony Herndon (dorado)",
+  [
+   "Los Santos Corkers card: Anthony Herndon",
+   "Anthony Herndon - Gold",
+   "Энтони Эрндон – золотая",
+   "安东尼·赫恩登：金",
+   "Anthony Herndon: dorado"
+  ],
+  [
+   "core/0898/120e3a54",
+   "story/0615/ac66e265"
+  ],
+  "edition"
+ ],
+ "og6_card-right-wing-015": [
+  "Right Wing: America's Hero · President Quinn (White)",
+  "Правое Крыло: герой Америки · Президент Куинн (белая)",
+  "《右翼侠：美国英雄》 · 奎恩总统（白）",
+  "Right Wing: el héroe de América · Presidenta Quinn (blanco)",
+  [
+   "Right Wing: America's Hero card: President Quinn",
+   "President Quinn - White",
+   "Президент Куинн – белая",
+   "奎恩总统：白",
+   "Presidenta Quinn: blanco"
+  ],
+  [
+   "core/0898/f4292f0a",
+   "story/0615/9c896a0a"
+  ],
+  "edition"
+ ],
+ "og6_collectible-card-122": [
+  "Vice City Manatees · Maleek Rivers (Bronze)",
+  "Vice City Manatees · Малик Риверс (бронзовая)",
+  "罪恶城海牛队 · 马利克·瑞弗斯（铜）",
+  "Vice City Manatees · Maleek Rivers (bronce)",
+  [
+   "Vice City Manatees card: Maleek Rivers",
+   "Maleek Rivers - Bronze",
+   "Малик Риверс – бронзовая",
+   "马利克·瑞弗斯：铜",
+   "Maleek Rivers: bronce"
+  ],
+  [
+   "core/0898/3d4092f7",
+   "story/0615/cfb79433"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-flamingos-015": [
+  "Vice City Flamingos · Julian Cruz (Gold)",
+  "Vice City Flamingos · Джулиан Круз (золотая)",
+  "罪恶城火烈鸟队 · 朱利安·克鲁斯（金）",
+  "Vice City Flamingos · Julián Cruz (dorado)",
+  [
+   "Julian Cruz - Gold",
+   "Джулиан Круз – золотая",
+   "朱利安·克鲁斯：金",
+   "Julián Cruz: dorado"
+  ],
+  [
+   "core/0898/9c8b4f48",
+   "story/0615/b396ad42"
+  ],
+  "edition"
+ ],
+ "og6_card-legends-of-ratface-010": [
+  "The Legends of Ratface · Illuminaughty (Purple)",
+  "Легенды о Крысоморде · Иллюминетто (фиолетовая)",
+  "《鼠脸侠传奇》 · 淘气光照派（紫）",
+  "Leyendas de Ratface · Iluminatiti (morado)",
+  [
+   "Legends of Ratface card: Illuminaughty",
+   "Illuminaughty - Purple",
+   "Иллюминетто – фиолетовая",
+   "淘气光照派：紫",
+   "Illuminatiti: morado"
+  ],
+  [
+   "core/0898/66a442e8",
+   "story/0615/d793d9b0"
+  ],
+  "edition"
+ ],
+ "og6_card-los-santos-corkers-016": [
+  "Los Santos Corkers · Aoi Watanabe - Standard",
+  "Los Santos Corkers · Аои Ватанабе – стандартная",
+  "洛圣都群星队 · 渡边葵：标准",
+  "Los Santos Corkers · Aoi Watanabe: estándar",
+  [
+   "Los Santos Corkers card: Aoi Watanabe (Hotshot Rookie)",
+   "Los Santos Corkers · Aoi Watanabe · Hotshot Rookie",
+   "Los Santos Corkers · Аои Ватанабе · Звёздный новичок",
+   "洛圣都群星队 · 渡边葵 · 明星新秀",
+   "Los Santos Corkers · Aoi Watanabe · Debutante estrella"
+  ],
+  [
+   "core/0898/120e3a54",
+   "story/0615/f889d215"
+  ],
+  "edition"
+ ],
+ "og6_card-liberty-city-wrath-011": [
+  "Liberty City Wrath · Christian Yee - Deep Red",
+  "Liberty City Wrath · Кристиан Йи – насыщенная красная",
+  "自由市怒汉队 · 克里斯蒂安·易：深红",
+  "Liberty City Wrath · Christian Yee: rojo oscuro",
+  [
+   "Liberty City Wrath card: Christian Yee"
+  ],
+  [
+   "core/0898/adddf430",
+   "story/0615/7fc1ef21"
+  ],
+  "edition"
+ ],
+ "og6_card-americas-next-top-hooker-014": [
+  "America's Next Top Hooker · Angel (Bronze)",
+  "Следующая американская топ-шлюха · Энджел (бронзовая)",
+  "《全美超妓大赛》 · 安吉尔（铜）",
+  "America's Next Top Hooker · Angel (bronce)",
+  [
+   "America's Next Top Hooker card: Angel",
+   "Angel - Bronze",
+   "Энджел – бронзовая",
+   "安吉尔：铜",
+   "Angel: bronce"
+  ],
+  [
+   "core/0898/607042b2",
+   "story/0615/ebb3e7ec"
+  ],
+  "edition"
+ ],
+ "og6_card-right-wing-016": [
+  "Right Wing: America's Hero · Flamer & Right Wing (Red)",
+  "Правое Крыло: герой Америки · Манерный и Правое Крыло (красная)",
+  "《右翼侠：美国英雄》 · 打火基和右翼侠（红）",
+  "Right Wing: el héroe de América · Incendiario y Right Wing (rojo)",
+  [
+   "Right Wing: America's Hero card: Burning Desire",
+   "Right Wing: America's Hero · Burning Desire",
+   "Правое Крыло: герой Америки · Пылающая страсть",
+   "《右翼侠：美国英雄》 · 燃烧的欲望",
+   "Right Wing: el héroe de América · Deseo ardiente",
+   "Burning Desire - Red",
+   "Flamer & Right Wing - Red",
+   "Манерный и Правое Крыло – красная",
+   "打火基和右翼侠：红",
+   "Incendiario y Right Wing: rojo"
+  ],
+  [
+   "core/0898/f4292f0a",
+   "story/0615/d4c9b1f9"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-manatees-011": [
+  "Vice City Manatees · Anthony Ross (Silver)",
+  "Vice City Manatees · Энтони Росс (серебряная)",
+  "罪恶城海牛队 · 安东尼·罗斯（银）",
+  "Vice City Manatees · Anthony Ross (plateado)",
+  [
+   "Vice City Manatees card: Anthony Ross",
+   "Anthony Ross - Silver",
+   "Энтони Росс – серебряная",
+   "安东尼·罗斯：银",
+   "Anthony Ross: plateado"
+  ],
+  [
+   "core/0898/3d4092f7",
+   "story/0615/9406a0f9"
+  ],
+  "edition"
+ ],
+ "og6_card-americas-next-top-hooker-017": [
+  "America's Next Top Hooker · Kalisha (Gold)",
+  "Следующая американская топ-шлюха · Калиша (золотая)",
+  "《全美超妓大赛》 · 卡丽莎（金）",
+  "America's Next Top Hooker · Kalisha (dorado)",
+  [
+   "America's Next Top Hooker card",
+   "Kalisha - Gold",
+   "Калиша – золотая",
+   "卡丽莎：金",
+   "Kalisha: dorado"
+  ],
+  [
+   "core/0898/607042b2",
+   "story/0615/1dfb275d"
+  ],
+  "edition"
+ ],
+ "og6_card-los-santos-pounders-013": [
+  "Los Santos Pounders · Maximus Goldbart (Silver)",
+  "Los Santos Pounders · Максимус Голдбарт (серебряная)",
+  "洛圣都捣蛋者队 · 马克西姆斯·戈德巴特（银）",
+  "Los Santos Pounders · Maximus Goldbart (plateado)",
+  [
+   "Los Santos Pounders card: Maximus Goldbart",
+   "Maximus Goldbart - Silver",
+   "Максимус Голдбарт – серебряная",
+   "马克西姆斯·戈德巴特：银",
+   "Maximus Goldbart: plateado"
+  ],
+  [
+   "core/0898/99b4cbde",
+   "story/0615/cbdc62ae"
+  ],
+  "edition"
+ ],
+ "og6_card-legends-of-ratface-014": [
+  "The Legends of Ratface · Disastrous Duo (Maroon)",
+  "Легенды о Крысоморде · Катастрофический дуэт (бордовая)",
+  "《鼠脸侠传奇》 · 灾星双煞（褐红）",
+  "Leyendas de Ratface · El dúo desastroso (granate)",
+  [
+   "Legends of Ratface card: Disastrous Duo",
+   "Disastrous Duo - Maroon",
+   "Катастрофический дуэт – бордовая",
+   "灾星双煞：褐红",
+   "El dúo desastroso: granate"
+  ],
+  [
+   "core/0898/66a442e8",
+   "story/0615/bf8d5a35"
+  ],
+  "edition"
+ ],
+ "og6_card-ed-comics-011": [
+  "ED Comics Universe · Side Effect (Orange)",
+  "Вселенная ED Comics · Побочный Эффект (оранжевая)",
+  "ED漫画宇宙 · 副作用侠（橙）",
+  "Universo ED Comics · Efecto secundario (naranja)",
+  [
+   "Ed Comics Universe card: Side Effect",
+   "Side Effect - Orange",
+   "Побочный Эффект – оранжевая",
+   "副作用侠：橙",
+   "Efecto secundario: naranja"
+  ],
+  [
+   "core/0898/845ad05b",
+   "story/0615/be9d6a89"
+  ],
+  "edition"
+ ],
+ "og6_card-liberty-city-penetrators-013": [
+  "Liberty City Penetrators · Noah Marcus (Silver)",
+  "Liberty City Penetrators · Ноа Маркус (серебряная)",
+  "自由市侵略者队 · 诺亚·马库斯（银）",
+  "Liberty City Penetrators · Noah Marcus (plateado)",
+  [
+   "Liberty City Penetrators card: Noah Marcus",
+   "Noah Marcus - Silver",
+   "Ноа Маркус – серебряная",
+   "诺亚·马库斯：银",
+   "Noah Marcus: plateado"
+  ],
+  [
+   "core/0898/b918a5d2",
+   "story/0615/1c08f4c0"
+  ],
+  "edition"
+ ],
+ "og6_card-los-santos-panic-011": [
+  "Los Santos Panic · Quinton Allen (Bronze)",
+  "Los Santos Panic · Куинтон Аллен (бронзовая)",
+  "洛圣都颤栗队 · 昆顿·艾伦（铜）",
+  "Los Santos Panic · Quinton Allen (bronce)",
+  [
+   "Los Santos Panic card: Quinton Allen",
+   "Quinton Allen - Bronze",
+   "Куинтон Аллен – бронзовая",
+   "昆顿·艾伦：铜",
+   "Quinton Allen: bronce"
+  ],
+  [
+   "core/0898/8d424e26",
+   "story/0615/6cbb3421"
+  ],
+  "edition"
+ ],
+ "og6_card-liberty-city-swingers-009": [
+  "Liberty City Swingers · Blake Balls (Gold)",
+  "Liberty City Swingers · Блейк Болз (золотая)",
+  "自由市放荡者队 · 布莱克·鲍尔斯（金）",
+  "Liberty City Swingers · Blake Balls (dorado)",
+  [
+   "Liberty City Swingers card: Blake Balls",
+   "Blake Balls - Gold",
+   "Блейк Болз – золотая",
+   "布莱克·鲍尔斯：金",
+   "Blake Balls: dorado"
+  ],
+  [
+   "core/0898/8ecd33cc",
+   "story/0615/2b9f1de0"
+  ],
+  "edition"
+ ],
+ "og6_card-americas-next-top-hooker-019": [
+  "America's Next Top Hooker · Sapphire (Silver)",
+  "Следующая американская топ-шлюха · Сапфира (серебряная)",
+  "《全美超妓大赛》 · 萨菲尔（银）",
+  "America's Next Top Hooker · Sapphire (plateado)",
+  [
+   "America's Next Top Hooker card: Sapphire",
+   "Sapphire - Silver",
+   "Сапфира – серебряная",
+   "萨菲尔：银",
+   "Sapphire: plateado"
+  ],
+  [
+   "core/0898/607042b2",
+   "story/0615/09e6318b"
+  ],
+  "edition"
+ ],
+ "og6_card-ed-comics-013": [
+  "ED Comics Universe · General Surgeon - Light Blue",
+  "Вселенная ED Comics · Главврач – светло-синяя",
+  "ED漫画宇宙 · 军医大将：浅蓝",
+  "Universo ED Comics · Cirujano general: azul claro",
+  [
+   "Ed Comics Universe card: General Surgeon"
+  ],
+  [
+   "core/0898/845ad05b",
+   "story/0615/e8617e0b"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-club-de-futbol-008": [
+  "Vice City Club de Fútbol · Badge (Teal)",
+  "Vice City Club de Fútbol · Эмблема (бирюзовая)",
+  "罪恶城足球俱乐部 · 徽章（蓝绿）",
+  "Vice City Club de Fútbol · Escudo (turquesa)",
+  [
+   "Vice City Club De Fútbol card: Badge",
+   "罪恶城足球俱乐部 · 队徽",
+   "Badge - Teal",
+   "Эмблема – бирюзовая",
+   "徽章：蓝绿",
+   "Escudo: turquesa"
+  ],
+  [
+   "core/0898/d32bd231",
+   "story/0615/5be9aa4a"
+  ],
+  "edition"
+ ],
+ "og6_card-right-wing-017": [
+  "Right Wing: America's Hero · Immigrantasma (White)",
+  "Правое Крыло: герой Америки · Иммигрантазма (белая)",
+  "《右翼侠：美国英雄》 · 移民幻影（白）",
+  "Right Wing: el héroe de América · Inmigrantasma (blanco)",
+  [
+   "Right Wing: America's Hero card: Immigrantasma",
+   "Immigrantasma - White",
+   "Иммигрантазма – белая",
+   "移民幻影：白",
+   "Inmigrantasma: blanco"
+  ],
+  [
+   "core/0898/f4292f0a",
+   "story/0615/1a64267d"
+  ],
+  "edition"
+ ],
+ "og6_card-ed-comics-014": [
+  "ED Comics Universe · Diagnosis - Light Blue",
+  "Вселенная ED Comics · Диагноз – светло-синяя",
+  "ED漫画宇宙 · 诊断侠：浅蓝",
+  "Universo ED Comics · Diagnóstica: azul claro",
+  [
+   "Ed Comics Universe card: Diagnosis"
+  ],
+  [
+   "core/0898/845ad05b",
+   "story/0615/0a5f276f"
+  ],
+  "edition"
+ ],
+ "og6_card-liberty-city-penetrators-015": [
+  "Liberty City Penetrators · Rion Yapa (Silver)",
+  "Liberty City Penetrators · Рион Япа (серебряная)",
+  "自由市侵略者队 · 里翁·亚帕（银）",
+  "Liberty City Penetrators · Rion Yapa (plateado)",
+  [
+   "Liberty City Penetrators card: Rion Yapa",
+   "Rion Yapa - Silver",
+   "Рион Япа – серебряная",
+   "里翁·亚帕：银",
+   "Rion Yapa: plateado"
+  ],
+  [
+   "core/0898/b918a5d2",
+   "story/0615/08f4de64"
+  ],
+  "edition"
+ ],
+ "og6_card-liberty-city-swingers-010": [
+  "Liberty City Swingers · Duke King - Deep Red",
+  "Liberty City Swingers · Дюк Кинг – насыщенная красная",
+  "自由市放荡者队 · 杜克·金：深红",
+  "Liberty City Swingers · Duke King: rojo oscuro",
+  [
+   "Liberty City Swingers card: Duke King"
+  ],
+  [
+   "core/0898/8ecd33cc",
+   "story/0615/4c728db6"
+  ],
+  "edition"
+ ],
+ "og6_card-legends-of-ratface-015": [
+  "The Legends of Ratface · iFred (Maroon)",
+  "Легенды о Крысоморде · айФред (бордовая)",
+  "《鼠脸侠传奇》 · 爱福（褐红）",
+  "Leyendas de Ratface · iFred (granate)",
+  [
+   "Legends of Ratface card: Ifred",
+   "iFred - Maroon",
+   "айФред – бордовая",
+   "爱福：褐红",
+   "iFred: granate"
+  ],
+  [
+   "core/0898/66a442e8",
+   "story/0615/7add464c"
+  ],
+  "edition"
+ ],
+ "og6_card-liberty-city-penetrators-016": [
+  "Liberty City Penetrators · Alexander Avain (Silver)",
+  "Liberty City Penetrators · Александр Авейн (серебряная)",
+  "自由市侵略者队 · 亚历山大·阿瓦因（银）",
+  "Liberty City Penetrators · Alexander Avain (plateado)",
+  [
+   "Liberty City Penetrators card: Alexander Avain",
+   "Alexander Avain - Silver",
+   "Александр Авейн – серебряная",
+   "亚历山大·阿瓦因：银",
+   "Alexander Avain: plateado"
+  ],
+  [
+   "core/0898/b918a5d2",
+   "story/0615/295928e0"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-narcos-013": [
+  "Vice City Narcos · Dylan Ezequiel Mack Jr. (Silver)",
+  "Vice City Narcos · Дилан Иезекииль Мак – мл. (серебряная)",
+  "罪恶城篮枭队 · 小迪伦·埃兹奎尔·马克（银）",
+  "Vice City Narcos · Dylan Ezequiel Mack Jr. (plateado)",
+  [
+   "Vice City Narcos card: Dylan Ezequiel Mack Jr.",
+   "Dylan Ezequiel Mack Jr. - Silver",
+   "Дилан Иезекииль Мак – мл. – серебряная",
+   "小迪伦·埃兹奎尔·马克：银",
+   "Dylan Ezequiel Mack Jr.: plateado"
+  ],
+  [
+   "core/0898/1ae66970",
+   "story/0615/fa949296"
+  ],
+  "edition"
+ ],
+ "og6_card-legends-of-ratface-016": [
+  "The Legends of Ratface · Todd (Blue)",
+  "Легенды о Крысоморде · Тодд (синяя)",
+  "《鼠脸侠传奇》 · 托德（蓝）",
+  "Leyendas de Ratface · Todd (azul)",
+  [
+   "Legends of Ratface card: Todd Lang",
+   "The Legends of Ratface · Todd Lang",
+   "Легенды о Крысоморде · Тодд Ланг",
+   "《鼠脸侠传奇》 · 托德朗",
+   "Leyendas de Ratface · Todd Lang",
+   "Todd Lang - Blue",
+   "Todd - Blue",
+   "Тодд – синяя",
+   "托德：蓝",
+   "Todd: azul"
+  ],
+  [
+   "core/0898/66a442e8",
+   "story/0615/53b85d78"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-flamingos-016": [
+  "Vice City Flamingos · Mateo Caballero (Silver)",
+  "Vice City Flamingos · Матео Кабальеро (серебряная)",
+  "罪恶城火烈鸟队 · 马泰奥·卡巴列罗（银）",
+  "Vice City Flamingos · Mateo Caballero (plateado)",
+  [
+   "Vice City Flamingos card: Mateo Caballero",
+   "Mateo Caballero - Silver",
+   "Матео Кабальеро – серебряная",
+   "马泰奥·卡巴列罗：银",
+   "Mateo Caballero: plateado"
+  ],
+  [
+   "core/0898/9c8b4f48",
+   "story/0615/fb1f2f11"
+  ],
+  "edition"
+ ],
+ "og6_card-americas-next-top-hooker-020": [
+  "America's Next Top Hooker · Beverly (Gold)",
+  "Следующая американская топ-шлюха · Беверли (золотая)",
+  "《全美超妓大赛》 · 比弗利（金）",
+  "America's Next Top Hooker · Beverly (dorado)",
+  [
+   "America's Next Top Hooker card: Beverly",
+   "Beverly - Gold",
+   "Беверли – золотая",
+   "比弗利：金",
+   "Beverly: dorado"
+  ],
+  [
+   "core/0898/607042b2",
+   "story/0615/4fa328ef"
+  ],
+  "edition"
+ ],
+ "og6_card-right-wing-018": [
+  "Right Wing: America's Hero · Right Wing vs Left Wing (White)",
+  "Правое Крыло: герой Америки · Правое Крыло против Левого Крыла (белая)",
+  "《右翼侠：美国英雄》 · 右翼侠对决左翼侠（白）",
+  "Right Wing: el héroe de América · Right Wing contra Left Wing (blanco)",
+  [
+   "Right Wing: America's Hero card: Right Wing vs Left Wing",
+   "Right Wing: America's Hero · Right vs. Left",
+   "Правое Крыло: герой Америки · Правое против Левого",
+   "《右翼侠：美国英雄》 · 右翼对左翼",
+   "Right Wing: el héroe de América · Derecha contra izquierda",
+   "Right vs. Left - White",
+   "Right Wing vs Left Wing - White",
+   "Правое Крыло против Левого Крыла – белая",
+   "右翼侠对决左翼侠：白",
+   "Right Wing contra Left Wing: blanco"
+  ],
+  [
+   "core/0898/f4292f0a",
+   "story/0615/d0720141"
+  ],
+  "edition"
+ ],
+ "og6_card-los-santos-panic-012": [
+  "Los Santos Panic · Chibuike Bello (Gold)",
+  "Los Santos Panic · Чибуике Белло (золотая)",
+  "洛圣都颤栗队 · 奇布伊克 贝洛（金）",
+  "Los Santos Panic · Chibuike Bello (dorado)",
+  [
+   "Los Santos Panic card (Gold)",
+   "Los Santos Panic · Gold",
+   "Los Santos Panic · Золото",
+   "洛圣都颤栗队 · 金牌",
+   "Los Santos Panic · Oro",
+   "Chibuike Bello - Gold",
+   "Чибуике Белло – золотая",
+   "奇布伊克 贝洛：金",
+   "Chibuike Bello: dorado"
+  ],
+  [
+   "core/0898/8d424e26",
+   "story/0615/602b1fdc"
+  ],
+  "edition"
+ ],
+ "og6_card-liberty-city-swingers-011": [
+  "Liberty City Swingers · Ichiro Yamada (Bronze)",
+  "Liberty City Swingers · Итиро Ямада (бронзовая)",
+  "自由市放荡者队 · 山田一郎（铜）",
+  "Liberty City Swingers · Ichiro Yamada (bronce)",
+  [
+   "Liberty City Swingers card: Ichiro Yamada",
+   "Ichiro Yamada - Bronze",
+   "Итиро Ямада – бронзовая",
+   "山田一郎：铜",
+   "Ichiro Yamada: bronce"
+  ],
+  [
+   "core/0898/8ecd33cc",
+   "story/0615/d3c9489a"
+  ],
+  "edition"
+ ],
+ "og6_card-legends-of-ratface-017": [
+  "The Legends of Ratface · Death of Swallow (Purple)",
+  "Легенды о Крысоморде · Смерть Ласточки (фиолетовая)",
+  "《鼠脸侠传奇》 · 吞燕侠之死（紫）",
+  "Leyendas de Ratface · La muerte de Swallow (morado)",
+  [
+   "Legends of Ratface card: Death of Swallow",
+   "Death of Swallow - Purple",
+   "Смерть Ласточки – фиолетовая",
+   "吞燕侠之死：紫",
+   "La muerte de Swallow: morado"
+  ],
+  [
+   "core/0898/66a442e8",
+   "story/0615/0b83e9a0"
+  ],
+  "edition"
+ ],
+ "og6_card-liberty-city-swingers-012": [
+  "Liberty City Swingers · Blake Balls (Silver)",
+  "Liberty City Swingers · Блейк Болз (серебряная)",
+  "自由市放荡者队 · 布莱克·鲍尔斯（银）",
+  "Liberty City Swingers · Blake Balls (plateado)",
+  [
+   "Liberty City Swingers card: Blake Balls (Purple)",
+   "Liberty City Swingers · Blake Balls · Purple",
+   "Liberty City Swingers · Блейк Болз · Фиолетовый",
+   "自由市放荡者队 · 布莱克·鲍尔斯 · 紫色",
+   "Liberty City Swingers · Blake Balls · Morado",
+   "Blake Balls - Silver",
+   "Блейк Болз – серебряная",
+   "布莱克·鲍尔斯：银",
+   "Blake Balls: plateado"
+  ],
+  [
+   "core/0898/8ecd33cc",
+   "story/0615/846df078"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-club-de-futbol-010": [
+  "Vice City Club de Fútbol · Ian Harris - Dusty Pink",
+  "Vice City Club de Fútbol · Иэн Харрис – пыльно-розовая",
+  "罪恶城足球俱乐部 · 伊恩·哈里斯：雾霾粉",
+  "Vice City Club de Fútbol · Ian Harris: rosa empolvado",
+  [
+   "Vice City Club De Fútbol card: Ian Harris"
+  ],
+  [
+   "core/0898/d32bd231",
+   "story/0615/c7ff1f09"
+  ],
+  "edition"
+ ],
+ "og6_card-ed-comics-015": [
+  "Right Wing: America's Hero · Great Uncle Sam (White)",
+  "Правое Крыло: герой Америки · Старикан Дядя Сэм (белая)",
+  "《右翼侠：美国英雄》 · 山姆大爷（白）",
+  "Right Wing: el héroe de América · Tío Abuelo Sam (blanco)",
+  [
+   "Ed Comics Universe card: Great Uncle Sam",
+   "ED Comics Universe · Great Uncle Sam",
+   "Вселенная ED Comics · Старикан Дядя Сэм",
+   "ED漫画宇宙 · 山姆大爷",
+   "Universo ED Comics · Tío Abuelo Sam",
+   "Great Uncle Sam - White",
+   "Старикан Дядя Сэм – белая",
+   "山姆大爷：白",
+   "Tío Abuelo Sam: blanco"
+  ],
+  [
+   "core/0898/f4292f0a",
+   "story/0615/bf2391c6"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-flamingos-018": [
+  "Vice City Flamingos · Harold Toye (Pink)",
+  "Vice City Flamingos · Гарольд Тойе (розовая)",
+  "罪恶城火烈鸟队 · 哈罗德·托伊（粉）",
+  "Vice City Flamingos · Harold Toye (rosa)",
+  [
+   "Vice City Flamingos card: Harold Toye",
+   "Harold Toye - Pink",
+   "Гарольд Тойе – розовая",
+   "哈罗德·托伊：粉",
+   "Harold Toye: rosa"
+  ],
+  [
+   "core/0898/9c8b4f48",
+   "story/0615/52614c2e"
+  ],
+  "edition"
+ ],
+ "og6_card-right-wing-019": [
+  "Right Wing: America's Hero · Great Uncle Sam & President Blunt (Blue)",
+  "Правое Крыло: герой Америки · Старикан Дядя Сэм и президент Блант (синяя)",
+  "《右翼侠：美国英雄》 · 山姆大爷和布朗特总统（蓝）",
+  "Right Wing: el héroe de América · Tío Abuelo Sam y Presidente Blunt (azul)",
+  [
+   "Right Wing: America's Hero card: Red White & Boom",
+   "Right Wing: America's Hero · Red White & Boom",
+   "Правое Крыло: герой Америки · Звездно-полосатый бум",
+   "《右翼侠：美国英雄》 · 红白与轰隆",
+   "Right Wing: el héroe de América · Rojo, blanco y bum",
+   "Red White & Boom - Blue",
+   "Great Uncle Sam & President Blunt - Blue",
+   "Старикан Дядя Сэм и президент Блант – синяя",
+   "山姆大爷和布朗特总统：蓝",
+   "Tío Abuelo Sam y Presidente Blunt: azul"
+  ],
+  [
+   "core/0898/f4292f0a",
+   "story/0615/8f49c4cc"
+  ],
+  "edition"
+ ],
+ "og6_card-liberty-city-swingers-013": [
+  "Liberty City Swingers · Ichiro Yamada (Silver)",
+  "Liberty City Swingers · Итиро Ямада (серебряная)",
+  "自由市放荡者队 · 山田一郎（银）",
+  "Liberty City Swingers · Ichiro Yamada (plateado)",
+  [
+   "Ichiro Yamada - Silver",
+   "Итиро Ямада – серебряная",
+   "山田一郎：银",
+   "Ichiro Yamada: plateado"
+  ],
+  [
+   "core/0898/8ecd33cc",
+   "story/0615/37121ba7"
+  ],
+  "edition"
+ ],
+ "og6_card-ed-comics-017": [
+  "ED Comics Universe · Fornicator (Pink)",
+  "Вселенная ED Comics · Форникатор (розовая)",
+  "ED漫画宇宙 · 淫乱者（粉）",
+  "Universo ED Comics · Fornicator (rosa)",
+  [
+   "Ed Comics Universe card: The Fornicator",
+   "Fornicator - Pink",
+   "Форникатор – розовая",
+   "淫乱者：粉",
+   "Fornicator: rosa"
+  ],
+  [
+   "core/0898/845ad05b",
+   "story/0615/768d6e37"
+  ],
+  "edition"
+ ],
+ "og6_card-los-santos-pounders-014": [
+  "Los Santos Pounders · Laki Maivia (Gold)",
+  "Los Santos Pounders · Лаки Маивиа (золотая)",
+  "洛圣都捣蛋者队 · 拉基·马伊维亚（金）",
+  "Los Santos Pounders · Laki Maivia (dorado)",
+  [
+   "Los Santos Pounders card: Laki Maivia",
+   "Los Santos Pounders · Лаки Майвиа",
+   "Laki Maivia - Gold",
+   "Лаки Маивиа – золотая",
+   "拉基·马伊维亚：金",
+   "Laki Maivia: dorado"
+  ],
+  [
+   "core/0898/99b4cbde",
+   "story/0615/76db5ed0"
+  ],
+  "edition"
+ ],
+ "og6_card-ed-comics-018": [
+  "ED Comics Universe · Dr. Placebo (Pink)",
+  "Вселенная ED Comics · Доктор Плацебо (розовая)",
+  "ED漫画宇宙 · 安慰剂博士（粉）",
+  "Universo ED Comics · Dr. Placebo (rosa)",
+  [
+   "Ed Comics Universe card: Dr. Placebo",
+   "Dr. Placebo - Pink",
+   "Доктор Плацебо – розовая",
+   "安慰剂博士：粉",
+   "Dr. Placebo: rosa"
+  ],
+  [
+   "core/0898/845ad05b",
+   "story/0615/902012a3"
+  ],
+  "edition"
+ ],
+ "og6_card-right-wing-020": [
+  "Right Wing: America's Hero · Great Uncle Sam & President Blunt (Red)",
+  "Правое Крыло: герой Америки · Старикан Дядя Сэм и президент Блант (красная)",
+  "《右翼侠：美国英雄》 · 山姆大爷和布朗特总统（红）",
+  "Right Wing: el héroe de América · Tío Abuelo Sam y Presidente Blunt (rojo)",
+  [
+   "Right Wing: America's Hero card: Red White Boom",
+   "Right Wing: America's Hero · Red White & Boom",
+   "Правое Крыло: герой Америки · Звездно-полосатый бум",
+   "《右翼侠：美国英雄》 · 红白与轰隆",
+   "Right Wing: el héroe de América · Rojo, blanco y bum",
+   "Red White & Boom - Red",
+   "Great Uncle Sam & President Blunt - Red",
+   "Старикан Дядя Сэм и президент Блант – красная",
+   "山姆大爷和布朗特总统：红",
+   "Tío Abuelo Sam y Presidente Blunt: rojo"
+  ],
+  [
+   "core/0898/f4292f0a",
+   "story/0615/0e706bc8"
+  ],
+  "edition"
+ ],
+ "og6_card-legends-of-ratface-018": [
+  "The Legends of Ratface · Disastrous Duo (Blue)",
+  "Легенды о Крысоморде · Катастрофический дуэт (синяя)",
+  "《鼠脸侠传奇》 · 灾星双煞（蓝）",
+  "Leyendas de Ratface · El dúo desastroso (azul)",
+  [
+   "Legends of Ratface card: Disastrous Duo",
+   "Disastrous Duo - Blue",
+   "Катастрофический дуэт – синяя",
+   "灾星双煞：蓝",
+   "El dúo desastroso: azul"
+  ],
+  [
+   "core/0898/66a442e8",
+   "story/0615/9614462b"
+  ],
+  "edition"
+ ],
+ "og6_card-liberty-city-swingers-015": [
+  "Liberty City Swingers · Lalo Velasco (Bronze)",
+  "Liberty City Swingers · Лало Веласко (бронзовая)",
+  "自由市放荡者队 · 拉洛·贝拉斯科（铜）",
+  "Liberty City Swingers · Lalo Velasco (bronce)",
+  [
+   "Liberty City Swingers card: Lalo Velasco",
+   "Lalo Velasco - Bronze",
+   "Лало Веласко – бронзовая",
+   "拉洛·贝拉斯科：铜",
+   "Lalo Velasco: bronce"
+  ],
+  [
+   "core/0898/8ecd33cc",
+   "story/0615/ede8d2c2"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-club-de-futbol-013": [
+  "Vice City Club de Fútbol · Leon Correo - Dusty Pink",
+  "Vice City Club de Fútbol · Леон Коррео – пыльно-розовая",
+  "罪恶城足球俱乐部 · 里昂·科雷奥：雾霾粉",
+  "Vice City Club de Fútbol · Leon Correo: rosa empolvado",
+  [
+   "Vice City Club De Fútbol card: Leon Correo"
+  ],
+  [
+   "core/0898/d32bd231",
+   "story/0615/de306013"
+  ],
+  "edition"
+ ],
+ "og6_card-right-wing-021": [
+  "Right Wing: America's Hero · Flamer & Right Wing (White)",
+  "Правое Крыло: герой Америки · Манерный и Правое Крыло (белая)",
+  "《右翼侠：美国英雄》 · 打火基和右翼侠（白）",
+  "Right Wing: el héroe de América · Incendiario y Right Wing (blanco)",
+  [
+   "Right Wing: America's Hero card: Burning Desire",
+   "Right Wing: America's Hero · Burning Desire",
+   "Правое Крыло: герой Америки · Пылающая страсть",
+   "《右翼侠：美国英雄》 · 燃烧的欲望",
+   "Right Wing: el héroe de América · Deseo ardiente",
+   "Burning Desire - White",
+   "Flamer & Right Wing - White",
+   "Манерный и Правое Крыло – белая",
+   "打火基和右翼侠：白",
+   "Incendiario y Right Wing: blanco"
+  ],
+  [
+   "core/0898/f4292f0a",
+   "story/0615/511d58e3"
+  ],
+  "edition"
+ ],
+ "og6_card-ed-comics-019": [
+  "ED Comics Universe · Dr. Placebo (Orange)",
+  "Вселенная ED Comics · Доктор Плацебо (оранжевая)",
+  "ED漫画宇宙 · 安慰剂博士（橙）",
+  "Universo ED Comics · Dr. Placebo (naranja)",
+  [
+   "Ed Comics Universe card: Dr. Placebo",
+   "Dr. Placebo - Orange",
+   "Доктор Плацебо – оранжевая",
+   "安慰剂博士：橙",
+   "Dr. Placebo: naranja"
+  ],
+  [
+   "core/0898/845ad05b",
+   "story/0615/ebe1734f"
+  ],
+  "edition"
+ ],
+ "og6_card-legends-of-ratface-020": [
+  "The Legends of Ratface · Todd (Purple)",
+  "Легенды о Крысоморде · Тодд (фиолетовая)",
+  "《鼠脸侠传奇》 · 托德（紫）",
+  "Leyendas de Ratface · Todd (morado)",
+  [
+   "Legends of Ratface card: Todd Lang",
+   "The Legends of Ratface · Todd Lang",
+   "Легенды о Крысоморде · Тодд Ланг",
+   "《鼠脸侠传奇》 · 托德朗",
+   "Leyendas de Ratface · Todd Lang",
+   "Todd Lang - Purple",
+   "Todd - Purple",
+   "Тодд – фиолетовая",
+   "托德：紫",
+   "Todd: morado"
+  ],
+  [
+   "core/0898/66a442e8",
+   "story/0615/49a0865b"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-club-de-futbol-014": [
+  "Vice City Club de Fútbol · Emma Croydon (Silver)",
+  "Vice City Club de Fútbol · Эмма Кройдон (серебряная)",
+  "罪恶城足球俱乐部 · 艾玛·克罗伊登（银）",
+  "Vice City Club de Fútbol · Emma Croydon (plateado)",
+  [
+   "Vice City Club De Fútbol card: Emma Croydon",
+   "Emma Croydon - Silver",
+   "Эмма Кройдон – серебряная",
+   "艾玛·克罗伊登：银",
+   "Emma Croydon: plateado"
+  ],
+  [
+   "core/0898/d32bd231",
+   "story/0615/90338d95"
+  ],
+  "edition"
+ ],
+ "og6_card-liberty-city-swingers-017": [
+  "Liberty City Swingers · Christian Freeman (Silver)",
+  "Liberty City Swingers · Кристиан Фримен (серебряная)",
+  "自由市放荡者队 · 克里斯蒂安·弗里曼（银）",
+  "Liberty City Swingers · Christian Freeman (plateado)",
+  [
+   "Liberty City Swingers card: Christian Freeman",
+   "Christian Freeman - Silver",
+   "Кристиан Фримен – серебряная",
+   "克里斯蒂安·弗里曼：银",
+   "Christian Freeman: plateado"
+  ],
+  [
+   "core/0898/8ecd33cc",
+   "story/0615/f8393e83"
+  ],
+  "edition"
+ ],
+ "og6_card-los-santos-corkers-017": [
+  "Los Santos Corkers · Franklin Turner (Silver)",
+  "Los Santos Corkers · Франклин Тёрнер (серебряная)",
+  "洛圣都群星队 · 富兰克林·特纳（银）",
+  "Los Santos Corkers · Franklin Turner (plateado)",
+  [
+   "Los Santos Corkers card: Franklin Turner",
+   "Franklin Turner - Silver",
+   "Франклин Тёрнер – серебряная",
+   "富兰克林·特纳：银",
+   "Franklin Turner: plateado"
+  ],
+  [
+   "core/0898/120e3a54",
+   "story/0615/bf42d724"
+  ],
+  "edition"
+ ],
+ "og6_card-los-santos-corkers-018": [
+  "Los Santos Corkers · Franklin Turner (Bronze)",
+  "Los Santos Corkers · Франклин Тёрнер (бронзовая)",
+  "洛圣都群星队 · 富兰克林·特纳（铜）",
+  "Los Santos Corkers · Franklin Turner (bronce)",
+  [
+   "Los Santos Corkers card: Franklin Turner",
+   "Franklin Turner - Bronze",
+   "Франклин Тёрнер – бронзовая",
+   "富兰克林·特纳：铜",
+   "Franklin Turner: bronce"
+  ],
+  [
+   "core/0898/120e3a54",
+   "story/0615/9b2549e9"
+  ],
+  "edition"
+ ],
+ "og6_card-legends-of-ratface-021": [
+  "The Legends of Ratface · Silver Age Betrayal (Maroon)",
+  "Легенды о Крысоморде · Предательство Серебряного века (бордовая)",
+  "《鼠脸侠传奇》 · 白银时代背叛（褐红）",
+  "Leyendas de Ratface · Traición en la edad de plata (granate)",
+  [
+   "Legends of Ratface card: Silver Age Betrayal",
+   "《鼠脸侠传奇》 · 白银时代的背叛",
+   "Silver Age Betrayal - Maroon",
+   "Предательство Серебряного века – бордовая",
+   "白银时代背叛：褐红",
+   "Traición en la edad de plata: granate"
+  ],
+  [
+   "core/0898/66a442e8",
+   "story/0615/4df5d2dc"
+  ],
+  "edition"
+ ],
+ "og6_card-ed-comics-020": [
+  "ED Comics Universe · Fornicator - Light Blue",
+  "Вселенная ED Comics · Форникатор – светло-синяя",
+  "ED漫画宇宙 · 淫乱者：浅蓝",
+  "Universo ED Comics · Fornicator: azul claro",
+  [
+   "Ed Comics Universe card: The Fornicator"
+  ],
+  [
+   "core/0898/845ad05b",
+   "story/0615/11aff1e9"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-narcos-015": [
+  "Vice City Narcos · Nicky McVee (Silver)",
+  "Vice City Narcos · Ники Макви (серебряная)",
+  "罪恶城篮枭队 · 尼基·麦维（银）",
+  "Vice City Narcos · Nicky McVee (plateado)",
+  [
+   "Vice City Narcos card: Nicky McVee",
+   "Nicky McVee - Silver",
+   "Ники Макви – серебряная",
+   "尼基·麦维：银",
+   "Nicky McVee: plateado"
+  ],
+  [
+   "core/0898/1ae66970",
+   "story/0615/a8aa198f"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-flamingos-020": [
+  "Vice City Flamingos · Angel Cienfuegos (Silver)",
+  "Vice City Flamingos · Анхель Сьенфуэгос (серебряная)",
+  "罪恶城火烈鸟队 · 安吉尔·西恩富戈斯（银）",
+  "Vice City Flamingos · Ángel Cienfuegos (plateado)",
+  [
+   "Vice City Flamingos card: Angel Cienfuegos",
+   "Angel Cienfuegos - Silver",
+   "Анхель Сьенфуэгос – серебряная",
+   "安吉尔·西恩富戈斯：银",
+   "Ángel Cienfuegos: plateado"
+  ],
+  [
+   "core/0898/9c8b4f48",
+   "story/0615/b46f00a8"
+  ],
+  "edition"
+ ],
+ "og6_card-ed-comics-021": [
+  "ED Comics Universe · Capsule (Orange)",
+  "Вселенная ED Comics · Капсула (оранжевая)",
+  "ED漫画宇宙 · 胶囊侠（橙）",
+  "Universo ED Comics · Cápsula (naranja)",
+  [
+   "Ed Comics Universe card: Capsule",
+   "Capsule - Orange",
+   "Капсула – оранжевая",
+   "胶囊侠：橙",
+   "Cápsula: naranja"
+  ],
+  [
+   "core/0898/845ad05b",
+   "story/0615/d514e284"
+  ],
+  "edition"
+ ],
+ "og6_card-right-wing-022": [
+  "Right Wing: America's Hero · Flamer & Right Wing (Blue)",
+  "Правое Крыло: герой Америки · Манерный и Правое Крыло (синяя)",
+  "《右翼侠：美国英雄》 · 打火基和右翼侠（蓝）",
+  "Right Wing: el héroe de América · Incendiario y Right Wing (azul)",
+  [
+   "Right Wing: America's Hero card: Burning Desire",
+   "Right Wing: America's Hero · Burning Desire",
+   "Правое Крыло: герой Америки · Пылающая страсть",
+   "《右翼侠：美国英雄》 · 燃烧的欲望",
+   "Right Wing: el héroe de América · Deseo ardiente",
+   "Burning Desire - Blue",
+   "Flamer & Right Wing - Blue",
+   "Манерный и Правое Крыло – синяя",
+   "打火基和右翼侠：蓝",
+   "Incendiario y Right Wing: azul"
+  ],
+  [
+   "core/0898/f4292f0a",
+   "story/0615/75a32fa0"
+  ],
+  "edition"
+ ],
+ "og6_card-liberty-city-wrath-013": [
+  "Liberty City Wrath · Robbie Stine (Bronze)",
+  "Liberty City Wrath · Робби Стин (бронзовая)",
+  "自由市怒汉队 · 罗比·斯泰恩（铜）",
+  "Liberty City Wrath · Robbie Stine (bronce)",
+  [
+   "Liberty City Wrath card: Robbie Stine",
+   "Robbie Stine - Bronze",
+   "Робби Стин – бронзовая",
+   "罗比·斯泰恩：铜",
+   "Robbie Stine: bronce"
+  ],
+  [
+   "core/0898/adddf430",
+   "story/0615/b38c0001"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-club-de-futbol-016": [
+  "Vice City Club de Fútbol · Anne Florence (Silver)",
+  "Vice City Club de Fútbol · Анна Флоренс (серебряная)",
+  "罪恶城足球俱乐部 · 安妮·佛罗伦斯（银）",
+  "Vice City Club de Fútbol · Anne Florence (plateado)",
+  [
+   "Vice City Club De Fútbol card: Anne Florence",
+   "Anne Florence - Silver",
+   "Анна Флоренс – серебряная",
+   "安妮·佛罗伦斯：银",
+   "Anne Florence: plateado"
+  ],
+  [
+   "core/0898/d32bd231",
+   "story/0615/b44cfd67"
+  ],
+  "edition"
+ ],
+ "og6_card-los-santos-corkers-019": [
+  "Los Santos Corkers · Samuel Buono (Silver)",
+  "Los Santos Corkers · Самуэль Буоно (серебряная)",
+  "洛圣都群星队 · 塞缪尔·布奥诺（银）",
+  "Los Santos Corkers · Samuel Buono (plateado)",
+  [
+   "Los Santos Corkers card: Samuel Buono",
+   "Samuel Buono - Silver",
+   "Самуэль Буоно – серебряная",
+   "塞缪尔·布奥诺：银",
+   "Samuel Buono: plateado"
+  ],
+  [
+   "core/0898/120e3a54",
+   "story/0615/39e9293d"
+  ],
+  "edition"
+ ],
+ "og6_card-los-santos-corkers-020": [
+  "Los Santos Corkers · Carlos Larios (Silver)",
+  "Los Santos Corkers · Карлос Лариос (серебряная)",
+  "洛圣都群星队 · 卡洛斯·拉里奥斯（银）",
+  "Los Santos Corkers · Carlos Larios (plateado)",
+  [
+   "Los Santos Corkers card: Carlos Larios",
+   "Carlos Larios - Silver",
+   "Карлос Лариос – серебряная",
+   "卡洛斯·拉里奥斯：银",
+   "Carlos Larios: plateado"
+  ],
+  [
+   "core/0898/120e3a54",
+   "story/0615/e0fccf9f"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-manatees-016": [
+  "Vice City Manatees · Tusi Taufua (Silver)",
+  "Vice City Manatees · Туси Тауфуа (серебряная)",
+  "罪恶城海牛队 · 图西·陶富阿（银）",
+  "Vice City Manatees · Tusi Taufua (plateado)",
+  [
+   "Tusi Taufua - Silver",
+   "Туси Тауфуа – серебряная",
+   "图西·陶富阿：银",
+   "Tusi Taufua: plateado"
+  ],
+  [
+   "core/0898/3d4092f7",
+   "story/0615/0d58f2a5"
+  ],
+  "edition"
+ ],
+ "og6_card-liberty-city-wrath-014": [
+  "Liberty City Wrath · Robbie Stine (Silver)",
+  "Liberty City Wrath · Робби Стин (серебряная)",
+  "自由市怒汉队 · 罗比·斯泰恩（银）",
+  "Liberty City Wrath · Robbie Stine (plateado)",
+  [
+   "Robbie Stine - Silver",
+   "Робби Стин – серебряная",
+   "罗比·斯泰恩：银",
+   "Robbie Stine: plateado"
+  ],
+  [
+   "core/0898/adddf430",
+   "story/0615/df70b7e1"
+  ],
+  "edition"
+ ],
+ "og6_card-americas-next-top-hooker-022": [
+  "America's Next Top Hooker · Crystal - Standard",
+  "Следующая американская топ-шлюха · Кристал – стандартная",
+  "《全美超妓大赛》 · 克莉斯多：标准",
+  "America's Next Top Hooker · Crystal: estándar",
+  [],
+  [
+   "core/0898/607042b2",
+   "story/0615/47130b69"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-flamingos-021": [
+  "Vice City Flamingos · Elias Delgado - Light Blue",
+  "Vice City Flamingos · Элиас Дельгадо – светло-синяя",
+  "罪恶城火烈鸟队 · 埃利亚斯·德尔加多：浅蓝",
+  "Vice City Flamingos · Elías Delgado: azul claro",
+  [
+   "Vice City Flamingos card: Elias Delgado"
+  ],
+  [
+   "core/0898/9c8b4f48",
+   "story/0615/a7cf598a"
+  ],
+  "edition"
+ ],
+ "og6_card-legends-of-ratface-022": [
+  "The Legends of Ratface · Ratface (Maroon)",
+  "Легенды о Крысоморде · Крысоморд (бордовая)",
+  "《鼠脸侠传奇》 · 鼠脸侠（褐红）",
+  "Leyendas de Ratface · Ratface (granate)",
+  [
+   "Legends of Ratface card: The Vermin Vigilante",
+   "The Legends of Ratface · The Vermin Vigilante",
+   "Легенды о Крысоморде · The Vermin Vigilante",
+   "《鼠脸侠传奇》 · The Vermin Vigilante",
+   "Leyendas de Ratface · The Vermin Vigilante",
+   "Ratface - Maroon",
+   "Крысоморд – бордовая",
+   "鼠脸侠：褐红",
+   "Ratface: granate"
+  ],
+  [
+   "core/0898/66a442e8",
+   "story/0615/13dfa34b"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-manatees-018": [
+  "Vice City Manatees · Tusi Taufua (Pink)",
+  "Vice City Manatees · Туси Тауфуа (розовая)",
+  "罪恶城海牛队 · 图西·陶富阿（粉）",
+  "Vice City Manatees · Tusi Taufua (rosa)",
+  [
+   "Vice City Manatees card: Tusi Taufua",
+   "Tusi Taufua - Dusty Pink",
+   "Туси Тауфуа – пыльно-розовая",
+   "图西·陶富阿：雾霾粉",
+   "Tusi Taufua: rosa empolvado"
+  ],
+  [
+   "core/0898/3d4092f7",
+   "story/0615/43e61161"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-manatees-019": [
+  "Vice City Manatees · Maleek River (Gold)",
+  "Vice City Manatees · Малик Риверс (золотая)",
+  "罪恶城海牛队 · 马利克·瑞弗斯（金）",
+  "Vice City Manatees · Maleek Rivers (dorado)",
+  [
+   "Vice City Manatees card: Maleek Rivers",
+   "Maleek Rivers - Gold",
+   "Maleek River - Gold",
+   "Малик Риверс – золотая",
+   "马利克·瑞弗斯：金",
+   "Maleek Rivers: dorado"
+  ],
+  [
+   "core/0898/3d4092f7",
+   "story/0615/f13e8e7c"
+  ],
+  "edition"
+ ],
+ "og6_card-liberty-city-swingers-018": [
+  "Liberty City Swingers · Mario Rugama (Silver)",
+  "Liberty City Swingers · Марио Ругама (серебряная)",
+  "自由市放荡者队 · 马里奥·鲁加马（银）",
+  "Liberty City Swingers · Mario Rugama (plateado)",
+  [
+   "Liberty City Swingers card: Mario Rugama",
+   "Mario Rugama - Silver",
+   "Марио Ругама – серебряная",
+   "马里奥·鲁加马：银",
+   "Mario Rugama: plateado"
+  ],
+  [
+   "core/0898/8ecd33cc",
+   "story/0615/86d23afc"
+  ],
+  "edition"
+ ],
+ "og6_card-americas-next-top-hooker-024": [
+  "America's Next Top Hooker · Kalvyn - Standard",
+  "Следующая американская топ-шлюха · Келвин – стандартная",
+  "《全美超妓大赛》 · 卡尔文：标准",
+  "America's Next Top Hooker · Kalvyn: estándar",
+  [
+   "America's Next Top Hooker card: Kalvyn (Underdog)",
+   "America's Next Top Hooker · Kalvyn · Underdog",
+   "Следующая американская топ-шлюха · Келвин · Аутсайдер",
+   "《全美超妓大赛》 · 卡尔文 · 冷门",
+   "America's Next Top Hooker · Kalvyn · Revelación"
+  ],
+  [
+   "core/0898/607042b2",
+   "story/0615/61d13e6d"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-flamingos-025": [
+  "Vice City Flamingos · Angel Cienfuegos - Light Blue",
+  "Vice City Flamingos · Анхель Сьенфуэгос – светло-синяя",
+  "罪恶城火烈鸟队 · 安吉尔·西恩富戈斯：浅蓝",
+  "Vice City Flamingos · Ángel Cienfuegos: azul claro",
+  [
+   "Vice City Flamingos card: Angel Cienfuegos (Blue)",
+   "Vice City Flamingos · Angel Cienfuegos (Blue)",
+   "Vice City Flamingos · Анхель Сьенфуэгос (синяя)",
+   "罪恶城火烈鸟队 · 安吉尔·西恩富戈斯（蓝）",
+   "Vice City Flamingos · Ángel Cienfuegos (azul)"
+  ],
+  [
+   "core/0898/9c8b4f48",
+   "story/0615/d938d3a2"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-flamingos-028": [
+  "Vice City Flamingos · Harold Toye - Light Blue",
+  "Vice City Flamingos · Гарольд Тойе – светло-синяя",
+  "罪恶城火烈鸟队 · 哈罗德·托伊：浅蓝",
+  "Vice City Flamingos · Harold Toye: azul claro",
+  [
+   "Vice City Flamingos card: Harold Toye (Blue)",
+   "Vice City Flamingos · Harold Toye (Blue)",
+   "Vice City Flamingos · Гарольд Тойе (синяя)",
+   "罪恶城火烈鸟队 · 哈罗德·托伊（蓝）",
+   "Vice City Flamingos · Harold Toye (azul)"
+  ],
+  [
+   "core/0898/9c8b4f48",
+   "story/0615/99f9eaf6"
+  ],
+  "edition"
+ ],
+ "og6_card-liberty-city-penetrators-020": [
+  "Liberty City Penetrators · Lev Volkov (Bronze)",
+  "Liberty City Penetrators · Лев Волков (бронзовая)",
+  "自由市侵略者队 · 列夫·沃尔科夫（铜）",
+  "Liberty City Penetrators · Lev Volkov (bronce)",
+  [
+   "Liberty City Penetrators card: Lev Volkov",
+   "Lev Volkov - Bronze",
+   "Лев Волков – бронзовая",
+   "列夫·沃尔科夫：铜",
+   "Lev Volkov: bronce"
+  ],
+  [
+   "core/0898/b918a5d2",
+   "story/0615/ee759716"
+  ],
+  "edition"
+ ],
+ "og6_card-vice-city-manatees-024": [
+  "Vice City Manatees · Tusi Taufua (Green)",
+  "Vice City Manatees · Туси Тауфуа (зеленая)",
+  "罪恶城海牛队 · 图西·陶富阿（绿）",
+  "Vice City Manatees · Tusi Taufua (verde)",
+  [
+   "Vice City Manatees card: Junior Taufua (Green)",
+   "Vice City Manatees · Junior Taufua · Green",
+   "Vice City Manatees · Junior Taufua · Зеленый",
+   "罪恶城海牛队 · Junior Taufua · 绿色",
+   "Vice City Manatees · Junior Taufua · Verde",
+   "Tusi Taufua - Green",
+   "Туси Тауфуа – зеленая",
+   "图西·陶富阿：绿",
+   "Tusi Taufua: verde"
+  ],
+  [
+   "core/0898/3d4092f7",
+   "story/0615/08590a16"
+  ],
+  "edition"
+ ],
+ "og6_native-card-02d39699": [
+  "Vice City Club de Fútbol · Badge (Silver)",
+  "Vice City Club de Fútbol · Эмблема (серебряная)",
+  "罪恶城足球俱乐部 · 徽章（银）",
+  "Vice City Club de Fútbol · Escudo (plateado)",
+  [
+   "Badge - Silver",
+   "Эмблема – серебряная",
+   "徽章：银",
+   "Escudo: plateado"
+  ],
+  [
+   "core/0898/d32bd231",
+   "story/0615/466ddb36"
+  ],
+  "edition"
+ ],
+ "og6_native-card-340f43ae": [
+  "Vice City Club de Fútbol · Lupin Juarez - Standard",
+  "Vice City Club de Fútbol · Люпен Хуарес – стандартная",
+  "罪恶城足球俱乐部 · 卢平·胡亚雷斯：标准",
+  "Vice City Club de Fútbol · Lupin Juárez: estándar",
+  [],
+  [
+   "core/0898/d32bd231",
+   "story/0615/9aeef9fb"
+  ],
+  "edition"
+ ],
+ "og6_native-card-376eba26": [
+  "Liberty City Swingers · Steven Kendricks - Standard",
+  "Liberty City Swingers · Стивен Кендрикс – стандартная",
+  "自由市放荡者队 · 史蒂文·肯德里克斯：标准",
+  "Liberty City Swingers · Steven Kendricks: estándar",
+  [],
+  [
+   "core/0898/8ecd33cc",
+   "story/0615/aca237ed"
+  ],
+  "edition"
+ ],
+ "og6_native-card-386b274a": [
+  "Vice City Manatees · Georgie Macklerath (Bronze)",
+  "Vice City Manatees · Джорджи Маклерат (бронзовая)",
+  "罪恶城海牛队 · 乔吉·麦克勒拉斯（铜）",
+  "Vice City Manatees · Georgie Macklerath (bronce)",
+  [
+   "Georgie Macklerath - Bronze",
+   "Джорджи Маклерат – бронзовая",
+   "乔吉·麦克勒拉斯：铜",
+   "Georgie Macklerath: bronce"
+  ],
+  [
+   "core/0898/3d4092f7",
+   "story/0615/7b35c1ba"
+  ],
+  "edition"
+ ],
+ "og6_native-card-41d0bdf5": [
+  "Los Santos Panic · Jackson Belton - Standard",
+  "Los Santos Panic · Джексон Белтон – стандартная",
+  "洛圣都颤栗队 · 杰克逊·贝尔顿：标准",
+  "Los Santos Panic · Jackson Belton: estándar",
+  [],
+  [
+   "core/0898/8d424e26",
+   "story/0615/a231350d"
+  ],
+  "edition"
+ ],
+ "og6_native-card-435704f8": [
+  "Los Santos Panic · Terrance Ericks (Silver)",
+  "Los Santos Panic · Терренс Эрикс (серебряная)",
+  "洛圣都颤栗队 · 特伦斯·埃里克斯（银）",
+  "Los Santos Panic · Terrance Ericks (plateado)",
+  [
+   "Terrance Ericks - Silver",
+   "Терренс Эрикс – серебряная",
+   "特伦斯·埃里克斯：银",
+   "Terrance Ericks: plateado"
+  ],
+  [
+   "core/0898/8d424e26",
+   "story/0615/1c11cb04"
+  ],
+  "edition"
+ ],
+ "og6_native-card-4bccff6b": [
+  "Los Santos Pounders · Granian Beach - Standard",
+  "Los Santos Pounders · Граниан Бич – стандартная",
+  "洛圣都捣蛋者队 · 格拉尼安·比奇：标准",
+  "Los Santos Pounders · Granian Beach: estándar",
+  [],
+  [
+   "core/0898/99b4cbde",
+   "story/0615/2f50cf90"
+  ],
+  "edition"
+ ],
+ "og6_native-card-4ce552cf": [
+  "Right Wing: America's Hero · Right Wing (Blue)",
+  "Правое Крыло: герой Америки · Правое Крыло (синяя)",
+  "《右翼侠：美国英雄》 · 右翼侠（蓝）",
+  "Right Wing: el héroe de América · Right Wing (azul)",
+  [
+   "Right Wing - Blue",
+   "Правое Крыло – синяя",
+   "右翼侠：蓝",
+   "Right Wing: azul"
+  ],
+  [
+   "core/0898/f4292f0a",
+   "story/0615/1eee30b6"
+  ],
+  "edition"
+ ],
+ "og6_native-card-5db33c04": [
+  "Los Santos Panic · Lloyd Robinson - Standard",
+  "Los Santos Panic · Ллойд Робинсон – стандартная",
+  "洛圣都颤栗队 · 劳埃德·罗宾逊：标准",
+  "Los Santos Panic · Lloyd Robinson: estándar",
+  [],
+  [
+   "core/0898/8d424e26",
+   "story/0615/a5e14f54"
+  ],
+  "edition"
+ ],
+ "og6_native-card-620d0c57": [
+  "America's Next Top Hooker · Bambi - Standard",
+  "Следующая американская топ-шлюха · Бэмби – стандартная",
+  "《全美超妓大赛》 · 斑比：标准",
+  "America's Next Top Hooker · Bambi: estándar",
+  [],
+  [
+   "core/0898/607042b2",
+   "story/0615/d288a1a2"
+  ],
+  "edition"
+ ],
+ "og6_native-card-6f06a3da": [
+  "Vice City Narcos · Antoine Bello - Standard",
+  "Vice City Narcos · Антуан Белло – стандартная",
+  "罪恶城篮枭队 · 安托万·贝洛：标准",
+  "Vice City Narcos · Antoine Bello: estándar",
+  [],
+  [
+   "core/0898/1ae66970",
+   "story/0615/eb004d72"
+  ],
+  "edition"
+ ],
+ "og6_native-card-70aea6d9": [
+  "Right Wing: America's Hero · President Quinn (Blue)",
+  "Правое Крыло: герой Америки · Президент Куинн (синяя)",
+  "《右翼侠：美国英雄》 · 奎恩总统（蓝）",
+  "Right Wing: el héroe de América · Presidenta Quinn (azul)",
+  [
+   "President Quinn - Blue",
+   "Президент Куинн – синяя",
+   "奎恩总统：蓝",
+   "Presidenta Quinn: azul"
+  ],
+  [
+   "core/0898/f4292f0a",
+   "story/0615/0824591c"
+  ],
+  "edition"
+ ],
+ "og6_native-card-85ea4553": [
+  "Vice City Manatees · Tusi Taufua (Pink)",
+  "Vice City Manatees · Туси Тауфуа (розовая)",
+  "罪恶城海牛队 · 图西·陶富阿（粉）",
+  "Vice City Manatees · Tusi Taufua (rosa)",
+  [
+   "Tusi Taufua - Dusty Pink",
+   "Туси Тауфуа – пыльно-розовая",
+   "图西·陶富阿：雾霾粉",
+   "Tusi Taufua: rosa empolvado"
+  ],
+  [
+   "core/0898/3d4092f7",
+   "story/0615/43e61161"
+  ],
+  "edition"
+ ],
+ "og6_native-card-9d8a7381": [
+  "Los Santos Pounders · Dravy Mease (Yellow)",
+  "Los Santos Pounders · Дравей Миз (желтая)",
+  "洛圣都捣蛋者队 · 德拉维·米斯（黄）",
+  "Los Santos Pounders · Dravy Mease (amarillo)",
+  [
+   "Dravy Mease - Yellow",
+   "Дравей Миз – желтая",
+   "德拉维·米斯：黄",
+   "Dravy Mease: amarillo"
+  ],
+  [
+   "core/0898/99b4cbde",
+   "story/0615/06bf69d4"
+  ],
+  "edition"
+ ],
+ "og6_native-card-a267245f": [
+  "Right Wing: America's Hero · President Blunt (Red)",
+  "Правое Крыло: герой Америки · Президент Блант (красная)",
+  "《右翼侠：美国英雄》 · 布朗特总统（红）",
+  "Right Wing: el héroe de América · Presidente Blunt (rojo)",
+  [
+   "President Blunt - Red",
+   "Президент Блант – красная",
+   "布朗特总统：红",
+   "Presidente Blunt: rojo"
+  ],
+  [
+   "core/0898/f4292f0a",
+   "story/0615/6a2b9359"
+  ],
+  "edition"
+ ],
+ "og6_native-card-a9f8ab84": [
+  "Liberty City Swingers · Blake Balls (Bronze)",
+  "Liberty City Swingers · Блейк Болз (бронзовая)",
+  "自由市放荡者队 · 布莱克·鲍尔斯（铜）",
+  "Liberty City Swingers · Blake Balls (bronce)",
+  [
+   "Blake Balls - Bronze",
+   "Блейк Болз – бронзовая",
+   "布莱克·鲍尔斯：铜",
+   "Blake Balls: bronce"
+  ],
+  [
+   "core/0898/8ecd33cc",
+   "story/0615/be08f883"
+  ],
+  "edition"
+ ],
+ "og6_native-card-aaf44d24": [
+  "The Legends of Ratface · Captain Kreuks (Maroon)",
+  "Легенды о Крысоморде · Капитан Кройкс (бордовая)",
+  "《鼠脸侠传奇》 · 克鲁克斯队长（褐红）",
+  "Leyendas de Ratface · Capitán Kreuks (granate)",
+  [
+   "Captain Kreuks - Maroon",
+   "Капитан Кройкс – бордовая",
+   "克鲁克斯队长：褐红",
+   "Capitán Kreuks: granate"
+  ],
+  [
+   "core/0898/66a442e8",
+   "story/0615/2eb4a664"
+  ],
+  "edition"
+ ],
+ "og6_native-card-adcf3fc2": [
+  "Los Santos Pounders · Maximus Goldbart (Yellow)",
+  "Los Santos Pounders · Максимус Голдбарт (желтая)",
+  "洛圣都捣蛋者队 · 马克西姆斯·戈德巴特（黄）",
+  "Los Santos Pounders · Maximus Goldbart (amarillo)",
+  [
+   "Maximus Goldbart - Yellow",
+   "Максимус Голдбарт – желтая",
+   "马克西姆斯·戈德巴特：黄",
+   "Maximus Goldbart: amarillo"
+  ],
+  [
+   "core/0898/99b4cbde",
+   "story/0615/60e9b0ca"
+  ],
+  "edition"
+ ],
+ "og6_native-card-afa41321": [
+  "Liberty City Swingers · Garth Buxton - Standard",
+  "Liberty City Swingers · Гарт Бакстон – стандартная",
+  "自由市放荡者队 · 加斯·巴克斯顿：标准",
+  "Liberty City Swingers · Garth Buxton: estándar",
+  [],
+  [
+   "core/0898/8ecd33cc",
+   "story/0615/99273a0a"
+  ],
+  "edition"
+ ],
+ "og6_native-card-c6f36a5e": [
+  "Los Santos Pounders · Laki Maivia (Silver)",
+  "Los Santos Pounders · Лаки Маивиа (серебряная)",
+  "洛圣都捣蛋者队 · 拉基·马伊维亚（银）",
+  "Los Santos Pounders · Laki Maivia (plateado)",
+  [
+   "Laki Maivia - Silver",
+   "Лаки Маивиа – серебряная",
+   "拉基·马伊维亚：银",
+   "Laki Maivia: plateado"
+  ],
+  [
+   "core/0898/99b4cbde",
+   "story/0615/ee14135d"
+  ],
+  "edition"
+ ],
+ "og6_native-card-e1e95d20": [
+  "America's Next Top Hooker · Chastity - Standard",
+  "Следующая американская топ-шлюха · Честити – стандартная",
+  "《全美超妓大赛》 · 查丝蒂蒂：标准",
+  "America's Next Top Hooker · Chastity: estándar",
+  [],
+  [
+   "core/0898/607042b2",
+   "story/0615/31148aaa"
+  ],
+  "edition"
+ ],
+ "og6_native-card-e7e860ff": [
+  "Liberty City Swingers · Seo-Jun Kim - Standard",
+  "Liberty City Swingers · Сео Юн Ким – стандартная",
+  "自由市放荡者队 · 金瑞俊：标准",
+  "Liberty City Swingers · Seo-Jun Kim: estándar",
+  [],
+  [
+   "core/0898/8ecd33cc",
+   "story/0615/2a243a3a"
+  ],
+  "edition"
+ ],
+ "og6_native-card-ef22a845": [
+  "ED Comics Universe · Femi-Nemesis (Bronze)",
+  "Вселенная ED Comics · Феми-Немезида (бронзовая)",
+  "ED漫画宇宙 · 红粉宿敌（铜）",
+  "Universo ED Comics · Feminémesis (bronce)",
+  [
+   "Femi-Nemesis - Bronze",
+   "Феми-Немезида – бронзовая",
+   "红粉宿敌：铜",
+   "Feminémesis: bronce"
+  ],
+  [
+   "core/0898/845ad05b",
+   "story/0615/1d8983d2"
+  ],
+  "edition"
+ ],
+ "og6_native-card-john-morgan-dusty-pink": [
+  "Vice City Manatees · John Morgan (Pink)",
+  "Vice City Manatees · Джон Морган (розовая)",
+  "罪恶城海牛队 · 约翰·摩根（粉）",
+  "Vice City Manatees · John Morgan (rosa)",
+  [
+   "Джон Морган (розовая)",
+   "John Morgan - Dusty Pink",
+   "Джон Морган – пыльно-розовая",
+   "约翰·摩根：雾霾粉",
+   "John Morgan: rosa empolvado"
+  ],
+  [
+   "core/0898/3d4092f7",
+   "story/0615/2a0e6f44"
+  ],
+  "edition"
+ ],
+ "og6_native-meteorite-7f226de0": [
+  "Meteorite fragment",
+  "Фрагмент метеорита",
+  "陨石碎片",
+  "Fragmento de meteorito",
+  [],
+  [],
+  "source"
+ ],
+ "og6_native-meteorite-44e07959": [
+  "Meteorite fragment",
+  "Фрагмент метеорита",
+  "陨石碎片",
+  "Fragmento de meteorito",
+  [],
+  [],
+  "source"
+ ],
+ "og6_native-meteorite-6a8fffa8": [
+  "Meteorite on the seabed",
+  "Метеорит на дне",
+  "海底陨石",
+  "Meteorito en el fondo marino",
+  [],
+  [],
+  "source"
+ ],
+ "og6_random-event-862": [
+  "Missing person: trailer by the water tower",
+  "Пропавший человек: трейлер у башни",
+  "失踪人口：水塔旁的拖车",
+  "Desaparecido en la caravana junto a la torre",
+  [
+   "Patrick Murray",
+   "Патрик Мюррей",
+   "Missing Person: Caravan",
+   "Пропавший человек: караван"
+  ],
+  [],
+  "source"
+ ],
+ "og6_random-event-687": [
+  "Missing tourists: mine rescue",
+  "Пропавшие туристы: спасение в шахте",
+  "失踪游客：矿井营救",
+  "Turistas desaparecidos: rescate en la mina",
+  [
+   "Alvan West",
+   "Элван Уэст",
+   "Пропавший человек: склад"
+  ],
+  [],
+  "source"
+ ]
+}

@@ -152,9 +152,10 @@ function combineLayers(db,cats){
      else p.extraCat=combined.get(extra)??extra;
      if(p.extraCat===p.c||p.extraCat==='og6_other'&&p.alt?.id.startsWith('og6_shipwreck-'))delete p.extraCat;
    }
+   if(p.c==='og6_card'&&!p.sf)p.sf='unassigned';
    if(p.c==='veh_raros'&&source!=='veh_raros')p.sf=p.id.startsWith('og6_vehicle-spawn-')?'vehicle_spawn':'standout';
    if(p.c==='armas_unicas'&&!p.sf)p.sf='other_weapon';
-   if(p.c==='og6_loot')p.sf=source==='og6_loot'||extra==='og6_loot'?'yellow':'cofres';
+   if(p.c==='og6_loot')p.sf=source==='og6_loot'||extra==='og6_loot'||p.yellowBox?'yellow':'cofres';
    if(p.c==='submarino'&&!p.sf)p.sf=p.id.startsWith('og6_shipwreck-')?'naufragios':'finds';
    if(source==='og6_fishing')p.sf='pesca';
    if(source==='og6_hunting')p.sf=/^og6_hunting-00[1-7]$/.test(p.id)?'caza':'legendario';

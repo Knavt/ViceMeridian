@@ -22,14 +22,30 @@ export function portalOrder(items,lookup=item=>item){
    const step=portalStep(lookup(items[i]));
    if(step!==undefined)slots.push({index:i,step});
  }
- if(slots.length<2)return items;
+ if(slots.length<2)return prerequisiteOrder(items,lookup);
  const result=items.slice();
  const sorted=slots.slice().sort((a,b)=>a.step-b.step);
  for(let i=0;i<slots.length;i++)result[slots[i].index]=items[sorted[i].index];
+ return prerequisiteOrder(result,lookup);
+}
+
+// Keep unrelated stops in their relative order. Never insert unselected
+// stops or discard two routes which happen to start at the same position.
+export function prerequisiteOrder(items,lookup=item=>item){
+ if(!items.some(i=>lookup(i)?.requires?.length))return items;
+ const pos=new Map(items.map((v,i)=>[lookup(v)?.id,i]));
+ const placed=new Set(),result=[];
+ function visit(i){
+   if(placed.has(i))return;
+   placed.add(i);
+   for(const id of lookup(items[i])?.requires||[])if(pos.has(id))visit(pos.get(id));
+   result.push(items[i]);
+ }
+ items.forEach((_,i)=>visit(i));
  return result;
 }
 
 // Send only the fields used by the planner. Names depend on the UI language.
-export function routePoint({x,y,id,c,step}){
- return {x,y,id,c,step};
+export function routePoint({x,y,id,c,step,requires}){
+ return {x,y,id,c,step,...(requires?{requires}:{})};
 }

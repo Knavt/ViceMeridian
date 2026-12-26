@@ -945,3 +945,114 @@ service	og6_towable-atm-120	atm_-75_4028	7.20	8.96	Towable ATM 0c48b42276c12964,
 service	og6_towable-atm-122	atm_-4084_7191	3.68	9.77	Towable ATM 0a2e01ad872864ee, exact tracker XY and isolated single ATM, reciprocal match.
 nightclub	v_0xf3cca870_-700_1193	og6_nightclub-003	32.23	5.06	Same named nightclub: Jack of Hearts.
 nightclub	v_0x142b7313_-787_490	og6_nightclub-005	26.95	13.99	Same named nightclub: The Vault.
+missing-tourist	og6_random-event-862	og6_random-event-1132	741.70	18.88	Patrick Murray in the blue trailer under the Port Gellhorn water tower. Guide links directly to event 862.
+missing-tourist	og6_random-event-044	og6_easter-egg-231	13.61	0.19	Pink PRTYGRL car under another car in the scrapyard. Use the photographed location and the trunk interaction.
+missing-tourist	og6_random-event-916	og6_easter-egg-261	10.05	0.57	Donald Miller in the submerged car. Same vehicle in both photos.
+chimney	og6_hidden-package-099	ec_chimney_pickup_01_-3874_7914	4.08	10.16	Same hidden pickup in the fireplace.
+chimney	og6_hidden-package-244	ec_chimney_pickup_02_-3649_7927	1.26	2.33	Same hidden pickup in the second fireplace.
+chimney	og6_hidden-package-314	ec_cabinruin_dtl_-3559_8153	1.08	31.78	Same hidden pickup in the ruined cabin fireplace.
+flag	og6_random-event-805	ec_plant_flag_mystery_0_-3444_6475	2.37	1.24	Same flag at the summit.
+fire	og6_random-event-111	ec_grayson_roadside_fir_-5591_6603	14.14	0.28	Same roadside forest fire in Grayson.
+book	og6_book-swap-010	og6_book-swap-007	6.05	0.10	Killer Prom by H.C. Griggs, identical turtle-shaped exchange box.
+ride	og6_random-event-1215	og6_random-event-9002	16.68	1.04	Same Ole Beefslap request for a ride to the race.
+shop	v_0xb6ef722f_1438_1292	og6_footwear-007	5.52	0.52	Callus, matching shop name, district and storefront.
+shop	v_0x5d59d165_1765_635	og6_footwear-010	10.68	11.90	Callus, matching shop name, district and storefront.
+card	og6_card-vice-city-manatees-018	og6_native-card-85ea4553	9328.12	132.15	Dusty Pink Tusi Taufua. The original native pin was incorrectly placed on the Green card.
+service	v_0xcf3fa435_-3560_835	og6_convenience-store-076	2.97	0.58	Matching venue and street area, one counterpart nearby. Xero Food Mart - Buckskin Swamp.
+service	v_0xe9e04003_1585_1310	og6_clothing-039	11.57	0.60	Matching venue and street area, one counterpart nearby. Ferruccio Tucci - Ocean Beach.
+service	v_0xa686a8f1_1963_-317	og6_bar-077	11.20	3.34	Matching venue and street area, one counterpart nearby. Acai Dreams Indoor Bar.
+service	v_0xc4c3656a_2046_-263	og6_bar-078	15.30	0.63	Matching venue and street area, one counterpart nearby. Barra Rosa Drinks Stand.
+service	v_0xf8124daf_1627_225	og6_clothing-018	11.61	8.39	Matching venue and street area, one counterpart nearby. MID - Ocean Beach.
+service	v_0xa54f2e44_1780_1349	og6_clothing-016	12.35	1.09	Matching venue and street area, one counterpart nearby. MID - Ocean Beach.
+service	v_0x7563e914_-3634_751	og6_convenience-store-028	17.36	5.43	Matching venue and street area, one counterpart nearby. Xero Food Mart - Buckskin Swamp.
+service	v_0x7f8291f9_-3155_6972	og6_gas-station-058	16.32	4.03	Matching venue and street area, one counterpart nearby. Redshaw's Gasoline.
+service	v_0x4833fb7d_421_-1959	og6_bar-098	22.98	4.68	Matching venue and street area, one counterpart nearby. Mojito Mae's.
+service	v_0xd8eb98b7_-2361_-3481	og6_gas-station-022	16.27	8.04	Matching venue and street area, one counterpart nearby. Arrow Gas - Hamlet.
+service	v_0x2ac28a8b_-1332_2896	og6_electronics-014	26.17	3.60	Matching venue and street area, one counterpart nearby. Empowered Electronics.
+service	v_0xda93b199_1620_214	og6_footwear-011	12.03	1.31	Matching venue and street area, one counterpart nearby. Podium Sports - Ocean Beach.
+service	v_0xd613e97e_-1154_-1995	og6_bar-135	2.83	8.75	Matching venue and street area, one counterpart nearby. Peacock Bay North Rooftop Bar.
+service	v_0x87a59ab5_-2759_917	og6_gas-station-049	16.68	4.31	Matching venue and street area, one counterpart nearby. RON Gas - Balsero.
+service	v_0xc95f709a_-4489_224	og6_gas-station-029	16.70	3.82	Matching venue and street area, one counterpart nearby. 247 Gas - West Vice-Dale County.
+service	v_0x16be747b_1833_2094	og6_bar-036	21.38	4.22	Matching venue and street area, one counterpart nearby. Zaffre Poolside Bar.
+service	v_0xc7a7d91b_-1568_-76	og6_gas-station-031	19.44	5.74	Matching venue and street area, one counterpart nearby. Xero Gas - Salton.
+service	v_0xf472b57b_-1423_-1456	og6_street-food-034	16.54	1.28	Matching venue and street area, one counterpart nearby. Chihuahua Hotdogs - Salton.
+service	v_0x1a59fbd7_-641_142	og6_bar-073	26.85	5.14	Matching venue and street area, one counterpart nearby. Arcadian Bar.
+service	v_0x9c38a86b_-3870_4975	og6_bar-114	17.51	3.18	Matching venue and street area, one counterpart nearby. Thrillbilly Mud Club Bar.
+service	v_0x995ce59a_1468_2638	og6_gym-004	20.62	1.70	Matching venue and street area, one counterpart nearby. Aichi Condominiums Outdoor Gym.
+service	v_0x19ba6d91_-1421_2523	og6_gas-station-048	26.90	0.58	Matching venue and street area, one counterpart nearby. Xero Gas - Belville.
+service	v_0xaa2b4933_-4049_7184	og6_gas-station-060	26.96	6.89	Matching venue and street area, one counterpart nearby. 247 Gas - West Kalaga.
+service	v_0x9f922489_-2651_-4659	og6_street-food-149	3.62	3.63	Matching venue and street area, one counterpart nearby. Déjà Brew Coffee.
+service	v_0x1c657c50_-296_1797	og6_street-food-157	4.78	6.11	Matching venue and street area, one counterpart nearby. Slam Coffee Co..
+service	v_0xf588cce5_1587_240	og6_clothing-027	9.60	8.39	Matching venue and street area, one counterpart nearby. Alpha Sports - Ocean Beach.
+service	v_0xf1133594_1667_1322	og6_clothing-038	10.40	6.04	Matching venue and street area, one counterpart nearby. Nola - Ocean Beach.
+service	v_0x15a46dc3_1753_-144	og6_clothing-036	10.91	10.11	Matching venue and street area, one counterpart nearby. Nola - Ocean Beach.
+service	v_0x47056b70_1719_-146	og6_clothing-025	12.72	10.08	Matching venue and street area, one counterpart nearby. Alpha Sports - Ocean Beach.
+service	v_0x03506874_1581_221	og6_clothing-026	4.46	8.39	Matching venue and street area, one counterpart nearby. Endzone - Ocean Beach.
+service	v_0xd3b919d6_-317_243	og6_footwear-005	6.30	4.45	Matching venue and street area, one counterpart nearby. WHS - Downtown.
+service	v_0x01b23334_-565_-65	og6_footwear-003	9.71	8.67	Matching venue and street area, one counterpart nearby. WHS - Downtown.
+service	v_0x02d33cb6_1732_434	og6_clothing-028	12.34	9.15	Matching venue and street area, one counterpart nearby. Endzone - Ocean Beach.
+service	v_0xa848126f_1703_-145	og6_clothing-019	6.04	10.47	Matching venue and street area, one counterpart nearby. This / That - Ocean Beach.
+service	v_0x256fb94f_1733_581	og6_clothing-017	11.12	3.50	Matching venue and street area, one counterpart nearby. This / That - Ocean Beach.
+service	v_0xb6f080e3_-18_4202	og6_food-and-drink-028	16.74	4.39	Matching venue and street area, one counterpart nearby. Taco Bomb - Waning Sands.
+service	v_0xd6237945_-4242_7171	og6_food-and-drink-032	17.30	4.30	Matching venue and street area, one counterpart nearby. Taco Bomb - West Kalaga.
+service	v_0x92d27ca9_-444_1766	og6_pay-n-spray-011	20.72	8.90	Matching venue and street area, one counterpart nearby. Pay 'n' Spray - Stockyard.
+card	og6_native-card-9d8a7381	og6_hidden-package-004	7.05	2.80	Same edition and pickup location. card_pounders_dravy_mease_yellow
+card	og6_native-card-4bccff6b	og6_collectible-card-110	39.80	5.50	Same edition and pickup location. card_pounders_granian_beach_standard
+card	og6_card-los-santos-pounders-006	og6_collectible-card-116	4.61	0.12	Same edition and pickup location. card_pounders_bingo_johnson_standard
+card	og6_native-card-340f43ae	og6_collectible-card-105	13.44	3.62	Same edition and pickup location. card_futbol_lupin_juarez_standard
+card	og6_card-right-wing-035	og6_card-right-wing-014	28.02	23.70	Same edition and pickup location. card_americas_hero_right_wing_red
+event	og6_random-event-103	og6_random-event-084	17.09	0.38	encounter_003f7e3f. The same crash and insurance claim. One text identifies the Sahara truck and asks the player to lie, the other describes the burning car and insurance fraud. Photo 103 shows a vehicle on fire at the intersection.
+event	og6_random-event-1057	og6_random-event-365	8.06	0.29	encounter_c04842bf. Same target shooting contest by the derailed train. Photo 365 shows the riflemen and pumpkins by the yellow freight car. Photo 1057 shows the cage of targets and a pumpkin on the bank.
+event	og6_random-event-267	og6_random-event-230	69.07	15.93	encounter_72379f70. Both specify the accidental shooting of a friend wearing deer antlers. Photo 267 shows the antler costume. The hospital ride is described in 230.
+event	og6_random-event-272	og6_random-event-290	8.25	0.00	encounter_6ef16690. Midnight ghost at the bridge. Photo 272 shows the ghost on the windscreen described in 290.
+event	og6_random-event-593	og6_random-event-100	30.41	2.48	encounter_ab119d5f. Both describe police raiding the same rural woman over Kitty Litter. Photo 100 shows police arriving and 593 shows her shop. The fuller entry 593 explains the mistaken identity of the product.
+event	og6_random-event-945	og6_random-event-938	19.24	0.12	encounter_4e721490. Same attack in the alley behind the barber shop. Photos show the brick wall with white painted-over patch, white graffiti-covered rolling shutter, dumpster and matching area of concrete in sequence. 945 names M7.
+event	og6_random-event-982	og6_random-event-9001	57.09	8.68	encounter_72889fcf. The same isolated bridge challenge. 982 shows the group at the railing and describes jumping together, 9001 describes the possible car theft. Other bridge encounters 775 and 1091 explicitly connect the challenge and the theft.
+event	og6_random-event-550	og6_random-event-617	38.01	0.17	encounter_fcb6c825. Two gangsters beating a captive in the same scrapyard. Photo 550 shows the captive tied to a chair in the industrial shed. 617 identifies the gang and victim.
+event	og6_random-event-092	og6_easter-egg-042	115.69	4.17	encounter_286f5fc6. Both photos show a crawling ghost woman on the windscreen at night on the same foggy road. The ghost can chase the moving vehicle. Other haunted road anchors are over 700 m away.
+event	og6_random-event-101	og6_random-event-951	79.23	1.10	encounter_33959f75. Same former AI CEO on the same sandy beach track. The two photos show the conversation at different hours. The only other native CEO spawn is over 490 m away and has its own marker 302.
+charger	v_0x7708214c_-6834_429	og6_ev-charger-093	1.70	7.80	native_catalog_7708214c. Same isolated EV charger, same single native site, no other site within 35 m.
+charger	v_0x6451b99f_-6738_182	og6_ev-charger-113	1.86	9.30	native_catalog_6451b99f. Same isolated EV charger, same single native site, no other site within 35 m.
+charger	v_0xb227d713_-4917_1673	og6_ev-charger-018	28.66	0.04	native_catalog_b227d713. Same isolated EV charger, same single native site, no other site within 35 m.
+charger	v_0x02392936_-2925_4335	og6_ev-charger-103	4.20	10.47	native_catalog_02392936. Same isolated EV charger, same single native site, no other site within 35 m.
+charger	v_0xe425fb20_-2886_4551	og6_ev-charger-115	4.14	1.88	native_catalog_e425fb20. Same isolated EV charger, same single native site, no other site within 35 m.
+charger	v_0x1bf8f726_-2802_8061	og6_ev-charger-090	11.39	1.83	native_catalog_1bf8f726. Same isolated EV charger, same single native site, no other site within 35 m.
+charger	v_0xeecf35a3_-2627_6070	og6_ev-charger-111	4.84	0.74	native_catalog_eecf35a3. Same isolated EV charger, same single native site, no other site within 35 m.
+charger	v_0x5a1d2f1f_-2230_3767	og6_ev-charger-106	4.57	1.51	native_catalog_5a1d2f1f. Same isolated EV charger, same single native site, no other site within 35 m.
+charger	v_0xe55c440d_-2084_7328	og6_ev-charger-098	5.55	1.77	native_catalog_e55c440d. Same isolated EV charger, same single native site, no other site within 35 m.
+charger	v_0x02c8b278_-1790_2719	og6_ev-charger-117	4.72	7.12	native_catalog_02c8b278. Same isolated EV charger, same single native site, no other site within 35 m.
+charger	v_0xae3a895d_-1444_2523	og6_ev-charger-108	5.40	1.47	native_catalog_ae3a895d. Same isolated EV charger, same single native site, no other site within 35 m.
+charger	v_0xa65d934f_-1306_2882	og6_ev-charger-122	5.76	1.19	native_shop_region_f8894000_218770095. Same isolated EV charger, same single native site, no other site within 35 m.
+charger	v_0x8cc6c459_-1292_2606	og6_ev-charger-109	5.92	1.96	native_catalog_8cc6c459. Same isolated EV charger, same single native site, no other site within 35 m.
+charger	v_0x0c82ea0a_-1286_6297	og6_ev-charger-102	6.74	2.37	native_catalog_0c82ea0a. Same isolated EV charger, same single native site, no other site within 35 m.
+charger	v_0xadb87498_-1087_5323	og6_ev-charger-092	6.11	1.57	native_catalog_adb87498. Same isolated EV charger, same single native site, no other site within 35 m.
+charger	v_0x3fe1d0cb_-781_6221	og6_ev-charger-119	6.86	1.96	native_catalog_3fe1d0cb. Same isolated EV charger, same single native site, no other site within 35 m.
+charger	v_0xbf8d5ffb_-580_4929	og6_ev-charger-100	6.92	3.13	native_catalog_bf8d5ffb. Same isolated EV charger, same single native site, no other site within 35 m.
+charger	v_0x9d72065d_-508_4789	og6_ev-charger-114	7.09	4.41	native_catalog_9d72065d. Same isolated EV charger, same single native site, no other site within 35 m.
+charger	v_0x7ee77a13_-150_4136	og6_ev-charger-123	7.02	1.16	native_catalog_7ee77a13. Same isolated EV charger, same single native site, no other site within 35 m.
+charger	v_0x42534dc2_304_3552	og6_ev-charger-125	7.75	0.99	native_shop_region_f8852000_118997042. Same isolated EV charger, same single native site, no other site within 35 m.
+loot	safe_-2239_7947	og6_hidden-package-250	1.42	0.29	Yellow box with weed matches yellow_box_136fc600 and the reference photograph.
+loot	safe_-5983_3309	og6_hidden-package-210	2.28	2.18	yellow_box_460b7cfa. Open yellow box with weed in campsite photo. Native weed box 2.3 m away.
+loot	safe_-4341_5602	og6_hidden-package-388	2.25	1.72	yellow_box_aa155864. Photo shows an open yellow box and card near an arcade machine. Only chest within 30 m next to this basketball hoop.
+loot	safe_-6110_-6506	og6_hidden-package-026	8.63	1.20	yellow_box_c36bbc34. Same yellow loot box left of wheel atop the white cooler in the same wrecked white boat as hidden-package-267.
+unique	uveh_schafters_cmp_guardia_stagingpoi_-1122_416	og6_standout-vehicle-050	1.73	0.47	native_story_vehicle_6b2e1a88. Same Little Cuba Guardia Brothers racing Schafter S.
+unique	uveh_marshall_unique_portgellhorn_ols_-6353_4361	og6_standout-vehicle-113	13.48	0.75	native_vehicle_f6ff7161f8bb190b. Both describe Benny Copperfield and racing.
+unique	uveh_elegy_unique_kellycounty_driftca_-6739_2509	og6_standout-vehicle-116	10.12	7.32	native_vehicle_87016613ced1d1b1. Drifting Elegy in the same Gellhorn garage.
+unique	uveh_baller2_unique_belville_goldenwh_-1194_2640	og6_standout-vehicle-119	10.02	3.84	native_vehicle_5f5b67f5fdc0d4be. Pink Gallivanter Baller in a garage at Belville.
+unique	uveh_tempesta_amb_stolenbling_preset1_1666_2523	og6_standout-vehicle-089	27.52	6.29	native_vehicle_06419d4fcab6740b. Gold Tempesta, same spot. Other known gold Tempestas are further south.
+unique	uveh_manchez_unique_kellycounty_stree_-5303_1085	og6_standout-vehicle-136	37.21	6.18	native_vehicle_570d03b49bd70624. Rare custom Manchez at gas station store (nearest other marker over 280 m).
+unique	uw_sec_pistol_permit	og6_weapon-spawn-002	17.14	1.29	weapon_assassin_nipper_38. Same unique weapon, one native key. Use game XYZ over either stored location.
+unique	uw_cmp_kf_motel	og6_weapon-spawn-013	23.95	0.20	weapon_kingfishers_laird_350. Same unique weapon, one native key. Use game XYZ over either stored location.
+unique	uw_cmp_kf_shacks	og6_weapon-spawn-014	14.84	13.17	weapon_kingfishers_w_22. Same unique weapon, one native key. Use game XYZ over either stored location.
+unique	uw_shop_gellhorn	og6_weapon-spawn-021	8.45	0.38	weapon_darknite_drifter. Same unique weapon, one native key. Use game XYZ over either stored location.
+unique	uw_sec_rifle_wreck_riq	og6_weapon-spawn-039	81.23	1.30	weapon_drug_mule_kz_59. Same unique weapon, one native key. Use game XYZ over either stored location.
+unique	uw_cmp_kolt_hotel	og6_weapon-spawn-048	35.16	8.15	weapon_scrapper_vf5c. Same unique weapon, one native key. Use game XYZ over either stored location.
+unique	uw_sec_pistol_prison	og6_weapon-spawn-051	377.99	15.20	weapon_convict_kalinga_50. Same unique weapon, one native key. Use game XYZ over either stored location.
+unique	og6_unique-weapon-076	uw_sec_knife_hardin	799.47	1.84	weapon_cursed_knife. The cursed knife off Little Hardin Island, one game weapon.
+unique	og6_weapon-spawn-069	uw_sec_smg_yacht_wreck	1523.68	1.30	weapon_double_cross_vatra. An underwater SMG below the yacht. One game weapon.
+unique	og6_unique-weapon-084	uw_sec_pistol_ej	52.28	8.71	weapon_ejs_k17. EJ body at railway in Manifest Canyon.
+missable	miss_prol_lucia_pistol	og6_unique-weapon-083	17.06	3.96	weapon_low_point_nipper_38. Single mission weapon with a named pickup and a matching inventory key.
+missable	miss_cap4_raul_yacht_1	og6_unique-weapon-099	2806.86	1.33	weapon_rauls_heist_556. Single mission weapon with a named pickup and a matching inventory key.
+missable	miss_cap4_raul_yacht_2	og6_unique-weapon-098	3928.79	0.36	weapon_rauls_cqb_556. Single mission weapon with a named pickup and a matching inventory key.
+weapon	og6_weapon-spawn-055	og6_weapon-spawn-025	5654.05	3.16	Same revolver and identical description of the shack in Pelican Valley. Inventory key 4b9fc780.
+missing-tourist	og6_random-event-687	og6_random-event-256	1782.26	121.08	Mine rescue after all three reports. Actual mine entrance by the glasses and the Alvan encounter.

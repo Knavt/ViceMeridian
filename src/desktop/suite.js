@@ -267,7 +267,7 @@ function vmTypo(a,b){
  return a.slice(i+1)===b.slice(i+1)||a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2);
 }
 let vmWords;
-function vmSearch(q){
+function vmSearch(q,raw=q){
  const matches=[...districtSearch(q),...streetSearch(q)].sort((a,b)=>a.score-b.score),numeric=/^\d+$/.test(q),alias=vmAliases.find(a=>a.includes(q));
  if(numeric){
    const locks=[],related=[];
@@ -285,6 +285,10 @@ function vmSearch(q){
  if(!numeric && fresh.length && catalogKey(fresh[0].name)===catalogKey(q))matches.unshift(...fresh);
  else matches.push(...fresh);
  if(matches.length>=16)return matches;
+ if(!numeric&&catalogIndex&&q.length>=3){
+   for(const m of matches)taken.add(m.poi);
+   for(const hit of matchWords(raw))if(!taken.has(hit.poi))matches.push(hit);
+ }
  if(!numeric&&q.length>=4)for(const l of labelObjs){
    const row=districtRows.get(l.nameEn);
    if(row?.index?.some(w=>vmTypo(q,w))&&!matches.some(m=>m.x===l.x&&m.y===l.y))
@@ -401,6 +405,19 @@ function initSuite(){
      if(vmShortcuts[page])b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+vmShortcuts[page][1]+'"/></svg><span></span>';
    }
  }
+ let cursor=-1;
+ searchEl.addEventListener('input',()=>{cursor=-1});
+ searchEl.addEventListener('keydown',e=>{
+   if(e.isComposing||searchRes.style.display!=='block')return;
+   const rows=[...searchRes.querySelectorAll('.sr-item[data-i]')];
+   if(e.key==='Escape'){searchRes.style.display='none';e.stopPropagation();return}
+   if(!rows.length||!['ArrowDown','ArrowUp','Enter'].includes(e.key))return;
+   e.preventDefault();e.stopPropagation();
+   if(e.key==='Enter'){rows[Math.max(0,cursor)]?.click();return}
+   cursor=e.key==='ArrowDown'?(cursor+1)%rows.length:cursor<=0?rows.length-1:cursor-1;
+   rows.forEach((row,i)=>row.classList.toggle('focused',i===cursor));
+   rows[cursor].scrollIntoView({block:'nearest'});
+ });
  searchEl.addEventListener('focus',vmRecent);searchEl.addEventListener('input',vmRecent);
  vmCaption();vmI.onChange(()=>{vmWords=null;vmCaption();if(vmDlg.open&&vmTabs[vmPage])vmOpen(vmPage)});
  vmReady=true;

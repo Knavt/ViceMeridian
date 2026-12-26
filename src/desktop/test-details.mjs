@@ -48,7 +48,7 @@ assert(!current.categories.some(c=>c.id==='og6_safe'));
 const crates=current.items.filter(p=>p.c==='og6_loot');
 assert(crates.every(p=>!ctx.lockCard(p)&&!ctx.codeFilterPoint(p)&&!p.code&&!p.doorCode));
 const actions=makeActionIndex(crates);
-assert.equal(actions.containers.size,1153);
+assert.equal(actions.containers.size,1157);
 for(const sf of current.categories.find(c=>c.id==='og6_loot').subfilters)
  assert.equal(sf.count,crates.filter(p=>p.sf===sf.id).length);
 for(const p of crates){
@@ -158,8 +158,9 @@ for(const [code,garage,vehicle,district] of [
  ['code_vcpd_parking_5270','og6_parking-garage-007','og6_vehicle-request-011','Crosstown'],
  ['code_nancy_garage_6156','ec_garage_-4551_7520','og6_standout-vehicle-006','Moreau']
 ]){
- const pin=point(code),target=point(garage),car=point(vehicle);
- assert.deepEqual([pin.x,pin.y,pin.mapZ,pin.r],[target.x,target.y,target.mapZ??target.z,district]);
+ const pin=point(code),target=point(garage)||json('../../data/pois.json').items.find(p=>p.id===garage),car=point(vehicle);
+ if(!point(garage))assert.equal(live.aliases.get(garage),code);
+ assert.deepEqual([pin.x,pin.y,pin.mapZ??pin.z,pin.r],[target.x,target.y,target.mapZ??target.z,district]);
  assert.ok(Math.hypot(pin.x-car.x,pin.y-car.y)<22);
 }
 assert.equal(locks.filter(p=>p.alsoSf==='grandes'||p.sf==='grandes').length,76);

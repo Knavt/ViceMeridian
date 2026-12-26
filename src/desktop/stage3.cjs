@@ -31,6 +31,9 @@ module.exports=function desktop(html){
    if(i<0||j<0)throw Error('Splash template: '+a);
    html=html.slice(0,i)+replacement+'\n'+html.slice(j);
  };
+ // Both maps use the same quest links, including the first and last portal steps.
+ cut("  let portalNav =","  const icoFile = poi.ic || cat.icon;","  const portalNav = poi.requires||poi.unlocks ? '<div id=\"vm-steps\"></div>' : '';");
+ cut("  const bPrev = document.getElementById('ic-prev-step');","\n}\n\n// Draw crisp minimal vector glyph","  questLinks(poi);");
  edit('#set-tab-host .sm-check:nth-of-type(1) span','.sm-check:has(#sm-live-wifi) span');
  edit('#set-tab-host .sm-check:nth-of-type(2) span','.sm-check:has(#sm-perf-mode) span');
  // Keep the manual LAN client. Discovery and Wi-Fi GPS require the Android bridge.
@@ -90,7 +93,8 @@ module.exports=function desktop(html){
  cut('const fdSubTray =','function buildFilterDrawer() {',read('groups.js'));
  cut('      const isOn = enabledCats.has(c.id);','      gDiv.appendChild(row);','');
  edit('      gDiv.appendChild(row);','      appendCategory(gDiv,c);');
- edit("      row.classList.toggle('on', on);","      syncCategory(row,cat,on,activeSf);");
+ edit("      row.classList.toggle('on', on);","      const collectionCount=syncCategory(row,cat,on,activeSf);");
+ edit("if (cntEl) {","if (cntEl && collectionCount) cntEl.textContent=collectionCount; else if (cntEl) {");
  edit('  renderActiveSubfilterTray();','');
  edit("  btnFilters.classList.toggle('active', !closed);","  fdDrawer.inert=closed;btnFilters.setAttribute('aria-expanded',!closed);btnFilters.classList.toggle('active',!closed);");
  edit('fdList.appendChild(gDiv);','groupButtons(gDiv,g);fdList.appendChild(gDiv);');

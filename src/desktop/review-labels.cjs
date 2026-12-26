@@ -7,6 +7,8 @@ module.exports=function reviewLabels({ids,pool},items,english){
    if(!keys.has(key)){keys.set(key,pool.length);pool.push(row)}
    ids[id]=keys.get(key);
  }
+ // Preserve the reviewed card editions and the water-tower trailer on regeneration.
+ for(const [id,row] of Object.entries(require('./reviewed-names.json')))if(id in ids)set(id,row);
  for(const id of ['og6_safe-305','safe_-2610_1391']){
    set(id,['Black Eagle warehouse safe · Balsero','Сейф на складе Black Eagle · Бальсеро',
      'Black Eagle 仓库保险箱 · Balsero','Caja fuerte del almacén Black Eagle · Balsero',[],[],'source']);

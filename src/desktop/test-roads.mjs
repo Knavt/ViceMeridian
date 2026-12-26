@@ -93,6 +93,12 @@ const ordered=(start,points,roads=[])=>{
  return r.legs.map(l=>points[l.index]);
 };
 const quest=list=>list.map(portalStep).filter(step=>step!==undefined);
+const independent={id:'other',x:1,y:0};
+const intro={id:'intro',x:500,y:0},end={id:'end',x:2,y:0,requires:['intro']};
+for(const start of [null,{x:0,y:0}]){
+ const stops=ordered(start,[end,independent,intro].map(routePoint));
+ assert(stops.findIndex(p=>p.id==='intro')<stops.findIndex(p=>p.id==='end'));
+}
 const reversed=stations.slice().reverse();
 assert.deepEqual(quest(ordered(null,reversed,segs)),steps);
 assert.deepEqual(quest(ordered(stations[11],reversed,segs)),steps);

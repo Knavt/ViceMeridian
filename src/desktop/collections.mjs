@@ -28,6 +28,16 @@ function candidate(a,b,type,d){
 // The original safe and its code can share X/Y but measure Z on different
 // surfaces. Require a unique exact pair and the complete code, including zeros.
 // Keep the height of the mapped safe and the specific label and hint of the code.
+// Split before compacting the query so a district, series and object can
+// be entered in any order. Keep code strings intact, including leading zeros.
+export function searchTerms(raw){
+ const text=String(raw).toLowerCase().replaceAll('ё','е')
+   .replace(/п[еэ]й\s*[-'’]?\s*(?:э?н|и)\s*[-'’]?\s*спрей/gu,'paynspray')
+   .replace(/pay[\s'’\-]*n[\s'’\-]*spray/gu,'paynspray')
+   .replace(/(?:скуп|скупп)(?=$|[^\p{L}])/gu,'scoop')
+   .normalize('NFD').replace(/\p{M}/gu,'');
+ return [...new Set(text.match(/[\p{L}\d]+/gu)||[])].slice(0,12);
+}
 export function inSubfilter(p,id){
  return !id||id==='all'||p.sf===id||p.alsoSf===id;
 }
@@ -116,6 +126,21 @@ export function merge(db,layer,weapons,protectedIds=new Set()){
  }
  return {aliases,merged,ambiguous};
 }
+// A set counts editions. Multiple pickup locations may yield the same card.
+// Places with a known series but an unknown edition still appear on the map.
+export function cardProgress(items,found){
+ const sets=new Map();
+ for(const p of items){
+   if(!p.cardKey||!found.has(p.id))continue;
+   if(!sets.has(p.sf))sets.set(p.sf,new Set());
+   sets.get(p.sf).add(p.cardKey);
+ }
+ const counts=new Map();
+ let total=0;
+ for(const [id,keys] of sets){counts.set(id,keys.size);total+=keys.size}
+ counts.set('all',total);
+ return counts;
+}
 export function resolveFound(ids,aliases){
  return new Set([...ids].map(id=>aliases.get(id)||id));
 }
@@ -164,6 +189,16 @@ export function applyRevision(db,result,rev,personal=new Set()){
  for(const [id,coord] of Object.entries(rev.positions)){
    const p=points.get(id);
    if(p&&!personal.has(id))Object.assign(p,coord,{mapZ:coord.z});
+ }
+ if(rev.cards){
+   const {sets,ids,keys,sizes}=rev.cards;
+   const cards=cats.get('og6_card');
+   cards.subfilters=Object.entries(sets).map(([id,names])=>({id,names,size:sizes[id],count:0}));
+   cards.size=Object.values(sizes).reduce((a,b)=>a+b,0);
+   for(const p of db.items)if(p.c==='og6_card'){
+     p.sf=ids[p.id]||'unassigned';
+     if(keys[p.id])p.cardKey=keys[p.id];
+   }
  }
  // Reviewed independently of distance: same location and full combination.
  // Nearby records describing another safe or a different code stay separate.
@@ -225,7 +260,7 @@ export function applyRevision(db,result,rev,personal=new Set()){
  // Collapse only byte-identical public service rows. Do not lose data tied to either ID.
  const signatures=new Map();
  for(const p of db.items){
-   if(personal.has(p.id)||result.aliases.has(p.id)||p.alt||cats.get(p.c).trackable||
+   if(excluded.has(p.id)||personal.has(p.id)||result.aliases.has(p.id)||p.alt||cats.get(p.c).trackable||
       !['bares_comida','comercios','combustible'].includes(p.c))continue;
    const {id,...fields}=p,key=JSON.stringify(fields),first=signatures.get(key);
    if(!first){signatures.set(key,id);continue}
@@ -242,14 +277,18 @@ export function applyRevision(db,result,rev,personal=new Set()){
       result.aliases.has(id)||result.aliases.has(primary)||excluded.has(id)||excluded.has(primary))continue;
    result.aliases.set(id,primary);
    a.alt=b;
-   if(a.c===b.c)cats.get(b.c).count--;
+   // A clue or a secret attached to an event or a cache describes that same action.
+   if(rev.yellowBoxes?.includes(id)){a.yellowBox=true;a.d=b.d}
+   const singleLayer=(a.c==='og6_event'&&['secretos','og6_easteregg'].includes(b.c))||
+     (a.c==='og6_package'&&b.c==='pistas')||a.yellowBox||(a.c==='armas_unicas'&&b.c==='og6_pickup');
+   if(a.c===b.c||singleLayer)cats.get(b.c).count--;
    else a.extraCat=b.c;
    if(!a.img&&b.img)a.img=b.img;
    if(b.d&&(!a.d||a.c==='secretos'||a.c==='portal'||b.c==='og6_loot'))a.d=b.d;
    result.merged.push([primary,id,Math.round(distance(a,b)),'verified-pair']);
  }
- // A third catalogue listed gang operations as clubs. Redirect only
- // reviewed site IDs, including older spellings, straight to the final pin.
+ // Preserve prior aliases when a district label, event or venue becomes
+ // part of a reviewed site. Keep the link one hop long.
  const sites=new Map();
  for(const [id,primary] of Object.entries(rev.sites||{})){
    const old=points.get(id),current=points.get(primary);
@@ -276,6 +315,24 @@ export function applyRevision(db,result,rev,personal=new Set()){
    }
    if(baseJumps&&p.c==='og6_basejump'&&p.id.startsWith('og6_base-jump-')){
      cats.get('og6_basejump').count--;baseJumps.count++;p.c='saltos_base';
+   }
+ }
+ // Link only documented prerequisites, never infer them from map numbering.
+ const live=new Map(db.items.map(p=>[p.id,p]));
+ for(const [id,category] of Object.entries(rev.rewards||{})){
+   const target=live.get(result.aliases.get(id)||id);
+   if(!target)continue;
+   target.rewardFor=category;
+   target.requires=db.items.filter(p=>p.c===category).map(p=>p.id);
+ }
+ for(const [id,previous] of Object.entries(rev.requires||{})){
+   const target=live.get(result.aliases.get(id)||id);
+   if(!target)continue;
+   for(const ref of previous){
+     const first=live.get(result.aliases.get(ref)||ref);
+     if(!first||first===target||target.requires?.includes(first.id))continue;
+     (target.requires??=[]).push(first.id);
+     (first.unlocks??=[]).push(target.id);
    }
  }
  db.total=db.items.length;

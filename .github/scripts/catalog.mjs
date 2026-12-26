@@ -31,8 +31,8 @@ const files=(list,dir)=>Object.fromEntries(list.map(f=>[f,sha(read(f,dir))]));
 // Stable shape shared with web/tests/check.mjs. Normalize null and omitted values.
 export function fingerprint({items,categories,aliases,icons}){
   const points=items.map(p=>[p.id,p.c,p.extraCat,p.x,p.y,p.z,p.step,p.ic,p.fill,p.codes,
-    p.doorCode,p.codeHint,!!p.codeFilter]);
-  const groups=categories.map(c=>[c.id,c.icon,c.color]);
+    p.doorCode,p.codeHint,!!p.codeFilter,p.c==='og6_card'?p.sf:null,p.cardKey,p.requires,p.unlocks,p.rewardFor]);
+  const groups=categories.map(c=>[c.id,c.icon,c.color,c.id==='og6_card'?c.subfilters:null]);
   return sha(JSON.stringify([points,groups,Object.entries(aliases).sort(),Object.entries(icons).sort()]));
 }
 function snapshot(){
