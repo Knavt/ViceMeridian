@@ -65,7 +65,11 @@ function vmApplyCloud(next,before){
    assign(tripPins,next.route);disk.tripList=[...tripPins];tripUi?.listChanged();
  }
  if(!cloudSame(next.pins,before.pins)){
-   customMarkers=next.pins.map(({id,x,y,name})=>({cloudId:id,x,y,name}));saveMarkers();rebuildMarkerDOM();
+   const local=new Map(customMarkers.map(m=>[m.cloudId,m]));
+   customMarkers=next.pins.map(({id,x,y,name})=>{
+     const old=local.get(id);
+     return {cloudId:id,x,y,name,z:old?.x===x&&old?.y===y?old.z:undefined};
+   });saveMarkers();rebuildMarkerDOM();
  }
  if(!cloudSame(next.goals,before.goals))disk.goals=next.goals;
  if(!cloudSame(next,before)){

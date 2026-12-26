@@ -14,6 +14,14 @@ const result=merge(db,extra,kit);
 applyRevision(db,result,rev);
 installPack(db,pack,new Set());
 const items=db.items;
+const catalogText=json('../../data/descriptions.json');
+for(const row of catalogText.descriptions)assert.doesNotMatch(row[1],/моисе|недоступная ссылка|\bmoses\b/iu);
+const requests=items.filter(p=>p.c==='og6_request'&&/Moses/i.test(p.n));
+assert.equal(requests.length,7);
+for(const p of requests){
+ assert.match(entry(p)[1],/Мозес/u);
+ assert.match(catalogText.descriptions[catalogText.textIndex[p.id][0]][1],/Мозес/u);
+}
 const byKind={},byGroup={};
 for(const p of items){
  const r=entry(p);

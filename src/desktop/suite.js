@@ -274,7 +274,7 @@ function vmSearch(q){
    for(const p of poiItems){
      if(p.code==null)continue;
      const value=p.doorCode===q?q:codeOptions(p).find(code=>normPlace(code)===q);
-     if(value)(codeFilterPoint(p)?locks:related).push({name:placeTitle(p),tag:value,poi:p,x:p.x,y:p.y,dist:700});
+     if(value)(codeFilterPoint(p)?locks:related).push({name:placeTitle(p),tag:searchTag(p,value),poi:p,x:p.x,y:p.y,dist:700});
    }
    matches.unshift(...locks,...related);
  }
@@ -296,7 +296,7 @@ function vmSearch(q){
  for(const {p,words} of vmWords){
    const exact=words.some(w=>w.includes(q)||alias?.some(a=>w===a||a.length>=4&&w.includes(a)));
    if(!exact&&(fuzzy.length>=10||!words.some(w=>vmTypo(q,w))))continue;
-   (exact?matches:fuzzy).push({name:placeTitle(p),tag:String(p.code||vmI.catName(catById.get(p.c))),poi:p,x:p.x,y:p.y,dist:700});
+   (exact?matches:fuzzy).push({name:placeTitle(p),tag:searchTag(p),poi:p,x:p.x,y:p.y,dist:700});
    if(matches.length>=16)break;
  }
  return matches.concat(fuzzy);

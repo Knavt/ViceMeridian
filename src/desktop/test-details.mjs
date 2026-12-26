@@ -85,9 +85,16 @@ for(const p of current.items){
  const shown=[...html.matchAll(/class="ic-code-val">([^<]+)/g)].map(m=>m[1]);
  assert.deepEqual(shown,p.doorCode&&p.doorCode!==p.code?[p.doorCode,...list]:list,p.id);
  assert.doesNotMatch(html,/button|data-copy-code|clipboard/i);
- assert.equal(ctx.miniCode(p),list.length===1?' · '+p.code:'',p.id);
+ assert.equal(ctx.miniCode(p),ctx.lockCard(p)&&list.length===1?' · '+p.code:'',p.id);
  assert.equal(html.includes('<details'),list.length>1,p.id);
- if(!ctx.lockCard(p))continue;
+ if(!ctx.lockCard(p)){
+   const labels=ctx.codeLabel(p).split('|');
+   assert.equal(labels.length,4,p.id);
+   assert.ok(labels.every(s=>s&&!/^(Code|Код|密码|Código)$/.test(s)),p.id);
+   assert.ok(html.includes(labels[0]),p.id);
+   continue;
+ }
+ assert.equal(ctx.codeLabel(p),'',p.id);
  const row=titleDb.pool[titleDb.ids[p.safeLabel?.id??p.id]];
  for(const title of row.slice(0,4)){
    const clean=ctx.lockName(p,p.obsoleteCode?title.replaceAll(p.obsoleteCode,p.code):title);
@@ -108,6 +115,30 @@ const subset=current.items.filter(ctx.codeFilterPoint);
 assert.equal(codeGroup.subfilters.find(p=>p.id==='claves').count,102);
 assert.equal(subset.length,102);
 assert.equal(subset.filter(ctx.lockCard).length,87);
+assert.equal(keyed.filter(p=>ctx.codeLabel(p)).length,44);
+for(const [id,title] of [
+ ['og6_vehicle-request-011','Вход в паркинг'],
+ ['og6_vehicle-request-001','Боковая дверь гаража'],
+ ['og6_standout-vehicle-006','Вход в гараж'],
+ ['og6_standout-vehicle-107','Задняя дверь гаража'],
+ ['og6_standout-vehicle-294','Вход в гараж'],
+ ['uveh_stallion_excon_prisontunnel_pres_-3591_3992','Вход в гараж'],
+ ['og6_vehicle-spawn-030','Вход в гараж'],
+ ['og6_weapon-spawn-050','Сейф'],
+ ['og6_random-event-846','Сейф (по отзывам)']
+])assert.equal(ctx.codeLabel(point(id)).split('|')[1],title,id);
+const suite=read('suite.js');
+Object.assign(ctx,{poiItems:current.items,catById:new Map(),vmI:{catName:()=>'Category'},
+ vmAliases:[],districtSearch:()=>[],streetSearch:()=>[],catalogSearch:()=>[],placeTitle:p=>p.id,normPlace:s=>s});
+vm.runInContext(names.slice(names.indexOf('function searchTag('),names.indexOf('function catalogSearch(')),ctx);
+vm.runInContext(suite.slice(suite.indexOf('function vmSearch('),suite.indexOf('const vmShortcuts=')),ctx);
+for(const [value,id] of [['5270','og6_vehicle-request-011'],['92665','og6_garage-016']]){
+ const matches=ctx.vmSearch(value);
+ assert.equal(matches[0].tag,value);
+ assert.equal(matches.find(m=>m.poi.id===id)?.tag,'Category',id);
+ assert.equal(ctx.searchTag(point(id)),'Category',id);
+}
+assert.equal(ctx.vmSearch('8554013')[0].tag,'8554013');
 assert.equal(subset.filter(p=>ctx.codeOptions(p).length===1).length,88);
 assert.equal(point('og6_safe-006').code,undefined);
 assert.equal(point('og6_safe-004').code,'6823');

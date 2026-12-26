@@ -121,9 +121,9 @@ function initLocalHelp(){
     ['G',t('Follow player','Следовать за игроком','跟随玩家','Seguir al jugador')],
     [t('Space','Пробел','空格','Espacio'),'2D / 3D'],['L',t('Filters','Фильтры','筛选','Filtros')],
     ['H',t('Hide found','Скрыть найденное','隐藏已找到','Ocultar encontrados')],
-    ['M',t('Add personal pin','Поставить свою метку','添加个人标记','Añadir marcador')],
+    ['M + '+t('Click','ЛКМ','单击','Clic'),t('Add personal pin','Поставить свою метку','添加个人标记','Añadir marcador')],
     ['R',t('Route planner','Планировщик маршрута','路线规划','Planificador de ruta')],
-    ['F',markInGame()],
+    ['F + '+t('Click','ЛКМ','单击','Clic'),markInGame()],
     ['Shift + F',t('Clear waypoint','Снять метку GPS','清除目标点','Borrar destino')],
     ['T',t('Player trail','След игрока','玩家轨迹','Rastro del jugador')]
    ];

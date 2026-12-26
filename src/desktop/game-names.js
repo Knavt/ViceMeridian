@@ -58,6 +58,9 @@ function indexCatalog(items){
  return index;
 }
 let catalogIndex;
+function searchTag(p,value=p.code){
+ return String(value&&codeFilterPoint(p)?value:vmI.catName(catById.get(p.c)));
+}
 function catalogSearch(term,alias){
  const key=catalogKey(term);
  if(!key)return [];
@@ -71,7 +74,7 @@ function catalogSearch(term,alias){
    if(buckets[score].length<24)buckets[score].push(row.p);
    if(buckets[0].length>=24)break;
  }
- return buckets.flat().slice(0,24).map(p=>({name:placeTitle(p),tag:String(p.code||vmI.catName(catById.get(p.c))),poi:p,x:p.x,y:p.y,dist:700}));
+ return buckets.flat().slice(0,24).map(p=>({name:placeTitle(p),tag:searchTag(p),poi:p,x:p.x,y:p.y,dist:700}));
 }
 let detailIndex=new WeakMap(),detailLang;
 function catalogDetails(p,q){

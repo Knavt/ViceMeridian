@@ -312,6 +312,37 @@
  for(const type of ['pointerdown','pointermove','pointerup','pointercancel'])canvas.removeEventListener(type,stopSynthetic,true);
  out.quickFound=true;
  {
+   ok(!el('reticle'),'no centre crosshair');
+   const initial=customMarkers.length,prevPrompt=window.prompt,prevGame=setGameWaypoint;
+   const originalView=controls.target.clone();
+   const rect=pickCanvas.getBoundingClientRect(),cx=rect.left+rect.width*.58,cy=rect.top+rect.height*.57;
+   const up=(dx=0)=>{
+     downPos=[cx+dx,cy];pickPointer=71;
+     pickCanvas.dispatchEvent(new PointerEvent('pointerup',{clientX:cx,clientY:cy,pointerId:71,button:0,pointerType:'mouse',bubbles:true}));
+   };
+   const behind=pointOnMap(cx,cy),world=hitTestPoi(cx,cy)?.poi??behind;
+   let sent;
+   try{
+     window.prompt=()=>'Click test';
+     setGameWaypoint=(x,y,z)=>{sent={x,y,z}};
+     pinButton.click();up(11);
+     ok(customMarkers.length===initial&&pickMode==='pin','pan does not create a marker');
+     window.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));
+     ok(!pickMode&&!pickCanvas.classList.contains('vm-picking'),'cancel click');
+     pinButton.click();up();
+     ok(customMarkers.length===initial+1&&Math.hypot(customMarkers.at(-1).x-world.x,customMarkers.at(-1).y-world.y)<1,'personal map click');
+     gameButton.click();up();
+     ok(sent&&Math.hypot(sent.x-world.x,sent.y-world.y)<1&&!pickMode,'GPS uses click');
+     ok(originalView.distanceTo(controls.target)<.01,'pin without centering');
+     const projected=new THREE.Vector3(behind.x,behind.z,-behind.y).project(mapProjection);
+     ok(Math.abs(projected.x-.16)<.001&&Math.abs(projected.y+.14)<.001,'click projection');
+     out.clickPlacement=true;
+   }finally{
+     setGameWaypoint=prevGame;window.prompt=prevPrompt;setPickMode(null);
+     customMarkers.splice(initial);saveMarkers();rebuildMarkerDOM();
+   }
+ }
+ {
    const [,clear,all]=fdDrawer.querySelectorAll('.fd-category-actions button');
    const initial=[...enabledCats],found=[...foundSet],hidden=hideFound;
    const personal=JSON.stringify([customMarkers,userNotes,[...vmFav],[...tripPins]]);

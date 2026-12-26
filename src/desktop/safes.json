@@ -396,48 +396,56 @@
     "source": "GTAVIMap"
   },
   "og6_hidden-package-018": {
+    "target": "safe",
     "codes": [
       "0072"
     ],
     "source": "Open GTA 6 Map"
   },
   "og6_collectible-card-042": {
+    "target": "safe",
     "codes": [
       "7869"
     ],
     "source": "Open GTA 6 Map"
   },
   "og6_card-liberty-city-wrath-001": {
+    "target": "safe",
     "codes": [
       "6961"
     ],
     "source": "Open GTA 6 Map"
   },
   "og6_collectible-card-113": {
+    "target": "safe",
     "codes": [
       "23554"
     ],
     "source": "Open GTA 6 Map"
   },
   "og6_weapon-spawn-050": {
+    "target": "safe",
     "codes": [
       "031462"
     ],
     "source": "Open GTA 6 Map"
   },
   "og6_luxury-watch-021": {
+    "target": "safe",
     "codes": [
       "1886"
     ],
     "source": "Open GTA 6 Map"
   },
   "og6_easter-egg-022": {
+    "target": "safe",
     "codes": [
       "80085"
     ],
     "source": "Open GTA 6 Map"
   },
   "og6_convenience-store-050": {
+    "target": "safe",
     "codes": [
       "1739"
     ],
@@ -519,69 +527,85 @@
     "hint": "Check the note by the register.|Проверь записку у кассы.|查看收银台旁的纸条。|Mira la nota junto a la caja registradora."
   },
   "og6_gang-operation-029": {
+    "target": "hideout",
     "door": "1426",
     "source": "GTA Playbook / GTA6Smash"
   },
   "og6_vehicle-request-001": {
+    "target": "side",
     "door": "2727",
     "district": "Grayson",
     "source": "GamesRadar / VGC"
   },
   "og6_standout-vehicle-028": {
+    "target": "garage",
     "door": "120113",
     "source": "Open GTA 6 Map / Vice City Hustle"
   },
   "og6_standout-vehicle-107": {
+    "target": "back",
     "door": "092319",
     "source": "GTA6SafeCode / Vice City Hustle"
   },
   "og6_standout-vehicle-294": {
+    "target": "garage",
     "door": "360782",
     "source": "GTA6SafeCode / Vice City Hustle"
   },
   "og6_kitty-litter-lab-008": {
+    "target": "lab",
     "door": "1999",
     "source": "GamesRadar / VICE"
   },
   "og6_easter-egg-064": {
+    "target": "bunker",
     "door": "3612",
     "source": "Open GTA 6 Map / Vice City Hustle"
   },
   "og6_easter-egg-151": {
+    "target": "hatch",
     "door": "010317",
     "source": "Open GTA 6 Map / GTA6SafeCode"
   },
   "og6_waink-curiosity-059": {
+    "target": "hq",
     "door": "8554013",
     "source": "GTA Boss / GameTa"
   },
   "og6_hidden-package-331": {
+    "target": "boathouse",
     "door": "0212",
     "source": "Open GTA 6 Map / Vice City Hustle"
   },
   "v_0xc4a0fdad_-1881_7021": {
+    "target": "upstairs",
     "door": "7304",
     "source": "GTA6SafeCode / Vice City Hustle",
     "hint": "Photograph both emails before trying the upstairs door.|Сфотографируй оба письма, затем поднимись к двери на втором этаже.|先拍下两封电子邮件，再去楼上的门。|Fotografía los dos correos antes de probar la puerta de arriba."
   },
   "v_0xf8678e0e_-4253_6547": {
+    "target": "shed",
     "door": "69185",
     "source": "Every Easter Egg / Vice City Hustle",
     "hint": "Check the purple note in the tower for the shed code.|Код от сарая указан на фиолетовой записке наверху вышки.|棚屋密码在塔顶的紫色纸条上。|El código del cobertizo está en la nota morada de la torre."
   },
   "v_0xf5c6217f_-2947_-6377": {
+    "target": "store",
     "door": "0420",
     "source": "SixStash / Vice City Hustle"
   },
   "og6_hidden-package-502": {
+    "target": "office",
     "door": "8651",
     "source": "Open GTA 6 Map / GTA Town"
   },
   "og6_easter-egg-325": {
+    "target": "hatch",
     "door": "085355",
     "source": "Open GTA 6 Map / GTA6SafeCode"
   },
   "og6_random-event-846": {
+    "target": "safe",
     "codes": [
       "6943"
     ],
@@ -589,24 +613,28 @@
     "reported": true
   },
   "og6_meteorite-092": {
+    "target": "safe",
     "codes": [
       "80085"
     ],
     "source": "Open GTA 6 Map"
   },
   "og6_card-los-santos-panic-013": {
+    "target": "safe",
     "codes": [
       "4242"
     ],
     "source": "Open GTA 6 Map"
   },
   "og6_clothing-pickups-073": {
+    "target": "safe",
     "codes": [
       "0521"
     ],
     "source": "Open GTA 6 Map"
   },
   "og6_standout-vehicle-006": {
+    "target": "garage",
     "district": "Moreau",
     "codes": [
       "6156"
@@ -614,30 +642,35 @@
     "source": "Open GTA 6 Map / GTA Jim"
   },
   "og6_vehicle-request-011": {
+    "target": "parking",
     "codes": [
       "5270"
     ],
     "source": "GTA BOOM / AllThingsHow"
   },
   "og6_vehicle-spawn-030": {
+    "target": "garage",
     "codes": [
       "1010"
     ],
     "source": "GTA6 Land / Magic Game World"
   },
   "og6_garage-017": {
+    "target": "garage",
     "codes": [
       "1010"
     ],
     "source": "GTA6 Land / Magic Game World"
   },
   "og6_garage-016": {
+    "target": "garage",
     "codes": [
       "92665"
     ],
     "source": "Open GTA 6 Map"
   },
   "og6_card-liberty-city-penetrators-006": {
+    "target": "side",
     "codes": [
       "2727"
     ],

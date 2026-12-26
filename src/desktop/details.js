@@ -69,8 +69,35 @@ function codeOptions(p){
  if(p.code==null)return [];
  return [...new Set(String(p.code).split('/').map(s=>s.trim()).filter(s=>/^\d+(?:-\d+)*#?$/.test(s)))];
 }
+// A combination on a reward or destination belongs to the lock used to
+// reach it. Its label does not create another keypad in the locks layer.
+const accessLabels={
+ safe:'Safe|Сейф|保险箱|Caja fuerte',
+ reportedSafe:'Safe (reported)|Сейф (по отзывам)|保险箱（玩家提供）|Caja fuerte (sin confirmar)',
+ garage:'Garage door|Вход в гараж|车库门|Puerta del garaje',
+ parking:'Parking entrance|Вход в паркинг|停车场入口|Entrada al aparcamiento',
+ back:'Rear garage door|Задняя дверь гаража|车库后门|Puerta trasera del garaje',
+ side:'Side garage door|Боковая дверь гаража|车库侧门|Puerta lateral del garaje',
+ upstairs:'Upstairs door|Дверь на втором этаже|二楼的门|Puerta de arriba',
+ shed:'Shed door|Дверь сарая|棚屋门|Puerta del cobertizo',
+ store:'Shop door|Дверь магазина|商店门|Puerta de la tienda',
+ hideout:'Hideout entrance|Вход в логово|藏身处入口|Entrada al escondite',
+ hq:'HQ entrance|Вход в штаб|总部入口|Entrada a la sede',
+ lab:'Lab gate|Ворота лаборатории|实验室大门|Portón del laboratorio',
+ bunker:'Bunker door|Дверь бункера|地堡门|Puerta del búnker',
+ hatch:'Bunker hatch|Люк бункера|地堡舱门|Escotilla del búnker',
+ boathouse:'Boathouse door|Вход в лодочный ангар|船库门|Puerta del cobertizo de botes',
+ office:'Office door|Дверь офиса|办公室门|Puerta de la oficina'
+};
+function codeLabel(p){
+ if(!p.code||lockCard(p))return '';
+ const data=tables.safes[p.id]||tables.safes[p.alt?.id];
+ // The original jewellery stores and bank have their own safe entries.
+ const target=data?.target||(['empeno','bancos'].includes(p.c)?'safe':'');
+ return accessLabels[target==='safe'&&p.reportedCode?'reportedSafe':target]||'';
+}
 function miniCode(p){
- if(!p.code)return '';
+ if(!p.code||!lockCard(p))return '';
  const values=codeOptions(p);
  return values.length===1?' · '+values[0]:'';
 }
@@ -88,6 +115,8 @@ function codePanel(p){
    <span class="ic-code-lbl">${lock}${label}</span>
    <span class="ic-code-val">${value}</span>
  </div>`;
+ const target=codeLabel(p);
+ if(target&&values.length===1&&(!p.doorCode||p.doorCode===p.code))return row(labelHtml(vt(target)),values[0])+hint;
  const door=/^\d{4,7}$/.test(p.doorCode)?row(vt('Door|Дверь|门|Puerta'),p.doorCode):'';
  if(door&&p.doorCode===p.code)return door+hint;
  if(values.length===1)return door+row(door?vt('Safe|Сейф|保险箱|Caja fuerte'):

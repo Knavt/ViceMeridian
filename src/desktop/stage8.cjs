@@ -59,6 +59,30 @@ module.exports=function stage(html){
  html=require('./polish.cjs')(html,read);
  html=require('./release.cjs')(html,read);
  html=require('./vector.cjs')(html,read);
+ const marker=html.indexOf("document.getElementById('act-marker').onclick =");
+ const sidebar=html.indexOf('// Sidebar toggles',marker);
+ if(marker<0||sidebar<marker||sidebar-marker>1800)throw Error('Marker buttons template');
+ html=html.slice(0,marker)+read('point-picker.js')+'\n'+html.slice(sidebar);
+ html=html.replace(/<!-- Center Crosshair -->\s*<svg id="reticle"[\s\S]*?<\/svg>/,'')
+          .replace(/  #reticle \{[^}]*\}/,'');
+ edit("  if (e.button !== 0 || !downPos) return;",`  if(e.button!==0)return;
+  if(pickMode){
+    const valid=pickPointer===e.pointerId;
+    pickPointer=null;
+    if(!valid){downPos=null;return}
+  }
+  if(!downPos)return;`);
+ edit('  if(!hit&&trip){',`  if(pickMode){
+    const p=hit?.poi;
+    placePickedPoint(p?{...p,name:placeTitle(p)}:pointOnMap(e.clientX,e.clientY));
+    return;
+  }
+  if(!hit&&trip){`);
+ edit('      showInfoCard(m.name,',`      if(pickMode){placePickedPoint(m);return}
+      showInfoCard(m.name,`);
+ edit('waypoint = null; wpGroup.visible = false; rebuildMarkerDOM(); hideInfoCard();','clearGameWaypoint(); hideInfoCard();');
+ edit('if (e.shiftKey) clearGameWaypoint();','if (e.shiftKey) { setPickMode(null);clearGameWaypoint(); }');
+ edit('projV.set(m.x,flatActive?0:12,-m.y)','projV.set(m.x,flatActive?0:(m.z??12),-m.y)');
  if(process.env.VM_DRIVE_TEST==='1'){
    edit(" readyToSave=true;",read('test-drive.inc')+'\n readyToSave=true;');
  }
