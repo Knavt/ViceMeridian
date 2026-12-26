@@ -8,16 +8,16 @@ const result=merge(db,read('../../data/open-map.json'),read('tracker/weapons.jso
 applyRevision(db,result,read('../../data/revision2.json'));
 const index=new Map(db.items.map(p=>[p.id,{...p}]));
 for(const id of result.aliases.keys())if(!db.packAliases.has(id))index.set(id,null);
-assert.equal(loadPacks(null,pack,index).active.version,4);
+assert.equal(loadPacks(null,pack,index).active.version,5);
 const change=fn=>{const p=structuredClone(pack);fn(p);return p};
 assert.equal(previewPack(pack,empty,index).length,pack.moves.length+pack.add.length);
-// Recheck both v2.1 -> v2.2 and v2.2 -> v2.4. An existing profile keeps its
+// Recheck both v2.1 -> v2.2 and v2.2 -> v2.5. An existing profile keeps its
 // installed overlay until the user accepts the proposed move.
 const v22=change(p=>{p.version=2;p.moves=p.moves.slice(0,409)});
 Object.assign(v22.add.find(p=>p.id==='og6_scoop-container-417'),{x:1969,y:-1034,z:0.18});
 const v21=structuredClone(v22);
 v21.version=1;v21.moves=v21.moves.filter(m=>m.id!=='og6_card-right-wing-005');
-assert.equal(pack.version,4);
+assert.equal(pack.version,5);
 const moved=previewPack(pack,v22,index);
 assert.equal(moved.length,2003);
 assert(moved.some(({p})=>p.id==='og6_scoop-container-417'));
@@ -138,7 +138,7 @@ function visit(p){
 }
 for(const p of db.items)visit(p);
 assert.equal(db.items.filter(p=>p.rewardFor).length,6);
-assert.equal(db.items.filter(p=>p.requires&&!p.rewardFor).length,348);
+assert.equal(db.items.filter(p=>p.requires&&!p.rewardFor).length,365);
 assert.deepEqual(pointsById.get('og6_random-event-862').requires,['og6_random-event-922']);
 assert.equal(pointsById.get('og6_random-event-687').requires.length,3);
 assert.equal(pointsById.get('uveh_maverick_stunts_underthebridge_p_-814_4400').requires.length,202);
@@ -147,7 +147,7 @@ for(const sf of db.categories.find(c=>c.id==='veh_raros').subfilters)
  assert.equal(sf.count,vehicles.filter(p=>p.sf===sf.id).length);
 assert.deepEqual(db.items.find(p=>p.id===protectedId),index.get(protectedId));
 assert.equal(db.total,read('../../data/catalog.lock.json').points);
-assert.equal(db.items.filter(p=>p.c==='og6_scoop').length,422);
+assert.equal(db.items.filter(p=>p.c==='og6_scoop').length,434);
 assert.equal(new Set(db.items.map(p=>p.id)).size,db.total);
 for(const c of db.categories)assert.equal(c.count,db.items.filter(i=>i.c===c.id||i.extraCat===c.id).length);
 

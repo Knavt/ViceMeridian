@@ -1,0 +1,435 @@
+id	name	x	y	map_z	status	object_x	object_y	object_z	key	source	unlocks	issue	reason
+og6_scoop-container-002	Контейнер SCOOP · Гараж	-2569	-6297	12.4	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-003	Контейнер SCOOP · остров	-8091.208	-6804.438	2.9	xyz	-8091.208	-6804.438	8.745	scoop_65e6cd35	GTAVIMap			—
+og6_scoop-container-004	Контейнер SCOOP · Арсенал	-7993.184	-6640.39	3.641	xyz	-7993.184	-6640.39	2.981	scoop_06badfd2	GTAVIMap			—
+og6_yellow-loot-box-037	Ящик SCOOP	-5314.173	7346.922	0.932	xyz	-5314.173	7346.922	0.933	scoop_b1eaec34	GTAVIMap			На фото открытый деревянный ящик у берега. В этом месте есть SCOOP, ближайший жёлтый ящик в 218 м.
+og6_yellow-loot-box-039	Ящик SCOOP	-4238.435	9414.104	0.579	xyz	-4238.435	9414.104	0.683	scoop_93321d65	GTAVIMap			—
+og6_scoop-container-005	Контейнер SCOOP · кит-кар Уайман	-7752.497	3186.676	0.358	xyz	-7752.497	3186.676	0.638	scoop_8af787bd	GTAVIMap	og6_wyman-car-013		—
+og6_scoop-container-006	Контейнер SCOOP	-3947.334	-4113.255	1.324	xyz	-3947.334	-4113.255	1.595	scoop_d251d39e	GTAVIMap			—
+og6_hidden-package-090	Грузовой контейнер SCOOP	-3892.86	3003.009	34.032	xyz	-3892.86	3003.009	31.168	scoop_145ac90c	GTAVIMap			—
+og6_scoop-container-007	Контейнер SCOOP · причал	-7727.617	-6540.057	1.737	xyz	-7727.617	-6540.057	1.715	scoop_ff815872	GTAVIMap			—
+og6_scoop-container-008	Контейнер SCOOP · катер	-7499	-6513	0.17	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-009	Контейнер SCOOP	-2319.277	-3565.901	1.868	xyz	-2319.277	-3565.901	1.948	scoop_47153362	GTAVIMap			—
+og6_scoop-container-010	Контейнер SCOOP	-5711.072	4258.579	23.978	xyz	-5711.072	4258.579	23.855	scoop_f024215f	GTAVIMap			—
+og6_scoop-container-011	Контейнер SCOOP · склад яхт	-1410.95	-128.865	2.336	xyz	-1410.95	-128.865	2.349	scoop_944f764a	GTAVIMap			—
+og6_hidden-package-116	Ящик SCOOP под мостом	-5970.499	4760.49	5.199	xyz	-5970.499	4760.49	5.592	scoop_ba511023	GTAVIMap			—
+og6_scoop-container-012	Контейнер SCOOP · бульдозер	-3944.588	-2058.411	24.299	xyz	-3944.588	-2058.411	24.622	scoop_bd22296c	GTAVIMap	uveh_caliente_picador_scoop_quarry_-3780_-1430		—
+og6_scoop-container-013	Контейнер SCOOP · два	-3280.808	-5202.436	1.416	xyz	-3280.808	-5202.436	1.218	scoop_022a38bb	GTAVIMap			—
+og6_scoop-container-014	Контейнер SCOOP	-3009.546	4009.797	20.992	xyz	-3009.546	4009.797	21.362	scoop_d72d5e7a	GTAVIMap			—
+og6_scoop-container-015	Контейнер SCOOP	-2842.613	-3523.739	4.767	xyz	-2842.613	-3523.739	10.543	scoop_8883fcb9	GTAVIMap			—
+og6_scoop-container-016	Контейнер SCOOP	-2460.529	5888.797	68.213	xyz	-2460.529	5888.797	69.553	scoop_04552448	GTAVIMap			—
+og6_scoop-container-017	Ящик SCOOP · деревянный	-970.902	1051.815	2.839	xyz	-970.902	1051.815	2.834	scoop_6ddd4306	GTAVIMap			—
+og6_scoop-container-018	Контейнер SCOOP	-6239.69	1149.791	32.913	xyz	-6239.69	1149.791	32.959	scoop_07954b43	GTAVIMap			—
+og6_scoop-container-019	Контейнер SCOOP · футбольное поле	-2750.496	4771.399	22.549	xyz	-2750.496	4771.399	22.451	scoop_a167e727	GTAVIMap			—
+og6_scoop-container-020	Контейнер SCOOP · на синих контейнерах	-7302.068	5184.604	4.246	xyz	-7302.068	5184.604	9.986	scoop_3506d003	GTAVIMap	uveh_obsidian_sovereign_scoop_draper_-7510_4990		—
+og6_scoop-container-021	Контейнер SCOOP	-2117	314	17.684	open								Недостаточно подтверждений для переноса.
+og6_scoop-container-024	Контейнер SCOOP	-3369.448	4446.581	33.888	xyz	-3369.448	4446.581	36.911	scoop_fced0b96	GTAVIMap			—
+og6_scoop-container-025	Контейнер SCOOP · северо-запад	-669.103	-2865.702	1.202	xyz	-669.103	-2865.702	1.387	scoop_9e2dcec3	GTAVIMap			—
+og6_scoop-container-026	Контейнер SCOOP	-4054.297	5044.294	16.492	xyz	-4054.297	5044.294	17.069	scoop_f2c52b62	GTAVIMap			—
+og6_scoop-container-027	Контейнер SCOOP	-5172.294	4068.937	7.568	xyz	-5172.294	4068.937	7.772	scoop_c53461a4	GTAVIMap			—
+og6_scoop-container-028	Контейнер SCOOP	-3065.308	-3545.866	7.256	xyz	-3065.308	-3545.866	7.605	scoop_45446c6b	GTAVIMap			—
+og6_scoop-container-029	Контейнер SCOOP	-1754	530	9.152	open							Open GTA 6 Map #163	Игрок сообщил о спорной метке.
+og6_scoop-container-030	Контейнер SCOOP	-3872.559	5358.141	54.054	xyz	-3872.559	5358.141	54.385	scoop_b3452f9e	GTAVIMap			—
+og6_scoop-container-031	Контейнер SCOOP	-3227.71	-6751.078	1.642	xyz	-3227.71	-6751.078	1.894	scoop_524067d5	GTAVIMap			—
+og6_scoop-container-022	Контейнер SCOOP	-5371.386	8084.508	0.834	xyz	-5371.386	8084.508	0.789	scoop_50c58a58	GTAVIMap			—
+og6_scoop-container-023	Контейнер SCOOP	-5412	8089	0.276	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-032	Контейнер SCOOP	-1098	7602	1.897	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-033	Контейнер SCOOP · маслкар	-837.194	7106.895	3.813	xyz	-837.194	7106.895	4.068	scoop_255e0388	GTAVIMap	uveh_bullion_gauntlet_scoop_millport_-1150_6780		—
+og6_scoop-container-034	Контейнер SCOOP · наркотики	-689.326	6648.014	1.539	xyz	-689.326	6648.014	1.671	scoop_3b19b16f	GTAVIMap			—
+og6_scoop-container-035	Контейнер SCOOP	-7224.72	3467.469	5.495	xyz	-7224.72	3467.469	5.438	scoop_21c98183	GTAVIMap			—
+og6_scoop-container-036	Контейнер SCOOP	-174.856	2016.272	1.421	xyz	-174.856	2016.272	1.729	scoop_4600f47e	GTAVIMap			—
+og6_scoop-container-037	Контейнер SCOOP	-7508.875	5767.438	0.485	xyz	-7508.875	5767.438	0.431	scoop_98ba26e2	GTAVIMap			—
+og6_scoop-container-038	Контейнер SCOOP	-5070.321	2708.662	35.144	xyz	-5070.321	2708.662	35.04	scoop_e9d5d9ce	GTAVIMap			—
+og6_scoop-container-039	Контейнер SCOOP	-5260.911	-2238.392	0.5	xyz	-5260.911	-2238.392	0.76	scoop_c2b9564d	GTAVIMap			—
+og6_scoop-container-040	Контейнер SCOOP · коктейли Молотова	-6355.849	4480.11	10.214	xyz	-6355.849	4480.11	10.413	scoop_21889a34	GTAVIMap			—
+og6_scoop-container-041	Контейнер SCOOP · тайник с оружием	-7837.785	4121.264	4.126	xyz	-7837.785	4121.264	3.562	scoop_168c27d2	GTAVIMap			—
+og6_scoop-container-042	Контейнер SCOOP	-6406.324	3247.731	4.116	xyz	-6406.324	3247.731	4.173	scoop_c4513797	GTAVIMap	uveh_monster_futo_scoop_gellhorn_-6160_3760		—
+og6_scoop-container-043	Контейнер SCOOP	-4810	1456	11.662	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-044	Ящик SCOOP	241.945	-326.121	3.511	xyz	241.945	-326.121	4.016	scoop_cedee475	GTAVIMap			—
+og6_scoop-container-045	Контейнер SCOOP · Hillinger Boomer	-5254.035	8090.278	1.449	xyz	-5254.035	8090.278	1.335	scoop_7b8a4922	GTAVIMap			—
+og6_scoop-container-046	Контейнер SCOOP · катер	1922	-994	0.18	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-047	Контейнер SCOOP	1919	-1015	2.682	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-048	Контейнер SCOOP	-5186.528	2385.572	46.7	xyz	-5186.528	2385.572	42.473	scoop_02731ce4	GTAVIMap			—
+og6_scoop-container-049	Контейнер SCOOP	2013.721	-1149.98	25.735	xyz	2013.721	-1149.98	28.701	scoop_00b44a1b	GTAVIMap			—
+og6_scoop-container-050	Контейнер SCOOP · дробовик Hobo	-6430.038	3707.24	9.985	xyz	-6430.038	3707.24	8.77	scoop_5b45e137	GTAVIMap			—
+og6_scoop-container-051	Контейнер SCOOP	-2654.25	-3618.063	7.029	xyz	-2654.25	-3618.063	7.723	scoop_2e4428f1	GTAVIMap			—
+og6_scoop-container-052	Контейнер SCOOP	-6559.86	3328.078	3.592	xyz	-6559.86	3328.078	3.74	scoop_6fe0aa02	GTAVIMap			—
+og6_scoop-container-053	Контейнер SCOOP	-3701.965	5642.111	75.842	xyz	-3701.965	5642.111	76.497	scoop_fd34b92a	GTAVIMap			—
+og6_scoop-container-054	Контейнер SCOOP · Кислота	-1938.848	-5519.777	1.713	xyz	-1938.848	-5519.777	1.778	scoop_6618842b	GTAVIMap			—
+og6_scoop-container-055	Контейнер SCOOP · Гранатомет H-AT	-6342.547	2731.943	11.38	xyz	-6342.547	2731.943	11.615	scoop_7d1dfa96	GTAVIMap			—
+og6_scoop-container-056	Контейнер SCOOP · Оружие	740	356	2.877	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-057	Контейнер SCOOP · Строительная площадка	-5435.211	3713.027	65.971	xyz	-5435.211	3713.027	66.057	scoop_fa2eef9d	GTAVIMap	uveh_chrome_street_blazer_scoop_kelly_-5370_3570		—
+og6_scoop-container-058	Контейнер SCOOP · Кросстаун	-545.301	1163.709	0.767	xyz	-545.301	1163.709	1.062	scoop_32e20166	GTAVIMap			—
+og6_scoop-container-059	Контейнер SCOOP · Водолазное снаряжение	-2553.719	-6155.035	4.292	xyz	-2553.719	-6155.035	4.483	scoop_fff826ec	GTAVIMap			—
+og6_scoop-container-060	Контейнер SCOOP · Амброзия #4	-2835.004	4106.472	22.644	xyz	-2835.004	4106.472	23.001	scoop_cfbaeece	GTAVIMap			—
+og6_scoop-container-061	Контейнер SCOOP · Порт-Геллхорн #3	-8517	4838	4.539	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-062	Контейнер SCOOP · Бэйсайд	-470.909	1465.357	1.839	xyz	-470.909	1465.357	7.723	scoop_d78dcbed	GTAVIMap			—
+og6_scoop-container-063	Контейнер SCOOP · Thrillbilly Mud Club #3	-4652.493	4195.323	41.68	xyz	-4652.493	4195.323	37.501	scoop_b4f389af	GTAVIMap			—
+og6_scoop-container-064	Контейнер SCOOP · Склад	-4394.832	5584.562	107.511	xyz	-4394.832	5584.562	108.363	scoop_4a389d04	GTAVIMap			—
+og6_scoop-container-065	Контейнер SCOOP	-3209.82	1495.669	3.216	xyz	-3209.82	1495.669	3.54	scoop_c6cfd468	GTAVIMap			—
+og6_scoop-container-066	Контейнер SCOOP · на корме корабля	1143	-64	0.17	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-067	Контейнер SCOOP · Биг-Пайн	-5281	-1782	1.987	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-068	Контейнер SCOOP	-2429	1155	5.987	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-069	Контейнер SCOOP · ножничный подъёмник	886.841	-193.152	4.398	xyz	886.841	-193.152	9.495	scoop-container-069	LootGoblinTracker			—
+og6_scoop-container-070	Контейнер SCOOP · $330	144.662	227.835	1.702	xyz	144.662	227.835	1.812	scoop-container-070	LootGoblinTracker			—
+og6_scoop-container-071	SCOOP · Деревянный ящик (наличные)	-3749.192	-662.761	11.136	xyz	-3749.192	-662.761	11.032	scoop_01d035fe	GTAVIMap			Деревянный ящик. Совпадает описание типа, взаимно ближайшая позиция в слое SCOOP. Высота проверена по модели.
+og6_scoop-container-072	Контейнер SCOOP · МАВС	-1869.679	-1490.999	2.634	xyz	-1869.679	-1490.999	3.578	scoop_a8d0f97d	GTAVIMap			—
+og6_scoop-container-073	Контейнер SCOOP · Штрафстоянка	-4225	-369	11.086	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-074	Контейнер SCOOP · Деньги	-2411.767	-3111.133	12.201	xyz	-2411.767	-3111.133	12.376	scoop_154b5aae	GTAVIMap			—
+og6_scoop-container-075	Контейнер SCOOP · за баром	-1094.624	6502.368	28.583	xyz	-1094.624	6502.368	28.991	scoop_066522e4	GTAVIMap			—
+og6_scoop-container-076	Контейнер SCOOP · катер	-3992.092	457.517	0.18	xyz	-3992.092	457.517	2.162	scoop_4afdf8db	GTAVIMap			—
+og6_scoop-container-077	Контейнер SCOOP · строители	1006.88	547.267	2.552	xyz	1006.88	547.267	2.632	scoop_9a284783	GTAVIMap			—
+og6_scoop-container-078	Контейнер SCOOP · за оружейным магазином	-6740.999	4031.055	5.729	xyz	-6740.999	4031.055	2.861	scoop_e9a75ea9	GTAVIMap			—
+og6_scoop-container-079	Ящик SCOOP · Склад	-6236	3475	16.693	open								На эту модель претендует другая метка.
+og6_scoop-container-080	Контейнер SCOOP · железная дорога	-1647.969	543.045	2.462	xyz	-1647.969	543.045	3.618	scoop_c75aadba	GTAVIMap			—
+og6_scoop-container-081	Контейнер SCOOP · $332	-5072	-2514	1.662	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-082	Контейнер SCOOP · Строительная площадка	-6968	-111	5.072	open						uveh_pixel_elegy_scoop_capri_-6780_-110		Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-083	Контейнер SCOOP · Декор	-406.557	2265.745	2.085	xyz	-406.557	2265.745	2.178	scoop_986d6b7d	GTAVIMap			—
+og6_scoop-container-084	Ящик SCOOP · Гараж	-655.963	1477.254	1.703	xyz	-655.963	1477.254	2	scoop_ba9b155e	GTAVIMap			—
+og6_scoop-container-085	Контейнер SCOOP · грузовой корабль	-1905	756	0.17	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-086	Контейнер SCOOP · синий контейнер	-4308.87	5589.722	107.792	xyz	-4308.87	5589.722	108.18	scoop_4ed38072	GTAVIMap			—
+og6_scoop-container-087	Ящик SCOOP · вагон	-6652.439	3637.911	4.092	xyz	-6652.439	3637.911	5.353	scoop_7821204c	GTAVIMap			—
+og6_scoop-container-088	Контейнер SCOOP · Кислота	-2196.744	-5584.389	3.455	xyz	-2196.744	-5584.389	3.625	scoop_90fd5cc4	GTAVIMap			—
+og6_scoop-container-089	Контейнер SCOOP · Строительная площадка	-6403.634	3414.74	4.271	xyz	-6403.634	3414.74	4.427	scoop_17c61e05	GTAVIMap			—
+og6_scoop-container-093	Контейнер SCOOP	-1877.173	-4052.544	0.964	xyz	-1877.173	-4052.544	1.192	scoop_d232186b	GTAVIMap			—
+og6_scoop-container-095	Ящик SCOOP · осколочные гранаты	-6514.09	-1244.604	1.288	xyz	-6514.09	-1244.604	1.124	scoop_00442653	GTAVIMap			—
+og6_scoop-container-099	Контейнер SCOOP · лесопилка	-6399.968	3521.509	5.309	xyz	-6399.968	3521.509	5.221	scoop_05e56d59	GTAVIMap			—
+og6_scoop-container-100	Контейнер SCOOP · Автозаправка	-3150	7012	137.154	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-102	Ящик SCOOP · теплица	-1465.062	7322.042	37.219	xyz	-1465.062	7322.042	32.873	scoop_b62f3c92	GTAVIMap			—
+og6_scoop-container-101	Ящик SCOOP · вагон	-1619.56	-13.986	2.513	xyz	-1619.56	-13.986	3.792	scoop_0dbe4bad	GTAVIMap			—
+og6_scoop-container-098	Контейнер SCOOP · Погрузчик	-1264.522	-340.8	1.476	xyz	-1264.522	-340.8	1.392	scoop_bcda1191	GTAVIMap			—
+og6_scoop-container-097	Контейнер SCOOP · баржа	-1323.114	-258.616	0.17	xyz	-1323.114	-258.616	1.757	scoop-container-097	LootGoblinTracker			—
+og6_scoop-container-096	Контейнер SCOOP · мусорный бак	-7701.633	1973.116	1.761	xyz	-7701.633	1973.116	1.755	scoop_84d46db8	GTAVIMap			—
+og6_scoop-container-094	Ящик SCOOP · Гараж	-962.254	1142.198	3.669	xyz	-962.254	1142.198	3.496	scoop_f3f164b2	GTAVIMap			—
+og6_scoop-container-092	Ящик SCOOP · закрытый	-1263.332	7649.988	2.276	xyz	-1263.332	7649.988	2.582	scoop_18dc06ec	GTAVIMap			Деревянный ящик. Совпадает описание типа, взаимно ближайшая позиция в слое SCOOP. Высота проверена по модели.
+og6_scoop-container-091	Ящик SCOOP · Pawn & Gun	-6353.536	3370.33	4.399	xyz	-6353.536	3370.33	4.892	scoop_82129813	GTAVIMap			—
+og6_scoop-container-090	Ящик SCOOP · наркотики	-1081.13	7586.942	2.478	xyz	-1081.13	7586.942	2.586	scoop_8a6bccd3	GTAVIMap			Деревянный ящик. Совпадает описание типа, взаимно ближайшая позиция в слое SCOOP. Высота проверена по модели.
+og6_scoop-container-103	Контейнер SCOOP · Парковка	-998.652	1327.773	2.727	xyz	-998.652	1327.773	3.513	scoop_32be1eb2	GTAVIMap	uveh_oubliette_coquette_scoop_laperle_-1060_1450		—
+og6_scoop-container-105	Ящик SCOOP · трава, склад	-2572.276	-3709.433	14.179	xyz	-2572.276	-3709.433	7.341	scoop_525f20cd	GTAVIMap			—
+og6_scoop-container-107	Ящики SCOOP · 2	-2117	421	10.994	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-106	Контейнер SCOOP · Марихуана	-1395.554	-1831.405	1.488	xyz	-1395.554	-1831.405	3.01	scoop_710bedb5	GTAVIMap			—
+og6_scoop-container-104	Ящик SCOOP · переулок	-1755.291	419.832	1.934	xyz	-1755.291	419.832	2.358	scoop_42c2c0bd	GTAVIMap			—
+og6_scoop-container-109	Контейнер SCOOP · водоочистная станция	446.813	-1332.296	2.679	xyz	446.813	-1332.296	3.686	scoop_35e8a3e6	GTAVIMap			—
+og6_scoop-container-114	Контейнер SCOOP	-6385.354	2980.035	6.227	xyz	-6385.354	2980.035	6.561	scoop_901db9c6	GTAVIMap	og6_standout-vehicle-319	Open GTA 6 Map #170	Игрок сообщил о спорной метке.
+og6_scoop-container-116	Контейнер SCOOP	-1660.86	846.096	3.145	xyz	-1660.86	846.096	3.1	scoop-container-116	LootGoblinTracker			—
+og6_scoop-container-115	Контейнер SCOOP · ферма	-2394.758	-2821.99	2.468	xyz	-2394.758	-2821.99	2.702	scoop_abd6cf55	GTAVIMap			—
+og6_scoop-container-108	Контейнер SCOOP · Склад	-794.639	4420.509	18.723	xyz	-794.639	4420.509	19.08	scoop_4671a2b4	GTAVIMap			—
+og6_scoop-container-113	Контейнер SCOOP · плавучая платформа	-2476.619	4008.038	19.8	xyz	-2476.619	4008.038	22.556	scoop_b3c1a27f	GTAVIMap			—
+og6_scoop-container-112	Контейнер SCOOP	-6653.068	3716.482	3.394	xyz	-6653.068	3716.482	3.482	scoop_472fbb7c	GTAVIMap			—
+og6_scoop-container-111	Контейнер SCOOP · ювелирный	-5453.985	6921.334	16.267	xyz	-5453.985	6921.334	16.834	scoop_8bb716eb	GTAVIMap			—
+og6_scoop-container-110	Контейнер SCOOP · Carbon RS «Дымовая завеса»	-6170.277	3972.216	21.65	xyz	-6170.277	3972.216	21.881	scoop-container-110	LootGoblinTracker	og6_standout-vehicle-317		—
+og6_scoop-container-117	Контейнер SCOOP · причал	-1125.003	-484.414	2.563	xyz	-1125.003	-484.414	2.355	scoop_530eefd6	GTAVIMap			На снимке контейнер у воды с грузом перед дверью. До кромки воды около 12,5 м.
+og6_scoop-container-118	Контейнер SCOOP · причал, второй	-1117.414	-492.39	2.528	xyz	-1117.414	-492.39	2.407	scoop_3703c8af	GTAVIMap			Второй контейнер у ловушек и мусорного бака. До воды около 18 м. Сохранена связь прежнего автозачёта.
+og6_scoop-container-119	Деревянный ящик SCOOP (в задней части магазина)	-6393.037	3891.057	15.881	xyz	-6393.037	3891.057	16.668	scoop_e9afba0d	GTAVIMap			—
+og6_scoop-container-120	Контейнер SCOOP · жёлтый корабль, Острова Круд	-8430.282	2037.8	1.561	xyz	-8430.282	2037.8	1.599	scoop-container-120	LootGoblinTracker			—
+og6_scoop-container-121	Контейнер SCOOP · жёлтый корабль, ящик с украшениями	-8459	1972	0.17	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-122	Контейнер SCOOP · нужен вилочный погрузчик	-2815.593	554.314	5.71	xyz	-2815.593	554.314	2.877	scoop_b81a37d4	GTAVIMap			—
+og6_scoop-container-123	Контейнер SCOOP · гранатомёт	-7354.473	-6260.529	2.564	xyz	-7354.473	-6260.529	2.418	scoop-container-123	LootGoblinTracker			—
+og6_scoop-container-124	Контейнер SCOOP · Взрывчатка	-7426.708	-6510.569	2.377	xyz	-7426.708	-6510.569	2.554	scoop-container-124	LootGoblinTracker			—
+og6_scoop-container-125	Контейнер SCOOP · Отрезной инструмент	-1851.659	-1037	1.284	xyz	-1851.659	-1037	3.54	scoop_cc0fd955	GTAVIMap			—
+og6_scoop-container-126	Контейнер SCOOP · аптечки	-981	7185	6.117	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-127	Контейнер SCOOP · Оригинальные	-4164.173	6889.649	91.829	xyz	-4164.173	6889.649	92.333	scoop_e34f5cb7	GTAVIMap			—
+og6_scoop-container-128	Ящик SCOOP · у верстака	-1153.834	-588.955	6.924	xyz	-1153.834	-588.955	2.332	scoop_99544076	GTAVIMap			—
+og6_scoop-container-129	Ящик SCOOP · Сигареты	-533.611	1377.535	1.743	xyz	-533.611	1377.535	2.069	scoop_3f09852a	GTAVIMap			—
+og6_scoop-container-130	Контейнер SCOOP · на стопке контейнеров	-4022.725	-1396.068	9.882	xyz	-4022.725	-1396.068	18.47	scoop_8aae5fe3	GTAVIMap	og6_standout-vehicle-321		—
+og6_scoop-container-131	Контейнер SCOOP	-340.444	5058.513	15.552	xyz	-340.444	5058.513	15.498	scoop-container-131	LootGoblinTracker			—
+og6_scoop-container-132	Ящик SCOOP · Склад	-1341.885	-184.666	2.304	xyz	-1341.885	-184.666	2.285	scoop_94d3eba6	GTAVIMap			—
+og6_scoop-container-133	Ящик SCOOP · гараж, украшения	-1582.238	646.338	2.828	xyz	-1582.238	646.338	3.276	scoop_16391401	GTAVIMap			—
+og6_scoop-container-134	Контейнер SCOOP · 2	-640	-709	21.42	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-135	Контейнер SCOOP · редкое оружие	-926	6887	3.823	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-136	Контейнер SCOOP · стройплощадка, '72 Cliffhanger	-160	-927	8.704	open								Недостаточно подтверждений для переноса.
+og6_scoop-container-137	Ящик SCOOP · склад в марине	-4559.315	-3229.96	1.328	xyz	-4559.315	-3229.96	1.754	scoop_ba7f14c2	GTAVIMap			Фото открытого ящика у ворот внутри склада. Ящик на нижнем этаже у входа, другой кандидат выше на 6 м.
+og6_scoop-container-138	Ящик SCOOP · вход на склад в марине	-4581.782	-3246.635	0.646	xyz	-4581.782	-3246.635	2.757	scoop_d9c2ec39	GTAVIMap			—
+og6_scoop-container-139	Контейнер SCOOP · 3000 $	1299.876	-642.632	4.057	xyz	1299.876	-642.632	9.881	scoop_35983a68	GTAVIMap			—
+og6_scoop-container-140	Контейнер SCOOP · Журавль	1158	-320	4.17	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-141	Ящик SCOOP · погрузочная зона Sahara Arena	-333.092	449.089	2.539	xyz	-333.092	449.089	0.347	scoop_cdfdc6a5	GTAVIMap			—
+og6_scoop-container-142	Контейнер SCOOP · шоколадные батончики	1195.672	-495.283	4.039	xyz	1195.672	-495.283	9.794	scoop-container-142	LootGoblinTracker			—
+og6_scoop-container-143	Контейнер SCOOP · 3 кирпича кокаина	880.515	-352.252	4.184	xyz	880.515	-352.252	9.688	scoop-container-143	LootGoblinTracker			—
+og6_scoop-container-144	Контейнер SCOOP · Водолазное снаряжение	720.418	-481.316	3.91	xyz	720.418	-481.316	4.196	scoop_a6b8b0ab	GTAVIMap			—
+og6_scoop-container-145	Контейнер SCOOP · бомбы-липучки, гараж дрифт-машин	-6738.706	2497.222	13.652	xyz	-6738.706	2497.222	13.53	scoop_c8d9e3b1	GTAVIMap			—
+og6_scoop-container-146	Контейнер SCOOP · виден с воды	-1984.194	8335.382	0.42	xyz	-1984.194	8335.382	0.48	scoop_928c1118	GTAVIMap			—
+og6_scoop-container-147	Контейнер SCOOP	155.831	-1830.037	5.772	xyz	155.831	-1830.037	2.945	scoop_03f915ca	GTAVIMap			—
+og6_scoop-container-148	Контейнер SCOOP · Wasteland	865.559	1436.287	1.943	xyz	865.559	1436.287	2.113	scoop-container-148	LootGoblinTracker			Наблюдение по исходному ID, фото одного открытого контейнера. Соседних меток SCOOP в радиусе 700 м нет.
+og6_scoop-container-149	Контейнер SCOOP · North Остров Далтон	1776.754	-921.917	2.005	xyz	1776.754	-921.917	2.131	scoop_1cca5e4c	GTAVIMap			—
+og6_scoop-container-150	Ящик SCOOP · North Остров Далтон	1774.405	-893.377	1.974	xyz	1774.405	-893.377	2.033	scoop_dadedfd2	GTAVIMap			—
+og6_scoop-container-151	Контейнер SCOOP · BF Bandito, навозоразбрасыватель	-2926.687	-3532.225	7.707	xyz	-2926.687	-3532.225	8.196	scoop_455823d4	GTAVIMap	uveh_muckspreader_bandito_scoop_hamlet_-2680_-3610		—
+og6_scoop-container-152	Контейнер SCOOP · за красным сараем	-6742.963	3925.299	2.144	xyz	-6742.963	3925.299	2.154	scoop_6049962e	GTAVIMap			—
+og6_hidden-package-237	Ящик SCOOP · восточный	-1227.134	7214.064	32.42	xyz	-1227.134	7214.064	33.091	scoop_a10ccd90	GTAVIMap			В кадре два отдельных деревянных ящика, обе позиции есть в таблице моделей. Содержимое конкретного ящика не установлено.
+og6_scoop-container-153	Ящик SCOOP · Кокаин	-2906.924	6546.867	114.534	xyz	-2906.924	6546.867	115.201	scoop_05265a8d	GTAVIMap			—
+og6_scoop-container-154	Контейнер SCOOP · у дороги	-829.091	444.5	1.998	xyz	-829.091	444.5	2.088	scoop_c064b6d2	GTAVIMap			—
+og6_scoop-container-155	Деревянный ящик SCOOP (лекарства)	-3562.955	3638.994	30.16	xyz	-3562.955	3638.994	30.445	scoop_a7d074bc	GTAVIMap			—
+og6_scoop-container-156	Контейнер SCOOP · Кокаин	-833.72	2242.282	5.386	xyz	-833.72	2242.282	5.503	scoop_1c4d47ff	GTAVIMap			—
+og6_hidden-package-243	Ящик SCOOP · Harvest Market	-848.789	-1875.74	1.452	xyz	-848.789	-1875.74	1.468	scoop_aa10f9c2	GTAVIMap			—
+og6_scoop-container-157	Контейнер SCOOP	-972.105	-265.438	1.271	xyz	-972.105	-265.438	1.614	scoop_0dd849cc	GTAVIMap			—
+og6_scoop-container-158	Контейнер SCOOP · use cutting wheel	-3222.866	4467.429	29.474	xyz	-3222.866	4467.429	29.69	scoop_e06b8652	GTAVIMap			—
+og6_scoop-container-159	Контейнер SCOOP · на корабле	722	-870	4.167	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-160	Контейнер SCOOP	-6344.926	-328.032	7.605	xyz	-6344.926	-328.032	7.666	scoop_dd5fc136	GTAVIMap			—
+og6_scoop-container-161	Ящик SCOOP	-6262.709	-167.795	5.786	xyz	-6262.709	-167.795	5.877	scoop_84f31549	GTAVIMap			—
+og6_scoop-container-162	Контейнер SCOOP	-1533.193	719.891	7.675	xyz	-1533.193	719.891	3.191	scoop_4652f76e	GTAVIMap			—
+og6_scoop-container-164	Ящик SCOOP	-6044.428	-270.086	3.553	xyz	-6044.428	-270.086	3.979	scoop_dbb3bf0d	GTAVIMap			—
+og6_scoop-container-165	Контейнер SCOOP	-2339.317	1472.033	10.894	xyz	-2339.317	1472.033	11.825	scoop_e667f9e4	GTAVIMap			—
+og6_scoop-container-166	Ящик SCOOP	-2313.428	507.958	2.364	xyz	-2313.428	507.958	2.4	scoop_380ce87d	GTAVIMap			—
+og6_scoop-container-167	Ящик SCOOP	-5387.934	-64.083	2.074	xyz	-5387.934	-64.083	2.207	scoop_88eb3869	GTAVIMap			—
+og6_scoop-container-172	Контейнер SCOOP	-3689.538	6945.238	99.88	xyz	-3689.538	6945.238	99.979	scoop_44672986	GTAVIMap			—
+og6_scoop-container-168	Ящик SCOOP · Сигареты	-1471.171	2775.305	9.793	xyz	-1471.171	2775.305	10.263	scoop_c16ec33d	GTAVIMap			—
+og6_scoop-container-169	Контейнер SCOOP · Взрывчатка	-2411.692	551.534	2.184	xyz	-2411.692	551.534	2.407	scoop-container-169	LootGoblinTracker			—
+og6_scoop-container-170	Контейнер SCOOP · Train Yard	-2136.047	654.697	1.801	xyz	-2136.047	654.697	2.433	scoop-container-170	LootGoblinTracker			—
+og6_scoop-container-171	Ящик SCOOP · синие баки	-1667.562	53.97	2.256	xyz	-1667.562	53.97	2.356	scoop_287493be	GTAVIMap			Деревянный ящик. Совпадает описание типа, взаимно ближайшая позиция в слое SCOOP. Высота проверена по модели.
+og6_scoop-container-173	Контейнер SCOOP · Автодром «Геллхорн»	-6645.558	2649.039	13.616	xyz	-6645.558	2649.039	13.598	scoop_d39e48d2	GTAVIMap	og6_vehicle-spawn-124		—
+og6_scoop-container-174	Контейнер SCOOP · Склад	-7562.706	1944.772	1.655	xyz	-7562.706	1944.772	1.804	scoop_fd89724d	GTAVIMap			—
+og6_scoop-container-175	Контейнер SCOOP · Гараж	-593.421	666.118	11.5	xyz	-593.421	666.118	1.863	scoop_1adadc6c	GTAVIMap			—
+og6_scoop-container-176	Контейнер SCOOP	-1662.46	8443.238	29.543	xyz	-1662.46	8443.238	29.596	scoop_50e0104d	GTAVIMap			—
+og6_scoop-container-178	Контейнер SCOOP · за мотелем	-6080.92	4370.432	15.679	xyz	-6080.92	4370.432	15.853	scoop_26677fc3	GTAVIMap			—
+og6_scoop-container-179	Контейнер SCOOP · за амбаром	-3798.695	4264.42	43.604	xyz	-3798.695	4264.42	43.601	scoop_8cd1920e	GTAVIMap			—
+og6_hidden-package-262	Ящик SCOOP	-5130.645	423.418	12.283	xyz	-5130.645	423.418	12.491	scoop_4d1444df	GTAVIMap			На фото закрытый деревянный ящик за забором. Единственная модель SCOOP в этой части карты.
+og6_scoop-container-180	Контейнер SCOOP · коктейли Молотова	-4821.242	-1674.086	23.097	xyz	-4821.242	-1674.086	23.242	scoop_876c89fd	GTAVIMap			—
+og6_scoop-container-181	Контейнер SCOOP · парк для автодомов	-4149.727	-2985.029	1.857	xyz	-4149.727	-2985.029	1.961	scoop_f7ed09d3	GTAVIMap			—
+og6_scoop-container-182	Контейнер SCOOP · Пикок-Эстейтс	-1149.975	-2452.018	2.065	xyz	-1149.975	-2452.018	2.967	scoop-container-182	LootGoblinTracker			—
+og6_scoop-container-183	Контейнер SCOOP · заблокирован	-5781.415	-2595.54	1.523	xyz	-5781.415	-2595.54	1.56	scoop_d76a6d20	GTAVIMap			—
+og6_scoop-container-184	Контейнер SCOOP · на лодке	-1657.072	757.231	3.556	xyz	-1657.072	757.231	3.792	scoop_55919745	GTAVIMap			—
+og6_scoop-container-185	Контейнер SCOOP · обочина у Mount Kalaga	-4558.316	6860.383	133.881	xyz	-4558.316	6860.383	134.087	scoop_a5d91699	GTAVIMap	uveh_flipside_enduro_scoop_kalaga_-4030_6880		—
+og6_scoop-container-186	Контейнер SCOOP · На пляже	-3149.129	8633.427	0.407	xyz	-3149.129	8633.427	0.452	scoop_bcc18ce7	GTAVIMap			—
+og6_scoop-container-187	Контейнер SCOOP · на верху здания	1613.182	-48.788	22.145	xyz	1613.182	-48.788	14.663	scoop_7f098a64	GTAVIMap			—
+og6_scoop-container-188	Контейнер SCOOP · ювелирный	-5479.249	-556.284	2.815	xyz	-5479.249	-556.284	2.864	scoop_1c0da656	GTAVIMap			—
+og6_scoop-container-189	Ящик SCOOP · за цитрусовым магазином	-1273.092	6398.71	35.91	xyz	-1273.092	6398.71	37.565	scoop_a52ef521	GTAVIMap			—
+og6_scoop-container-190	Контейнер SCOOP · торговая площадь	-271.296	4083.391	5.441	xyz	-271.296	4083.391	5.575	scoop_b3278045	GTAVIMap			—
+og6_scoop-container-192	Контейнер SCOOP · пиво и денежный ящик	-1931.494	6485.445	125.01	xyz	-1931.494	6485.445	126.163	scoop_da118492	GTAVIMap			—
+og6_scoop-container-193	Контейнер SCOOP · аптечки	-7329.961	-6205.849	2.503	xyz	-7329.961	-6205.849	2.416	scoop_3dd6b22f	GTAVIMap			—
+og6_scoop-container-194	Контейнер SCOOP · Бумажник	-1613.128	-969.947	1.321	xyz	-1613.128	-969.947	2.305	scoop_4faf7745	GTAVIMap			—
+og6_scoop-container-195	Контейнер SCOOP · Кокаин	-3281.621	-10.608	3.891	xyz	-3281.621	-10.608	3.849	scoop_ae3a4018	GTAVIMap			—
+og6_scoop-container-196	Ящик SCOOP · сарай	-2206.697	6017.339	76.785	xyz	-2206.697	6017.339	72.634	scoop_b2ef7bf5	GTAVIMap			—
+og6_scoop-container-198	Контейнер SCOOP · стройплощадка, 14-й этаж	34.457	2256.916	62.249	xyz	34.457	2256.916	62.249	scoop_f97413fd	GTAVIMap			—
+og6_scoop-container-199	Контейнер SCOOP · заблокирован ящиками	-2575.393	-2170.753	2.921	xyz	-2575.393	-2170.753	3.18	scoop_50427d2e	GTAVIMap			—
+og6_scoop-container-200	Контейнер SCOOP · хранилище лодок	461.694	3278.397	1.255	xyz	461.694	3278.397	1.25	scoop-container-200	LootGoblinTracker			—
+og6_scoop-container-201	Контейнер SCOOP · коктейли Молотова	-447.903	4760.567	20.881	xyz	-447.903	4760.567	21.085	scoop-container-201	LootGoblinTracker			—
+og6_scoop-container-202	Ящик SCOOP · указатель Marshland	-3572.401	-2934.316	1.145	xyz	-3572.401	-2934.316	1.723	scoop_1b9308e7	GTAVIMap			—
+og6_scoop-container-203	Ящик SCOOP · два кирпича кокаина	-1529.929	263.698	2.231	xyz	-1529.929	263.698	2.386	scoop_a5caa2ae	GTAVIMap			—
+og6_scoop-container-204	Контейнер SCOOP · Бумажник	-7853.863	4330.119	1.938	xyz	-7853.863	4330.119	2.267	scoop_d785ecdd	GTAVIMap			—
+og6_scoop-container-205	Контейнер SCOOP · на верху штабеля	-7709	5003	4.818	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-206	Контейнер SCOOP · остров	-1745	9101	1.678	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-207	Контейнер SCOOP	-5475.579	-1090.498	37.361	xyz	-5475.579	-1090.498	40.264	scoop_47e315c2	GTAVIMap			—
+og6_scoop-container-212	Ящик SCOOP · коктейли Молотова	-4820.4	-391.015	1.214	xyz	-4820.4	-391.015	1.818	scoop_7b9633b8	GTAVIMap			—
+og6_scoop-container-209	Контейнер SCOOP · Погрузчик	1944.633	-1056.105	2.103	xyz	1944.633	-1056.105	3.025	scoop_07c02f18	GTAVIMap			—
+og6_scoop-container-210	Контейнер SCOOP · заблокирован	-2165.726	-2423.887	2.72	xyz	-2165.726	-2423.887	3.222	scoop_ccbc5a9d	GTAVIMap			—
+og6_scoop-container-211	Контейнер SCOOP	-1336	9016	0.2	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-213	Ящик SCOOP · за ступенями	-6769.419	504.346	6.629	xyz	-6769.419	504.346	6.857	scoop_afc27503	GTAVIMap			—
+og6_scoop-container-208	Контейнер SCOOP · ARMS	-3484.202	7552.329	71.881	xyz	-3484.202	7552.329	73.144	scoop_05bdbc4b	GTAVIMap			—
+og6_scoop-container-214	Ящик SCOOP · автомастерская	-3534.052	-2022.651	2.833	xyz	-3534.052	-2022.651	2.935	scoop_87d278ae	GTAVIMap			—
+og6_scoop-container-215	Контейнер SCOOP	-1966.627	6013.852	59.091	xyz	-1966.627	6013.852	59.189	scoop_69203b1c	GTAVIMap			—
+og6_scoop-container-216	Ящик SCOOP · складская зона	-1401.51	832.134	2.046	xyz	-1401.51	832.134	2.734	scoop_99536845	GTAVIMap			—
+og6_scoop-container-217	Ящик SCOOP · Строительная площадка	-847.268	253.289	1.63	xyz	-847.268	253.289	1.86	scoop_b8a717f2	GTAVIMap			—
+og6_scoop-container-308	SCOOP · Контейнер с кокаином	-4253.059	198.471	34.78	xyz	-4253.059	198.471	35.514	scoop_ea40117e	GTAVIMap			—
+og6_scoop-container-309	Контейнер SCOOP	1993.044	1762.453	4.391	xyz	1993.044	1762.453	4.92	scoop_0d2851bc	GTAVIMap			—
+og6_scoop-container-310	Коктейль Молотова SCOOP	-1023.075	1151.173	4.545	xyz	-1023.075	1151.173	7.44	scoop_c30bc5fb	GTAVIMap			—
+og6_scoop-container-311	Контейнер SCOOP · +125%	-3297.907	-5232.194	0.878	xyz	-3297.907	-5232.194	1.037	scoop_1cc810a7	GTAVIMap			—
+og6_scoop-container-313	SCOOP · Ящик в погрузочной зоне	-498.152	328.442	1.982	xyz	-498.152	328.442	2.773	scoop_671dd5fa	GTAVIMap			—
+og6_scoop-container-314	Контейнер SCOOP · пыточная комната	-2899.559	-3527.284	7.265	xyz	-2899.559	-3527.284	7.424	scoop_9b222f35	GTAVIMap			—
+og6_scoop-container-315	SCOOP · Контейнер с наркотиками	962.723	2844.195	5.389	xyz	962.723	2844.195	5.852	scoop_c483e78f	GTAVIMap			—
+og6_scoop-container-316	Контейнер SCOOP · за брёвнами	-1037.621	6591.569	9.165	xyz	-1037.621	6591.569	8.915	scoop_96257497	GTAVIMap			—
+og6_scoop-container-317	Контейнер SCOOP · Саутсайд	-1697.167	-2410.293	3.595	xyz	-1697.167	-2410.293	3.927	scoop_8509c805	GTAVIMap			—
+og6_scoop-container-318	Ящик SCOOP	-3722.811	-765.033	0.2	xyz	-3722.811	-765.033	2.702	scoop_c34a2f83	GTAVIMap			—
+og6_scoop-container-319	Малый контейнер SCOOP	-1158.226	-379.88	2.611	xyz	-1158.226	-379.88	2.486	scoop_de353aa3	GTAVIMap			Фото деревянного ящика с логотипом SCOOP. В 45 м других объектов модели нет, совпадает уровень грунта.
+og6_scoop-container-321	Ящик SCOOP	-1901.909	-3402.727	0.574	xyz	-1901.909	-3402.727	1.199	scoop_fe671005	GTAVIMap			—
+og6_scoop-container-322	Контейнер SCOOP · сложный	-966	7110	5.026	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-323	Контейнер SCOOP	-4737.47	-424.813	1.597	xyz	-4737.47	-424.813	1.652	scoop_e4c28c85	GTAVIMap			—
+og6_scoop-container-324	SCOOP · Машина-контейнер	1534.615	1075.113	3.899	xyz	1534.615	1075.113	4.327	scoop_719317b9	GTAVIMap	uveh_lagoon_schafter_scoop_oceanbeach_1750_1220		—
+og6_scoop-container-325	Ящик SCOOP · Взрывчатка	108.773	3235.297	1.918	xyz	108.773	3235.297	2.24	scoop_b9627d6d	GTAVIMap			—
+og6_scoop-container-326	Ящик SCOOP · behind the house	-2523.103	-3918.02	1.466	xyz	-2523.103	-3918.02	1.361	scoop_16206dcd	GTAVIMap			—
+og6_scoop-container-327	Контейнер SCOOP (чипсы)	-1641	735	3.819	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-328	Ящик SCOOP	-6524.831	3901.202	11.752	xyz	-6524.831	3901.202	8.401	scoop_1972151f	GTAVIMap			—
+og6_scoop-container-329	Ящик с добычей SCOOP	-4071.242	-23.982	13.02	xyz	-4071.242	-23.982	12.606	scoop_8d263ed2	GTAVIMap			—
+og6_scoop-container-330	SCOOP · Кокаин	-5171.003	-3155.84	2.203	xyz	-5171.003	-3155.84	2.404	scoop_e7ccaf06	GTAVIMap			—
+og6_scoop-container-331	Контейнер SCOOP · Кокаин	-5407.052	6861.415	15.017	xyz	-5407.052	6861.415	15.32	scoop_f3d0631d	GTAVIMap			—
+og6_scoop-container-332	3 контейнера SCOOP	503.302	-735.006	3.851	xyz	503.302	-735.006	4.109	scoop_bc3404ea	GTAVIMap			—
+og6_scoop-container-333	SCOOP · L33F JO3N1N	-7577.073	5147.986	4.174	xyz	-7577.073	5147.986	4.257	scoop_0ce08c34	GTAVIMap			—
+og6_scoop-container-334	Ящик SCOOP · бомбы-липучки	-6773.68	2340.506	24.112	xyz	-6773.68	2340.506	17.672	scoop_1b77c541	GTAVIMap			—
+og6_scoop-container-335	Ящик SCOOP с бомбами-липучками	-6119.307	5229.884	27.627	xyz	-6119.307	5229.884	28.311	scoop_3bcf9c7a	GTAVIMap			—
+og6_scoop-container-336	Контейнер SCOOP · за рекой у свалки	-1481.024	634.702	2.943	xyz	-1481.024	634.702	2.829	scoop_4bb0c024	GTAVIMap	og6_vehicle-spawn-167		—
+og6_scoop-container-337	Контейнер SCOOP	957	2840	5.223	open								На эту модель претендует другая метка.
+og6_scoop-container-338	Контейнер SCOOP	-948.767	1250.672	3.014	xyz	-948.767	1250.672	3.008	scoop_95c17800	GTAVIMap			—
+og6_scoop-container-339	Контейнер SCOOP	-1698	-2394	3.81	open								На эту модель претендует другая метка.
+og6_scoop-container-340	Контейнер SCOOP	-2235.331	-2861.631	2.67	xyz	-2235.331	-2861.631	2.675	scoop_317d472c	GTAVIMap			—
+og6_scoop-container-341	Контейнер SCOOP	-2043.393	-3021.942	3.693	xyz	-2043.393	-3021.942	3.846	scoop_2ca8b2c6	GTAVIMap			—
+og6_scoop-container-342	Контейнер SCOOP	-4763.144	1864.566	10.101	xyz	-4763.144	1864.566	10.6	scoop_0ea4e867	GTAVIMap			—
+og6_scoop-container-343	SCOOP · Sanchez «Монарх»	-3901.248	-2060.173	24.496	xyz	-3901.248	-2060.173	24.599	scoop_0238a859	GTAVIMap	uveh_royal_sanchez_scoop_mariana_-3120_-1280		—
+og6_scoop-container-344	Ящик SCOOP · Взрывчатка	113.378	4313.99	3.155	xyz	113.378	4313.99	3.752	scoop_a517eb31	GTAVIMap			—
+og6_scoop-container-345	Деревянный ящик SCOOP	-2595.241	-2611.105	2.094	xyz	-2595.241	-2611.105	2.441	scoop_d23afe26	GTAVIMap			—
+og6_scoop-container-218	Контейнер SCOOP	-4934.571	-292.724	1.3	xyz	-4934.571	-292.724	1.933	scoop_0048b738	GTAVIMap			—
+og6_scoop-container-220	Контейнер SCOOP	-1694.616	785.901	3.015	xyz	-1694.616	785.901	3.777	scoop_02f62680	GTAVIMap			—
+og6_scoop-container-221	Контейнер SCOOP	-2451.895	5737.207	60.416	xyz	-2451.895	5737.207	61.505	scoop_031ac2ff	GTAVIMap			—
+og6_scoop-container-222	Контейнер SCOOP	-2244.922	-2541.815	2.836	xyz	-2244.922	-2541.815	3.058	scoop_032507ac	GTAVIMap			—
+og6_scoop-container-223	Контейнер SCOOP	-3733.312	-2218.408	13.972	xyz	-3733.312	-2218.408	14.178	scoop_07fe5802	GTAVIMap			—
+og6_scoop-container-224	Контейнер SCOOP	-3001.355	3068.904	13.037	xyz	-3001.355	3068.904	13.491	scoop_0d3b32c5	GTAVIMap			—
+og6_scoop-container-225	Контейнер SCOOP	47.829	2113.906	1.919	xyz	47.829	2113.906	1.956	scoop_1298a6ea	GTAVIMap			—
+og6_scoop-container-226	Ящик SCOOP · юго-запад	-2871.251	-2762.817	10.9	xyz	-2871.251	-2762.817	11.039	scoop_173b15bc	GTAVIMap			Два разных ключа деревянных ящиков в одном месте. Сверены XYZ обеих позиций.
+og6_scoop-container-227	Ящик SCOOP · восточный	-5099.948	1820.275	27.789	xyz	-5099.948	1820.275	28.932	scoop_19791e2c	GTAVIMap			На снимке группа деревянных ящиков. Три разные модели размещены рядом, совпадают в двух справочниках.
+og6_scoop-container-228	Контейнер SCOOP	-1830.162	-2851.898	4.113	xyz	-1830.162	-2851.898	4.497	scoop_1b4d064c	GTAVIMap			—
+og6_scoop-container-229	Контейнер SCOOP	-4422.145	-2027.056	16.47	xyz	-4422.145	-2027.056	17.361	scoop_1bcb9426	GTAVIMap			—
+og6_scoop-container-230	Контейнер SCOOP	-2330	685	2.238	xyz	-2329.927	685.006	3.337	scoop_1bd6a897	GTAVIMap			—
+og6_scoop-container-231	Контейнер SCOOP	-1475.644	-2658.356	3.486	xyz	-1475.644	-2658.356	3.758	scoop_1eab868f	GTAVIMap			—
+og6_scoop-container-232	Контейнер SCOOP	-2525.039	817.112	2.401	xyz	-2525.039	817.112	2.341	scoop_22dc1fe5	GTAVIMap			—
+og6_scoop-container-233	Контейнер SCOOP	-5164.076	-3187.051	2.36	xyz	-5164.076	-3187.051	2.431	scoop_234cad18	GTAVIMap			—
+og6_scoop-container-234	Контейнер SCOOP	-146.963	-899.409	183.519	xyz	-146.963	-899.409	184.478	scoop_26fdb822	GTAVIMap			—
+og6_scoop-container-235	Ящик SCOOP · северо-запад	-5099.225	1609.051	22.733	xyz	-5099.225	1609.051	22.791	scoop_2c9e9edf	GTAVIMap			На снимке два открытых ящика с логотипом SCOOP. Каждый имеет собственную позицию.
+og6_scoop-container-236	Ящик SCOOP · восточный	-2812.924	-2879.608	15.569	xyz	-2812.924	-2879.608	15.554	scoop_37e59855	GTAVIMap			Два отдельных деревянных ящика на одной высоте. Оба совпадают в двух справочниках.
+og6_scoop-container-237	Контейнер SCOOP	-1796.209	2004.607	2.875	xyz	-1796.209	2004.607	3.429	scoop_3a942e15	GTAVIMap			—
+og6_scoop-container-238	Контейнер SCOOP	-5865.039	-1044.361	13.666	xyz	-5865.039	-1044.361	13.754	scoop_3a946866	GTAVIMap			—
+og6_scoop-container-239	Контейнер SCOOP	783.36	-1785.405	1.377	xyz	783.36	-1785.405	2.068	scoop_3ea7b587	GTAVIMap			—
+og6_scoop-container-240	Контейнер SCOOP	-1389.263	-28.791	0.17	xyz	-1389.263	-28.791	2.828	scoop_3fbc2629	GTAVIMap			Округление до целых метров подтверждено положением одного ящика с тем же XYZ в двух справочниках. Вода в модели не определяет высоту предмета.
+og6_scoop-container-241	Контейнер SCOOP	942.707	2168.953	1.297	xyz	942.707	2168.953	1.556	scoop_49d97b13	GTAVIMap			—
+og6_scoop-container-242	Контейнер SCOOP	-3539.659	-1049.908	3.775	xyz	-3539.659	-1049.908	4.134	scoop_4cf7e223	GTAVIMap			—
+og6_scoop-container-243	Контейнер SCOOP	-1827.691	-1023.863	10.561	xyz	-1827.691	-1023.863	3.663	scoop_4d4e5417	GTAVIMap			—
+og6_scoop-container-244	Контейнер SCOOP	-5042.22	2725.246	35.5	xyz	-5042.22	2725.246	35.621	scoop_50a47cd5	GTAVIMap			—
+og6_scoop-container-245	Контейнер SCOOP	-5308.255	1622.318	20.93	xyz	-5308.255	1622.318	20.981	scoop_7646f0ee	GTAVIMap			—
+og6_scoop-container-246	Контейнер SCOOP	-239.849	2274.5	1.509	xyz	-239.849	2274.5	2.254	scoop_5cab1469	GTAVIMap			—
+og6_scoop-container-247	Контейнер SCOOP	-5570.691	5334.176	94.034	xyz	-5570.691	5334.176	94.002	scoop_5d97ed0c	GTAVIMap			—
+og6_scoop-container-248	Контейнер SCOOP	-2386.365	2555.441	9.614	xyz	-2386.365	2555.441	10.02	scoop_616bacdf	GTAVIMap			—
+og6_scoop-container-249	Контейнер SCOOP	-4992.307	-3084.186	1.555	xyz	-4992.307	-3084.186	1.919	scoop_650d2fe0	GTAVIMap			—
+og6_scoop-container-250	Контейнер SCOOP	-577.405	2263.718	2.252	xyz	-577.405	2263.718	2.286	scoop_67893558	GTAVIMap			—
+og6_scoop-container-251	Контейнер SCOOP	-2027.993	-2056.187	3.484	xyz	-2027.993	-2056.187	4.21	scoop_6ace39f3	GTAVIMap			—
+og6_scoop-container-252	Контейнер SCOOP	-1407.726	-3366.571	3.397	xyz	-1407.726	-3366.571	3.659	scoop_6bbaae67	GTAVIMap			—
+og6_scoop-container-253	Контейнер SCOOP	-1995.347	439.639	13.45	xyz	-1995.347	439.639	3.824	scoop_709830e4	GTAVIMap			—
+og6_scoop-container-254	Контейнер SCOOP	-1036.657	3660.123	38.241	xyz	-1036.657	3660.123	38.533	scoop_769231b0	GTAVIMap			—
+og6_scoop-container-255	Контейнер SCOOP	-3121.861	-2204.755	2.072	xyz	-3121.861	-2204.755	2.901	scoop_775c1d4d	GTAVIMap			—
+og6_scoop-container-256	Контейнер SCOOP	-3151.796	2772.696	5.169	xyz	-3151.796	2772.696	5.175	scoop_79995c10	GTAVIMap			—
+og6_scoop-container-257	Контейнер SCOOP	-1139.439	-422.594	2.527	xyz	-1139.439	-422.594	2.376	scoop_7ad8bfaf	GTAVIMap			—
+og6_scoop-container-258	Контейнер SCOOP	401.898	-1394.462	2.95	xyz	401.898	-1394.462	3.504	scoop_7af22d58	GTAVIMap			—
+og6_scoop-container-259	Контейнер SCOOP	1605.311	-905.169	0.17	xyz	1605.311	-905.169	2.433	scoop_7bd0358e	GTAVIMap			Округление до целых метров подтверждено положением одного ящика с тем же XYZ в двух справочниках. Вода в модели не определяет высоту предмета.
+og6_scoop-container-260	Контейнер SCOOP	1359.825	546.75	2.497	xyz	1359.825	546.75	3.51	scoop_7cfe4c93	GTAVIMap			—
+og6_scoop-container-261	Контейнер SCOOP	-2105.441	920.261	3.78	xyz	-2105.441	920.261	3.681	scoop_8006eb5d	GTAVIMap			—
+og6_scoop-container-262	Контейнер SCOOP	-4978.317	-3304.226	1.311	xyz	-4978.317	-3304.226	2.11	scoop_80223f17	GTAVIMap			—
+og6_scoop-container-263	Контейнер SCOOP	-3030.109	-2068.922	11.073	xyz	-3030.109	-2068.922	11.693	scoop_80779adf	GTAVIMap			—
+og6_scoop-container-264	Контейнер SCOOP	-9394.786	2696.14	0.21	xyz	-9394.786	2696.14	0.777	scoop_82a89a89	GTAVIMap			—
+og6_scoop-container-265	Контейнер SCOOP	-1581.652	-968.87	1.45	xyz	-1581.652	-968.87	2.3	scoop_83b421ed	GTAVIMap			—
+og6_scoop-container-266	Контейнер SCOOP	-6229.25	3680.485	10.088	xyz	-6229.25	3680.485	10.376	scoop_8550053b	GTAVIMap			—
+og6_scoop-container-267	Контейнер SCOOP	-2189.226	1137.087	4.521	xyz	-2189.226	1137.087	3.606	scoop_91429809	GTAVIMap			—
+og6_scoop-container-268	Контейнер SCOOP	-2231.801	749.846	2.09	xyz	-2231.801	749.846	2.51	scoop_94e4e72f	GTAVIMap			—
+og6_scoop-container-269	Контейнер SCOOP	-4993.668	1617.514	24.828	xyz	-4993.668	1617.514	25.122	scoop_9c89e89c	GTAVIMap			—
+og6_scoop-container-272	Контейнер SCOOP	-3078.574	3118.472	12.204	xyz	-3078.574	3118.472	12.506	scoop_9f1598a7	GTAVIMap			—
+og6_scoop-container-273	Контейнер SCOOP	578.663	-1222.819	3.434	xyz	578.663	-1222.819	3.579	scoop_a07718e1	GTAVIMap			—
+og6_scoop-container-274	Контейнер SCOOP	-5971.89	-593.344	4.574	xyz	-5971.89	-593.344	4.57	scoop_a1a4ce14	GTAVIMap			—
+og6_scoop-container-275	Контейнер SCOOP	-4129.848	3123.926	39.057	xyz	-4129.848	3123.926	39.43	scoop_a53dec73	GTAVIMap			—
+og6_scoop-container-276	Контейнер SCOOP	-1532.171	-805.757	1.085	xyz	-1532.171	-805.757	2.093	scoop_a547c707	GTAVIMap			—
+og6_scoop-container-277	Контейнер SCOOP	383.826	-363.483	3.933	xyz	383.826	-363.483	4.012	scoop_a7820aed	GTAVIMap			—
+og6_scoop-container-278	Контейнер SCOOP	-4703.289	1860.565	9.993	xyz	-4703.289	1860.565	10.59	scoop_a808bc7e	GTAVIMap			—
+og6_scoop-container-279	Контейнер SCOOP	-6269.029	-6781.435	1.793	xyz	-6269.029	-6781.435	2.051	scoop_a91df7bd	GTAVIMap			—
+og6_scoop-container-280	Контейнер SCOOP	-6005.377	-2441.688	10.315	xyz	-6005.377	-2441.688	4.513	scoop_ae998d19	GTAVIMap			—
+og6_scoop-container-281	Контейнер SCOOP	-1931.178	-4085.49	0.937	xyz	-1931.178	-4085.49	1.073	scoop_b361ade8	GTAVIMap			—
+og6_scoop-container-282	Контейнер SCOOP	-2255.92	-5659.094	3.172	xyz	-2255.92	-5659.094	3.536	scoop_b3905f57	GTAVIMap			—
+og6_scoop-container-283	Контейнер SCOOP	-645.965	235.278	1.429	xyz	-645.965	235.278	1.867	scoop_b43271c7	GTAVIMap			—
+og6_scoop-container-284	Контейнер SCOOP	-2864.247	3245.364	14.373	xyz	-2864.247	3245.364	14.781	scoop_b6d49a77	GTAVIMap			—
+og6_scoop-container-285	Контейнер SCOOP	-6026.541	2183.397	98.488	xyz	-6026.541	2183.397	98.627	scoop_b873bddc	GTAVIMap			—
+og6_scoop-container-286	Контейнер SCOOP	-2767.244	-3516.962	4.309	xyz	-2767.244	-3516.962	4.895	scoop_ba0efd77	GTAVIMap			—
+og6_scoop-container-288	Контейнер SCOOP	-4096.793	469.939	1.153	xyz	-4096.793	469.939	1.302	scoop_bb607185	GTAVIMap			—
+og6_scoop-container-289	Контейнер SCOOP	-688.408	3834.881	14.824	xyz	-688.408	3834.881	14.684	scoop_c1ce3edd	GTAVIMap			—
+og6_scoop-container-290	Контейнер SCOOP	-5034.02	-1086.268	36.421	xyz	-5034.02	-1086.268	37.545	scoop_cf289549	GTAVIMap			—
+og6_scoop-container-291	Контейнер SCOOP	-869.86	6611.622	4.623	xyz	-869.86	6611.622	4.988	scoop_cf6670e0	GTAVIMap			—
+og6_scoop-container-292	Контейнер SCOOP	-6242.354	-537.464	4.083	xyz	-6242.354	-537.464	4.357	scoop_cfcff609	GTAVIMap			—
+og6_scoop-container-293	Контейнер SCOOP	-1302.147	1366.164	3.231	xyz	-1302.147	1366.164	3.234	scoop_d3efa973	GTAVIMap			—
+og6_scoop-container-294	Контейнер SCOOP	-2319.255	858.404	2.37	xyz	-2319.255	858.404	2.929	scoop_d5a275d5	GTAVIMap			—
+og6_scoop-container-295	Контейнер SCOOP	-1583.294	298.064	2.443	xyz	-1583.294	298.064	2.368	scoop_d9df8d03	GTAVIMap			—
+og6_scoop-container-296	Контейнер SCOOP	-2148.663	455.806	2.084	xyz	-2148.663	455.806	2.352	scoop_d9ecab1a	GTAVIMap			—
+og6_scoop-container-297	Контейнер SCOOP	-1891.769	-2217.408	4.059	xyz	-1891.769	-2217.408	4.132	scoop_db0cf156	GTAVIMap			—
+og6_scoop-container-298	Контейнер SCOOP	-2640.136	-2843.994	11.043	xyz	-2640.136	-2843.994	11.07	scoop_f04cb25f	GTAVIMap			—
+og6_scoop-container-299	Контейнер SCOOP	-5233.146	-2857.236	1.819	xyz	-5233.146	-2857.236	1.818	scoop_dd0ce376	GTAVIMap			—
+og6_scoop-container-300	Контейнер SCOOP	-5713.522	-2698.782	1.45	xyz	-5713.522	-2698.782	1.763	scoop_df7aa232	GTAVIMap			—
+og6_scoop-container-303	Контейнер SCOOP	-1195.104	-2984.378	2.766	xyz	-1195.104	-2984.378	2.868	scoop_e5226524	GTAVIMap			—
+og6_scoop-container-305	Контейнер SCOOP	-1430.975	272.556	1.544	xyz	-1430.975	272.556	1.599	scoop_f30ad187	GTAVIMap			—
+og6_scoop-container-306	Контейнер SCOOP	-3577.692	7849.749	95.998	xyz	-3577.692	7849.749	95.671	scoop_f5adf26d	GTAVIMap			—
+og6_scoop-container-346	Контейнер SCOOP · палуба контейнеровоза	-7014	4669	0.17	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-347	Контейнер SCOOP · 6-й этаж	-889.456	-1437.529	26.506	xyz	-889.456	-1437.529	26.455	scoop-container-347	LootGoblinTracker			—
+og6_scoop-container-348	Ящик SCOOP · задний двор Hog House	-5434.266	1161.991	57.3	xyz	-5434.266	1161.991	57.561	scoop_d08539b1	GTAVIMap			—
+og6_scoop-container-349	Контейнер SCOOP · автостоянка к востоку от кладбища	-2026	-2226	4.327	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-350	Ящик SCOOP · Амбар	-2953.751	7477.204	82.453	xyz	-2953.751	7477.204	82.685	scoop_2ae2d29b	GTAVIMap			—
+og6_scoop-container-304	Ящик SCOOP	782.738	-1775.46	1.393	xyz	782.738	-1775.46	2.048	scoop_f0017040	GTAVIMap			—
+og6_scoop-container-351	Ящик SCOOP	-2794	-1745	2.306	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-352	Ящик SCOOP · бомбы-липучки	-2930.733	2302.823	1.83	xyz	-2930.733	2302.823	1.867	scoop_7ca092c5	GTAVIMap			Деревянный ящик. Совпадает описание типа, взаимно ближайшая позиция в слое SCOOP. Высота проверена по модели.
+og6_scoop-container-353	Ящик SCOOP · бомбы-липучки	-2419.112	-1824.297	3.941	xyz	-2419.112	-1824.297	3.89	scoop_aa1403ae	GTAVIMap			—
+og6_scoop-container-354	Контейнер SCOOP	-2489.564	9119.918	4.198	xyz	-2489.564	9119.918	4.245	scoop-hyde-island	LootGoblinTracker			Единственный отмеченный объект SCOOP на острове Хайд. Вторая сторона контейнера, подтверждены положение и уровень поверхности.
+og6_scoop-container-355	Контейнер SCOOP · железнодорожные пути	-2896	3184	14.419	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-356	Контейнер SCOOP	-2894	4146	29.775	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-357	Деревянный ящик SCOOP (за хижиной)	-2498.987	-2672.216	2.931	xyz	-2498.987	-2672.216	2.963	scoop_e3b21264	GTAVIMap			—
+og6_scoop-container-358	Ящик SCOOP · Автозапчасти	-3388.034	-2259.1	1.54	xyz	-3388.034	-2259.1	1.592	scoop_27d5dea0	GTAVIMap			—
+og6_scoop-container-359	Контейнер SCOOP · жёлтый ящик и лопата	-526.82	4411.537	3.116	xyz	-526.82	4411.537	4.111	scoop-container-359	LootGoblinTracker			—
+og6_scoop-container-360	Ящик SCOOP · гидросамолёты на Остров Фламинго	1016.967	3217.156	3.919	xyz	1016.967	3217.156	4.026	scoop_dfd168d1	GTAVIMap			—
+og6_scoop-container-361	Контейнер SCOOP · медикаменты	1031.363	2221.528	1.379	xyz	1031.363	2221.528	1.443	scoop-container-361	LootGoblinTracker			—
+og6_scoop-container-362	Контейнер SCOOP	-4337.085	-278.497	11.281	xyz	-4337.085	-278.497	11.848	scoop-container-362	LootGoblinTracker			—
+og6_scoop-container-363	Ящик SCOOP · за сетчатым забором	991.259	-250.454	3.848	xyz	991.259	-250.454	4.095	scoop_22f7256f	GTAVIMap			—
+og6_scoop-container-364	Контейнер SCOOP · на верху контейнеров	-5256	-854	35.427	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-365	Контейнер SCOOP · вход в ангар	-3712	5573	73.5	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-366	Контейнер SCOOP · Hermes «Куба»	-7872	4713	5.082	open						uveh_cuban_hermes_scoop_draper_-7605_4695		Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-367	Контейнер SCOOP · лесопилка	-4136.766	6979.594	90.335	xyz	-4136.766	6979.594	91.123	scoop-container-367	LootGoblinTracker			—
+og6_scoop-container-368	Контейнер SCOOP · Взрывчатка	1527.517	323.935	2.937	xyz	1527.517	323.935	3.439	scoop-container-368	LootGoblinTracker			—
+og6_scoop-container-369	Ящик SCOOP · Склад	-2006.262	329.852	1.404	xyz	-2006.262	329.852	2.515	scoop_091d24ad	GTAVIMap			Деревянный ящик. Совпадает описание типа, взаимно ближайшая позиция в слое SCOOP. Учтён этаж внутри здания.
+og6_scoop-container-370	Контейнер SCOOP · Airport	-2790.918	-789.835	2.767	xyz	-2790.918	-789.835	3.475	scoop-container-370	LootGoblinTracker			—
+og6_scoop-container-371	Контейнер SCOOP · Duke 556	-7011	-6349	2.224	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-372	Контейнер SCOOP · бомбы-липучки	-7182.303	-6276.054	2.296	xyz	-7182.303	-6276.054	2.508	scoop-container-372	LootGoblinTracker			—
+og6_scoop-container-373	Ящик SCOOP · снайперские патроны	-7213.068	-6415.55	2.32	xyz	-7213.068	-6415.55	2.522	scoop_10ab4703	GTAVIMap			—
+og6_scoop-container-374	Ящик SCOOP · отсек хранения лодок	394.256	3314.378	1.281	xyz	394.256	3314.378	1.253	scoop_092e0b5d	GTAVIMap			—
+og6_scoop-container-375	Контейнер SCOOP · боеприпасы	-7049.844	-6794.963	2.569	xyz	-7049.844	-6794.963	2.983	scoop-container-375	LootGoblinTracker			—
+og6_scoop-container-376	Контейнер SCOOP · Пиво	-6625	-6712	2.161	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-377	Ящик SCOOP · первый этаж	-1099	-2422	0.2	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-378	Контейнер SCOOP · бомбы-липучки	-1476.204	-3420.144	5.762	xyz	-1476.204	-3420.144	5.834	scoop-container-378	LootGoblinTracker			—
+og6_scoop-container-379	Контейнер SCOOP · Военная база	-6917	-5772	3.098	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-380	Контейнер SCOOP · катер	783	-44	0.17	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-381	Контейнер SCOOP · лодка, с другой стороны	817	-55	0.17	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-382	Контейнер SCOOP · На пляже	-5491	8079	0.574	open								Недостаточно подтверждений для переноса.
+og6_scoop-container-383	Ящик SCOOP · причал	-7475.3	1892.484	1.715	xyz	-7475.3	1892.484	1.799	scoop_0abf5699	GTAVIMap			—
+og6_scoop-container-384	Контейнер SCOOP	-2239	998	0.18	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-385	Контейнер SCOOP	1276.061	-467.351	4.013	xyz	1276.061	-467.351	4.1	scoop-container-385	LootGoblinTracker			—
+og6_scoop-container-388	Ящик SCOOP · у воды	-1745.839	9127.306	0.596	xyz	-1745.839	9127.306	0.988	scoop_0fdfa6b2	GTAVIMap			Деревянный ящик. Совпадает описание типа, взаимно ближайшая позиция в слое SCOOP. Высота проверена по модели.
+og6_scoop-container-386	Ящик SCOOP · Склад	-2531.394	592.99	1.956	xyz	-2531.394	592.99	2.485	scoop_5f376d5e	GTAVIMap			—
+og6_scoop-container-387	Ящик SCOOP · грузовое судно	2030.04	-1094.792	2.179	xyz	2030.04	-1094.792	2.37	scoop_172bdcd4	GTAVIMap			—
+og6_scoop-container-389	Контейнер SCOOP · за поддонами	1916.3	-1009.6	2.62	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-390	Ящик SCOOP · Крыша	1862.472	-1015.201	13.621	xyz	1862.472	-1015.201	13.446	scoop_0b9394e4	GTAVIMap			Фото ящика с логотипом SCOOP у парапета. Крыша в обеих точках на высоте 13,62 м. Других объектов в радиусе 90 м нет.
+og6_scoop-container-391	Ящик SCOOP · юго-восток	-8416.777	4849.044	4.332	xyz	-8416.777	4849.044	4.023	scoop_e8981c2c	GTAVIMap			На снимке и в описании два деревянных ящика в контейнере. На высоте 4 м стоят рядом два объекта в 1,4 м друг от друга.
+og6_scoop-container-392	Контейнер SCOOP · под офисом	-4023.534	6861.061	99.746	xyz	-4023.534	6861.061	99.802	scoop_19e16b7b	GTAVIMap			Фото ящика под офисом и лестницы. Из двух ящиков выбран нижний этаж.
+og6_scoop-container-393	Контейнер SCOOP · катер	-1076.372	1673.887	0.17	xyz	-1076.372	1673.887	1.389	scoop-container-393	LootGoblinTracker			—
+og6_scoop-container-394	Контейнер SCOOP · сигары	-3199.142	4716.495	38.95	xyz	-3199.142	4716.495	39.346	scoop_ce05b588	GTAVIMap			—
+og6_scoop-container-395	Ящик SCOOP · На пляже	-4468	9389	1.073	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-396	Ящик SCOOP · липкие бомбы	981.142	2779.98	4.19	xyz	981.142	2779.98	4.515	scoop_c49278f5	GTAVIMap			—
+og6_scoop-container-219	Ящик SCOOP	-1554.283	741.784	3.206	xyz	-1554.283	741.784	3.095	scoop_009f391d	GTAVIMap			—
+og6_scoop-container-270	Ящик SCOOP	-5098.418	1621.279	22.872	xyz	-5098.418	1621.279	22.993	scoop_9d78cd56	GTAVIMap			—
+og6_scoop-container-301	Ящик SCOOP	-2038	-2049	3.532	xyz	-2037.986	-2049.053	4.209	scoop_dfb162bc	GTAVIMap			—
+og6_scoop-container-397	Ящик SCOOP · у ручной тележки	-6611.371	-6847.707	1.927	xyz	-6611.371	-6847.707	2.813	scoop_5d2cdda3	GTAVIMap			Деревянный ящик. Совпадает описание типа, взаимно ближайшая позиция в слое SCOOP. Высота проверена по модели.
+og6_scoop-container-398	Ящик SCOOP · склад больницы, у красных баков	986	2142	15.773	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-399	Ящик SCOOP · кладовая больницы, у бочек	1049.338	2166.227	1.622	xyz	1049.338	2166.227	2.789	scoop_54818730	GTAVIMap			Деревянный ящик. Совпадает описание типа, взаимно ближайшая позиция в слое SCOOP. Учтён этаж внутри здания.
+og6_scoop-container-400	Контейнер SCOOP · вход на склад	-2886	3215	23.545	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-421	Ящик SCOOP (у штабелей досок)	-2493.003	-2659.213	3.176	xyz	-2493.003	-2659.213	3.112	scoop_8fa1e8f2	GTAVIMap			Деревянный ящик. Совпадает описание типа, взаимно ближайшая позиция в слое SCOOP. Высота проверена по модели.
+og6_scoop-container-422	Ящик SCOOP	-2893.167	-1546.597	7.206	xyz	-2893.167	-1546.597	2.617	scoop_a00225e4	GTAVIMap			—
+og6_scoop-container-423	Контейнер SCOOP	-1391	7047	30.604	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-424	Ящик SCOOP	-1627.876	828.837	2.844	xyz	-1627.876	828.837	2.673	scoop_b06cea59	GTAVIMap			—
+og6_scoop-container-425	Ящик SCOOP	-2475.073	1172.883	6.767	xyz	-2475.073	1172.883	6.876	scoop_96c6be10	GTAVIMap			—
+og6_scoop-container-426	Ящик SCOOP	-928	936	12.931	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-427	Ящик SCOOP (снаружи офиса)	-4019.81	6853.792	100.069	xyz	-4019.81	6853.792	102.815	scoop_9dfb459d	GTAVIMap			У входа в офис наверху. Из двух ящиков выбран верхний, выше первого на 3 м.
+og6_scoop-container-428	Ящик SCOOP · западный	-1228.737	7213.654	32.443	xyz	-1228.737	7213.654	33.109	scoop_9ed09d76	GTAVIMap			Второй из двух деревянных ящиков на том же фото.
+og6_scoop-container-429	Контейнер SCOOP · юго-восток	-655.11	-2881.509	0.865	xyz	-655.11	-2881.509	1.43	scoop_ff60e18f	GTAVIMap			В исходном описании два контейнера. Два объекта на одной высоте, расстояние 21 м.
+og6_scoop-container-430	Ящик SCOOP · северо-восток	-2870.089	-2761.822	10.902	xyz	-2870.089	-2761.822	11.038	scoop_87f734b2	GTAVIMap			Два разных ключа деревянных ящиков в одном месте. Сверены XYZ обеих позиций.
+og6_scoop-container-431	Ящик SCOOP · средний	-5101.099	1819.33	27.809	xyz	-5101.099	1819.33	28.938	scoop_d1dc8990	GTAVIMap			На снимке группа деревянных ящиков. Три разные модели размещены рядом, совпадают в двух справочниках.
+og6_scoop-container-432	Ящик SCOOP · западный	-5102.778	1820.277	27.859	xyz	-5102.778	1820.277	28.908	scoop_deed721b	GTAVIMap			На снимке группа деревянных ящиков. Три разные модели размещены рядом, совпадают в двух справочниках.
+og6_scoop-container-433	Ящик SCOOP · юго-восток	-5098.118	1608.137	22.729	xyz	-5098.118	1608.137	22.79	scoop_e4f10d10	GTAVIMap			На снимке два открытых ящика с логотипом SCOOP. Каждый имеет собственную позицию.
+og6_scoop-container-434	Ящик SCOOP · западный	-2814.987	-2879.604	15.569	xyz	-2814.987	-2879.604	15.553	scoop_8e86f979	GTAVIMap			Два отдельных деревянных ящика на одной высоте. Оба совпадают в двух справочниках.
+og6_scoop-container-435	Ящик SCOOP	-5310.444	1623.255	21.018	xyz	-5310.444	1623.255	20.98	scoop_5163c7f1	GTAVIMap			В одном месте два разных типа объекта. На снимке показан открытый контейнер.
+og6_scoop-container-436	Ящик SCOOP	-2643.063	-2844.815	11.049	xyz	-2643.063	-2844.815	11.065	scoop_db6326a6	GTAVIMap			Контейнер и отдельный деревянный ящик на расстоянии 3 м. У каждого свой ключ.
+og6_scoop-container-437	Ящик SCOOP · северо-запад	-8417.869	4849.961	4.332	xyz	-8417.869	4849.961	4.022	scoop_790626fc	GTAVIMap			На снимке и в описании два деревянных ящика в контейнере. На высоте 4 м стоят рядом два объекта в 1,4 м друг от друга.
+og6_scoop-container-438	Ящик SCOOP · западный	-559.498	1320.197	51	xyz	-559.498	1320.197	50.35	scoop_94c38635	GTAVIMap			Описаны два деревянных ящика у лесов. Подтверждены два ключа в 1,5 м друг от друга и уровень 50,3 м.
+og6_scoop-container-439	Контейнер SCOOP · западнее	547.686	-796.642	3.902	xyz	547.686	-796.642	6.928	scoop-port-west	LootGoblinTracker			Два контейнера у штабелей Navitrak подтверждены на высоте 6,93 м. Верхняя позиция хранится отдельно для проверки доступа.
+og6_scoop-container-401	Ящик SCOOP (главный склад)	-1523.33	731.873	3.016	xyz	-1523.33	731.873	3.186	scoop_0f2afa14	GTAVIMap			Деревянный ящик. Совпадает описание типа, взаимно ближайшая позиция в слое SCOOP. Учтён этаж внутри здания.
+og6_scoop-container-402	Ящик SCOOP	-2330.801	772.129	2.293	xyz	-2330.801	772.129	2.52	scoop_4166fd5b	GTAVIMap			Деревянный ящик. Совпадает описание типа, взаимно ближайшая позиция в слое SCOOP. Учтён этаж внутри здания.
+og6_scoop-container-403	Ящик SCOOP (за мусорными баками)	-3151.907	-3047.306	4.99	xyz	-3151.907	-3047.306	5.275	scoop_60a15237	GTAVIMap			Деревянный ящик. Совпадает описание типа, взаимно ближайшая позиция в слое SCOOP. Высота проверена по модели.
+og6_scoop-container-404	Ящик SCOOP (кладовая магазина)	-6375.365	-6408.754	1.557	xyz	-6375.365	-6408.754	1.717	scoop_d372e889	GTAVIMap			Деревянный ящик. Совпадает описание типа, взаимно ближайшая позиция в слое SCOOP. Высота проверена по модели.
+og6_scoop-container-405	Ящик SCOOP	-1729.051	-2303.402	3.654	xyz	-1729.051	-2303.402	3.96	scoop_4e640e9e	GTAVIMap			Деревянный ящик. Совпадает описание типа, взаимно ближайшая позиция в слое SCOOP. Высота проверена по модели.
+og6_scoop-container-406	Ящик SCOOP · восточный	-558.194	1320.947	51	xyz	-558.194	1320.947	50.35	scoop_43c8c6d6	GTAVIMap			Описаны два деревянных ящика у лесов. Подтверждены два ключа в 1,5 м друг от друга и уровень 50,3 м.
+og6_scoop-container-407	Ящик SCOOP (склад Национальной гвардии)	1079.142	1.542	3.927	xyz	1079.142	1.542	4.033	scoop_61a4459e	GTAVIMap			Деревянный ящик. Совпадает описание типа, взаимно ближайшая позиция в слое SCOOP. Учтён этаж внутри здания.
+og6_scoop-container-408	Ящик SCOOP	-1915.912	422.672	1.87	xyz	-1915.912	422.672	2.397	scoop_9e0c431b	GTAVIMap			Деревянный ящик. Совпадает описание типа, взаимно ближайшая позиция в слое SCOOP. Учтён этаж внутри здания.
+og6_scoop-container-409	Ящик SCOOP (склад)	-2007	430	13.45	open								На эту модель претендует другая метка.
+og6_scoop-container-410	Ящик SCOOP (склад Lando Corp)	-6235.08	3458.197	7.951	xyz	-6235.08	3458.197	7.709	scoop_4b2f0917	GTAVIMap			Внутри склада Lando Corp у стеллажей находятся деревянный ящик и его игровая модель. Используется уровень пола, а не крыши.
+og6_scoop-container-411	Ящик SCOOP (мастерская)	798.634	-1777.409	1.432	xyz	798.634	-1777.409	2.063	scoop_9e01dc87	GTAVIMap			Деревянный ящик. Совпадает описание типа, взаимно ближайшая позиция в слое SCOOP. Учтён этаж внутри здания.
+og6_scoop-container-412	Ящик SCOOP (к северу от здания)	-572.267	1343.304	1.742	xyz	-572.267	1343.304	2.19	scoop_548b3baa	GTAVIMap			Деревянный ящик. Совпадает описание типа, взаимно ближайшая позиция в слое SCOOP. Высота проверена по модели.
+og6_scoop-container-413	Ящик SCOOP	-90.125	2125.547	1.922	xyz	-90.125	2125.547	2.038	scoop_175aee5c	GTAVIMap			Деревянный ящик. Совпадает описание типа, взаимно ближайшая позиция в слое SCOOP. Учтён этаж внутри здания.
+og6_scoop-container-414	Ящик SCOOP (внутри грузового контейнера)	-3501	-2338	11.167	open								Объект дальше 20 м. Ближайшая модель не принята.
+og6_scoop-container-415	Ящик SCOOP (погрузочная площадка)	-3168.696	-1153.359	3.638	xyz	-3168.696	-1153.359	3.913	scoop_1f84ebf9	GTAVIMap			Деревянный ящик. Совпадает описание типа, взаимно ближайшая позиция в слое SCOOP. Высота проверена по модели.
+og6_scoop-container-416	Ящик SCOOP	-1323.732	-229.039	2.34	xyz	-1323.732	-229.039	2.335	scoop_11c68b08	GTAVIMap			Деревянный ящик. Совпадает описание типа, взаимно ближайшая позиция в слое SCOOP. Высота проверена по модели.
+og6_scoop-container-417	Контейнер SCOOP (грузовая баржа)	1966.034	-1029.872	0.18	xyz	1966.034	-1029.872	2.682	scoop_5836a748	GTAVIMap			—
+og6_scoop-container-418	Ящик SCOOP (ставни No Parking)	-1447.936	587.771	2.567	xyz	-1447.936	587.771	2.443	scoop_c0b82212	GTAVIMap			Деревянный ящик. Совпадает описание типа, взаимно ближайшая позиция в слое SCOOP. Высота проверена по модели.
+og6_scoop-container-419	Контейнер SCOOP · центр порта	562.391	-795.026	4.111	xyz	562.391	-795.026	6.93	scoop-port-center	LootGoblinTracker			Два контейнера у штабелей Navitrak подтверждены на высоте 6,93 м. Верхняя позиция хранится отдельно для проверки доступа.

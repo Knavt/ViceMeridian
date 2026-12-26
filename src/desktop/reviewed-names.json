@@ -4254,5 +4254,276 @@
   ],
   [],
   "parts"
+ ],
+ "og6_scoop-container-171": [
+  "SCOOP crate · blue bins",
+  "Ящик SCOOP · синие баки",
+  "SCOOP 木箱 · 蓝色箱堆旁",
+  "Caja SCOOP · cubos azules",
+  [
+   "SCOOP · Box"
+  ],
+  [],
+  "parts"
+ ],
+ "og6_yellow-loot-box-037": [
+  "SCOOP crate",
+  "Ящик SCOOP",
+  "SCOOP 木箱",
+  "Caja SCOOP",
+  [
+   "Yellow loot box",
+   "Yellow Loot Box"
+  ],
+  [],
+  "parts"
+ ],
+ "og6_hidden-package-262": [
+  "SCOOP crate",
+  "Ящик SCOOP",
+  "SCOOP 木箱",
+  "Caja SCOOP",
+  [
+   "Wooden Crate (Trauma Kit and Adrenaline)"
+  ],
+  [],
+  "parts"
+ ],
+ "og6_hidden-package-237": [
+  "SCOOP crate · east",
+  "Ящик SCOOP · восточный",
+  "SCOOP 木箱 · 东侧",
+  "Caja SCOOP · este",
+  [
+   "Wooden Boxes (grenade launcher, wallet)"
+  ],
+  [],
+  "parts"
+ ],
+ "og6_scoop-container-025": [
+  "SCOOP container · northwest",
+  "Контейнер SCOOP · северо-запад",
+  "SCOOP 集装箱 · 西北",
+  "Contenedor SCOOP · noroeste",
+  [
+   "SCOOP container · 2",
+   "SCOOP Containers (2)"
+  ],
+  [],
+  "parts"
+ ],
+ "og6_scoop-container-245": [
+  "SCOOP container",
+  "Контейнер SCOOP",
+  "SCOOP 集装箱",
+  "Contenedor SCOOP",
+  [
+   "SCOOP container",
+   "SCOOP Container"
+  ],
+  [],
+  "parts"
+ ],
+ "og6_scoop-container-298": [
+  "SCOOP container",
+  "Контейнер SCOOP",
+  "SCOOP 集装箱",
+  "Contenedor SCOOP",
+  [
+   "SCOOP container",
+   "SCOOP Container"
+  ],
+  [],
+  "parts"
+ ],
+ "og6_scoop-container-226": [
+  "SCOOP crate · southwest",
+  "Ящик SCOOP · юго-запад",
+  "SCOOP 木箱 · 西南",
+  "Caja SCOOP · suroeste",
+  [
+   "SCOOP container",
+   "SCOOP Container"
+  ],
+  [],
+  "parts"
+ ],
+ "og6_scoop-container-227": [
+  "SCOOP crate · east",
+  "Ящик SCOOP · восточный",
+  "SCOOP 木箱 · 东侧",
+  "Caja SCOOP · este",
+  [
+   "SCOOP container",
+   "SCOOP Container"
+  ],
+  [],
+  "parts"
+ ],
+ "og6_scoop-container-235": [
+  "SCOOP crate · northwest",
+  "Ящик SCOOP · северо-запад",
+  "SCOOP 木箱 · 西北",
+  "Caja SCOOP · noroeste",
+  [
+   "SCOOP container",
+   "SCOOP Container"
+  ],
+  [],
+  "parts"
+ ],
+ "og6_scoop-container-236": [
+  "SCOOP crate · east",
+  "Ящик SCOOP · восточный",
+  "SCOOP 木箱 · 东侧",
+  "Caja SCOOP · este",
+  [
+   "SCOOP container",
+   "SCOOP Container"
+  ],
+  [],
+  "parts"
+ ],
+ "og6_scoop-container-391": [
+  "SCOOP crate · southeast",
+  "Ящик SCOOP · юго-восток",
+  "SCOOP 木箱 · 东南",
+  "Caja SCOOP · sureste",
+  [
+   "SCOOP crates · 2",
+   "SCOOP Crates (2)"
+  ],
+  [],
+  "parts"
+ ],
+ "og6_scoop-container-406": [
+  "SCOOP crate · east",
+  "Ящик SCOOP · восточный",
+  "SCOOP 木箱 · 东侧",
+  "Caja SCOOP · este",
+  [
+   "SCOOP Crates (2)"
+  ],
+  [],
+  "parts"
+ ],
+ "og6_scoop-container-419": [
+  "SCOOP container · port centre",
+  "Контейнер SCOOP · центр порта",
+  "SCOOP 集装箱 · 港口中心",
+  "Contenedor SCOOP · centro del puerto",
+  [
+   "2x SCOOP Containers"
+  ],
+  [],
+  "parts"
+ ],
+ "og6_scoop-container-428": [
+  "SCOOP crate · west",
+  "Ящик SCOOP · западный",
+  "SCOOP 木箱 · 西侧",
+  "Caja SCOOP · oeste",
+  [],
+  [],
+  "parts"
+ ],
+ "og6_scoop-container-429": [
+  "SCOOP container · southeast",
+  "Контейнер SCOOP · юго-восток",
+  "SCOOP 集装箱 · 东南",
+  "Contenedor SCOOP · sureste",
+  [],
+  [],
+  "parts"
+ ],
+ "og6_scoop-container-430": [
+  "SCOOP crate · northeast",
+  "Ящик SCOOP · северо-восток",
+  "SCOOP 木箱 · 东北",
+  "Caja SCOOP · noreste",
+  [],
+  [],
+  "parts"
+ ],
+ "og6_scoop-container-431": [
+  "SCOOP crate · middle",
+  "Ящик SCOOP · средний",
+  "SCOOP 木箱 · 中间",
+  "Caja SCOOP · centro",
+  [],
+  [],
+  "parts"
+ ],
+ "og6_scoop-container-432": [
+  "SCOOP crate · west",
+  "Ящик SCOOP · западный",
+  "SCOOP 木箱 · 西侧",
+  "Caja SCOOP · oeste",
+  [],
+  [],
+  "parts"
+ ],
+ "og6_scoop-container-433": [
+  "SCOOP crate · southeast",
+  "Ящик SCOOP · юго-восток",
+  "SCOOP 木箱 · 东南",
+  "Caja SCOOP · sureste",
+  [],
+  [],
+  "parts"
+ ],
+ "og6_scoop-container-434": [
+  "SCOOP crate · west",
+  "Ящик SCOOP · западный",
+  "SCOOP 木箱 · 西侧",
+  "Caja SCOOP · oeste",
+  [],
+  [],
+  "parts"
+ ],
+ "og6_scoop-container-435": [
+  "SCOOP crate",
+  "Ящик SCOOP",
+  "SCOOP 木箱",
+  "Caja SCOOP",
+  [],
+  [],
+  "parts"
+ ],
+ "og6_scoop-container-436": [
+  "SCOOP crate",
+  "Ящик SCOOP",
+  "SCOOP 木箱",
+  "Caja SCOOP",
+  [],
+  [],
+  "parts"
+ ],
+ "og6_scoop-container-437": [
+  "SCOOP crate · northwest",
+  "Ящик SCOOP · северо-запад",
+  "SCOOP 木箱 · 西北",
+  "Caja SCOOP · noroeste",
+  [],
+  [],
+  "parts"
+ ],
+ "og6_scoop-container-438": [
+  "SCOOP crate · west",
+  "Ящик SCOOP · западный",
+  "SCOOP 木箱 · 西侧",
+  "Caja SCOOP · oeste",
+  [],
+  [],
+  "parts"
+ ],
+ "og6_scoop-container-439": [
+  "SCOOP container · port west",
+  "Контейнер SCOOP · западнее",
+  "SCOOP 集装箱 · 港口西侧",
+  "Contenedor SCOOP · oeste del puerto",
+  [],
+  [],
+  "parts"
  ]
 }

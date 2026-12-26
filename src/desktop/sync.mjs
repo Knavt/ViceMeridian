@@ -7,14 +7,17 @@ const randyModels=new Map(Object.entries({
 }).map(([model,n])=>[model,'og6_vehicle-request-'+n]));
 
 const objectTypes=new Map([['30c4edff75b22870','og6_scoop'],['1beed6bac0323ac3','og6_loot']]);
+// Keep the inclusive limits stable when subtracting large world coordinates.
+const pinTolerance=.10+1e-9,objectTolerance=.20+1e-9;
 // Multiple possible objects share these approximate pins, including stacks.
 const ambiguousContainers=new Set([
  ...['226','227','235','236','245','298','392'].map(n=>'og6_scoop-container-'+n),
  ...['172','182','219','592','637','638','690','739','741','760','822','927','928','1147'].map(n=>'og6_yellow-loot-box-'+n)
 ]);
-export function makeActionIndex(items){
+export function makeActionIndex(items,scoopObjects={}){
  const targets=new Map([['og6_scoop',[]],['og6_loot',[]]]);
  const requests=new Set(randyModels.values()),deliveries=new Set(),containers=new Set(),blocked=new Set(),aliases=new Set();
+ const bindings=new Map(),keys=new Set(),duplicateKeys=new Set();
  for(const p of items){
    if(p.c==='og6_request'&&requests.has(p.id))deliveries.add(p.id);
    const paired=(p.c==='og6_loot'||p.extraCat==='og6_loot')&&p.alt?.c==='og6_loot';
@@ -28,6 +31,20 @@ export function makeActionIndex(items){
    group.push(p);containers.add(p.id);
    const original=chest?p.alt:p;
    if(ambiguousContainers.has(original.id)||/контейнеры|ящики|containers|crates|loot boxes|[(][2-9][)]/i.test(original.n))blocked.add(p.id);
+   const ref=p.c==='og6_scoop'&&scoopObjects?.[p.id];
+   if(!Array.isArray(ref)||ref.length!==4)continue;
+   const [x,y,z,key]=ref;
+   if(![x,y,z].every(Number.isFinite)||typeof key!=='string'||!key.trim())continue;
+   if(keys.has(key))duplicateKeys.add(key);
+   keys.add(key);
+   bindings.set(p,ref);
+ }
+ // A group label can be tracked by an exact object, never by proximity.
+ const exactOnly=new Set(blocked);
+ const aligned=(p,ref)=>Math.hypot(p.x-ref[0],p.y-ref[1])<=pinTolerance;
+ for(const [p,ref] of bindings){
+   if(duplicateKeys.has(ref[3])){blocked.add(p.id);exactOnly.add(p.id)}
+   else if(aligned(p,ref))blocked.delete(p.id);
  }
  function match(a){
    if(a?.kind==='randy'){
@@ -35,8 +52,20 @@ export function makeActionIndex(items){
      return deliveries.has(id)?id:null;
    }
    if(a?.kind!=='loot'||typeof a.fresh!=='boolean'||![a.x,a.y,a.z].every(Number.isFinite)||(a.x===0&&a.y===0))return null;
-   const group=targets.get(objectTypes.get(a.model));
+   const type=objectTypes.get(a.model),group=targets.get(type);
    if(!group)return null;
+   // Object coordinates are independent of terrain height. Recheck the
+   // current pin because edits can move it after the index has been built.
+   if(type==='og6_scoop'){
+     let exact=null;
+     for(const [p,ref] of bindings){
+       if(Math.abs(a.x-ref[0])>objectTolerance||Math.hypot(a.x-ref[0],a.y-ref[1],a.z-ref[2])>objectTolerance)continue;
+       if(exact!==null||duplicateKeys.has(ref[3])||!aligned(p,ref)||
+          (Number.isFinite(p.gameZ)&&Math.abs(p.gameZ-a.z)>2))return null;
+       exact=p.id;
+     }
+     if(exact!==null)return exact;
+   }
    // Use object coordinates, never the player's position. Approximate terrain
    // elevations are not reliable on roofs. A captured gameZ can exclude a floor.
    const radius=a.fresh?8:4;
@@ -44,7 +73,8 @@ export function makeActionIndex(items){
    for(const p of group){
      if(Math.hypot(a.x-p.x,a.y-p.y)>radius)continue;
      if(Number.isFinite(p.gameZ)&&Math.abs(p.gameZ-a.z)>2)continue;
-     if(hit||blocked.has(p.id))return null;
+     const ref=bindings.get(p);
+     if(hit||exactOnly.has(p.id)||(ref&&aligned(p,ref)&&Math.abs(ref[2]-a.z)>2))return null;
      hit=p.id;
    }
    return hit;

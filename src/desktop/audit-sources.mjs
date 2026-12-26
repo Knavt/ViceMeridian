@@ -57,9 +57,9 @@ const noLongerListed=raw.filter(p=>p.id.startsWith('og6_')&&!p.id.startsWith('og
  .map(p=>[p.id,removed.get(p.id)||'Review',index.has(canonical(p.id))?canonical(p.id):null]);
 // Coordinate agreement measures coverage only. No event or progress is created.
 // Compare both ways: several objects may be grouped under a single map marker.
-const actions=makeActionIndex(db.items);
+const actions=makeActionIndex(db.items,revision.scoopObjects);
 function containers(category,model,rows){
- const markers=db.items.filter(p=>p.c===category||p.extraCat===category);
+ const markers=db.items.filter(p=>actions.containers.has(p.id)&&(p.c===category||p.extraCat===category));
  const objects=rows.map(v=>{
    const [x,y,z]=v.slice(-3);
    assert([x,y,z].every(Number.isFinite));

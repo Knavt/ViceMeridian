@@ -15,14 +15,14 @@ const old=load(1),now=load(2);
 const duplicates=Object.entries(rev.duplicates);
 assert.equal(duplicates.length,1071);
 const sites=Object.entries(rev.sites);
-assert.equal(sites.length,613);
+assert.equal(sites.length,639);
 const protectedSites=load(2,new Set(Object.keys(rev.sites)));
 for(const [id,primary] of sites){
  assert.equal(now.aliases.get(id),primary);
  assert(protectedSites.byId.has(id)&&protectedSites.byId.has(primary));
 }
 const reviewed=duplicates.length+sites.length;
-assert.equal(now.byId.size,13905-reviewed);
+assert.equal(now.byId.size,13917-reviewed);
 assert.equal(now.byId.size,now.db.total);
 assert.equal(old.byId.size,13528);
 assert.equal(now.aliases.size,1084+reviewed+now.db.packAliases.size);
@@ -74,7 +74,8 @@ for(let i=1;i<=12;i++){
 assert.equal(now.aliases.get('og6_easter-egg-068'),'og6_easter-egg-064');
 assert.equal(now.aliases.get('og6_easter-egg-308'),'ec_trash_island_01a_-7797_-3407');
 assert.equal(json('safes.json')['og6_easter-egg-064'].door,'3612');
-assert(!now.byId.get('og6_scoop-container-312').img);
+assert.equal(now.aliases.get('og6_scoop-container-312'),'og6_scoop-container-209');
+assert(!now.byId.has('og6_scoop-container-312'));
 assert(!layer.categories.some(c=>/Open GTA 6 Map/.test(c.guide)));
 assert.equal(now.aliases.get('og6_weapon-spawn-024'),'uw_sec_smg_blood');
 assert.equal(now.aliases.get('og6_easter-egg-036'),'og6_hidden-package-018');
@@ -88,7 +89,7 @@ for(const [id,primary] of vehicles){
  assert.equal(car.y,car.alt.y);
  assert.equal(car.z,car.alt.z);
 }
-assert.equal([...now.db.items,...json('../../updates/catalog-v2.json').add].filter(x=>x.c==='og6_scoop').length,422);
+assert.equal([...now.db.items,...json('../../updates/catalog-v2.json').add].filter(x=>x.c==='og6_scoop'&&!now.db.packAliases.has(x.id)).length,434);
 for(const [a,b,,,,reason] of rev.audit){
  if(a==='v_0x36847191_-6372_3572'&&b==='og6_nightclub-002'){
    // The pool table now belongs to the arcade layer. Keep the nightclub separate.

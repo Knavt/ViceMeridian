@@ -11,9 +11,9 @@
 
 **Pick the stops. Let the map keep track.** Turn on the categories you want or add individual places to a list. ViceMeridian orders the stops, draws the route and keeps the next destination on the right. With a compatible live tracker, a confirmed pickup can advance the in-game waypoint after the collected pin disappears from the map.
 
-| 12,249 locations | 70 categories | 2 map views | 4 languages |
+| 12,234 locations | 70 categories | 2 map views | 4 languages |
 | --- | --- | --- | --- |
-| Included in catalog v2.4 | From trading cards to stunt jumps | Offline vector 2D and 3D terrain, day and night | English, Russian, Simplified Chinese and Spanish |
+| Included in catalog v2.5 | From trading cards to stunt jumps | Offline vector 2D and 3D terrain, day and night | English, Russian, Simplified Chinese and Spanish |
 
 The [review of 7,809 locations](docs/marker-review-2.1.20.tsv) separates confirmed matches from approximate and unconfirmed sites. The [catalog review](docs/marker-updates.md) combined [1,071 pairs of duplicate markers](docs/marker-merges.tsv) and [454 other locations](docs/reviewed-sites.tsv). Both IDs still work. A personal position edit, note or photo can keep two markers separate, so your map may show more locations.
 

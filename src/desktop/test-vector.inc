@@ -292,7 +292,7 @@
  enabledCats.clear();enabledCats.add('og6_loot');
  activeSubFilters.set('og6_loot','yellow');
  const boxes=poiItems.filter(filterAllows);
- ok(boxes.length===1151&&boxes.every(p=>p.c==='og6_loot'&&!codeFilterPoint(p)),'yellow boxes only');
+ ok(boxes.length===1150&&boxes.every(p=>p.c==='og6_loot'&&!codeFilterPoint(p)),'yellow boxes only');
  activeSubFilters.clear();enabledCats.add('cajas_fuertes');buildFilterDrawer();updateProgressUI();
  flyTo(-289,2214,750,0,0,300);await sleep(1200);
  openPoiCard(crate);

@@ -214,7 +214,7 @@ async function integrate(db){
  aliasMap=result.aliases;
  // These kit IDs confirm ownership only, not identity across catalogues.
  Object.assign(tables.weapons,tables.inventory);
- tables.actions=makeActionIndex(db.items);
+ tables.actions=makeActionIndex(db.items,revision.scoopObjects);
  availableIds=new Set([...db.items.map(i=>i.id),...aliasMap.keys()]);
  review.merged=result.merged.length;
  review.pending=result.ambiguous.length;
