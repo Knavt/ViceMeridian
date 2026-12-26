@@ -4,7 +4,7 @@ Revision 1 combines the original 4,926 locations with 9,418 Open GTA 6 Map entri
 
 Revision 2 adds 812 points. Its first pass merged 217 reviewed pairs, consolidated 75 identical service rows, redirected two duplicate IDs and withdrew one record. Together with revision 1, that accounts for 1,112 aliases.
 
-The `duplicates` table in [revision2.json](../../data/revision2.json) lists [1,059 reviewed pairs](../../docs/marker-merges.tsv). The `sites` table connects [317 further records](../../docs/reviewed-sites.tsv) to verified locations. A clean profile has 2,462 aliases and 12,564 locations before the pack. The v2.4 pack adds 29 locations and adjusts 2,411 positions, bringing the [total](../../data/catalog.lock.json) to **12,593 locations across 70 categories**.
+The `duplicates` table in [revision2.json](../../data/revision2.json) lists [1,071 reviewed pairs](../../docs/marker-merges.tsv). The `sites` table connects [454 further records](../../docs/reviewed-sites.tsv) to verified locations. A clean profile has 2,609 aliases and 12,380 locations before the pack. The v2.4 pack adds 29 locations and adjusts 2,411 positions, bringing the [total](../../data/catalog.lock.json) to **12,409 locations across 70 categories**.
 
 The desktop app loads older profiles on the current map and retains their progress and personal edits. The revision 1 toggle has been removed. The updates panel can still restore a previous v2 marker pack when one is available.
 
@@ -22,7 +22,7 @@ For an optional report on the original merge, pass a copy of the progress file a
 
 The initial review covered 1,062 candidates. Check the four kit-distance cases before changing the matching rules. Matching equipment can occur at distinct locations. Only available reference images from the local data pack are included.
 
-The desktop worker starts with the map. Direct mappings cover **2,042 distinct pins**. Collection flags cover 1,368 pins, activity statistics cover 546 and inventory checks cover 129. The Crabshack VF5 SMG pickup (`og6_weapon-spawn-024`) and inventory entry (`uw_sec_smg_blood`) share the same game identifier, `2644608695` in decimal or `9da186b7` in hex. [The coverage test](test-coverage.mjs) checks that both resolve to one pin. Inventory therefore adds 128 distinct pins. It confirms ownership only. A kit containing several weapons requires every one of them. The separate [inventory bindings](tracker/inventory.json) keep item ownership independent of the catalog merge.
+The desktop worker starts with the map. Direct mappings cover **2,047 distinct pins**. Collection flags cover 1,373 pins, activity statistics cover 546 and inventory checks cover 129. The Crabshack VF5 SMG pickup (`og6_weapon-spawn-024`) and inventory entry (`uw_sec_smg_blood`) share the same game identifier, `2644608695` in decimal or `9da186b7` in hex. [The coverage test](test-coverage.mjs) checks that both resolve to one pin. Inventory therefore adds 128 distinct pins. It confirms ownership only. A kit containing several weapons requires every one of them. The separate [inventory bindings](tracker/inventory.json) keep item ownership independent of the catalog merge.
 
 Use **Settings → General → Game → Install / repair** to update VISE scripts after updating the app. The old scripts are backed up. For ordinary pickups with no direct mapping, a changed counter and one matching candidate within 15 m are required. Hidden categories still sync.
 

@@ -13,21 +13,21 @@ function load(version,personal=new Set()){
 }
 const old=load(1),now=load(2);
 const duplicates=Object.entries(rev.duplicates);
-assert.equal(duplicates.length,1059);
+assert.equal(duplicates.length,1071);
 const sites=Object.entries(rev.sites);
-assert.equal(sites.length,317);
+assert.equal(sites.length,454);
 const protectedSites=load(2,new Set(Object.keys(rev.sites)));
 for(const [id,primary] of sites){
  assert.equal(now.aliases.get(id),primary);
  assert(protectedSites.byId.has(id)&&protectedSites.byId.has(primary));
 }
 const reviewed=duplicates.length+sites.length;
-assert.equal(now.byId.size,13940-reviewed);
+assert.equal(now.byId.size,13905-reviewed);
 assert.equal(now.byId.size,now.db.total);
-assert.equal(old.byId.size,13526);
-assert.equal(now.aliases.size,1086+reviewed);
+assert.equal(old.byId.size,13528);
+assert.equal(now.aliases.size,1084+reviewed);
 assert.equal(rev.audit.length,1062);
-assert.equal(now.ambiguous.length,403);
+assert.equal(now.ambiguous.length,370);
 assert.equal(now.aliases.get('og6_random-event-1132'),'og6_random-event-862');
 assert.equal(now.byId.get('og6_random-event-862').x,-6335);
 assert.equal(now.byId.get('og6_random-event-862').y,4558);
@@ -96,7 +96,13 @@ for(const [a,b,,,,reason] of rev.audit){
    assert.equal(now.aliases.get('og6_pool-005'),a);
    assert.notEqual(now.aliases.get(b),a);
  }else assert(old.ambiguous.some(x=>x[0]===a&&x[1]===b));
- assert(now.byId.has(now.aliases.get(a)||a)&&now.byId.has(now.aliases.get(b)||b));
+ for(const id of [a,b]){
+   // The historical audit includes two ATM midpoints and one script trigger.
+   if(['atm_-687_1213','atm_-311_246','ec_killerkaren_confront_-4_3513'].includes(id)){
+     assert.equal(rev.withdrawn[id],null);
+     assert(!now.aliases.has(id)&&!now.byId.has(id));
+   }else assert(now.byId.has(now.aliases.get(id)||id),id);
+ }
  if(reason.startsWith('weapon_')){
    assert.deepEqual(weapons[a],weapons[b]);
    assert.equal(now.byId.get(a).x,rev.positions[a].x);
@@ -150,10 +156,10 @@ for(const k of Object.keys(rev.lookup))assert(!tables.lookup[k]);
 Object.assign(tables.lookup,rev.lookup);
 const ids=new Set([...now.byId.keys(),...now.aliases.keys()]);
 const run=(found,done=[])=>resolveFound(collect({playing:true,events:[],found,done},tables,ids),now.aliases);
-assert.equal(run(Object.fromEntries(Object.keys(rev.lookup).map(k=>[k,1]))).size,37);
-assert.equal(run(Object.fromEntries(Object.keys(tables.lookup).map(k=>[k,1])),[...Object.keys(tables.stat).map(h=>(+h).toString(16).padStart(8,'0')),...Object.values(weapons).flat()]).size,2042);
+assert.equal(run(Object.fromEntries(Object.keys(rev.lookup).map(k=>[k,1]))).size,41);
+assert.equal(run(Object.fromEntries(Object.keys(tables.lookup).map(k=>[k,1])),[...Object.keys(tables.stat).map(h=>(+h).toString(16).padStart(8,'0')),...Object.values(weapons).flat()]).size,2047);
 for(const c of now.db.categories)assert.equal(c.count,now.db.items.filter(i=>i.c===c.id||i.extraCat===c.id).length);
 for(const item of rev.items)assert([item.x,item.y,item.z].every(Number.isFinite)&&!item.estimated);
 for(const item of [...json('../../data/pois.json').items,...layer.items,...rev.items])if(item.d)assert(descriptions[textIndex[item.id][0]]);
 for(const row of descriptions)assert(row.length===4&&row.every(s=>s.trim()&&!/[<>]/.test(s)));
-console.log('PASS v1/v2, 1062 decisions, protected edits, category counts, 2042 direct checks, 4 languages');
+console.log('PASS v1/v2, 1062 decisions, protected edits, category counts, 2047 direct checks, 4 languages');

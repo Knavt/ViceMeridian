@@ -12,8 +12,6 @@ portal_10	portal_09	https://gta6briefing.com/guides/gta-6-vice-city-portal
 portal_11	portal_10	https://gta6briefing.com/guides/gta-6-vice-city-portal
 portal_12	portal_11	https://gta6briefing.com/guides/gta-6-vice-city-portal
 og6_vice-city-portal-014	portal_12	https://gta6briefing.com/guides/gta-6-vice-city-portal
-og6_easter-egg-082	og6_vice-city-portal-001	https://gta6briefing.com/guides/gta-6-vice-city-portal
-og6_easter-egg-083	portal_02	https://gta6briefing.com/guides/gta-6-vice-city-portal
 og6_random-event-916	og6_random-event-922	https://www.powerpyx.com/gta-6-gellhorns-missing-tourists-walkthrough/
 og6_random-event-044	og6_random-event-922	https://www.powerpyx.com/gta-6-gellhorns-missing-tourists-walkthrough/
 og6_random-event-862	og6_random-event-922	https://www.powerpyx.com/gta-6-gellhorns-missing-tourists-walkthrough/
@@ -222,14 +220,7 @@ og6_hunting-018	og6_hidden-package-018	og6_hunting-018
 og6_easter-egg-268	v_0xd4f31cf4_-1207_-1214	og6_easter-egg-268
 og6_easter-egg-287	v_0xd4f31cf4_-1207_-1214	og6_easter-egg-287
 v_0x03cdad54_-4820_4349	v_0x9b42c930_-5367_3480	https://www.powerpyx.com/gta-6-thrillbillies-check-out-the-mud-club-walkthrough/
-v_0xe5a812fe_-2778_-3032	v_0x2f494854_-2351_-5527	https://www.powerpyx.com/gta-6-coming-home-lucias-release-walkthrough/
-v_0x11ce1ee2_-2692_-2952	v_0x2f494854_-2351_-5527	https://www.powerpyx.com/gta-6-coming-home-lucias-release-walkthrough/
-v_0xfe5bfe97_-6329_-6592	v_0x4cb8cc47_-2548_-5863	https://www.powerpyx.com/gta-6-clear-skies-join-donnie-on-a-job-walkthrough/
-v_0x0a980553_1820_805	v_0x404ec96f_-1264_-426	https://www.powerpyx.com/gta-6-close-surveillance-spy-on-the-bodybuilders-walkthrough/
-v_0x8d56c37d_-1076_1579	v_0xb68ccbec_-475_1237	https://www.powerpyx.com/gta-6-crosstown-traffic-meet-raul-walkthrough/
 v_0xff9d7107_-388_1742	v_0xc78679a8_-611_740	https://www.powerpyx.com/gta-6-its-a-date-walkthrough/
-v_0x30f17e42_-2454_-5834	v_0xa4f1724d_-2247_-5274 v_0x69342474_-2350_-5536	https://www.powerpyx.com/gta-6-swamped-walkthrough/
-v_0x408331e8_-2899_4321	v_0x845ad609_1829_-94	https://www.powerpyx.com/gta-6-the-impaler-steal-the-impaler-walkthrough/
 uveh_sultan_workshop_rbshaw_preset3_-6435_3276	og6_vehicle-request-005	https://www.powerpyx.com/gta-6-collect-moses-gift-walkthrough/
 og6_vehicle-request-013	v_0xb68ccbec_-475_1237	https://www.powerpyx.com/gta-6-clonin-keys-makin-gs-steal-the-zorrusso-for-randy-walkthrough/
 og6_vehicle-request-002	og6_vehicle-request-013	https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/
@@ -258,8 +249,6 @@ uveh_tempesta_mis_robber_gtvhcl_after_-1825_442	v_0x69804b7d_-2642_826	https://w
 miss_cap2_tyrone_smg	v_0x11609837_-5159_6904	https://www.powerpyx.com/gta-6-collect-tyrones-gift-walkthrough/
 v_0x8037df2a_-1283_3704	og6_random-event-105	https://www.powerpyx.com/gta-6-collect-chemicals-for-kyle-walkthrough/
 v_0xd1d619dd_-3988_4038	v_0x8037df2a_-1283_3704	https://www.powerpyx.com/gta-6-buddy-check-on-kyle-walkthrough/
-v_0xd1d619dd_-4007_4126	v_0x8037df2a_-1283_3704	https://www.powerpyx.com/gta-6-buddy-check-on-kyle-walkthrough/
-og6_easter-egg-107	v_0x8037df2a_-1283_3704	https://www.powerpyx.com/gta-6-buddy-check-on-kyle-walkthrough/
 og6_random-event-420	v_0xd1d619dd_-3988_4038	og6_random-event-420
 og6_unique-weapon-079	og6_random-event-377	og6_unique-weapon-079
 og6_random-event-055	v_0xcc35fe30_-3820_-3405	https://www.powerpyx.com/gta-6-search-for-tree-effigies-locations-walkthrough/
@@ -334,3 +323,5 @@ uveh_maverick_stunts_underthebridge_p_-814_4400	all og6_bridge	https://www.magic
 og6_standout-vehicle-307	all og6_streetart	https://gta6-japan.com/en/guides/ahol-street-art-locations-blista/
 og6_vehicle-spawn-030	all og6_mural	og6_vehicle-spawn-030
 v_0xd831fcbc_-1411_-1281	all og6_mural	v_0xd831fcbc_-1411_-1281
+og6_easter-egg-126	og6_easter-egg-123 og6_easter-egg-124 og6_easter-egg-125	https://www.keengamer.com/articles/guides/gta-6-killer-karen-mission-walkthrough-all-4-victim-locations/
+og6_easter-egg-127	og6_easter-egg-123 og6_easter-egg-124 og6_easter-egg-125 og6_easter-egg-126	https://www.keengamer.com/articles/guides/gta-6-killer-karen-mission-walkthrough-all-4-victim-locations/

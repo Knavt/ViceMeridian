@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {validatePack,installPack,previewPack,loadPacks,empty,currentLayers,currentView} from './packs.mjs';
-import {merge,applyRevision,cardProgress} from './collections.mjs';
+import {merge,applyRevision,cardProgress,inSubfilter,cardStops,selectedCardKeys} from './collections.mjs';
 const read=f=>JSON.parse(readFileSync(new URL(f,import.meta.url)));
 const db=read('../../data/pois.json'),pack=read('../../updates/catalog-v2.json');
 const result=merge(db,read('../../data/open-map.json'),read('tracker/weapons.json'));
@@ -73,9 +73,26 @@ const cards=db.items.filter(p=>p.c==='og6_card'),cardCat=db.categories.find(c=>c
 const sets=cardCat.subfilters.filter(sf=>sf.size);
 assert.equal(sets.length,18);
 assert.equal(cardCat.size,480);
-assert.equal(cards.length,612);
+assert.equal(cards.length,593);
 assert.equal(cards.filter(p=>p.cardKey).length,482);
-assert.equal(cards.filter(p=>p.sf==='unassigned').length,1);
+const possible=cards.filter(p=>!p.cardKey),confirmed=cards.filter(p=>p.cardKey);
+assert.equal(possible.length,111);
+const scans=db.categories.find(c=>c.id==='og6_waink');
+assert.deepEqual(Object.fromEntries(scans.subfilters.map(s=>[s.id,s.count])),{Landmarks:31,Curiosities:35,Sculptures:23,other:38});
+assert.equal(db.items.find(p=>p.id==='og6_waink-curiosity-007').sf,'Landmarks');
+assert.equal(db.items.find(p=>p.id==='og6_waink-landmark-029').sf,'Curiosities');
+assert.deepEqual(cards.filter(p=>inSubfilter(p)),confirmed);
+assert.deepEqual(cards.filter(p=>inSubfilter(p,'all')),confirmed);
+assert.deepEqual(cards.filter(p=>inSubfilter(p,'unassigned')),possible);
+assert.deepEqual(cards.filter(p=>inSubfilter(p,'allLocations')),cards);
+assert.equal(cardCat.subfilters.find(s=>s.id==='unassigned').count,possible.length);
+assert.equal(cardProgress(cards,new Set(possible.map(p=>p.id))).get('all'),0);
+assert.equal(cardStops(cards,new Set(),'allLocations').length,480);
+assert.deepEqual(cardStops(possible,new Set(),'unassigned'),possible);
+const twin=cards.find(p=>p.id==='og6_card-right-wing-035');
+const owned=selectedCardKeys(cards,new Set([twin.id]));
+assert(!cardStops(cards,owned,'all').some(p=>p.cardKey===twin.cardKey));
+assert(cardStops(cards,new Set(),'all',twin).includes(twin));
 const flags={...read('tracker/ids.json').lookup,...read('../../data/revision2.json').lookup};
 const rows=readFileSync(new URL('../../docs/card-collections.tsv',import.meta.url),'utf8').trim().split(/\r?\n/).slice(1);
 assert.equal(rows.length,480);
@@ -92,6 +109,7 @@ assert.equal(allCards.size,480);
 for(const sf of sets){
  assert.equal(sf.names.length,4);
  assert.equal(cards.filter(p=>p.sf===sf.id).length,sf.count);
+ assert(!possible.some(p=>inSubfilter(p,sf.id)));
  assert.equal(cardProgress(cards,allCards).get(sf.id),sf.size);
 }
 assert.equal(cardProgress(cards,new Set(cards.map(p=>p.id))).get('all'),480);
@@ -118,7 +136,7 @@ function visit(p){
 }
 for(const p of db.items)visit(p);
 assert.equal(db.items.filter(p=>p.rewardFor).length,6);
-assert.equal(db.items.filter(p=>p.requires&&!p.rewardFor).length,329);
+assert.equal(db.items.filter(p=>p.requires&&!p.rewardFor).length,320);
 assert.deepEqual(pointsById.get('og6_random-event-862').requires,['og6_random-event-922']);
 assert.equal(pointsById.get('og6_random-event-687').requires.length,3);
 assert.equal(pointsById.get('uveh_maverick_stunts_underthebridge_p_-814_4400').requires.length,202);

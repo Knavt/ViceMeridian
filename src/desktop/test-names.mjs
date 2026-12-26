@@ -50,12 +50,11 @@ for(const [id,{names,size}] of sets){
  assert.equal(new Set(cards.map(p=>p.cardKey)).size,size,id);
 }
 for(const p of items.filter(p=>p.c==='og6_card')){
- if(p.sf==='unassigned'){assert.ok(!p.cardKey,p.id);continue}
+ if(!p.cardKey){assert.equal(p.sf,'unassigned',p.id);continue}
  const set=sets.get(p.sf),row=entry(p);
  assert.ok(set,p.id);
  assert.equal(row[5][0],set.ref,p.id);
  for(const [i,title] of set.names.entries())assert.ok(row[i]===title||row[i].startsWith(title+' · '),p.id);
- if(!p.cardKey)continue;
  const title=row.slice(0,4);
  if(editions.has(p.cardKey))assert.deepEqual(editions.get(p.cardKey),title,p.id);
  editions.set(p.cardKey,title);

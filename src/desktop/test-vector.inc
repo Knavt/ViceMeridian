@@ -102,11 +102,18 @@
  const cardRow=categoryRows.get('og6_card');
  if(cardRow.lastElementChild.getAttribute('aria-expanded')!=='true')cardRow.lastElementChild.click();
  const seriesList=cardRow.nextElementSibling;
- ok(seriesList.querySelectorAll('[data-sf]').length===20,'18 card sets, unknown and all');
+ ok(seriesList.querySelectorAll('[data-sf]').length===21,'18 sets, confirmed, possible and all locations');
+ const possibleCards=cardPoints.filter(isCardReport);
+ ok(possibleCards.length&&cardPoints.filter(filterAllows).length===482,'confirmed cards by default');
+ const reported=seriesList.querySelector('[data-sf="unassigned"]');
+ ok(reported.textContent.includes('Возможные находки')&&Number(reported.querySelector('.sf-n').textContent)===possibleCards.length,'reported places count');
+ reported.click();
+ ok(cardPoints.filter(filterAllows).every(isCardReport)&&filterAllows(possibleCards[0]),'reported places only');
+ ok(placeTitle(possibleCards[0])==='Возможная карточка'&&catalogSearch('Возможная карточка').some(hit=>isCardReport(hit.poi)),'generic report name and search');
  const club=seriesList.querySelector('[data-sf="clubfutbol"]');
  ok(club.querySelector('.sf-n').textContent.endsWith('/30'),'card edition count');
  club.click();
- ok(poiItems.filter(p=>p.c==='og6_card'&&filterAllows(p)).every(p=>p.sf==='clubfutbol'),'card set filter');
+ ok(cardPoints.filter(filterAllows).every(p=>p.cardKey&&p.sf==='clubfutbol'),'card set filter');
  seriesList.querySelector('[data-sf="all"]').click();
  cardRow.lastElementChild.click();
  out.cardSets=true;
@@ -375,12 +382,13 @@
    activeSubFilters.set('cajas_fuertes','claves');
    all.click();await sleep(400);
    ok(enabledCats.size===catById.size&&countActive()===poiItems.length&&visibleScreenPois.length,'enable all categories');
-   ok(!fdList.querySelector('.fd-cat:not(.on),.fd-sub-list:not([hidden])')&&!activeSubFilters.size,'all category controls');
+   ok(!fdList.querySelector('.fd-cat:not(.on),.fd-sub-list:not([hidden])')&&activeSubFilters.size===1&&activeSubFilters.get('og6_card')==='allLocations','all category controls');
    await flushProgress();
    ok(JSON.parse(await invoke('load_progress')).cats.length===catById.size,'persist all categories');
    ok(foundSet.size===found.length&&found.every(id=>foundSet.has(id))&&hideFound===hidden,'keep progress and hide found');
    ok(JSON.stringify([customMarkers,userNotes,[...vmFav],[...tripPins]])===personal,'keep personal data');
    out.categoryActions=[enabledCats.size,countActive()];
+   activeSubFilters.clear();
    enabledCats.clear();for(const id of initial)enabledCats.add(id);
    saveCats();updateProgressUI();markRenderDirty();
  }

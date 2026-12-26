@@ -38,7 +38,20 @@ export function searchTerms(raw){
    .normalize('NFD').replace(/\p{M}/gu,'');
  return [...new Set(text.match(/[\p{L}\d]+/gu)||[])].slice(0,12);
 }
+// Unconfirmed reports are places, never editions or members of a set.
+export const cardLabels={
+ collections:['All sets','Все коллекции','全部系列','Todas las colecciones'],
+ locations:['All locations','Все места','全部地点','Todos los lugares'],
+ reports:['Possible finds','Возможные находки','可能的发现','Posibles hallazgos'],
+ report:['Possible card','Возможная карточка','可能有卡片','Posible carta'],
+ note:['A card is not guaranteed here.','Карточка здесь не гарантирована.','此处不一定有卡片。','No siempre hay una carta aquí.']
+};
+export const isCardReport=p=>p?.c==='og6_card'&&!p.cardKey;
 export function inSubfilter(p,id){
+ if(p.c==='og6_card'){
+   if(id==='allLocations')return true;
+   if(!p.cardKey)return id==='unassigned';
+ }
  return !id||id==='all'||p.sf===id||p.alsoSf===id;
 }
 function pairSafeCodes(items,protectedIds,aliases,merged){
@@ -79,6 +92,9 @@ export function merge(db,layer,weapons,protectedIds=new Set()){
    if(weapons[a.id]?.length===1)kits.set(weapons[a.id][0],a);
  }
  for(const b of extra){
+   // Two pairs of ATMs were averaged by the original source. Revision 2
+   // retires the empty midpoint and restores the two separate wall units.
+   if(b.id==='og6_atm-225'||b.id==='og6_atm-226')continue;
    const type=b.id.slice(4).replace(/-\d+$/,'');
    const kit=weapons[b.id];
    if(kit?.length===1&&kits.has(kit[0])){
@@ -127,7 +143,7 @@ export function merge(db,layer,weapons,protectedIds=new Set()){
  return {aliases,merged,ambiguous};
 }
 // A set counts editions. Multiple pickup locations may yield the same card.
-// Places with a known series but an unknown edition still appear on the map.
+// Reports have no cardKey and cannot increase the count.
 export function cardProgress(items,found){
  const sets=new Map();
  for(const p of items){
@@ -140,6 +156,26 @@ export function cardProgress(items,found){
  for(const [id,keys] of sets){counts.set(id,keys.size);total+=keys.size}
  counts.set('all',total);
  return counts;
+}
+// Automatic routes visit one place per edition. Preserve manually chosen stops.
+export function cardStops(candidates,selectedKeys,mode,origin){
+ const choices=new Map(),out=[];
+ for(const p of candidates){
+   if(p.c!=='og6_card'){out.push(p);continue}
+   if(!p.cardKey){if(mode==='unassigned')out.push(p);continue}
+   if(selectedKeys.has(p.cardKey))continue;
+   const index=choices.get(p.cardKey);
+   if(index===undefined){
+     choices.set(p.cardKey,out.length);
+     out.push(p);
+   }else if(origin&&distance(origin,p)<distance(origin,out[index]))out[index]=p;
+ }
+ return out;
+}
+export function selectedCardKeys(items,selected){
+ const keys=new Set();
+ for(const p of items)if(p.cardKey&&selected.has(p.id))keys.add(p.cardKey);
+ return keys;
 }
 export function resolveFound(ids,aliases){
  return new Set([...ids].map(id=>aliases.get(id)||id));
@@ -190,13 +226,24 @@ export function applyRevision(db,result,rev,personal=new Set()){
    const p=points.get(id);
    if(p&&!personal.has(id))Object.assign(p,coord,{mapZ:coord.z});
  }
+ for(const id of rev.badPhotos||[]){
+   const p=points.get(id);
+   if(p&&!personal.has(id))delete p.img;
+ }
+ if(rev.waink){
+   const {sets,ids}=rev.waink;
+   cats.get('og6_waink').subfilters=Object.entries(sets).map(([id,names])=>({id,names,count:0}));
+   for(const p of db.items)if(p.c==='og6_waink')p.sf=ids[p.id]||'other';
+ }
  if(rev.cards){
    const {sets,ids,keys,sizes}=rev.cards;
    const cards=cats.get('og6_card');
-   cards.subfilters=Object.entries(sets).map(([id,names])=>({id,names,size:sizes[id],count:0}));
+   cards.subfilters=Object.entries(sets).filter(([id])=>sizes[id]>0)
+     .map(([id,names])=>({id,names,size:sizes[id],count:0}));
+   cards.subfilters.push({id:'unassigned',names:cardLabels.reports,size:0,count:0});
    cards.size=Object.values(sizes).reduce((a,b)=>a+b,0);
    for(const p of db.items)if(p.c==='og6_card'){
-     p.sf=ids[p.id]||'unassigned';
+     p.sf=keys[p.id]?ids[p.id]:'unassigned';
      if(keys[p.id])p.cardKey=keys[p.id];
    }
  }
@@ -277,6 +324,7 @@ export function applyRevision(db,result,rev,personal=new Set()){
       result.aliases.has(id)||result.aliases.has(primary)||excluded.has(id)||excluded.has(primary))continue;
    result.aliases.set(id,primary);
    a.alt=b;
+   if(a.cardKey&&b.c==='og6_card')b.sf=a.sf;
    // A clue or a secret attached to an event or a cache describes that same action.
    if(rev.yellowBoxes?.includes(id)){a.yellowBox=true;a.d=b.d}
    const singleLayer=(a.c==='og6_event'&&['secretos','og6_easteregg'].includes(b.c))||
@@ -294,6 +342,8 @@ export function applyRevision(db,result,rev,personal=new Set()){
    const old=points.get(id),current=points.get(primary);
    if(!old||!current||personal.has(id)||personal.has(primary)||personal.has(old.alt?.id)||
       result.aliases.has(id)||result.aliases.has(primary)||excluded.has(id)||excluded.has(primary))continue;
+   if(old.c===current.c&&!current.img&&old.img)current.img=old.img;
+   if(old.sf==='kenton'&&current.c==='submarino')current.sf=old.sf;
    sites.set(id,primary);
    result.aliases.set(id,primary);
    result.merged.push([primary,id,Math.round(distance(old,current)),'site']);

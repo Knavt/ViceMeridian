@@ -24,6 +24,19 @@ module.exports=(html,read)=>{
    .replaceAll("onlySf && onlySf !== 'all' && it.sf !== onlySf","!inSubfilter(it,onlySf)");
  edit("if (it.c !== onlyCat && it.extraCat !== onlyCat) continue;","if (!filterMember(it,onlyCat,onlySf)) continue;");
  edit('if (!inSubfilter(it,onlySf)) continue;', '');
+ edit('const {trackTotal,trackFound,catFoundCounts}=spatial.counts(foundSet);',
+   'const {trackTotal,trackFound,catFoundCounts}=collectionCounts();');
+ edit('for(const p of poiItems)if(isTracked(p)){','for(const p of progressItems())if(isTracked(p)){');
+ edit('let best = null, bestD2 = Infinity;',`let best = null, bestD2 = Infinity;
+  const foundCards=selectedCardKeys(cardPoints,foundSet);
+  const reports=(onlyCat?onlySf:activeSubFilters.get('og6_card'))==='unassigned';`);
+ edit('if (foundSet.has(it.id)) continue;',
+   'if(foundSet.has(it.id)||foundCards.has(it.cardKey)||(!reports&&isCardReport(it)))continue;');
+ edit('if(!mine)return poiItems.filter(filterAllows);',`if(!mine){
+     const available=poiItems.filter(filterAllows),fix=fromPlayer.checked&&freshStart(true);
+     const collected=only.checked||hideFound?selectedCardKeys(cardPoints,foundSet):new Set();
+     return cardStops(available,collected,activeSubFilters.get('og6_card'),fix?.gps?fix:available[0]);
+   }`);
  edit('if (e.button === 2 || e.ctrlKey) manualPitch = true;', 'if (e.ctrlKey && e.button !== 2) manualPitch = true;');
  edit("    openPoiCard(hit.poi);", "    openHitCard(hit);");
  edit('renderPoiCanvas(W, H, dist, now);tripPaint++;','renderPoiCanvas(W, H, dist, now);tripPaint++;vmLevels(dist,now);');
@@ -39,7 +52,14 @@ module.exports=(html,read)=>{
  edit('  foundSet.clear();\n  saveFound();','  if(!await vmCheckpoint())return;\n  foundSet.clear();\n  saveFound();');
  edit('const result=progressSync.apply(s);','if(vmGuard(s,status))return;const result=progressSync.apply(s);');
  edit("if(!readyToSave)return Promise.reject", "if(vmSwitching||!readyToSave)return Promise.reject");
- edit('function placeTitle(p){',read('game-names.js')+'\nfunction placeTitle(p){\n const name=catalogName(p);if(name)return lockName(p,name);');
+ edit('function placeTitle(p){',read('game-names.js')+'\nfunction placeTitle(p){\n if(isCardReport(p))return tripText(...cardLabels.report);\n const name=catalogName(p);if(name)return lockName(p,name);');
+ // Do not turn an old report of a random drop into a specific search result.
+ edit('const names=new Set(),extra=new Set();',`if(isCardReport(p)){
+     index.push({p,names:cardLabels.report.map(catalogKey),extra:cardLabels.reports.map(catalogKey)});
+     continue;
+   }
+   const names=new Set(),extra=new Set();`);
+ edit('function catalogDetails(p,q){','function catalogDetails(p,q){if(isCardReport(p))return false;');
  html=html.replaceAll('T_POI(poi.tier)','itemText(poi.tier)')
    .replaceAll("T('PERDIBLE', 'MISSABLE')","tripText('May become unavailable','Можно упустить навсегда','可能永久错过','Se puede perder para siempre')")
    .replaceAll("T_POI(descTxt)","namedText(T_POI(descTxt))")
@@ -53,7 +73,7 @@ module.exports=(html,read)=>{
  edit('src="${REF_BASE}${poi.img}"','src="${vmImage(poi)}"');
  edit('poi.img ? (REF_BASE + poi.img) : null','poi.img ? vmImage(poi) : null');
  edit('escHtml(poi.alt.n)','escHtml(placeTitle(poi.alt))');
- edit('poi.alt ? '+String.fromCharCode(96)+'<div class="ic-desc">','!lockCard(poi) && poi.alt && placeTitle(poi.alt)!==poiNameLoc ? '+String.fromCharCode(96)+'<div class="ic-desc">');
+ edit('poi.alt ? '+String.fromCharCode(96)+'<div class="ic-desc">','!lockCard(poi) && poi.alt && poi.c!=="og6_card" && placeTitle(poi.alt)!==poiNameLoc ? '+String.fromCharCode(96)+'<div class="ic-desc">');
  html=html.replaceAll('escHtml(poi.n)','escHtml(placeTitle(poi))').replaceAll('?? 10, poi.n);','?? 10, placeTitle(poi));')
    .replaceAll('${placeTitle(poi)}${miniCode(poi)}','${labelHtml(placeTitle(poi))}${miniCode(poi)}');
  // Sixteen rows fit the results panel. Reuse the canonical name index
@@ -65,7 +85,7 @@ module.exports=(html,read)=>{
    '    if(categoryHits.has(p.c)||categoryHits.has(p.extraCat)||districtHit(p,term)||catalogDetails(p,q)){\n      const pN=placeTitle(p);\n'+html.slice(stop);
  edit('if(!s.playing||s.baseline||result.removed.size)',"if(vmDlg.open&&['stats','history'].includes(vmPage)&&result.changed)vmOpen(vmPage);if(!s.playing||s.baseline||result.removed.size)");
  edit('const matches=vmSearch(term),shown','const matches=vmSearch(term,q),shown');
- edit('if (!enabledCats.has(m.poi.c)) {','if (!enabledCats.has(m.poi.c)||!inSubfilter(m.poi,activeSubFilters.get(m.poi.c))) { activeSubFilters.delete(m.poi.c);');
+ edit('if (!enabledCats.has(m.poi.c)) {','if (!enabledCats.has(m.poi.c)||!inSubfilter(m.poi,activeSubFilters.get(m.poi.c))) { revealCategory(m.poi);');
  edit('escHtml(m.tag)',"escHtml([m.tag,m.poi?.r&&districtName(m.poi.r)].filter(Boolean).join(' · '))");
  if(process.env.VM_SUITE_TEST==='1')edit(' readyToSave=true;',' readyToSave=true;\n'+read('test-suite.inc'));
  if(process.env.VM_JOURNEY_TEST==='1')edit(' readyToSave=true;',' readyToSave=true;\n'+read('test-journey.inc'));

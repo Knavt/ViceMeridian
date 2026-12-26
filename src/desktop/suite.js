@@ -295,7 +295,7 @@ function vmSearch(q,raw=q){
      matches.push({name:districtName(l.name),tag:tripText('AREA','РАЙОН','地区','ZONA'),x:l.x,y:l.y,dist:1800});
  }
  if(numeric||q.length<4||matches.length)return matches;
- vmWords??=poiItems.map(p=>({p,words:[...new Set([placeTitle(p),p.n,p.alt?.n,vmI.catName(catById.get(p.c))].filter(Boolean).flatMap(s=>[s,...s.split(/[^\p{L}\d]+/u)]).map(normPlace).filter(w=>w.length>=2))]}));
+ vmWords??=poiItems.map(p=>({p,words:[...new Set((isCardReport(p)?cardLabels.report:[placeTitle(p),p.n,p.alt?.n,vmI.catName(catById.get(p.c))]).filter(Boolean).flatMap(s=>[s,...s.split(/[^\p{L}\d]+/u)]).map(normPlace).filter(w=>w.length>=2))]}));
  const fuzzy=[];
  for(const {p,words} of vmWords){
    const exact=words.some(w=>w.includes(q)||alias?.some(a=>w===a||a.length>=4&&w.includes(a)));

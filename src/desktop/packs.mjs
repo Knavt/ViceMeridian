@@ -99,6 +99,13 @@ export function currentView(view){
 // catalog is still used to interpret tracker IDs and downloaded packs.
 function subject(p){
  const type=p.id.startsWith('og6_')?p.id.slice(4).replace(/-\d+$/,''):'';
+ if(type==='wyman-car')return 'og6_request';
+ if(p.id==='v_0xcb69e1a3_-3171_-5206'||p.id==='v_0x03cdad54_-4820_4349')return 'misiones';
+ if(p.id==='v_0xd28cd5fa_-1193_226'){
+   p.sf='empeno';p.sub='Casa de Empeños';p.ic='blip_store_pawn.png';
+   if(p.alt?.d)p.d=p.alt.d;
+   return 'empeno';
+ }
  if(p.c==='og6_shop')return shops.get(type)??'comercios';
  if(p.c==='og6_store'&&type==='liquor-store')return 'bares_comida';
  if(p.c==='og6_leisure'&&type==='gym')return 'gimnasios';

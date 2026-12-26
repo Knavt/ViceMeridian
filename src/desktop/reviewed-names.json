@@ -4127,5 +4127,79 @@
    "story/0615/2db491a4"
   ],
   "edition"
+ ],
+ "og6_target-deck-011": [
+  "Target deck · 11 · Iguana Glands and Turtle Meat",
+  "Колода целей · 11 · Iguana Glands and Turtle Meat",
+  "目标牌组 · 11 · Iguana Glands and Turtle Meat",
+  "Baraja de objetivos · 11 · Iguana Glands and Turtle Meat",
+  [
+   "Bret",
+   "Брет",
+   "布雷特",
+   "Target Deck 11: Iguana Glands and Turtle Meat"
+  ],
+  [
+   "core/0898/084a15fb"
+  ],
+  "parts"
+ ],
+ "og6_target-deck-012": [
+  "Target deck · 12 · Rare Pelts and Rarer Glands",
+  "Колода целей · 12 · Rare Pelts and Rarer Glands",
+  "目标牌组 · 12 · Rare Pelts and Rarer Glands",
+  "Baraja de objetivos · 12 · Rare Pelts and Rarer Glands",
+  [
+   "Bret",
+   "Брет",
+   "布雷特",
+   "Target Deck 12: Rare Pelts and Rarer Glands"
+  ],
+  [
+   "core/0898/235d6675"
+  ],
+  "parts"
+ ],
+ "og6_waink-sculpture-021": [
+  "Grassrivers Visitor Center Statue",
+  "Статуя в туристическом центре «Грассриверс»",
+  "大草泽游客中心雕像",
+  "Estatua del centro de visitantes de Grassrivers",
+  [],
+  [
+   "core/0898/6d12561d"
+  ],
+  "name"
+ ],
+ "og6_mural-002": [
+  "1010 Mural: You Signed the Terms & Conditions",
+  "Мурал 1010: You Signed the Terms & Conditions",
+  "1010 Mural: You Signed the Terms & Conditions",
+  "1010 Mural: You Signed the Terms & Conditions",
+  [],
+  [],
+  "source"
+ ],
+ "v_0xcb69e1a3_-3171_-5206": [
+  "Advanced Skunk Apeonomics",
+  "Скунсовая обезьяномика для специалистов",
+  "进阶臭猿经济学",
+  "Monomofetonomía avanzada",
+  [],
+  [
+   "core/0898/cb69e1a3"
+  ],
+  "mission"
+ ],
+ "v_0x03cdad54_-4820_4349": [
+  "Thrillbillies",
+  "Князи грязи",
+  "嗨土",
+  "Paletos sobre ruedas",
+  [],
+  [
+   "core/0898/03cdad54"
+  ],
+  "mission"
  ]
 }

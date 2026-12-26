@@ -11,7 +11,7 @@ function vmTrackSession(s){
  }
  updateLiveUI();updateClock();checkProximityRadar(true);markRenderDirty();
 }
-import {merge,applyRevision,collect,resolveFound,inSubfilter,cardProgress,searchTerms} from './collections.js';
+import {merge,applyRevision,collect,resolveFound,inSubfilter,cardProgress,cardLabels,isCardReport,cardStops,selectedCardKeys,searchTerms} from './collections.js';
 const [bundle,translations,savedMarkers,initialPhotos]=await Promise.all([
  fetch('./catalog.json').then(r=>r.json()),
  fetch('./descriptions.json').then(r=>r.json()),
@@ -29,6 +29,7 @@ const languageIndex={en:0,ru:1,zh:2,es:3};
 let descriptionsLang,descriptionCache;
 function descriptionFor(p,field='d'){
  if(!p)return '';
+ if(isCardReport(p))return field==='d'?tripText(...cardLabels.note):'';
  if(descriptionsLang!==window.LEONIDA_I18N.lang){
    descriptionCache=new WeakMap();descriptionsLang=window.LEONIDA_I18N.lang;
  }
@@ -101,6 +102,27 @@ function filterMember(p,cat,sf){
  if(codeView(cat,sf))return codeFilterPoint(p);
  return (p.c===cat||p.extraCat===cat)&&inSubfilter(p,sf);
 }
+function revealCategory(p){
+ if(isCardReport(p))activeSubFilters.set(p.c,'unassigned');
+ else activeSubFilters.delete(p.c);
+}
+function collectionCounts(){
+ const totals=spatial.counts(foundSet),cards=catById.get('og6_card');
+ const completed=cardProgress(cardPoints,foundSet).get('all');
+ totals.trackTotal+=cards.size-cards.count;
+ totals.trackFound+=completed-(totals.catFoundCounts.og6_card||0);
+ totals.catFoundCounts.og6_card=completed;
+ return totals;
+}
+// Use one representative per edition in statistics, including area totals.
+function* progressItems(){
+ const editions=new Map();
+ for(const p of poiItems){
+   if(p.c!=='og6_card'){yield p;continue}
+   if(p.cardKey&&(!editions.has(p.cardKey)||foundSet.has(p.id)))editions.set(p.cardKey,p);
+ }
+ yield* editions.values();
+}
 function codeViewActive(){
  return enabledCats.has('cajas_fuertes')&&activeSubFilters.get('cajas_fuertes')==='claves';
 }
@@ -144,7 +166,7 @@ function questLinks(poi){
      button.textContent=(foundSet.has(id)?'✓ ':'')+(host===group?vt(heading)+' · ':'')+placeTitle(target);
      button.onclick=()=>{
        enabledCats.add(target.c);
-       if(!inSubfilter(target,activeSubFilters.get(target.c)))activeSubFilters.delete(target.c);
+       if(!inSubfilter(target,activeSubFilters.get(target.c)))revealCategory(target);
        saveCats();updateProgressUI();markRenderDirty();
        force2D=false;flyTo(target.x,target.y,700,null,0,720);openPoiCard(target);
      };
@@ -155,7 +177,7 @@ function questLinks(poi){
  add(poi.unlocks,'Next|Дальше|下一步|Después');
 }
 const categoryRows=new Map();
-let spatial,activeKey,activeTotal;
+let spatial,activeKey,activeTotal,cardPoints=[];
 function countActive(){
  const key=JSON.stringify([[...enabledCats],[...activeSubFilters]]);
  if(key!==activeKey){
@@ -177,8 +199,13 @@ async function integrate(db){
  const result=merge(db,bundle.layer,tables.weapons,personal);
  applyRevision(db,result,revision,personal);
  installMarkers(db,personal,result.aliases);
+ cardPoints=db.items.filter(p=>p.c==='og6_card');
  for(const p of db.items){
-   if(p.miss && p.alt && revision.links[p.alt.id]===p.id && p.alt.d?.length>25){
+   if(isCardReport(p)){
+     // The old description can name an edition seen only once. Keep the
+     // photo, location and personal notes, with a neutral translated caption.
+     p.d=p.h='';
+   }else if(p.miss && p.alt && revision.links[p.alt.id]===p.id && p.alt.d?.length>25){
      // Keep the original marker's collection hint alongside the new description.
      p.d=p.alt.d;
    }

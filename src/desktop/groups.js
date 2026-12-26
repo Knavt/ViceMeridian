@@ -26,8 +26,9 @@ function initCategoryActions(){
    if(show){
      // A saved subcategory such as "With codes" would exclude other markers.
      activeSubFilters.clear();
+     activeSubFilters.set('og6_card','allLocations');
      for(const cat of poiData.categories)enabledCats.add(cat.id);
-   }
+   }else if(activeSubFilters.get('og6_card')==='allLocations')activeSubFilters.delete('og6_card');
    refreshCategories();
  }
  const clear=vb(bar,'',()=>selectAll(false),'vmx-link');
@@ -92,12 +93,16 @@ function appendCategory(group,c){
  expand.title=vt('Subcategories|Подкатегории|子分类|Subcategorías')+' · '+name;
  expand.setAttribute('aria-label',expand.title);
  expand.setAttribute('aria-controls',list.id);
- for(const sf of [null,...c.subfilters]){
-   const option=vb(list,sf?vmI.sfLabel(sf):vt(vmNames.all),()=>selectSubcategory(c,sf),'fd-sub-option');
+ const cards=c.id==='og6_card',options=[null,...c.subfilters];
+ if(cards)options.push({id:'allLocations',names:cardLabels.locations,count:c.count,size:0});
+ for(const sf of options){
+   const label=sf?vmI.sfLabel(sf):cards?tripText(...cardLabels.collections):vt(vmNames.all);
+   const option=vb(list,label,()=>selectSubcategory(c,sf),'fd-sub-option');
    option.dataset.sf=sf?.id||'all';
    vx(option,'span',sf?.count??c.count,'sf-n');
-   if(c.id==='og6_card'){
-     option.title=vt('Locations|Мест на карте|地图位置|Ubicaciones')+' · '+(sf?.count??c.count);
+   if(cards){
+     const locations=sf?.count??c.subfilters.reduce((n,s)=>n+(s.size?s.count:0),0);
+     option.title=vt('Locations|Мест на карте|地图位置|Ubicaciones')+' · '+locations;
      option.dataset.size=sf?sf.size:c.size;
    }
  }
@@ -122,14 +127,14 @@ function syncCategory(row,c,on,active){
    option.setAttribute('aria-pressed',option.dataset.sf===active);
  }
  if(c.id==='og6_card'){
-   const counts=cardProgress(poiItems,foundSet);
+   const counts=cardProgress(cardPoints,foundSet);
    const selected=c.subfilters.find(s=>s.id===active);
    const score=(id,size)=>size?(counts.get(id)||0)+'/'+size:String(selected?.count??c.count);
    if(open)for(const option of list.querySelectorAll('[data-sf]')){
      const size=Number(option.dataset.size);
      if(size)option.querySelector('.sf-n').textContent=score(option.dataset.sf,size);
    }
-   return score(active,selected?selected.size:c.size);
+   return active==='allLocations'?String(c.count):score(active,selected?selected.size:c.size);
  }
 }
 function groupButtons(el,g){
