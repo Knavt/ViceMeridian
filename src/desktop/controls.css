@@ -41,6 +41,14 @@
 #filter-drawer .fd-cnt{font-variant-numeric:tabular-nums}
 #filter-drawer .fd-gact{color:#c5d3e9;padding:3px 4px}
 #filter-drawer .fd-gact:hover{color:var(--vm-go)}
+.fd-category-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:4px 11px;flex:none}
+.fd-category-actions button{min-height:30px;padding:4px 6px}
+#filter-drawer #fd-sub-tray{max-height:clamp(76px,100vh - 470px,225px)}
+@media(max-height:540px){
+  #filter-drawer{overflow-y:auto}
+  #filter-drawer .fd-list{flex:1 0 110px}
+  #filter-drawer .fd-category-actions{position:sticky;top:0;background:var(--vm-panel);z-index:1}
+}
 #filter-drawer .fd-sf-pill{border-radius:5px;min-height:24px;background:var(--vm-key);border-color:var(--vm-key);color:white}
 #filter-drawer .fd-sf-pill.on{color:#0c1c26;background:var(--card-col,var(--vm-go));border-color:transparent}
 #filter-drawer .fd-sf-pill:not(.on):hover{background:var(--vm-hover)}

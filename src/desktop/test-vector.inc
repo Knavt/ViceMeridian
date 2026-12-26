@@ -56,6 +56,9 @@
  const layoutErrors=[];
  for(const lang of ['ru','es','zh','en']){
    vmI.setLang(lang);await sleep(50);
+   const actions=[...fdDrawer.querySelectorAll('.fd-category-actions button')];
+   ok(actions.map(b=>b.textContent).join('/')===({ru:'Снять все/Показать все',es:'Desmarcar todo/Mostrar todo',zh:'取消全选/全部显示',en:'Clear all/Show all'})[lang],'category actions '+lang);
+   ok(actions.every(b=>b.clientWidth>=100&&b.scrollWidth<=b.clientWidth)&&actions[0].offsetHeight===actions[1].offsetHeight,'action sizes '+lang);
    const mismatches=labelObjs.filter(l=>l.el.textContent!==districtRows.get(l.nameEn)?.[lang]);
    if(mismatches.length)out[lang]=mismatches.map(l=>l.nameEn);
    ok(streetNames.every(name=>streetName(name)===roadNames.get(name)?.[lang]),'street '+lang);
@@ -286,6 +289,29 @@
  ok(!visibleScreenPois.some(h=>h.poi===choose),'right click removes hidden pin');
  for(const type of ['pointerdown','pointermove','pointerup','pointercancel'])canvas.removeEventListener(type,stopSynthetic,true);
  out.quickFound=true;
+ {
+   const [clear,all]=fdDrawer.querySelectorAll('.fd-category-actions button');
+   const initial=[...enabledCats],found=[...foundSet],hidden=hideFound;
+   const personal=JSON.stringify([customMarkers,userNotes,[...vmFav],[...tripPins]]);
+   openPoiCard(sampleLock);
+   hoveredPoi=sampleLock;poiTooltip.style.display='block';
+   clear.click();await sleep(300);
+   ok(!enabledCats.size&&!countActive()&&!visibleScreenPois.length&&!selectedPoi&&!hoveredPoi&&poiTooltip.style.display==='none','clear map categories');
+   ok(!fdList.querySelector('.fd-cat.on')&&!fdSubTray.children.length,'clear category controls');
+   await flushProgress();
+   ok(JSON.parse(await invoke('load_progress')).cats.length===0&&localStorage.getItem('gtavi_cats_v2')==='[]','persist empty categories');
+   activeSubFilters.set('cajas_fuertes','claves');
+   all.click();await sleep(400);
+   ok(enabledCats.size===catById.size&&countActive()===poiItems.length&&visibleScreenPois.length,'enable all categories');
+   ok(!fdList.querySelector('.fd-cat:not(.on)')&&!activeSubFilters.size,'all category controls');
+   await flushProgress();
+   ok(JSON.parse(await invoke('load_progress')).cats.length===catById.size,'persist all categories');
+   ok(foundSet.size===found.length&&found.every(id=>foundSet.has(id))&&hideFound===hidden,'keep progress and hide found');
+   ok(JSON.stringify([customMarkers,userNotes,[...vmFav],[...tripPins]])===personal,'keep personal data');
+   out.categoryActions=[enabledCats.size,countActive()];
+   enabledCats.clear();for(const id of initial)enabledCats.add(id);
+   saveCats();updateProgressUI();markRenderDirty();
+ }
  hideInfoCard();el('btn-settings').click();await sleep(450);await invoke('capture_demo',{index:6});await sleep(350);
  el('set-tab-btn-host').click();await sleep(300);await invoke('capture_demo',{index:2});await sleep(350);
  el('set-tab-btn-upd').click();await sleep(300);await invoke('capture_demo',{index:1});await sleep(350);

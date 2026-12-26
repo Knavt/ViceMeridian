@@ -388,6 +388,7 @@ function initDesktopSync(){
 function initSuite(){
  initDesktopSync();
  initQuickFound();
+ initCategoryActions();
  checkSettings();
  vmPoints=new Map(poiItems.map(p=>[p.id,p]));for(const id of disk.favorites||[])vmFav.add(canonical(id));if(vmHasFilter){pinVersion++;markRenderDirty()}vmPrevious=new Set(foundSet);
  const f=vb(null,'',()=>vmOpen('filters'),'vmx-link');f.id='vmx-filter';document.getElementById('fd-close').before(f);
