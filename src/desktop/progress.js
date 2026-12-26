@@ -36,10 +36,17 @@ async function startNativeSync(){
   if(p.found)foundSet.add(p.id);else foundSet.delete(p.id);
   saveFound();updateProgressUI();markRenderDirty();writeProgress();
  });
+ await listen('leonida-progress-sync',({payload})=>{
+   for(const id of payload.found)if(ids.has(canonical(id)))foundSet.add(canonical(id));
+   for(const [id,note] of Object.entries(payload.notes))if(ids.has(canonical(id)))userNotes[canonical(id)]=note;
+   for(const pin of payload.markers)if(!customMarkers.some(p=>p.x===pin.x&&p.y===pin.y&&p.name===pin.name))customMarkers.push(pin);
+   saveFound();saveNotes();saveMarkers();rebuildMarkerDOM();updateProgressUI();markRenderDirty();writeProgress();
+ });
  await listen('leonida-live',e=>onLiveData(e.payload));
  await watchCollections();
  const snap=await invoke('get_live_state');onLiveData(snap);
  vmStartAccount();
  vmStartSaveImport();
+ if(await invoke('wifi_requested'))window.openSettingsModal('host');
 
 }

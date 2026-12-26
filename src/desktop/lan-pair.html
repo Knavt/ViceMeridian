@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ViceMeridian</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1423;color:#f6faff;font:16px/1.5 system-ui;display:grid;place-items:center;min-height:92svh}
+main{width:min(360px,90vw);text-align:center}h1{font-size:30px;letter-spacing:-1.3px;margin:0}h1 span{color:#72f1d4}
+p{color:#bbc9e2;margin:12px 0 22px}input,button{display:block;width:100%;border-radius:12px;border:1px solid #42516b;padding:14px}
+input{font:700 27px monospace;text-align:center;letter-spacing:.32em;background:#182137;color:white}input:focus{outline:2px solid #72f1d4}
+button{background:#72f1d4;color:#102328;font:bold 16px system-ui;margin:12px 0}button:disabled{opacity:.6}
+#status{min-height:3em;color:#ffd88a}</style>
+<main><h1>Vice<span>Meridian</span></h1>
+<form><p id="hint"></p><input name="pin" id="pin" type="text" maxlength="6" inputmode="numeric" autocomplete="one-time-code" placeholder="000000" pattern="[0-9]{6}" required aria-label="PIN">
+<button type="submit"></button><div id="status" role="status"></div></form></main>
+<script>
+const lang=navigator.language.split('-')[0];
+const words=({
+ru:['Введи PIN из приложения на ПК. Он в настройках на вкладке «По Wi-Fi».','Открыть карту','Проверь PIN на ПК.','Слишком много попыток. Повтори через минуту.','Нет связи с ПК. Проверь Wi-Fi.'],
+zh:['输入电脑端设置中无线同步选项卡上的 PIN 码。','打开地图','请检查 PIN 码。','请稍等一分钟再试。','无法连接电脑。请检查无线网络。'],
+es:['Introduce el PIN de Ajustes → Por Wi-Fi en tu PC.','Abrir mapa','Comprueba el PIN en tu PC.','Espera un minuto.','Sin conexión al PC. Comprueba el Wi-Fi.']
+})[lang]||['Enter the PIN shown in Settings → Wi-Fi sync on your PC.','Open map','Check the PIN on your PC.','Try again in one minute.','Cannot reach the PC. Check Wi-Fi.'];
+document.documentElement.lang=lang;
+const form=document.querySelector('form'),pin=form.elements.pin,button=form.querySelector('button'),statusLine=document.getElementById('status');
+document.getElementById('hint').textContent=words[0];button.textContent=words[1];
+form.onsubmit=async e=>{
+ e.preventDefault();button.disabled=true;statusLine.textContent='…';
+ try{
+  const r=await fetch('/pair',{method:'POST',body:pin.value,credentials:'same-origin'});
+  if(r.ok){location.replace('/mobile');return}
+  statusLine.textContent=words[r.status===429?3:2];pin.select();
+ }catch{statusLine.textContent=words[4]}
+ button.disabled=false;
+};
+const code=new URLSearchParams(location.hash.slice(1)).get('pin');
+if(code&&/^[0-9]{6}$/.test(code)){history.replaceState(null,'','/mobile');pin.value=code;form.requestSubmit()}
+</script></html>

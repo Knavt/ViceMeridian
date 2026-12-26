@@ -363,6 +363,129 @@ function initQuickFound(){
    showWpToast('✓ '+placeTitle(p)+' · '+tripText('Found','Найдено','已找到','Encontrado'),'ok');
  },true);
 }
+// Rasterise integer modules with a four-module white margin, entirely offline.
+function drawLanCode(canvas,url){
+ const rows=vmQrCode(url),size=rows.length+8,unit=Math.ceil(400/size);
+ canvas.width=canvas.height=size*unit;
+ const ctx=canvas.getContext('2d');
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle='#071224';
+ rows.forEach((row,y)=>row.forEach((dark,x)=>{
+   if(dark)ctx.fillRect((4+x)*unit,(4+y)*unit,unit,unit);
+ }));
+}
+function initLanPanel(field,sync){
+ const tab=document.getElementById('set-tab-host'),modal=document.getElementById('settings-modal-bg');
+ const body=field.closest('.sm-body');
+ if(!body||!tab||!modal)return;
+ const panel=vx(null,'section','','vm-lan');
+ body.before(panel);
+ const header=vx(panel,'div','','vm-lan-header'),title=vx(header,'strong');
+ const status=vx(header,'span');status.setAttribute('role','status');
+ const toggle=vb(header,'',()=>perform(state?.running?'stop_lan_host':'start_lan_host'),'sm-btn');
+ toggle.id='vm-lan-toggle';
+ const hint=vx(panel,'div','','vm-lan-hint');
+ const pair=vx(panel,'div','','vm-lan-pair'),qr=vx(pair,'canvas');
+ qr.id='vm-lan-qr';qr.setAttribute('role','img');
+ const info=vx(pair,'div','','vm-lan-info'),pinRow=vx(info,'div','','vm-lan-pin');
+ vx(pinRow,'span','PIN');
+ const pin=vx(pinRow,'b');pin.id='vm-lan-pin';
+ const url=vx(info,'div');url.id='vm-lan-url';url.tabIndex=0;
+ const copy=vb(info,'',async()=>{
+   const address=url.textContent;
+   if(!address)return;
+   try{
+     await navigator.clipboard.writeText(address);
+     copy.textContent=vt('Copied|Скопировано|已复制|Copiado');
+   }catch{
+     url.focus();
+     const range=document.createRange();range.selectNodeContents(url);
+     const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+     copy.textContent=vt('Press Ctrl+C|Нажми Ctrl+C|按 Ctrl+C|Pulsa Ctrl+C');
+   }
+ },'sm-btn');
+ copy.id='vm-lan-copy';
+ const options=vx(panel,'div','','vm-lan-options'),label=vx(options,'label');
+ const auto=vx(label,'input');auto.type='checkbox';auto.id='vm-lan-auto';
+ const autoText=vx(label,'span');
+ const firewall=vb(options,'',()=>perform('open_firewall_port'),'sm-btn');
+ firewall.id='vm-lan-firewall';
+ const message=vx(panel,'div','','vm-lan-message');message.setAttribute('role','status');
+ const other=vx(tab,'details','','vm-lan-client'),summary=vx(other,'summary');
+ body.querySelector('.sm-lbl')?.remove();
+ other.append(body);
+ let state=null,busy='',error='',lastQr='';
+ const errors={
+   network:'No local network. Check Wi-Fi or Ethernet.|Сеть недоступна. Проверь Wi-Fi или кабель.|局域网不可用，请检查无线网络或网线。|Sin red local. Comprueba el wifi o el cable.',
+   port:'Port unavailable. Check for another copy of the app.|Порт недоступен. Проверь, не запущена ли вторая копия приложения.|端口不可用。请检查是否已打开另一个应用实例。|Puerto no disponible. Comprueba si la aplicación está abierta dos veces.',
+   firewall:'Windows did not confirm access. Try again.|Windows не подтвердила доступ. Попробуй ещё раз.|Windows 未确认访问权限。请重试。|Windows no confirmó el acceso. Vuelve a intentarlo.',
+   host:'Check the network and make sure the port is free.|Проверь подключение и убедись, что порт свободен.|请检查网络并确保端口未被占用。|Comprueba la red y si el puerto está libre.',
+   page:'Phone page unavailable. Update ViceMeridian.|Страница для телефона недоступна. Обнови ViceMeridian.|手机页面不可用，请更新 ViceMeridian。|La página móvil no está disponible. Actualiza ViceMeridian.'
+ };
+ function render(){
+   const running=!!state?.running,network=state?.lanIp&&!state.lanIp.startsWith('127.');
+   const active=!!(running&&network&&state.mobileUrl&&state.hasMobileUi&&state.pin);
+   title.textContent=vt('Map on your phone|Карта на телефоне|手机地图|Mapa en el móvil');
+   status.textContent=busy?vt('Please wait…|Подожди…|请稍候…|Espera…'):!state?'':running?
+     vt('On|Включено|已开启|Activo'):vt('Off|Выключено|未开启|Inactivo');
+   status.classList.toggle('on',active);
+   toggle.textContent=running?vt('Stop|Выключить|关闭|Desactivar'):vt('Start|Включить|开启|Activar');
+   toggle.classList.toggle('start',!running);
+   toggle.disabled=firewall.disabled=!!busy;auto.disabled=!!busy||!state;
+   if(busy!=='set_host_auto_start')auto.checked=!!state?.autoStart;
+   autoText.textContent=vt('Start with the app|Включать при запуске приложения|随应用启动|Activar al iniciar la aplicación');
+   firewall.hidden=!active||state.firewallOpen;
+   firewall.textContent=vt('Allow in Windows|Разрешить в Windows|允许 Windows 访问|Permitir en Windows');
+   hint.textContent=vt('Connect your phone to the same Wi-Fi network.|Подключи телефон к той же сети Wi-Fi.|将手机连接到同一无线网络。|Conecta el móvil a la misma red wifi.');
+   pair.hidden=!active;
+   pin.textContent=active?String(state.pin).padStart(6,'0'):'';
+   url.textContent=active?state.mobileUrl:'';
+   qr.hidden=true;
+   if(active&&state.pairUrl){
+     try{
+       if(lastQr!==state.pairUrl){drawLanCode(qr,state.pairUrl);lastQr=state.pairUrl}
+       qr.hidden=false;
+     }catch{ /* The visible address and PIN also work without a QR code. */ }
+   }else if(lastQr){qr.width=0;lastQr=''}
+   if(active){
+     qr.ariaLabel=vt('Scan to open the map|QR-код для открытия карты|扫码打开地图|Escanea para abrir el mapa');
+     hint.textContent+=' '+(qr.hidden?
+       vt('Open the link in your browser.|Открой адрес в браузере.|在浏览器中打开链接。|Abre el enlace en el navegador.'):
+       vt('Scan the QR code or enter the address in the browser.|Отсканируй QR-код или введи адрес в браузере.|扫描二维码或在浏览器中输入地址。|Escanea el QR o escribe la dirección en el navegador.'));
+   }
+   copy.textContent=vt('Copy address|Скопировать адрес|复制地址|Copiar dirección');
+   summary.textContent=vt('Connect to another PC|Подключиться к другому ПК|连接其他电脑|Conectar a otro PC');
+   sync.textContent=vt('Sync progress|Синхронизировать прогресс|同步进度|Sincronizar progreso');
+   field.placeholder=vt('Other PC address|Адрес другого ПК|其他电脑的地址|Dirección del otro PC');
+   const problem=error||(state&&!network?'network':running&&!active?'page':'');
+   message.textContent=problem?vt(errors[problem]):'';
+ }
+ async function perform(command){
+   if(busy)return;
+   const previous=document.activeElement,port=state?.port||8787;
+   const args={start_lan_host:{port,autoStart:auto.checked},open_firewall_port:{port},set_host_auto_start:{port,autoStart:auto.checked}};
+   busy=command;error='';render();
+   try{
+     state=await invoke(command,args[command]);
+     if(command==='open_firewall_port'&&!state.firewallOpen)error='firewall';
+   }catch(e){
+     error=command==='open_firewall_port'?'firewall':/No LAN address/i.test(String(e))?'network':/port.*unavailable/i.test(String(e))?'port':'host';
+   }finally{
+     busy='';render();
+     if(document.activeElement===document.body&&panel.contains(previous)){
+       (previous.hidden?toggle:previous).focus({preventScroll:true});
+     }
+   }
+ }
+ auto.onchange=()=>perform('set_host_auto_start');
+ // Network address and firewall status are queried only when the tab is opened.
+ const refresh=()=>{
+   if(tab.classList.contains('active')&&modal.classList.contains('open'))perform('get_host_status');
+ };
+ const observer=new MutationObserver(refresh);
+ for(const el of [tab,modal])observer.observe(el,{attributes:true,attributeFilter:['class']});
+ vmI.onChange(render);render();refresh();
+}
 function initDesktopSync(){
  const field=document.getElementById('sm-url'),ping=document.getElementById('sm-ping'),sync=document.getElementById('sm-sync-prog');
  if(!field||!ping||!sync)return;
@@ -373,7 +496,9 @@ function initDesktopSync(){
    if(IS_MOBILE_UI)document.getElementById('set-tab-lang').append(power);
    else power.remove();
  }
- if(field.value===location.origin)field.value='';
+ if(window.vmLan)return;
+ if(field.value===location.origin||field.value===field.defaultValue)field.value='';
+ field.defaultValue='';
  const line=vx(sync.parentNode,'div','','sm-log');
  line.id='vm-sync-result';line.setAttribute('role','status');
  const validate=()=>{
@@ -388,6 +513,7 @@ function initDesktopSync(){
  field.addEventListener('input',validate);validate();
  const label=()=>field.setAttribute('aria-label',vt('Server address|Адрес сервера|服务器地址|Dirección del servidor'));
  vmI.onChange(label);label();
+ initLanPanel(field,sync);
 }
 function initSuite(){
  initDesktopSync();

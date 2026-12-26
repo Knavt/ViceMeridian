@@ -5,7 +5,7 @@ module.exports=(html,read)=>{
  const flagged=[...new Set(review.flatMap(([reason,a,b])=>reason==='height'?[]:[a,b]).filter(id=>id&&id!=='-'))];
  edit('</head>','<style>'+read('suite.css')+'</style></head>');
  edit('function initTrips(){','const vmReview=new Set('+JSON.stringify(flagged)+');\n'+
-   ['suite.js','location-checks.js','journal.js','components.js','account.js','save-panel.js'].map(read).join('\n')+'\nfunction initTrips(){');
+   ['lan-qr.js','suite.js','location-checks.js','journal.js','components.js','account.js','save-panel.js'].map(read).join('\n')+'\nfunction initTrips(){');
  edit('<div class="pin-lbl">${m.name}</div>', '<div class="pin-lbl"></div>');
  edit('    el.onclick = e => {\n      e.stopPropagation();\n      showInfoCard(m.name,','    el.firstElementChild.textContent=m.name;\n    el.onclick = e => {\n      e.stopPropagation();\n      showInfoCard(m.name,');
  html=html.replaceAll("T('⌖ Fijar en GTA VI', '⌖ Set in GTA VI')","markInGame()")

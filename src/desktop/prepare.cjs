@@ -157,6 +157,7 @@ for(const [,type,body] of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)
  if(check.status!==0)throw check.error||Error(check.stderr);
 }
 fs.writeFileSync(path.join(output,"index.html"),html);
+require('./lan-mobile.cjs')(output);
 const db=loadJSON(path.join(output,'pois.json'));
 if(db.total!==db.items.length||new Set(db.items.map(i=>i.id)).size!==db.total)throw Error('POI integrity');
 console.log(db.total,'markers',db.categories.length,'categories');

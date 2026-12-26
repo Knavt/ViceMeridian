@@ -28,6 +28,12 @@ The [review of 7,809 locations](docs/marker-review-2.1.20.tsv) separates confirm
 
 > **Windows x64** · Choose one of the two packages above. Both include the offline map. The binaries are unsigned. The source archives omit the large map assets.
 
+## Phone map over Wi-Fi
+
+Connect both devices to a trusted LAN. In the Windows app choose **Settings → Wi-Fi sync → Start** and scan the QR code, or use the displayed HTTP address and PIN. Keep the app open. Pairing resets when the server stops. The connection uses local HTTP without encryption. The phone reads live GPS and progress. Choose **Sync with PC** on the phone to send new finds, notes and pins. Remove finds on the PC.
+
+Use `ViceMeridian.exe --wifi` to start sharing for a single session and open the pairing screen. Automatic startup remains optional.
+
 ## Map tools
 
 Right-click a marker to mark it found. Right-clicking again keeps the check. Use its card or History to undo. Hold the right button and drag to rotate.
