@@ -73,7 +73,7 @@ const cards=db.items.filter(p=>p.c==='og6_card'),cardCat=db.categories.find(c=>c
 const sets=cardCat.subfilters.filter(sf=>sf.size);
 assert.equal(sets.length,18);
 assert.equal(cardCat.size,480);
-assert.equal(cards.length,614);
+assert.equal(cards.length,612);
 assert.equal(cards.filter(p=>p.cardKey).length,482);
 assert.equal(cards.filter(p=>p.sf==='unassigned').length,1);
 const flags={...read('tracker/ids.json').lookup,...read('../../data/revision2.json').lookup};

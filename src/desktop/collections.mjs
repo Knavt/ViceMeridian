@@ -284,7 +284,7 @@ export function applyRevision(db,result,rev,personal=new Set()){
    if(a.c===b.c||singleLayer)cats.get(b.c).count--;
    else a.extraCat=b.c;
    if(!a.img&&b.img)a.img=b.img;
-   if(b.d&&(!a.d||a.c==='secretos'||a.c==='portal'||b.c==='og6_loot'))a.d=b.d;
+   if(b.d&&(!a.d||a.c==='secretos'||a.c==='portal'||b.c==='og6_loot'||(a.id.startsWith('og6_native-card-')&&b.c==='og6_card')))a.d=b.d;
    result.merged.push([primary,id,Math.round(distance(a,b)),'verified-pair']);
  }
  // Preserve prior aliases when a district label, event or venue becomes

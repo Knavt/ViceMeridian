@@ -13,7 +13,7 @@ function load(version,personal=new Set()){
 }
 const old=load(1),now=load(2);
 const duplicates=Object.entries(rev.duplicates);
-assert.equal(duplicates.length,1057);
+assert.equal(duplicates.length,1059);
 const sites=Object.entries(rev.sites);
 assert.equal(sites.length,317);
 const protectedSites=load(2,new Set(Object.keys(rev.sites)));
@@ -34,6 +34,13 @@ assert.equal(now.byId.get('og6_random-event-862').y,4558);
 assert.match(descriptions[textIndex['og6_random-event-862'][0]][1],/водонапорной башни/);
 for(const id of ['v_0x40523e2e_-2676_3249','v_0x40523e2e_-1336_-422','v_0x6a226e4e_-1336_-422']){
  assert(!now.byId.has(id)&&!now.aliases.has(id));
+}
+for(const [id,oldId] of [['og6_native-card-6f06a3da','og6_card-vice-city-narcos-007'],['og6_native-card-02d39699','og6_hidden-package-007']]){
+ const card=now.byId.get(id);
+ assert.equal(card.img,oldId+'.webp');
+ assert.equal(card.d,card.alt.d);
+ assert.equal(card.alt.sf,card.sf);
+ assert.ok(card.cardKey);
 }
 const legacy=loadWithoutPairs();
 function loadWithoutPairs(){

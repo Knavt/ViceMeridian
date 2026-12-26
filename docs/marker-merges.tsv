@@ -1056,3 +1056,5 @@ missable	miss_cap4_raul_yacht_1	og6_unique-weapon-099	2806.86	1.33	weapon_rauls_
 missable	miss_cap4_raul_yacht_2	og6_unique-weapon-098	3928.79	0.36	weapon_rauls_cqb_556. Single mission weapon with a named pickup and a matching inventory key.
 weapon	og6_weapon-spawn-055	og6_weapon-spawn-025	5654.05	3.16	Same revolver and identical description of the shack in Pelican Valley. Inventory key 4b9fc780.
 missing-tourist	og6_random-event-687	og6_random-event-256	1782.26	121.08	Mine rescue after all three reports. Actual mine entrance by the glasses and the Alvan encounter.
+card	og6_native-card-02d39699	og6_hidden-package-007	10.23	6.09	Silver club badge photo at Mount Kalaga. Upstairs in a wooden building next to a separate yellow loot box. PowerPyx Club de Futbol 27.
+card	og6_native-card-6f06a3da	og6_card-vice-city-narcos-007	13.34	0.01	Antoine Bello at the pair of courts under the flyover. White bag and green bench in the photo. PowerPyx Narcos 5.

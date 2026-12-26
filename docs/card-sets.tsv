@@ -1,0 +1,19 @@
+set	menu_key	text_id	editions	en	ru	zh	es
+flamingos	PROG_COLLECT_CHAR_CARD_BASEB_T1	core/0898/9c8b4f48	24	Vice City Flamingos	Vice City Flamingos	罪恶城火烈鸟队	Vice City Flamingos
+narcos	PROG_COLLECT_CHAR_CARD_BASKETB_T1	core/0898/1ae66970	24	Vice City Narcos	Vice City Narcos	罪恶城篮枭队	Vice City Narcos
+manatees	PROG_COLLECT_CHAR_CARD_FOOTB_T1	core/0898/3d4092f7	24	Vice City Manatees	Vice City Manatees	罪恶城海牛队	Vice City Manatees
+clubfutbol	PROG_COLLECT_CHAR_CARD_SOCCER_T1	core/0898/d32bd231	30	Vice City Club de Fútbol	Vice City Club de Fútbol	罪恶城足球俱乐部	Vice City Club de Fútbol
+swingers	PROG_COLLECT_CHAR_CARD_BASEB_T2	core/0898/8ecd33cc	24	Liberty City Swingers	Liberty City Swingers	自由市放荡者队	Liberty City Swingers
+penetrators	PROG_COLLECT_CHAR_CARD_BASKETB_T2	core/0898/b918a5d2	24	Liberty City Penetrators	Liberty City Penetrators	自由市侵略者队	Liberty City Penetrators
+wrath	PROG_COLLECT_CHAR_CARD_FOOTB_T2	core/0898/adddf430	24	Liberty City Wrath	Liberty City Wrath	自由市怒汉队	Liberty City Wrath
+corkers	PROG_COLLECT_CHAR_CARD_BASEB_T3	core/0898/120e3a54	24	Los Santos Corkers	Los Santos Corkers	洛圣都群星队	Los Santos Corkers
+panic	PROG_COLLECT_CHAR_CARD_BASKETB_T3	core/0898/8d424e26	24	Los Santos Panic	Los Santos Panic	洛圣都颤栗队	Los Santos Panic
+pounders	PROG_COLLECT_CHAR_CARD_FOOTB_T3	core/0898/99b4cbde	24	Los Santos Pounders	Los Santos Pounders	洛圣都捣蛋者队	Los Santos Pounders
+bywrestling	PROG_COLLECT_CHAR_CARD_WRESTLE	core/0898/ce05db1e	12	Backyard Wrestling	Дворовый рестлинг	后院摔跤	Lucha libre clandestina
+hooker	PROG_COLLECT_CHAR_CARD_ANTH	core/0898/607042b2	24	America's Next Top Hooker	Следующая американская топ-шлюха	《全美超妓大赛》	America's Next Top Hooker
+delights	PROG_COLLECT_CARD_DANCERS_D	core/0898/f172d0a1	18	Delights Dancers	Звезды «Восторга»	快感歌舞舞者	Bailarines del Delights
+jack_of_hearts	PROG_COLLECT_CARD_DANCERS_J	core/0898/8c8606c5	36	Jack of Hearts Dancers	Звезды «Червового валета»	红心杰克舞者	Bailarinas del Jack of Hearts
+nine1nine	PROG_COLLECT_CARD_DANCERS_N	core/0898/58de1f72	36	NINE1NINE Dancers	Звезды NINE1NINE	九幺九舞者	Bailarinas del NINE1NINE
+ratface	PROG_COLLECT_CARD_RATFACE	core/0898/66a442e8	36	The Legends of Ratface	Легенды о Крысоморде	《鼠脸侠传奇》	Leyendas de Ratface
+amhero	PROG_COLLECT_CARD_RWAH	core/0898/f4292f0a	36	Right Wing: America's Hero	Правое Крыло: герой Америки	《右翼侠：美国英雄》	Right Wing: el héroe de América
+eduni	PROG_COLLECT_CARD_ED	core/0898/845ad05b	36	ED Comics Universe	Вселенная ED Comics	ED漫画宇宙	Universo ED Comics

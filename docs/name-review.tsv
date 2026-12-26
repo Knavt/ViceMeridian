@@ -85,13 +85,11 @@ verify position	miss_cap4_raul_yacht_1	Rifle de Asalto Modificado de Raúl (Arme
 verify position	miss_cap4_raul_yacht_2	Rifle de Asalto de Emergencia de Raúl (Yate)	556 Рауля для ближнего боя	1274.886	-14.556
 verify position	uw_sec_knife_hardin	Cuchillo con Símbolos Extraños	Проклятый нож	839.4	5495.8
 verify position	uw_sec_smg_yacht_wreck	Subametralladora Oxidada (Yate Hundido)	Vatra «Предатель»	-5753	-2975
-card identification	og6_hidden-package-007	Карточка Vice City Club De Fútbol	Vice City Club de Fútbol	-3280	6297.6
 model unknown	og6_weapon-spawn-003	Легендарный дробовик	Легендарный дробовик	-6115.2	-5920
 model unknown	og6_weapon-spawn-004	Дом оружейного фаната	Дом оружейного фаната	-2784	-6502.4
 model unknown	og6_weapon-spawn-015	Помповый дробовик	Помповый дробовик	-2758.4	-6092.8
 card identification	og6_card-vice-city-manatees-004	Карточка Vice City Manatees	Vice City Manatees	-6403.2	-6374.4
 model unknown	og6_weapon-spawn-019	Бейсбольная бита Los Santos Corkers	Бейсбольная бита Los Santos Corkers	-2086.4	-5686.4
-card identification	og6_card-vice-city-club-de-futbol-001	Карточка Vice City Club De Fútbol: The Whizz-Kid	Vice City Club de Fútbol · The Whizz-Kid	-7606.4	4694.4
 model unknown	og6_weapon-spawn-025	Золотой револьвер	Золотой револьвер	-3571.2	-4080
 model unknown	og6_weapon-spawn-029	Гранатомёт	Гранатомёт	-6342.4	2723.2
 model unknown	og6_weapon-spawn-034	556 Shortcut	556 Shortcut	-6524	4329
@@ -107,7 +105,7 @@ model unknown	og6_weapon-spawn-098	Дом с тайником оружия	До�
 model unknown	og6_weapon-spawn-123	2 ящика (Focus)	2 ящика (Focus)	-8412	4854
 model unknown	og6_weapon-spawn-126	Малая охотничья винтовка (на крыше)	Малокалиберная винтовка (на крыше)	-6516	4033
 model unknown	og6_weapon-spawn-135	Бейсбольная бита Smasher	Бейсбольная бита Smasher	-6407	4001
-card identification	og6_card-vice-city-narcos-030	Карточка и наличные в жёлтом контейнере	Карточка и деньги в жёлтом контейнере	-3688	6946
+card identification	og6_card-vice-city-narcos-030	Карточка и наличные в жёлтом контейнере	Vice City Narcos	-3688	6946
 model unknown	og6_weapon-spawn-157	Обрезанная лопата	Обрезанная лопата	-6392	4223
 model unknown	og6_weapon-spawn-169	Штурмовая винтовка 556 (Rodgers Ranch, стойка 8)	Штурмовая винтовка 556 (Rodgers Ranch, стойка 8)	-5936	4551
 model unknown	og6_weapon-spawn-173	Алюминиевая бита Smasher	Алюминиевая бита Smasher	-6374	3269

@@ -32,6 +32,37 @@ for(const p of items){
 }
 const missionTable=new Map(read('../../docs/mission-names.tsv').trim().split(/\r?\n/).slice(1).map(s=>s.split('\t')).map(([kind,key,...values])=>[key,values]));
 for(const p of items.filter(p=>p.c==='misiones'))assert.deepEqual(entry(p).slice(0,4),missionTable.get(entry(p)[5][0]));
+// The progress menu uses team names verbatim, even in the Russian locale.
+const sets=new Map(read('../../docs/card-sets.tsv').trim().split(/\r?\n/).slice(1).map(line=>{
+ const [id,key,ref,size,...names]=line.split('\t');
+ assert.match(key,/^PROG_COLLECT_(CHAR_)?CARD_/);
+ assert.equal(names.length,4);
+ return [id,{ref,size:Number(size),names}];
+}));
+assert.equal(sets.size,18);
+const filters=db.categories.find(c=>c.id==='og6_card').subfilters;
+const editions=new Map();
+for(const [id,{names,size}] of sets){
+ const filter=filters.find(f=>f.id===id);
+ assert.deepEqual(filter.names,names,id);
+ assert.equal(filter.size,size,id);
+ const cards=items.filter(p=>p.c==='og6_card'&&p.sf===id&&p.cardKey);
+ assert.equal(new Set(cards.map(p=>p.cardKey)).size,size,id);
+}
+for(const p of items.filter(p=>p.c==='og6_card')){
+ if(p.sf==='unassigned'){assert.ok(!p.cardKey,p.id);continue}
+ const set=sets.get(p.sf),row=entry(p);
+ assert.ok(set,p.id);
+ assert.equal(row[5][0],set.ref,p.id);
+ for(const [i,title] of set.names.entries())assert.ok(row[i]===title||row[i].startsWith(title+' · '),p.id);
+ if(!p.cardKey)continue;
+ const title=row.slice(0,4);
+ if(editions.has(p.cardKey))assert.deepEqual(editions.get(p.cardKey),title,p.id);
+ editions.set(p.cardKey,title);
+}
+assert.equal(editions.size,480);
+for(let i=0;i<4;i++)assert.equal(new Set([...editions.values()].map(row=>row[i])).size,editions.size);
+assert.equal(entry({id:'og6_card-vice-city-club-de-futbol-001'})[1],'Vice City Club de Fútbol · Сью Притимен');
 assert.equal(items.length,json('../../data/catalog.lock.json').points);
 assert.equal(Object.keys(titles.ids).length,raw.length);
 for(const p of raw){
