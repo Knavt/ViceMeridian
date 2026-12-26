@@ -4,7 +4,7 @@ Revision 1 combines the original 4,926 locations with 9,418 Open GTA 6 Map entri
 
 Revision 2 adds 812 points. Its first pass merged 217 reviewed pairs, consolidated 75 identical service rows, redirected two duplicate IDs and withdrew one record. Together with revision 1, that accounts for 1,112 aliases.
 
-The `duplicates` table in [revision2.json](../../data/revision2.json) lists [1,071 reviewed pairs](../../docs/marker-merges.tsv). The `sites` table connects [454 further records](../../docs/reviewed-sites.tsv) to verified locations. A clean profile has 2,609 aliases and 12,380 locations before the pack. The v2.4 pack adds 29 locations and adjusts 2,411 positions, bringing the [total](../../data/catalog.lock.json) to **12,409 locations across 70 categories**.
+The `duplicates` table in [revision2.json](../../data/revision2.json) lists [1,071 reviewed pairs](../../docs/marker-merges.tsv). The `sites` table connects [613 further records](../../docs/reviewed-sites.tsv) to verified locations. A clean profile has 2,769 aliases and 12,221 locations before the pack. The v2.4 pack contains 29 entries, adds 28 distinct locations and adjusts 2,411 positions, bringing the [total](../../data/catalog.lock.json) to **12,249 locations across 70 categories**.
 
 The desktop app loads older profiles on the current map and retains their progress and personal edits. The revision 1 toggle has been removed. The updates panel can still restore a previous v2 marker pack when one is available.
 
@@ -28,7 +28,7 @@ Use **Settings → General → Game → Install / repair** to update VISE script
 
 SCOOP and yellow boxes have a separate live check. The tracker reads an object's model, position and fully looted state twice. Only a single matching pin within 8 m of a fresh opening or 4 m of an already searched object qualifies. Grouped and ambiguous markers remain manual. In the vehicle requests category, 19 Randy models have a delivery check based on the driver and a one-step increase in the delivery counter. An ordinary vehicle spawn, proximity, a card inside a box or an item listed as potential loot never satisfies these rules. Past actions are not replayed across sessions. Use separate profiles for separate saves.
 
-The map has 419 SCOOP pins and 1,153 yellow box pins, including those listed under two categories. Simulated openings at public reference coordinates matched 247 SCOOP pins and 691 yellow box pins. The separate pass for previously searched objects matched 163 and 538 respectively. These sets overlap. The checks still need in-game verification. [Evidence, coverage and tests in Russian](../../docs/progress.md).
+The map has 422 SCOOP pins and 1,151 yellow box pins. Simulated openings at public reference coordinates matched 324 SCOOP pins and 781 yellow box pins. The separate pass for previously searched objects matched 319 and 751 respectively. These sets overlap. The checks still need in-game verification. [Evidence, coverage and tests in Russian](../../docs/progress.md).
 
 Use **Profiles** to select a playthrough and **Import** to review local slots, open JSAV v3 or JSON files, and recorded VISE events. The manual folder list is shared across profiles on the PC. Each profile can watch one source. Only the active profile receives updates. Protected ASAV slots are listed by format. Load the save in the game to sync through VISE. [Slot discovery and import rules in Russian](../../docs/save-import.md).
 

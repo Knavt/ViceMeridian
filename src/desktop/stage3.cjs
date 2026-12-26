@@ -1,9 +1,6 @@
 const fs=require('node:fs'),path=require('node:path');
 module.exports=function desktop(html){
  const read=name=>fs.readFileSync(path.join(__dirname,name),'utf8').trim();
- const rows=name=>Object.fromEntries(read(name).split(/\r?\n/).map(line=>{
-   const [key,...values]=line.split('|');return [key,values];
- }));
  const edit=(a,b)=>{
    if(!html.includes(a))throw Error('Missing template: '+a);
    html=html.replace(a,()=>b);
@@ -77,7 +74,7 @@ module.exports=function desktop(html){
  en.replace('set-lang-en','set-lang-zh').replace('>EN<','>ZH<').replace('English','简体中文')+es);
  const start=html.indexOf('const _autoLang ='),end=html.indexOf('  onChange(fn)',start);
  if(start<0||end<start)throw Error('Language bootstrap');
- html=html.slice(0,start)+'const names='+JSON.stringify(rows('categories.txt'))+',words='+JSON.stringify(rows('labels.txt'))+';\n'+read('languages.inc')+'\n'+html.slice(end);
+ html=html.slice(0,start)+'const names=bundle.words.names,words=bundle.words.labels;\n'+read('languages.inc')+'\n'+html.slice(end);
  edit("this.lang = l === 'en' ? 'en' : 'es';","this.lang = supported(l);");
  edit("if (setEs) setEs.classList.toggle('active', !isEn);","for(const b of document.querySelectorAll('.set-lang-btn'))b.classList.toggle('active',b.id==='set-lang-'+window.LEONIDA_I18N.lang);");
  edit("if (setEn) setEn.classList.toggle('active', isEn);","");

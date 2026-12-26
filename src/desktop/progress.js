@@ -47,6 +47,7 @@ async function startNativeSync(){
  const snap=await invoke('get_live_state');onLiveData(snap);
  vmStartAccount();
  vmStartSaveImport();
+ void checkDatabase();
  if(await invoke('wifi_requested'))window.openSettingsModal('host');
 
 }

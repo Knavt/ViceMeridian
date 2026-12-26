@@ -7,6 +7,8 @@ const db=read('../../data/pois.json'),pack=read('../../updates/catalog-v2.json')
 const result=merge(db,read('../../data/open-map.json'),read('tracker/weapons.json'));
 applyRevision(db,result,read('../../data/revision2.json'));
 const index=new Map(db.items.map(p=>[p.id,{...p}]));
+for(const id of result.aliases.keys())if(!db.packAliases.has(id))index.set(id,null);
+assert.equal(loadPacks(null,pack,index).active.version,4);
 const change=fn=>{const p=structuredClone(pack);fn(p);return p};
 assert.equal(previewPack(pack,empty,index).length,pack.moves.length+pack.add.length);
 // Recheck both v2.1 -> v2.2 and v2.2 -> v2.4. An existing profile keeps its
@@ -45,7 +47,7 @@ const protectedId=pack.moves[0].id;
 const combined=[
  ['secretos','og6_easteregg'],['armas_unicas','og6_unique'],['veh_raros','og6_special','og6_spawn']
 ];
-const expected=combined.map(ids=>new Set([...db.items,...pack.add].filter(p=>ids.includes(p.c)||ids.includes(p.extraCat)).map(p=>p.id)));
+const expected=combined.map(ids=>new Set([...db.items,...pack.add.filter(p=>!db.packAliases.has(p.id))].filter(p=>ids.includes(p.c)||ids.includes(p.extraCat)).map(p=>p.id)));
 const kept=installPack(db,pack,new Set([protectedId]));
 assert.equal(kept,1);
 for(const [i,[id,...old]] of combined.entries()){
@@ -136,7 +138,7 @@ function visit(p){
 }
 for(const p of db.items)visit(p);
 assert.equal(db.items.filter(p=>p.rewardFor).length,6);
-assert.equal(db.items.filter(p=>p.requires&&!p.rewardFor).length,320);
+assert.equal(db.items.filter(p=>p.requires&&!p.rewardFor).length,348);
 assert.deepEqual(pointsById.get('og6_random-event-862').requires,['og6_random-event-922']);
 assert.equal(pointsById.get('og6_random-event-687').requires.length,3);
 assert.equal(pointsById.get('uveh_maverick_stunts_underthebridge_p_-814_4400').requires.length,202);
@@ -145,7 +147,39 @@ for(const sf of db.categories.find(c=>c.id==='veh_raros').subfilters)
  assert.equal(sf.count,vehicles.filter(p=>p.sf===sf.id).length);
 assert.deepEqual(db.items.find(p=>p.id===protectedId),index.get(protectedId));
 assert.equal(db.total,read('../../data/catalog.lock.json').points);
-assert.equal(db.items.filter(p=>p.c==='og6_scoop').length,419);
+assert.equal(db.items.filter(p=>p.c==='og6_scoop').length,422);
 assert.equal(new Set(db.items.map(p=>p.id)).size,db.total);
 for(const c of db.categories)assert.equal(c.count,db.items.filter(i=>i.c===c.id||i.extraCat===c.id).length);
+
+// A second map pin at the finish once placed the Rallycross start 351 m away.
+const race=pointsById.get('og6_race-055');
+assert.deepEqual([race.x,race.y],[-6952.436,2089.692]);
+assert.equal(result.aliases.get('v_0x12c461ad_-6952_2090'),race.id);
+assert.equal(result.aliases.get('og6_vehicle-spawn-414'),'og6_vehicle-spawn-058');
+assert(!pointsById.has('og6_vehicle-spawn-414'));
+assert.equal(pointsById.get('og6_vehicle-spawn-058').x,-4512.368);
+for(const n of [170,175,192])assert.equal(pointsById.get('og6_hidden-package-'+n).c,'og6_basejump');
+for(const id of ['og6_hidden-package-116','og6_hidden-package-243','og6_yellow-loot-box-039'])
+ assert.equal(pointsById.get(id).c,'og6_scoop',id);
+const drones=db.items.filter(p=>p.c==='og6_drone');
+assert.equal(drones.length,42);
+assert.equal(drones.filter(p=>p.requires?.length).length,28);
+assert.deepEqual(pointsById.get('og6_drone-race-004').requires,['og6_drone-race-005']);
+assert.deepEqual(pointsById.get('og6_drone-race-005').requires,['og6_drone-race-006']);
+assert.equal(pointsById.get('og6_yellow-loot-box-301').img,'og6_yellow-loot-box-939.webp');
+assert.equal(pointsById.get('og6_yellow-loot-box-019').img,'og6_yellow-loot-box-273.webp');
+for(const pair of [['172','182'],['927','928'],['760','822'],['476','669']]){
+ const keys=pair.map(n=>'og6_yellow-loot-box-'+n).map(id=>result.aliases.get(id)||id);
+ assert(keys.every(id=>pointsById.has(id))&&keys[0]!==keys[1],pair.join('/'));
+}
+assert.equal(pointsById.get(result.aliases.get('og6_yellow-loot-box-927')).mapZ,8.262);
+assert.equal(pointsById.get('og6_yellow-loot-box-928').mapZ,1.99);
+for(const id of ['og6_vehicle-spawn-414','og6_vehicle-spawn-058']){
+ const personal=new Set([id]),separate=read('../../data/pois.json');
+ const links=merge(separate,read('../../data/open-map.json'),read('tracker/weapons.json'),personal);
+ applyRevision(separate,links,read('../../data/revision2.json'),personal);
+ installPack(separate,pack,personal);
+ assert(!links.aliases.has('og6_vehicle-spawn-414'));
+ for(const key of ['og6_vehicle-spawn-414','og6_vehicle-spawn-058'])assert(separate.items.some(p=>p.id===key));
+}
 console.log('PASS marker pack, preview, corrupted data, rollback, protected positions',db.total);

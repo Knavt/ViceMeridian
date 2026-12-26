@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
+import bundle from './database.cjs';
 import {merge,applyRevision} from '../../src/desktop/collections.mjs';
 import {installPack} from '../../src/desktop/packs.mjs';
 import nativeIcons from '../../src/desktop/native-icons.cjs';
@@ -73,11 +74,15 @@ function run(command,from){
     assert.deepEqual(files(logic),expected.logic,'Shared code differs. Update both applications together.');
     assert.deepEqual(files(data,source),expected.data,'Source catalog is not sealed');
     assert.deepEqual(files(data),json(lock).data,'Local data has edits. Resolve before syncing.');
+    assert.deepEqual(bundle.published(root),json(lock).published,'Local published database was edited');
+    assert.deepEqual(bundle.database(source,expected),expected.published,'Unverified remote database');
+    for(const f of bundle.entries)if(expected.published[f]!==json(lock).published[f])fs.copyFileSync(path.join(source,f),path.join(root,f));
     for(const f of [...data,lock]){
       if(read(f)!==read(f,source))fs.copyFileSync(path.join(source,f),path.join(root,f));
     }
   }
   const result=snapshot();
+  result.published=bundle.database(root,result,command==='seal');
   if(command==='seal')fs.writeFileSync(path.join(root,lock),JSON.stringify(result,null,2)+'\n');
   else {
     assert(['sync','check'].includes(command),'Use seal, check or sync <source>');

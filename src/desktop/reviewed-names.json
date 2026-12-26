@@ -4201,5 +4201,58 @@
    "core/0898/03cdad54"
   ],
   "mission"
+ ],
+ "og6_vehicle-spawn-058": [
+  "Bottcher Buzzard · military",
+  "Bottcher Buzzard · военный",
+  "博彻秃鹰直升机 · military",
+  "Bottcher Buzzard · military",
+  [],
+  [
+   "core/0898/27a92cdd"
+  ],
+  "parts"
+ ],
+ "og6_parachuting-001": [
+  "Parachute (Badger R&D Tower)",
+  "Парашют (башня Badger R&D)",
+  "Parachute (Badger R&D Tower)",
+  "Parachute (Badger R&D Tower)",
+  [],
+  [],
+  "source"
+ ],
+ "og6_yellow-loot-box-039": [
+  "SCOOP crate",
+  "Ящик SCOOP",
+  "SCOOP 货箱",
+  "Caja SCOOP",
+  [
+   "Yellow loot box"
+  ],
+  [],
+  "parts"
+ ],
+ "og6_hidden-package-116": [
+  "SCOOP crate under the bridge",
+  "Ящик SCOOP под мостом",
+  "桥下的 SCOOP 货箱",
+  "Caja SCOOP bajo el puente",
+  [
+   "Wooden Crate (under the bridge)"
+  ],
+  [],
+  "parts"
+ ],
+ "og6_hidden-package-243": [
+  "SCOOP crate · Harvest Market",
+  "Ящик SCOOP · Harvest Market",
+  "SCOOP 货箱 · Harvest Market",
+  "Caja SCOOP · Harvest Market",
+  [
+   "Harvest Market"
+  ],
+  [],
+  "parts"
  ]
 }

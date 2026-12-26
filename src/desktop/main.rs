@@ -1527,6 +1527,15 @@ mod lan;
 fn wifi_requested() -> bool { std::env::args_os().skip(1).any(|arg|arg=="--wifi") }
 
 fn map_response(data: &Path, photos: &Path, decoded: &str) -> tauri::http::Response<Vec<u8>> {
+    if decoded=="/catalog/current.json" {
+        let current=catalog_db::current();
+        return tauri::http::Response::builder()
+            .status(if current.is_some(){200}else{204})
+            .header("Content-Type", "application/json; charset=utf-8")
+            .header("Access-Control-Allow-Origin", "*")
+            .header("Cache-Control", "no-store")
+            .body(current.unwrap_or_default()).unwrap();
+    }
     // Serve user-attached reference photos from %APPDATA%\ViceMeridian\photos\
     if let Some(rest) = decoded.strip_prefix("/user_photos/") {
         if let Some(full) = safe_join(photos, rest) {
@@ -1633,6 +1642,7 @@ fn last_vise_stats(state: State<'_, Arc<SharedApp>>) -> Result<String, String> {
 
 mod geometry;
 mod marker_feed;
+mod catalog_db;
 mod open_save;
 mod vicenav;
 include!("screens.inc");
@@ -1717,6 +1727,7 @@ fn main() {
         .invoke_handler(tauri::generate_handler![
             preview_status,
             is_marker_preview,
+            catalog_db::check_database,
             marker_feed::marker_state,
             marker_feed::save_marker_state,
             marker_feed::fetch_markers,

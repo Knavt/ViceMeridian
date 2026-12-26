@@ -195,6 +195,7 @@ export function installPack(db,pack,personal){
    Object.assign(target,{x:p.x,y:p.y,z:p.z,mapZ:p.z});
  }
  for(const p of pack.add){
+   if(db.packAliases?.has(p.id))continue;
    db.items.push({...p,r:''});
    cats.get(p.c).count++;
  }

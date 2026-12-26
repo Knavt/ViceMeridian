@@ -20,7 +20,8 @@ for(const [i,n] of sizes.entries()){
 }
 assert.deepEqual(read('icons/meridian.svg'),read('ui/meridian.svg'));
 for(const file of ['pois','labels_es','streets','county_borders','i18n_en']){
-  assert.deepEqual(read('ui/'+file+'.json'),read('../../data/'+file+'.json'));
+  // Embedded tables use the same compact JSON encoding as the shared database.
+  assert.equal(read('ui/'+file+'.json').toString(),JSON.stringify(JSON.parse(read('../../data/'+file+'.json'))),file);
 }
 const html=read('ui/index.html').toString();
 assert(!html.includes('traceGtaPin(')&&!html.includes('ICON_BASE'));

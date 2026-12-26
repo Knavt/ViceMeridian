@@ -13,10 +13,11 @@ function vmTrackSession(s){
 }
 import {merge,applyRevision,collect,resolveFound,inSubfilter,cardProgress,cardLabels,isCardReport,cardStops,selectedCardKeys,searchTerms} from './collections.js';
 const [bundle,translations,savedMarkers,initialPhotos]=await Promise.all([
- fetch('./catalog.json').then(r=>r.json()),
- fetch('./descriptions.json').then(r=>r.json()),
+ vmData('catalog'),
+ vmData('descriptions'),
  invoke('marker_state'),invoke('list_poi_photos')
 ]);
+const vmDatabase=await databaseInfo;
 const tables=bundle.tracker;
 // Older profiles keep their progress and personal edits on the current map.
 if(disk.mapRevision===1)disk.mapRevision=2;

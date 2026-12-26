@@ -5,6 +5,13 @@
  window.addEventListener('error',e=>out.problem=e.message+' at '+e.lineno);
  try{
  el('lm-splash')?.dispatchEvent(new PointerEvent('pointerdown'));vmDlg.close();await sleep(800);
+ const dbCheck=el('vm-database-check'),dbApply=el('vm-database-apply');
+ ok(!el('vm-pack-check').closest('details').open&&!dbCheck.closest('details'),'database and optional patch');
+ const request=dbCheck.onclick();
+ ok(request===checkDatabase()&&dbCheck.disabled,'one database check at a time');
+ await request;
+ ok(!dbCheck.disabled&&dbApply.hidden&&!el('vm-database-status').classList.contains('bad'),'bundled database');
+ out.database=vmDatabase.revision;
  out.labels=labelObjs.length;out.streets=streetNames.length;
  const gl=renderer.getContext();
  out.samples=gl.getParameter(gl.SAMPLES);
@@ -175,6 +182,8 @@
    ok(el('set-tab-btn-host').textContent.trim()===({ru:'По Wi-Fi',en:'Wi-Fi sync',zh:'无线同步',es:'Por Wi-Fi'})[lang],'host label '+lang+el('set-tab-btn-host').textContent);
    ok(el('act-waypoint').firstElementChild.textContent===markInGame(),'F label '+lang);
    ok(el('settings-modal').querySelector('.lm-sub').textContent==='ViceMeridian','app name '+lang);
+   ok(dbCheck.textContent===({en:'Check',ru:'Проверить',zh:'检查',es:'Comprobar'})[lang],'database action '+lang);
+   ok(el('vm-database-status').textContent===({en:'Up to date',ru:'База актуальна',zh:'已是最新版本',es:'Al día'})[lang],'database status '+lang);
    ok(getComputedStyle(el('ic-toggle-found')).backgroundColor==='rgb(113, 239, 208)','primary button '+lang);
    ok(el('help-modal').textContent.includes(({ru:'ПКМ',en:'RMB',zh:'右键',es:'Botón der.'})[lang]),'help '+lang);
    ok(quiet()&&icBody.querySelector('.ic-code-lbl').textContent===label&&
@@ -283,7 +292,7 @@
  enabledCats.clear();enabledCats.add('og6_loot');
  activeSubFilters.set('og6_loot','yellow');
  const boxes=poiItems.filter(filterAllows);
- ok(boxes.length===1157&&boxes.every(p=>p.c==='og6_loot'&&!codeFilterPoint(p)),'yellow boxes only');
+ ok(boxes.length===1151&&boxes.every(p=>p.c==='og6_loot'&&!codeFilterPoint(p)),'yellow boxes only');
  activeSubFilters.clear();enabledCats.add('cajas_fuertes');buildFilterDrawer();updateProgressUI();
  flyTo(-289,2214,750,0,0,300);await sleep(1200);
  openPoiCard(crate);
@@ -387,6 +396,7 @@
    ok(JSON.parse(await invoke('load_progress')).cats.length===catById.size,'persist all categories');
    ok(foundSet.size===found.length&&found.every(id=>foundSet.has(id))&&hideFound===hidden,'keep progress and hide found');
    ok(JSON.stringify([customMarkers,userNotes,[...vmFav],[...tripPins]])===personal,'keep personal data');
+   ok(review.patch>0&&poiItems.some(p=>p.id==='og6_scoop-container-417'),'embedded pack loaded with aliases');
    out.categoryActions=[enabledCats.size,countActive()];
    activeSubFilters.clear();
    enabledCats.clear();for(const id of initial)enabledCats.add(id);

@@ -344,15 +344,35 @@ export function applyRevision(db,result,rev,personal=new Set()){
       result.aliases.has(id)||result.aliases.has(primary)||excluded.has(id)||excluded.has(primary))continue;
    if(old.c===current.c&&!current.img&&old.img)current.img=old.img;
    if(old.sf==='kenton'&&current.c==='submarino')current.sf=old.sf;
+   if(old.c==='cajas_fuertes'&&old.sf==='grandes'&&current.c==='og6_safe')current.sf='grandes';
    sites.set(id,primary);
    result.aliases.set(id,primary);
    result.merged.push([primary,id,Math.round(distance(old,current)),'site']);
-   cats.get(old.c).count--;
+   const source=cats.get(old.c);
+   source.count--;
+   for(const sf of source.subfilters||[])if(inSubfilter(old,sf.id))sf.count--;
    if(old.extraCat)cats.get(old.extraCat).count--;
  }
  if(sites.size)for(const [id,target] of result.aliases)if(sites.has(target))result.aliases.set(id,sites.get(target));
  result.ambiguous=result.ambiguous.filter(([,id])=>!result.aliases.has(id));
  db.items=db.items.filter(p=>!result.aliases.has(p.id)&&!excluded.has(p.id));
+ // Apply category corrections after the historical source joins. Keep the
+ // original IDs for photos, progress, and notes on every client.
+ for(const [id,category] of Object.entries(rev.categories||{})){
+   const p=points.get(id);
+   if(!p||result.aliases.has(id)||excluded.has(id)||p.c===category)continue;
+   cats.get(p.c).count--;cats.get(category).count++;
+   p.c=category;delete p.sf;
+ }
+ // A later optional pack can contain a second ID for an existing object.
+ // Resolve old finds even on rollback. Keep both if either pin was edited.
+ db.packAliases=new Map();
+ for(const [id,primary] of Object.entries(rev.packAliases||{})){
+   if(personal.has(id)||personal.has(primary)||!points.has(primary)||
+      result.aliases.has(primary)||excluded.has(primary)||points.has(id))continue;
+   db.packAliases.set(id,primary);
+   result.aliases.set(id,primary);
+ }
  // Four old stunt records have a verified ramp. Keep their primary IDs.
  // All other old references are opt-in and must not count as jumps.
  const references=cats.get('jump_reference'),baseJumps=cats.get('saltos_base');

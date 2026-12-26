@@ -65,6 +65,16 @@
 .vm-lan-client summary:hover{color:var(--vm-text)}
 #settings-modal .vm-lan-client .sm-body{padding:6px 0 0!important}
 #set-tab-host :focus-visible{outline:2px solid var(--vm-go);outline-offset:2px}
+.vm-database,.vm-database-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vm-database>div:first-child{flex:1 1 190px}
+#vm-database-status,.vm-manual-pack summary{color:var(--vm-quiet);font-size:13px}
+#vm-database-status.bad{color:#ffabbf}
+#settings-modal .vm-database-actions button{padding:8px 13px;min-height:34px}
+#settings-modal .vm-database-actions #vm-database-apply{color:var(--vm-deep);background:var(--vm-go)}
+#vm-database-apply[hidden]{display:none}
+.vm-manual-pack{margin-top:12px;border-top:1px solid var(--vm-line)}
+.vm-manual-pack summary{padding:10px 0;cursor:pointer}
+.vm-manual-pack summary:hover{color:var(--vm-go)}
 @container(max-width:415px){
  .vm-lan-header strong{flex-basis:100%}
  .vm-lan-header span{margin-right:auto}

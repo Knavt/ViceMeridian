@@ -327,6 +327,16 @@ fn handle(
     if home {
         return serve_ui(app, &mut stream, "lan-mobile.html");
     }
+    if path_only == "/data/catalog/current.json" {
+        let current = catalog_db::current();
+        return write_http_response(
+            &mut stream,
+            if current.is_some() { "200 OK" } else { "204 No Content" },
+            "application/json",
+            &current.unwrap_or_default(),
+            "",
+        );
+    }
     if static_module(path_only) {
         return serve_ui(app, &mut stream, &path_only[1..]);
     }

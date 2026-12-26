@@ -11,7 +11,7 @@
 
 **Pick the stops. Let the map keep track.** Turn on the categories you want or add individual places to a list. ViceMeridian orders the stops, draws the route and keeps the next destination on the right. With a compatible live tracker, a confirmed pickup can advance the in-game waypoint after the collected pin disappears from the map.
 
-| 12,409 locations | 70 categories | 2 map views | 4 languages |
+| 12,249 locations | 70 categories | 2 map views | 4 languages |
 | --- | --- | --- | --- |
 | Included in catalog v2.4 | From trading cards to stunt jumps | Offline vector 2D and 3D terrain, day and night | English, Russian, Simplified Chinese and Spanish |
 
@@ -90,7 +90,7 @@ For protected ASAV slots, load the save in the game and use live tracking. ViceM
 
 Portable stores your data in `profile` next to the executable. Setup uses `%APPDATA%\ViceMeridian`. Close the app before copying the entire profile folder. Back up the destination first. The most recent 16 progress snapshots are kept locally. Photos and installed data packs live outside those snapshots.
 
-**Settings → Updates** checks the catalog on demand. Translations and reference photos have separate previews and rollbacks. Private GitHub checks require an authorized GitHub CLI. You can also import local JSON files. **Report** on a location card exports a proposal for review. It does not upload your profile.
+The app checks the [shared map database](docs/catalog-sync.md) on startup. Compatible updates load on the next launch or immediately via **Settings → Updates → Check → Apply**. An offline copy is always available. Translations and reference photos have separate previews and rollbacks. Private GitHub checks require an authorized GitHub CLI. You can also import local JSON files. **Report** on a location card exports a proposal for review. It does not upload your profile.
 
 [Localization audit](docs/localization.md) · [Update formats](docs/components.md) · [Marker review](docs/marker-updates.md) · [Catalog sync](docs/catalog-sync.md) · [Build guide and testing](ROADMAP-2.0.md) · [Changes](CHANGELOG.md)
 

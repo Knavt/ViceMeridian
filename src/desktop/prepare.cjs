@@ -17,12 +17,14 @@ const bootFiles=html.match(/const \[mRes, lRes, sRes, pRes, cRes, enRes\] = awai
 if(!bootFiles)throw Error('Map layers');
 replace(bootFiles[0], 'const [mRes, lRes, sRes, pRes, cRes, enRes] = await mapLayers;');
 replace("const DATA_BASE = 'http://mapdata.localhost/';","");
-replace("const vmApp=", "const DATA_BASE = 'http://mapdata.localhost/';\nconst mapLayers = "+bootFiles[1]+";\nmapLayers.catch(()=>{});\nconst vmApp=");
-// Standalone executable updates must not fall back to a previous installation's
-// tables. Only the large reference photos and geometry need the external data.
-for(const file of ['pois.json','labels_es.json','streets.json','county_borders.json','i18n_en.json']){
-  fs.copyFileSync(path.join(root,'data',file),path.join(output,file));
-  replace("fetch(DATA_BASE + '"+file+"')","fetch('./"+file+"')");
+const manifest=require('../../updates/map-db.json');
+const loader=fs.readFileSync(path.join(__dirname,'database.js'),'utf8');
+replace("const vmApp=", "const DATA_BASE = 'http://mapdata.localhost/';\nconst vmBuiltin="+JSON.stringify(manifest)+";\n"+loader+"\nconst mapLayers = "+bootFiles[1]+";\nmapLayers.catch(()=>{});\nconst vmApp=");
+// All tables come from the same verified database, even if an older portable copy is installed.
+const embedded=require('../../.github/scripts/database.cjs').build(root,manifest);
+for(const key of ['pois','labels_es','streets','county_borders','i18n_en','catalog','descriptions']){
+ fs.writeFileSync(path.join(output,key+'.json'),JSON.stringify(embedded[key]));
+ if(key!=='catalog'&&key!=='descriptions')replace("fetch(DATA_BASE + '"+key+".json').then(r => r.json())","vmData('"+key+"')");
 }
 replace('href="/data/icons/leonida_logo.png"','href="data:image/png;base64,'+fs.readFileSync(path.join(__dirname,'icons/32x32.png')).toString('base64')+'"');
 replace("lanPostJson('/api/waypoint', { x, y, z, name: label })","invoke('set_waypoint',{x,y,z,name:label,clear:false})");
@@ -59,24 +61,7 @@ replace('</head>','<style>#lm-accept[hidden],#lm-reset[hidden]{display:none!impo
 // Keep one centered subtitle across languages.
 fs.writeFileSync(path.join(output,'coast.svg'),require('./coast.cjs')());
 const loadJSON=file=>JSON.parse(fs.readFileSync(file,'utf8'));
-fs.copyFileSync(path.join(root,'data/descriptions.json'),path.join(output,'descriptions.json'));
-const layer=loadJSON(path.join(root,'data/open-map.json'));
-const tracker=loadJSON(path.join(__dirname,'tracker/ids.json'));
-tracker.safes=loadJSON(path.join(__dirname,'safes.json'));
-tracker.weapons=loadJSON(path.join(__dirname,'tracker/weapons.json'));
-tracker.inventory=loadJSON(path.join(__dirname,'tracker/inventory.json'));
-const revision=loadJSON(path.join(root,'data/revision2.json'));
-delete revision.audit;
-const media=new Set(fs.readdirSync(path.join(source,'refs')));
-for(const p of [...layer.items,...revision.items])if(p.img&&!media.has(p.img))delete p.img;
-const patch=loadJSON(path.join(root,'updates/catalog-v2.json'));
-const itemLabels=Object.fromEntries(fs.readFileSync(path.join(__dirname,'item-labels.txt'),'utf8').trim().split(/\r?\n/).map(line=>{
- const [es,en,ru,zh]=line.split('|');
- if(!es||!en||!ru||!zh)throw Error('Invalid item label '+line);
- return [es,[en,ru,zh,es]];
-}));
-const titles=loadJSON(path.join(root,'data/game-names.json'));
-fs.writeFileSync(path.join(output,'catalog.json'),JSON.stringify({layer,tracker,revision,patch,titles,itemLabels}));
+
 fs.copyFileSync(path.join(__dirname,'packs.mjs'),path.join(output,'packs.js'));
 fs.copyFileSync(path.join(__dirname,'sync.mjs'),path.join(output,'sync.js'));
 for(const file of ['cloud','save-import','open-jsav','session','map-index']){

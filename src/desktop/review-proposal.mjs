@@ -15,7 +15,7 @@ const db=read('../../data/pois.json'),pack=read('../../updates/catalog-v2.json')
 const result=merge(db,read('../../data/open-map.json'),read('tracker/weapons.json'));
 applyRevision(db,result,read('../../data/revision2.json'));
 const index=new Map(db.items.map(p=>[p.id,p]));
-for(const id of result.aliases.keys())index.set(id,null);
+for(const id of result.aliases.keys())if(!db.packAliases?.has(id))index.set(id,null);
 installPack(db,pack,new Set());
 const id=result.aliases.get(q.id)||q.id,p=db.items.find(item=>item.id===id);
 if(!p)throw Error('Unknown point');

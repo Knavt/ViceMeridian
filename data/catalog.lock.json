@@ -1,18 +1,18 @@
 {
   "version": "2.4",
-  "points": 12409,
+  "points": 12249,
   "categories": 70,
-  "aliases": 2609,
+  "aliases": 2769,
   "symbols": 108,
   "codes": 131,
   "codeFilter": 102,
-  "digest": "68cccefda234fa3379de9823d9797cb7015f26ab6e0d33f027995144b3e47447",
+  "digest": "02832f0ceab928144b8b5725ebe53a2de49ab1ac983b16f6f2dcd25980b901db",
   "data": {
     "data/pois.json": "e64c3e788d0e8ece7d2dab2bcae38f0b0a183bd437f9618a4dda697888b32863",
     "data/open-map.json": "eca5dba75f163f0b5331197b7e8577b4f0783bcc5a7e307baa1677ab76f743b9",
-    "data/revision2.json": "691b49f810759cf0d534b2fde0520b2a031dc0ee7d7c62a678e8318148342840",
-    "data/descriptions.json": "65ea0ad0aa2d2a3f16121daea228c937e551cbe23831fa5feb412e04c14a4793",
-    "data/game-names.json": "f1ee3d081c63a02278e76ec399314453cf9fb87b336dda1b93dd95e6bee99bc2",
+    "data/revision2.json": "55cf7067ef5dde4b213367a9a7a43361572b004567899abdcc263cb20aa8eb54",
+    "data/descriptions.json": "4232bee7799b4fcbd74b13c599e6455f3619f0d6be3edccab2a5987e17d1d654",
+    "data/game-names.json": "a7c0a3f1c8299bd6bcc57e9267f2fcddecb2f45dcdc72c17115d83c8d184a650",
     "data/labels_es.json": "8e0dd7040984b1f3d94e5be1477775e1ec008e06ecac5a438dd49a59bc365674",
     "data/streets.json": "1c9b3e71845f45039aa06ec53c60debe6989d3cefce41cac0fd8c163c2699e98",
     "data/county_borders.json": "ca223389afcd0070c3dbc542d7ef26a5f08ca776aa6e38f8a10381a75200c2c5",
@@ -25,19 +25,23 @@
     "src/desktop/labels.txt": "6e82924631c8ca525e743f6faa96d1b531f3c74de83281775442c76ebecfbacd",
     "src/desktop/streets.txt": "ae0a1fe402d3b6047dd7cd2a0bc7660eb87c41a250da55b7afd78398fa8b2938",
     "src/desktop/safes.json": "72729c540a9d09a61d058fc4b287b96eabcb1c37797e867fa5ef54674df091d8",
-    "src/desktop/tracker/ids.json": "e8753b13cb656febdd6a883ac40e0c2e938eabedc35e3bd79c3315f3ccc26efe",
+    "src/desktop/tracker/ids.json": "60dd5925b496d11d61c15bd2cebed3d53f0cb7988c612495b17fdbb8fb217439",
     "src/desktop/tracker/weapons.json": "a3c286175a2441a218cad0cb17fb58685207bdb206582739c4cdfae52900e186",
     "src/desktop/tracker/inventory.json": "d874740a72020c1a8d9840f0bfd326560abeb86c11abd1f35ff643bd51d82191"
   },
   "logic": {
     "data/mobile_ui.html": "e7a82715fedfb21716c94aec3b7715a2fbdd3ebd6b2e576fd052ffcd532211e8",
-    "src/desktop/collections.mjs": "e5e9759065455d76bdd0a8fb7dea5771d66176a7347442e76046033d8a9ab7af",
-    "src/desktop/packs.mjs": "d5d5958ea832127b013f3b91bd44d28a31c39eff2e720044597f1958d12779ed",
+    "src/desktop/collections.mjs": "5d734512c7a83f0c44f189e33282d5a5edb3c27d76a601a90fa772af4c2e0ab9",
+    "src/desktop/packs.mjs": "99bd6c96d2ef9620d57adb18e499ce028a1bd42b37f2eca06d511bce44fe3d0a",
     "src/desktop/details.js": "8a292f8891039106f8405af014128119f47c3fe628a6cfcf00071813ccae5561",
     "src/desktop/symbols.mjs": "1dd0472c0e4d3cfee89d33b40db3470b9e3bb9036d4e390201687efc6de4321b",
     "src/desktop/native-icons.cjs": "10258fbdf6182a96b53c4374cec3643e50ca90e7af6da44ae374e82781f82371",
     "src/desktop/journal.js": "082d92bb53786f226d3623ca7b42829bf2e7f3b42922c4d58100761a96ccc8d0",
     "src/desktop/road-links.mjs": "14ba0b42a2688f6bad7a67579c1f281ac58a8c8e35e5240be6e52fd739fcd1cb",
     "src/desktop/portal.mjs": "6b5ad9fd0d8287f56869237fb2abbe4e20fefb2eb606973f3c8fe0aaf1d72f2b"
+  },
+  "published": {
+    "updates/map-db.json": "81a2434277acb453444956e0ac60fe327c8ccd6fff610f9bcb8486b2a5c0d26b",
+    "updates/map-db.br": "36b9f1a488713938a753b93d49fda2635ef646202392eadfa0a0b59b62e14a2f"
   }
 }

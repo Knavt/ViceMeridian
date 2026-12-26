@@ -15,7 +15,7 @@ const old=load(1),now=load(2);
 const duplicates=Object.entries(rev.duplicates);
 assert.equal(duplicates.length,1071);
 const sites=Object.entries(rev.sites);
-assert.equal(sites.length,454);
+assert.equal(sites.length,613);
 const protectedSites=load(2,new Set(Object.keys(rev.sites)));
 for(const [id,primary] of sites){
  assert.equal(now.aliases.get(id),primary);
@@ -25,9 +25,9 @@ const reviewed=duplicates.length+sites.length;
 assert.equal(now.byId.size,13905-reviewed);
 assert.equal(now.byId.size,now.db.total);
 assert.equal(old.byId.size,13528);
-assert.equal(now.aliases.size,1084+reviewed);
+assert.equal(now.aliases.size,1084+reviewed+now.db.packAliases.size);
 assert.equal(rev.audit.length,1062);
-assert.equal(now.ambiguous.length,370);
+assert.equal(now.ambiguous.length,363);
 assert.equal(now.aliases.get('og6_random-event-1132'),'og6_random-event-862');
 assert.equal(now.byId.get('og6_random-event-862').x,-6335);
 assert.equal(now.byId.get('og6_random-event-862').y,4558);
@@ -88,7 +88,7 @@ for(const [id,primary] of vehicles){
  assert.equal(car.y,car.alt.y);
  assert.equal(car.z,car.alt.z);
 }
-assert.equal([...now.db.items,...json('../../updates/catalog-v2.json').add].filter(x=>x.c==='og6_scoop').length,419);
+assert.equal([...now.db.items,...json('../../updates/catalog-v2.json').add].filter(x=>x.c==='og6_scoop').length,422);
 for(const [a,b,,,,reason] of rev.audit){
  if(a==='v_0x36847191_-6372_3572'&&b==='og6_nightclub-002'){
    // The pool table now belongs to the arcade layer. Keep the nightclub separate.
@@ -145,7 +145,7 @@ for(const line of flights){
  assert.deepEqual([p.x,p.y,p.mapZ],[+x,+y,+z],id);
  assert.deepEqual(tables.known[id].slice(1),[+x,+y],id);
 }
-for(const [id,count] of [['og6_bridge',202],['og6_knife',40],['helipads',68],['og6_stunt',130],['saltos_base',25],['og6_basejump',61],['jump_reference',150]]){
+for(const [id,count] of [['og6_bridge',202],['og6_knife',40],['helipads',68],['og6_stunt',130],['saltos_base',25],['og6_basejump',64],['jump_reference',150]]){
  const c=now.db.categories.find(c=>c.id===id);
  assert.equal(c.count,count,id);
  if(['og6_stunt','saltos_base','og6_bridge','og6_knife'].includes(id))assert(c.group==='secretos'&&c.defaultOn,id);

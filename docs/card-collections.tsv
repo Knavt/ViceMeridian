@@ -173,7 +173,7 @@ jack_of_hearts	card_jack_of_hearts_brianna_blue_purple	0xb95194d0	og6_collectibl
 jack_of_hearts	card_jack_of_hearts_christel_deep_red	0x6b661eaf	og6_collectible-card-040	-841.268	1403.037
 jack_of_hearts	card_jack_of_hearts_christel_pink	0x1b8aba5c	og6_collectible-card-058	-1969.581	179.257
 jack_of_hearts	card_jack_of_hearts_christel_purple	0x87046b41	og6_collectible-card-056	1627.179	322.846
-jack_of_hearts	card_jack_of_hearts_jada_watts_bronze	0x9e5de013	og6_collectible-card-022	-6918.4	3772.8
+jack_of_hearts	card_jack_of_hearts_jada_watts_bronze	0x9e5de013	og6_collectible-card-022	-6918.871	3772.77
 jack_of_hearts	card_jack_of_hearts_jada_watts_gold	0x16d5af68	og6_collectible-card-029	-5253.252	3082.961
 jack_of_hearts	card_jack_of_hearts_jada_watts_silver	0x6b6f10f7	og6_collectible-card-079	-5548.332	-3063.146
 jack_of_hearts	card_jack_of_hearts_jemila_deep_red	0xb0eaa998	og6_collectible-card-047	-1275.44	1047.18
@@ -254,7 +254,7 @@ narcos	card_narcos_otis_adams_teal	0x14ce6f2d	og6_card-vice-city-narcos-027	-231
 nine1nine	card_nine1nine_aimie_deep_red	0x814bde98	og6_collectible-card-043	-4096.2709403038025	1263.4759035110474
 nine1nine	card_nine1nine_aimie_pink	0x137b77d0	og6_collectible-card-082	-2244.138804492642	-5266.115447308129
 nine1nine	card_nine1nine_aimie_purple	0x6f1cd701	og6_collectible-card-052	-7190.30419921875	621.0081176757812
-nine1nine	card_nine1nine_braelynn_deep_red	0xc15610e6	og6_collectible-card-016	-4425.6	5360
+nine1nine	card_nine1nine_braelynn_deep_red	0xc15610e6	og6_collectible-card-016	-4426.482	5359.985
 nine1nine	card_nine1nine_braelynn_pink	0xb51c2cef	og6_collectible-card-034	-6639.716	1725.559
 nine1nine	card_nine1nine_braelynn_purple	0xef711b98	og6_collectible-card-008	-1345.184	6528.148
 nine1nine	card_nine1nine_chrissie_deep_red	0xf9675d91	og6_collectible-card-004	-3806.408	7728.024
@@ -271,7 +271,7 @@ nine1nine	card_nine1nine_jesenia_gold	0x41af7863	og6_collectible-card-039	428.00
 nine1nine	card_nine1nine_jesenia_silver	0xddb0cb10	og6_collectible-card-083	-5535.879	-5971.781
 nine1nine	card_nine1nine_julia_bronze	0x8c307541	og6_collectible-card-026	-7243.999	3420.001
 nine1nine	card_nine1nine_julia_gold	0x57bfd80f	og6_collectible-card-053	1548.04	541.38
-nine1nine	card_nine1nine_julia_silver	0xf114c845	og6_collectible-card-073	-1260.8	-1686.4
+nine1nine	card_nine1nine_julia_silver	0xf114c845	og6_collectible-card-073	-1260.482	-1685.712
 nine1nine	card_nine1nine_lavinia_deep_red	0x9a0d66b5	og6_collectible-card-015	-7515.882	5394.026
 nine1nine	card_nine1nine_lavinia_pink	0xa37bf492	og6_collectible-card-010	-1129.625	6429.033
 nine1nine	card_nine1nine_lavinia_purple	0xeea3bcf7	og6_collectible-card-006	-3805.414	7450.522
@@ -416,7 +416,7 @@ swingers	card_swingers_lalo_velasco_silver	0x470093f0	og6_card-liberty-city-swin
 swingers	card_swingers_mario_rugama_deep_red	0x9c327f87	og6_card-liberty-city-swingers-021	1434.908	1825.053
 swingers	card_swingers_mario_rugama_navy_blue	0x7bff2e99	og6_card-liberty-city-swingers-027	-137.249	3353.421
 swingers	card_swingers_mario_rugama_silver	0xc4c45597	og6_card-liberty-city-swingers-018	-1269.888	6359.773
-swingers	card_swingers_ricardo_zamudio_standard	0xf0531458	og6_card-liberty-city-swingers-008	-2766	746
+swingers	card_swingers_ricardo_zamudio_standard	0xf0531458	og6_card-liberty-city-swingers-008	-2765.496	746.229
 swingers	card_swingers_seo_jun_kim_standard	0xe7e860ff	og6_native-card-e7e860ff	1435.2501602172852	1071.3329639434814
 swingers	card_swingers_steven_kendricks_standard	0x376eba26	og6_native-card-376eba26	1894.1710098866092	574.0196431074755
 hooker	card_top_hooker_angel_bronze	0xddb90a80	og6_card-americas-next-top-hooker-014	-9278.961	3916.188
@@ -438,7 +438,7 @@ hooker	card_top_hooker_drake_silver	0x2d2fae79	og6_card-americas-next-top-hooker
 hooker	card_top_hooker_kalisha_bronze	0x232a8d5d	og6_card-americas-next-top-hooker-008	-2679.984	6541.587
 hooker	card_top_hooker_kalisha_gold	0x5d52749e	og6_card-americas-next-top-hooker-017	-6350.60009765625	-25.70159912109375
 hooker	card_top_hooker_kalisha_silver	0xafa50449	og6_card-americas-next-top-hooker-035	-4469.2	8211.821
-hooker	card_top_hooker_kalvyn_standard	0x48941959	og6_card-americas-next-top-hooker-024	1739	-36
+hooker	card_top_hooker_kalvyn_standard	0x48941959	og6_card-americas-next-top-hooker-024	1738.966	-35.151
 hooker	card_top_hooker_sapphire_bronze	0x4050b116	og6_card-americas-next-top-hooker-006	-3762.14	4212.408
 hooker	card_top_hooker_sapphire_gold	0x192e1dd8	og6_card-americas-next-top-hooker-023	-5110.025	-2425.714
 hooker	card_top_hooker_sapphire_silver	0xfd41e095	og6_card-americas-next-top-hooker-019	-3812.638	7694.481
