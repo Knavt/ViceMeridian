@@ -11,11 +11,11 @@
 
 **Pick the stops. Let the map keep track.** Turn on the categories you want or add individual places to a list. ViceMeridian orders the stops, draws the route and keeps the next destination on the right. With a compatible live tracker, a confirmed pickup can advance the in-game waypoint after the collected pin disappears from the map.
 
-| 13,762 locations | 87 categories | 2 map views | 4 languages |
+| 13,536 locations | 87 categories | 2 map views | 4 languages |
 | --- | --- | --- | --- |
 | Included in catalog v2.2 | From trading cards to stunt jumps | Offline vector 2D and 3D terrain, day and night | English, Russian, Simplified Chinese and Spanish |
 
-The [26 December catalog review](docs/marker-updates.md) combined [310 more pairs of duplicate markers](docs/marker-merges.tsv). Both IDs still work. A personal position edit, note or photo can keep two markers separate, so your map may show more locations.
+The [26 December catalog review](docs/marker-updates.md) combined [536 pairs of duplicate markers](docs/marker-merges.tsv). Both IDs still work. A personal position edit, note or photo can keep two markers separate, so your map may show more locations.
 
 ## Get started
 
@@ -76,7 +76,7 @@ Screens captured in the Windows app with an isolated demo profile. Select an ima
 
 Open **Settings → Account** to sign in to [ViceNav](https://vicenav.ru/) or register. Link a playthrough to sync finds, favorites, personal pins, notes, route stops and checklist values. Each local playthrough has its own link. Offline use remains available. [Account guide](docs/accounts.md)
 
-Open **Save import → Local saves** to review a detected VODKA slot, a plain JSAV v3 file or a supported JSON export. Choose **Add to this playthrough** for a one-time import. **Sync changes automatically** applies the preview and watches that source for updates. Both options create a backup before adding progress. These features run locally without a separate tracker.
+Open **Save import → Local saves** to review a detected story slot, a plain JSAV v3 file or a supported JSON export. For a custom launcher path, use **Add folder**. Choose **Add to this playthrough** for a one-time import. **Sync changes automatically** applies the preview and watches that source for updates. Both options create a backup before adding progress. These features run locally without a separate tracker.
 
 For protected ASAV slots, load the save in the game and use live tracking. ViceMeridian only identifies the ASAV format. To check past SCOOP searches, review the VISE log or a supported open export. Only recorded searches can be recovered this way. The last VISE snapshot and log have no slot ID, so verify the active playthrough before importing. LootGoblin Tracker Full remains an optional source under **Other sources**. [Formats and limitations](docs/save-import.md)
 

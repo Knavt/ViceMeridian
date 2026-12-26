@@ -80,13 +80,13 @@ function vmCloudStatus(error=''){
  if(status){status.textContent=vmCloud.message;status.classList.toggle('bad',!!error)}
 }
 function vmQueueCloud(){
- if(!disk.cloudLink||!vmCloud.online||vmCloud.busy||vmSwitching||!useRevision2||vmHold||vmPause)return;
+ if(!disk.cloudLink||!vmCloud.online||vmCloud.busy||vmSwitching||vmHold||vmPause)return;
  clearTimeout(vmCloud.timer);
  vmCloud.timer=setTimeout(()=>{if(!vmHold&&!vmPause&&!vmDlg.open&&!document.querySelector('#ic-note-input:focus'))vmExchange()},4000);
 }
 async function vmExchange(first=null,choice=null){
  const link=disk.cloudLink;
- if(vmCloud.busy||vmSwitching||!readyToSave||(!first&&!link)||!useRevision2)return;
+ if(vmCloud.busy||vmSwitching||!readyToSave||(!first&&!link))return;
  vmCloud.busy=true;
  clearTimeout(vmCloud.timer);
  try{
@@ -142,7 +142,7 @@ async function vmExchange(first=null,choice=null){
  }finally{vmCloud.busy=false}
 }
 function vmStartAccount(){
- if(disk.cloudLink&&useRevision2)setTimeout(()=>vmExchange(),1400);
+ if(disk.cloudLink)setTimeout(()=>vmExchange(),1400);
  setInterval(()=>{
    if(disk.cloudLink&&vmCloud.online&&!vmSwitching&&!vmPause&&!vmHold&&!vmDlg.open&&!document.querySelector('#ic-note-input:focus'))vmExchange();
  },45000);
@@ -220,8 +220,7 @@ async function vmAccount(main){
  const link=disk.cloudLink,box=vx(panel,'section');
  vx(box,'strong','PC  ·  '+(disk.runName||vt('Default|Основной|默认|Principal'))+'  ·  '+foundSet.size);
  vx(box,'small',vt('Automatic two-way sync of finds, favorites, pins, notes, route and goals. No saves, GPS or photos are uploaded.|В обе стороны синхронизируются находки, избранное, свои метки, заметки, маршрут и цели. Сейвы, GPS и фото не отправляются.|双向同步进度、收藏、标记、笔记、路线及目标。不上传存档、位置和照片。|Sincronización de hallazgos, favoritos, marcas, notas, ruta y objetivos. No se envían partidas, GPS ni fotos.'));
- if(!useRevision2)vx(box,'p',vt('Select map v2 first.|Сначала включи карту v2.|请先选择地图 v2。|Activa el mapa v2.'));
- else if(link){
+ if(link){
    vx(box,'b','↔  '+link.username+'  /  '+link.name);
    if(link.owner===user.id){
      retry=side=>vmExchange(null,side);

@@ -32,7 +32,8 @@ function checkSettings(){
  },'fd-mini-btn');button.id='vm-export-checks';
  const language=()=>{
    caption.textContent=vt('Edit pin positions with GPS|Правка координат по GPS|用 GPS 校正标记|Corregir marcadores con GPS');
-   explain.textContent=vt('“Here” and “Not here” stay on this device. Export saves pin locations only.|«Тут» и «Не тут» сохраняются на этом устройстве. В файл попадут только ответы и координаты меток.|核对结果仅保存在本机。仅导出核对结果和标记坐标。|Las respuestas se guardan en este equipo. Solo se exportan los resultados y las posiciones de los marcadores.');
+   panel.hidden=!locationReport().items.length;
+   explain.textContent=vt('Export previous checks saved on this device.|Можно выгрузить прежние проверки, сохранённые на этом устройстве.|可以导出此设备上已有的位置记录。|Puedes exportar comprobaciones previas de este equipo.');
    refreshCheckSettings();
  };
  language();vmI.onChange(language);
@@ -51,29 +52,5 @@ function setPositionControls(){
  if(panel.hidden){
    document.getElementById('lm-position-msg').textContent='';
    document.getElementById('lm-accept').hidden=true;
- }
-}
-function locationButtons(box,p){
- const group=vx(box,'div','','vm-place');group.setAttribute('role','group');
- group.setAttribute('aria-label',vt('Is this the right spot?|Место указано верно?|位置正确吗？|¿Es el sitio correcto?'));
- const help=vt('Local check only. Click again to undo.|Только проверка места. Нажмите ещё раз, чтобы отменить.|仅核对位置。再次点击可撤销。|Solo comprueba el lugar. Pulsa de nuevo para deshacer.');
- for(const [here,title] of [[true,'Here|Тут|在这里|Aquí'],[false,'Not here|Не тут|不在这里|Aquí no']]){
-   const b=vb(group,vt(title),async()=>{
-     const before=disk.placeChecks?.[p.id];
-     disk.placeChecks??={};
-     if(currentCheck(p)===here)delete disk.placeChecks[p.id];
-     else disk.placeChecks[p.id]={x:p.x,y:p.y,z:p.mapZ??p.z??null,here};
-     for(const btn of group.children)btn.disabled=true;
-     try{await flushProgress()}
-     catch(e){
-       if(before)disk.placeChecks[p.id]=before;else delete disk.placeChecks[p.id];
-       throw e;
-     }finally{
-       if(group.isConnected&&selectedPoi===p)suiteCard(p);
-       refreshCheckSettings();
-     }
-   },'vmx-link');
-   b.id=here?'vm-here':'vm-away';b.title=help;
-   b.setAttribute('aria-pressed',String(currentCheck(p)===here));
  }
 }

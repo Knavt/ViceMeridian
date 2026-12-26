@@ -12,17 +12,17 @@ function vmTrackSession(s){
  updateLiveUI();updateClock();checkProximityRadar(true);markRenderDirty();
 }
 import {merge,applyRevision,collect,resolveFound,inSubfilter} from './collections.js';
-const [bundle,translations]=await Promise.all([
+const [bundle,translations,savedMarkers,initialPhotos]=await Promise.all([
  fetch('./catalog.json').then(r=>r.json()),
- fetch('./descriptions.json').then(r=>r.json())
+ fetch('./descriptions.json').then(r=>r.json()),
+ invoke('marker_state'),invoke('list_poi_photos')
 ]);
 const tables=bundle.tracker;
-const useRevision2=disk.mapRevision!==1;
+// Older profiles keep their progress and personal edits on the current map.
+if(disk.mapRevision===1)disk.mapRevision=2;
 const revision=bundle.revision;
-if(useRevision2){
- Object.assign(tables.lookup,revision.lookup);
- Object.assign(tables.known,revision.known);
-}
+Object.assign(tables.lookup,revision.lookup);
+Object.assign(tables.known,revision.known);
 const languageIndex={en:0,ru:1,zh:2,es:3};
 // An installed translation pack requires a reload. Cache only the current
 // locale so that a search never translates the whole catalogue twice.
@@ -50,26 +50,39 @@ function resolveText(p,field){
 function catalogSettings(){
  markerPanel();
  const host=document.getElementById('set-tab-lang');
- const box=document.createElement('details');
- box.className='vm-catalog';
- const summary=document.createElement('summary'),info=document.createElement('p'),action=document.createElement('button');
- action.className='ic-btn';
- box.append(summary,info,action);host.append(box);
+ const sound=document.createElement('label'),check=document.createElement('input'),caption=document.createElement('span');
+ check.type='checkbox';check.id='vm-sound';check.checked=!radarMuted;
+ check.onchange=()=>{
+   setRadarMuted(!check.checked);
+   checkProximityRadar(true);
+ };
+ sound.style.cssText='display:flex;align-items:center;gap:8px;margin:12px 0;cursor:pointer';
+ sound.append(check,caption);
+ const buttons=document.querySelector('.fd-mini-btns');
+ buttons.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:8px 0';
+ const progressTitle=document.createElement('strong');
+ host.append(sound,progressTitle,buttons);
+ const tip=document.createElement('div');
+ tip.style.cssText='position:fixed;z-index:99999;background:#171728;color:white;border:1px solid #525267;border-radius:6px;padding:8px 12px;pointer-events:none;font-size:13px';
+ tip.hidden=true;document.body.append(tip);
+ for(const btn of document.querySelectorAll('.side-btn')){
+   const show=()=>{
+     const r=btn.getBoundingClientRect();
+     tip.textContent=btn.dataset.tip;
+     tip.style.left=r.right+9+'px';tip.style.top=r.top+'px';tip.hidden=false;
+   };
+   btn.onpointerenter=show;btn.onfocus=show;
+   btn.onpointerleave=btn.onblur=()=>tip.hidden=true;
+   btn.addEventListener('click',btn.onblur);
+ }
  function render(){
    const lang=languageIndex[window.LEONIDA_I18N.lang];
-   summary.textContent=['Map database','База меток','地图库','Base de marcadores'][lang]+' · v'+(useRevision2?'2.'+markerState.active.version:1);
-   const nums=[revision.items.length+(markerState?.active.add.length??bundle.patch.add.length),Object.keys(revision.links).length+Object.keys(revision.duplicates||{}).length,Object.keys(revision.lookup).length];
-   const words=[['new points','matches','card links'],['новых точек','совпадений','привязок карточек'],['新增地点','合并配对','卡片关联'],['puntos nuevos','coincidencias','vínculos de cartas']][lang];
-   info.textContent='v1 → v2 · '+nums.map((n,i)=>n+' '+words[i]).join(' · ')+'. '+['Your edits and progress are kept. The map will reload.','Правки и прогресс сохранятся. Карта перезагрузится.','保留修改和进度。地图将重新加载。','Se guardan tus cambios y el progreso. El mapa se recargará.'][lang];
-   action.textContent=(useRevision2?['Restore v1','Вернуть v1','恢复 v1','Restaurar v1']:['Apply v2','Применить v2','应用 v2','Aplicar v2'])[lang];
+   caption.textContent=['Proximity alert sound','Звук уведомлений о предметах поблизости','附近物品提示音','Sonido de avisos de proximidad'][lang];
+   progressTitle.textContent=['My progress','Мой прогресс','我的进度','Mi progreso'][lang];
+   document.getElementById('btn-layers').dataset.tip=T('Capas del mapa','Map layers');
+   for(const btn of document.querySelectorAll('.side-btn'))btn.setAttribute('aria-label',btn.dataset.tip);
  }
  render();window.LEONIDA_I18N.onChange(render);
- action.onclick=async()=>{
-   action.disabled=true;
-   disk.mapRevision=useRevision2?1:2;
-   try{await flushProgress();location.reload()}
-   catch(err){disk.mapRevision=useRevision2?2:1;action.disabled=false;showWpToast(String(err))}
- };
 }
 
 const review={};
@@ -94,19 +107,30 @@ function visibleInGroup(p){
  if((lockCard(p)||p.doorCode)&&codeViewActive())return codeFilterPoint(p);
  return enabledCats.has(p.c)||(!!p.extraCat&&enabledCats.has(p.extraCat));
 }
+import {markerIndex as makeMapIndex} from './map-index.js';
+const categoryRows=new Map();
+let spatial,activeKey,activeTotal;
+function countActive(){
+ const key=JSON.stringify([[...enabledCats],[...activeSubFilters]]);
+ if(key!==activeKey){
+   activeKey=key;activeTotal=0;
+   for(const p of poiItems){
+     if(visibleInGroup(p)&&(viewSubfilter(p,activeSubFilters.get(p.c))||enabledCats.has(p.extraCat)))activeTotal++;
+   }
+ }
+ return activeTotal;
+}
 const isTracked=p=>catById.get(p.c)?.trackable||catById.get(p.extraCat)?.trackable;
 async function integrate(db){
  const personal=new Set([...Object.keys(userNotes),...corrections.keys(),...Object.keys(disk.entrances||{}),...Object.keys(disk.placeChecks||{})]);
- for(const key of await invoke('list_poi_photos'))personal.add(key);
+ for(const key of initialPhotos)personal.add(key);
  const result=merge(db,bundle.layer,tables.weapons,personal);
- if(useRevision2){
-   applyRevision(db,result,revision,personal);
-   installMarkers(db,personal,result.aliases);
-   for(const p of db.items){
-     if(p.miss && p.alt && revision.links[p.alt.id]===p.id && p.alt.d?.length>25){
-       // Keep the original marker's collection hint alongside the new description.
-       p.d=p.alt.d;
-     }
+ applyRevision(db,result,revision,personal);
+ installMarkers(db,personal,result.aliases);
+ for(const p of db.items){
+   if(p.miss && p.alt && revision.links[p.alt.id]===p.id && p.alt.d?.length>25){
+     // Keep the original marker's collection hint alongside the new description.
+     p.d=p.alt.d;
    }
  }
  aliasMap=result.aliases;
@@ -129,7 +153,7 @@ async function watchCollections(){
  await listen('leonida-collections',async ({payload:s})=>{
    vmTrackSession(s);
    const result=progressSync.apply(s);
-   if(useRevision2&&s.playing&&!s.baseline&&s.goals&&disk.liveGoals!==false&&raiseGoals(disk.goals??={},s.goals,vmTargets)){
+   if(s.playing&&!s.baseline&&s.goals&&disk.liveGoals!==false&&raiseGoals(disk.goals??={},s.goals,vmTargets)){
      result.metadata=true;
      if(vmDlg.open&&vmPage==='goals')vmUpdateCounters();
    }

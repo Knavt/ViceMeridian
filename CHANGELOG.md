@@ -1,5 +1,13 @@
 # ViceMeridian
 
+## Map, saves and performance
+
+- The map has 13,536 markers and 1,648 aliases. A second review merged 226 more pairs. All 419 SCOOP containers retain their own IDs and progress.
+- The app detects story saves in multiple launcher folders and lets you add a custom path. Protected ASAV slots still need live tracking.
+- Shared map symbols use the available game icons and transparent SVGs. Marker cards keep location hints and show distance from the player when GPS is available. The GPS editor shows coordinates.
+- Settings open on the current map even for legacy profiles. The update panel shows added and updated markers.
+- The desktop app loads map geometry in the background, indexes nearby markers and compresses the bundled phone data.
+
 ## Local saves and live objectives
 
 - [Save import](docs/save-import.md) now detects VODKA story slots and can watch a plain JSAV v3 file or a supported JSON file after confirmation. Protected ASAV slots are identified by their header. Load them in the game for live tracking.

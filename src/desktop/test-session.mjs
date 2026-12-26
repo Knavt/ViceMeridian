@@ -28,9 +28,9 @@ let rows=[{...fixture,id:'b'}],reads=0,writes=0,found=0;
 let slot='game1',mode='open-save',beforeRead=()=>{};
 const ctx={
  ArrayBuffer,TextDecoder,TextEncoder,disk:{saveLink:link},vmCloud:{busy:false},
- vmDlg:{open:false},vmSwitching:false,vmHold:false,vmPause:false,useRevision2:true,
+ vmDlg:{open:false},vmSwitching:false,vmHold:false,vmPause:false,
  invoke:async(cmd,body)=>{
-   if(cmd==='save_sources')return rows;
+   if(cmd==='watched_save'){assert.equal(body.id,'a');return rows.find(s=>s.id===body.id)}
    assert.equal(cmd,'read_open_save');assert.equal(body.id,'a');assert.equal(body.stamp,fixture.stamp);
    reads++;beforeRead();return new TextEncoder().encode('{"a":1}').buffer;
  },
@@ -52,7 +52,7 @@ await ctx.vmWatchSlot();fixture.stamp='4';await ctx.vmWatchSlot();assert.equal(r
 await ctx.vmWatchSlot();assert.equal(link.stamp,'2');assert.equal(found,1);
 slot='game1';mode='vise';await ctx.vmWatchSlot();assert.equal(found,1);
 mode='open-save';beforeRead=()=>ctx.disk.saveLink=null;
-await ctx.vmWatchSlot();assert.equal(found,1);assert.equal(writes,1);
+await ctx.vmWatchSlot();await ctx.vmWatchSlot();assert.equal(found,1);assert.equal(writes,1);
 ctx.disk.saveLink=link;fixture.format='asav';const before=reads;
 await ctx.vmWatchSlot();await ctx.vmWatchSlot();assert.equal(reads,before);
 console.log('PASS paused position and clock, monotonic goals, watcher stability and slot isolation');

@@ -30,12 +30,7 @@
 #vm-gps-tools{display:flex;flex-wrap:wrap;gap:6px;flex:1 0 100%}
 #vm-gps-tools small{width:100%;color:#96ecd7;overflow-wrap:anywhere}
 #vm-gps-tools small:empty{display:none}
-#vmx-card .vm-place-status{display:flex;align-items:center;gap:6px;width:100%;justify-content:space-between}
-#vmx-card .vm-place-status small{min-width:0;width:auto}
-#vmx-card .vm-place{display:flex;gap:3px;flex-shrink:0}
-#vmx-card .vm-place button{padding:3px 7px;font-size:11px;line-height:1.28;white-space:nowrap}
-#vm-here[aria-pressed=true]{color:#102f29;background:#7ce6cb}
-#vm-away[aria-pressed=true]{color:#380f1f;background:#ff92ac}
+#vmx-card #vmx-delta:empty,.vm-place-panel[hidden]{display:none}
 .vm-place-panel{display:grid;gap:8px;margin:6px 0 12px}
 .vm-place-panel small{color:#bdbcca;line-height:1.4}
 .vm-place-panel button{justify-self:start}

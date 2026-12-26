@@ -4,23 +4,33 @@ Revision 1 combines the original 4,926 locations with 9,418 Open GTA 6 Map entri
 
 Revision 2 adds 812 points. Its first pass merged 217 reviewed pairs, consolidated 75 identical service rows, redirected two duplicate IDs and withdrew one record. Together with revision 1, that accounts for 1,112 aliases.
 
-On 26 December 2026, [310 additional pairs](../../docs/marker-merges.tsv) were added to the `duplicates` table in [revision2.json](../../data/revision2.json). A clean profile now has 1,422 aliases and 13,733 locations before the pack. The v2.2 pack adds 29 locations and adjusts 409 positions, bringing the [total](../../data/catalog.lock.json) to 13,762 across 87 categories. The version stays at v2.2.
+The `duplicates` table in [revision2.json](../../data/revision2.json) lists [536 reviewed pairs](../../docs/marker-merges.tsv). A clean profile has 1,648 aliases and 13,507 locations before the pack. The v2.2 pack adds 29 locations and adjusts 409 positions, bringing the [total](../../data/catalog.lock.json) to **13,536 locations across 87 categories**.
+
+The desktop app loads older profiles on the current map and retains their progress and personal edits. The revision 1 toggle has been removed. The updates panel can still restore a previous v2 marker pack when one is available.
 
 Each reviewed pair maps an old ID to a primary marker. Both IDs remain valid. A local position edit, note or photo on either marker keeps that pair separate. The [catalog review](../../docs/marker-updates.md) documents the evidence and the limits of the checks. See also [CATALOG-RU.md](CATALOG-RU.md) and [test-revision.mjs](test-revision.mjs).
 
-Run from src/desktop with Node. The optional report contains public marker IDs, distances in metres and the decision reason. Omit the arguments for catalog and tracker tests alone.
+Run the following tests from `src/desktop` with Node to check the original merge, the current revision and the direct mappings.
+
+    node test-collections.mjs
+    node test-revision.mjs
+    node test-coverage.mjs
+
+For an optional report on the original merge, pass a copy of the progress file and an output path. The report contains public marker IDs, distances in metres and the decision reason.
 
     node test-collections.mjs path/to/copy-of-progress.json ../../.build/merge-audit.json
 
-Review 1,062 candidates before changing the rules, particularly the four kit-distance cases. Matching equipment can occur at distinct locations. Only available reference images from the local data pack are included.
+The initial review covered 1,062 candidates. Check the four kit-distance cases before changing the matching rules. Matching equipment can occur at distinct locations. Only available reference images from the local data pack are included.
 
-The desktop worker starts with the map. There are 2,003 direct mappings after merging. Collection flags cover 1,344 pins, activity statistics cover 530 and inventory checks cover 129. Inventory confirms ownership only. A kit containing several weapons requires every one of them. The separate inventory.json bindings keep item ownership independent of the catalog merge.
+The desktop worker starts with the map. Direct mappings cover **2,002 distinct pins**. Collection flags cover 1,344 pins, activity statistics cover 530 and inventory checks cover 129. The Crabshack VF5 SMG pickup (`og6_weapon-spawn-024`) and inventory entry (`uw_sec_smg_blood`) share the same game identifier, `2644608695` in decimal or `9da186b7` in hex. [The coverage test](test-coverage.mjs) checks that both resolve to one pin. Inventory therefore adds 128 distinct pins. It confirms ownership only. A kit containing several weapons requires every one of them. The separate [inventory bindings](tracker/inventory.json) keep item ownership independent of the catalog merge.
 
-Use **Game connection → Install / repair** to update VISE scripts after updating the app. The old scripts are backed up. For ordinary pickups with no direct mapping, a changed counter and one matching candidate within 15 m are required. Hidden categories still sync.
+Use **Settings → General → Game → Install / repair** to update VISE scripts after updating the app. The old scripts are backed up. For ordinary pickups with no direct mapping, a changed counter and one matching candidate within 15 m are required. Hidden categories still sync.
 
 SCOOP and yellow boxes have a separate live check. The tracker reads an object's model, position and fully looted state twice. Only a single matching pin within 8 m of a fresh opening or 4 m of an already searched object qualifies. Grouped and ambiguous markers remain manual. In the vehicle requests category, 19 Randy models have a delivery check based on the driver and a one-step increase in the delivery counter. An ordinary vehicle spawn, proximity, a card inside a box or an item listed as potential loot never satisfies these rules. Past actions are not replayed across sessions. Use separate profiles for separate saves.
 
-The new live checks have been tested with simulated native responses and public coordinate data. They still need in-game verification. [Evidence, coverage and tests in Russian](../../docs/progress.md).
+The map has 419 SCOOP pins and 1,153 yellow box pins, including those listed under two categories. Simulated openings at public reference coordinates matched 247 SCOOP pins and 691 yellow box pins. The separate pass for previously searched objects matched 163 and 538 respectively. These sets overlap. The checks still need in-game verification. [Evidence, coverage and tests in Russian](../../docs/progress.md).
+
+Use **Profiles** to select a playthrough and **Import** to review local slots, open JSAV v3 or JSON files, and recorded VISE events. The manual folder list is shared across profiles on the PC. Each profile can watch one source. Only the active profile receives updates. Protected ASAV slots are listed by format. Load the save in the game to sync through VISE. [Slot discovery and import rules in Russian](../../docs/save-import.md).
 
 ## Sources
 

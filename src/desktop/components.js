@@ -1,6 +1,6 @@
 // Optional data is inert. Imported strings cannot contain markup, file paths are never used as URLs.
 const vmPacksState={},vmTextById=new Map(),vmPhotoById=new Map();
-const vmTypes={app:'Application|Приложение|应用程序|Aplicación',translations:'Translations|Переводы|翻译|Traducciones',photos:'Reference photos|Эталонные фото|参考图片|Fotos de referencia'};
+const vmTypes={app:'Application|Приложение|应用程序|Aplicación',translations:'Translations|Переводы|翻译|Traducciones',photos:'Reference photos|Фотографии|参考图片|Fotos de referencia'};
 const vmInvalid=()=>Error(vt('Invalid or incompatible package|Пакет повреждён или несовместим|无效或不兼容的数据包|Paquete no válido o incompatible'));
 function vmValidate(raw,kind,ids){
  if(typeof raw!=='string'||new TextEncoder().encode(raw).length>5242880)throw vmInvalid();
@@ -53,33 +53,31 @@ async function vmApplyPack(kind,next){
  await flushProgress();await invoke('write_component',{kind,json});location.reload();
 }
 function vmPacks(main){
- vx(main,'p',vt('Choose a local file or check GitHub. Marker updates are in Settings → Updates.|Выбери файл или проверь GitHub. Метки обновляются в настройках на вкладке «Обновления».|选择本地文件或检查 GitHub。标记更新位于设置 → 更新。|Elige un archivo o consulta GitHub. Marcadores en Ajustes → Actualizaciones.'));
  for(const [kind,label] of Object.entries(vmTypes)){
    const state=vmPacksState[kind],version=kind==='app'?vmApp.version:state.active.version;
-   const box=vx(main,'section');vx(box,'strong',vt(label)+' · '+(kind==='app'?vmApp.release:'v'+version));
-   if(state?.problem)vx(box,'p',String(vmInvalid()),'bad');
+   const box=vx(main,'section');vx(box,'strong',vt(label)+' · '+(kind==='app'?vmApp.release:version?'v'+version:vt('Built in|Встроенные|内置|Incluidos')));
+   if(state?.problem)vx(box,'p',vmInvalid().message,'bad');
    const row=vr(box),file=vx(box,'input');file.type='file';file.accept='.json';file.hidden=true;
    const detail=vx(box,'div');
    const show=async(raw,back=false)=>{
      detail.replaceChildren();const pack=vmValidate(raw,kind,vmPoints);
      const newer=pack.version>version;
-     vx(detail,'b',(kind==='app'?pack.release:'v'+pack.version+' · '+pack.items.length)+'  '+pack.notes);
+     if(newer||back)vx(detail,'b',(kind==='app'?pack.release:'v'+pack.version+' · '+pack.items.length)+'  '+pack.notes);
      if(!newer&&!back)return vx(detail,'p',vt('No newer version|Новой версии нет|已是最新|Sin novedades'));
-     if(kind==='app')return vb(detail,vt('View releases|Открыть релизы|查看版本|Ver versiones'),()=>invoke('open_external_url',{url:'https://github.com/Knavt/ViceMeridian/releases/latest'}),'accent');
+     if(kind==='app')return vb(detail,vt('View releases|Скачать на GitHub|查看版本|Ver versiones'),()=>invoke('open_external_url',{url:'https://github.com/Knavt/ViceMeridian/releases/latest'}),'accent');
      if(kind==='photos')await vmCheckPhotos(pack);
      for(const it of pack.items.slice(0,6))vx(detail,'p',placeTitle(vmPoints.get(it.id))+(it.title?' → '+(it.title[languageIndex[vmI.lang]]||'—'):''));
      vb(detail,vt(back?'Roll back and restart|Откатить и перезапустить|回退并重启|Revertir y reiniciar':'Install and restart|Применить и перезапустить|安装并重启|Aplicar y reiniciar'),()=>vmApplyPack(kind,pack),'accent');
    };
-   const gh=vb(row,'GitHub',async()=>{
+   const gh=vb(row,vt('Check GitHub|Проверить на GitHub|检查 GitHub|Consultar GitHub'),async()=>{
      gh.disabled=true;detail.textContent='…';
      try{await show(await invoke('fetch_component',{kind}))}
-     catch{detail.textContent=vt('Check access with GitHub CLI or choose a compatible file.|Проверь доступ GitHub CLI или выбери совместимый файл.|请检查 GitHub CLI 权限或选择兼容文件。|Revisa el acceso a GitHub CLI o elige un archivo compatible.')}
+     catch{detail.textContent=vt('Check access with GitHub CLI or choose a compatible file.|Не удалось проверить обновления. Попробуй позже.|请检查 GitHub CLI 权限或选择兼容文件。|Revisa el acceso a GitHub CLI o elige un archivo compatible.')}
      finally{gh.disabled=false}
    });
-   vb(row,vt('Local JSON|Файл JSON|本地 JSON|Archivo JSON'),()=>file.click());
+   vb(row,vt('Local JSON|Открыть JSON|本地 JSON|Archivo JSON'),()=>file.click());
    file.onchange=async()=>{try{const selected=file.files[0];if(!selected)return;if(selected.size>5242880)throw vmInvalid();await show(await selected.text())}catch(e){detail.textContent=String(e)}finally{file.value=''}};
    if(state?.previous)vb(row,vt('Roll back|Откатить|回退|Revertir')+' v'+state.previous.version,()=>show(JSON.stringify(state.previous),true));
-   if(kind==='app')vx(box,'small',vt('After an upgrade, previous.exe is in the installation folder. Keep your previous Setup for a full rollback.|После обновления предыдущий EXE лежит рядом как previous.exe. Сохрани прошлый Setup для полного отката.|升级后安装目录包含 previous.exe。完整回退请保留旧安装包。|Tras actualizar, previous.exe queda en la carpeta. Conserva el instalador anterior para una reversión completa.'));
  }
 }
 function vmReport(p){

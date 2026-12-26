@@ -15,7 +15,6 @@ function installMarkers(db,personal,aliases){
    if(i!=null)p.d=translations.descriptions[i][0];
  }
 }
-const savedMarkers=useRevision2?await invoke('marker_state'):null;
 async function requestPack(){
  try{return await invoke('fetch_markers')}
  catch{
@@ -34,6 +33,12 @@ async function requestPack(){
    }
  }
 }
+function ruMarkerCount(n,added=false){
+ const form=new Intl.PluralRules('ru').select(n);
+ if(form==='one')return (added?'Добавлена ':'Обновлена ')+n+' метка';
+ if(form==='few')return (added?'Добавлены ':'Обновлены ')+n+' метки';
+ return (added?'Добавлено ':'Обновлено ')+n+' меток';
+}
 function markerPanel(){
  const panel=document.getElementById('set-tab-upd');
  panel.replaceChildren();
@@ -43,6 +48,7 @@ function markerPanel(){
    const el=document.createElement(tag);parent.append(el);return el;
  }
  const title=element('strong'),about=element('p'),row=element('div');
+ about.className='vm-pack-summary';
  row.className='vm-pack-row';
  const [check,file,undo]=[1,2,3].map(()=>element('button',row));
  check.id='vm-pack-check';
@@ -55,15 +61,15 @@ function markerPanel(){
  function draw(){
    const current=markerState?.active.version;
    const back=markerState?.previous.version;
-   title.textContent=t('Map markers','Метки карты','地图标记','Marcadores')+(useRevision2?' · v2.'+current:' · v1');
-   if(useRevision2)title.textContent+='  ·  '+t('New','Новых','新增','Nuevos')+' '+markerState.active.add.length+'  ·  '+t('Moved','Уточнено','修正','Ajustados')+' '+markerState.active.moves.length;
-   about.textContent=useRevision2?t('Only checks GitHub when requested. Your progress and personal edits stay on this device.','Запрос к GitHub выполняется по кнопке. Прогресс и личные правки остаются на устройстве.','仅在点击时检查 GitHub。进度和个人修改保存在本机。','Solo se consulta GitHub al pulsar el botón. El progreso y tus cambios se guardan en este equipo.'):
-     t('Select v2 under Language to use marker packs.','Выберите базу v2 на вкладке «Язык», чтобы обновлять метки.','请在语言选项卡下启用 v2。','Activa v2 en Idioma para usar paquetes.');
+   title.textContent=t('Map markers','Метки карты','地图标记','Marcadores')+' · v2.'+current;
+   const added=markerState.active.add.length,moved=markerState.active.moves.length;
+   about.textContent=I.lang==='ru'?ruMarkerCount(added,true)+' · '+ruMarkerCount(moved):
+     t('Added','Добавлено','新增','Nuevos')+' '+added+' · '+t('Updated','Обновлено','已更新','Actualizados')+' '+moved;
+   about.title=t('Changes since v2.0','Изменения с версии 2.0','自 v2.0 以来的更改','Cambios desde v2.0');
    check.textContent=t('Check GitHub','Проверить на GitHub','检查 GitHub','Consultar GitHub');
    file.textContent=t('Open JSON','Открыть JSON','打开 JSON','Abrir JSON');
    undo.hidden=back===current;
-   undo.textContent=(back<current?t('Roll back','Откатить','回滚','Volver'):t('Restore','Вернуть','恢复','Restaurar'))+' · v2.'+back;
-   row.hidden=!useRevision2;
+   undo.textContent=(back<current?t('Roll back','Вернуться к','回滚','Volver'):t('Restore','Восстановить','恢复','Restaurar'))+' v2.'+back;
    for(const b of [check,file,undo,apply])b.disabled=busy;
    list.replaceChildren();list.hidden=apply.hidden=!candidate;
    if(!candidate){
@@ -72,11 +78,11 @@ function markerPanel(){
    }
    apply.textContent=t('Apply & reload map','Применить и перезагрузить карту','应用并重新加载地图','Aplicar y recargar el mapa');
    const protectedCount=diff.filter(({p})=>personalIds.has(p.id)).length;
-   status.textContent='v2.'+current+' → v2.'+candidate.version+'  ·  '+t('Changes','Изменений','更改','Cambios')+' '+diff.length+
-     (protectedCount?' · '+t('Personal edits kept','Сохранено личных правок','保留个人修改','Cambios personales conservados')+' '+protectedCount:'');
+   status.textContent='v2.'+current+' → v2.'+candidate.version+'  ·  '+t('Changes','Изменения —','更改','Cambios')+' '+diff.length+
+     (protectedCount?' · '+t('Personal edits kept','Личные правки —','保留个人修改','Cambios personales conservados')+' '+protectedCount:'');
    for(const {p,old,remove} of diff){
-     const name=p.n||markerIndex.get(p.id)?.n||p.id;
-     element('li',list).textContent=(personalIds.has(p.id)?'🔒 ':remove?'− ':old?'':'+ ')+name+'   '+(old&&!remove?Math.round(Math.hypot(p.x-old.x,p.y-old.y))+' m':'')+'   ['+p.x+', '+p.y+']';
+     const name=(vmPoints.has(p.id)&&placeTitle(vmPoints.get(p.id)))||catalogName(p)||p.n||markerIndex.get(p.id)?.n||p.id;
+     element('li',list).textContent=(personalIds.has(p.id)?'🔒 ':remove?'− ':old?'':'+ ')+name+'   '+(old&&!remove?Math.round(Math.hypot(p.x-old.x,p.y-old.y))+t(' m',' м',' 米',' m'):'');
    }
  }
  function offer(text){
@@ -85,7 +91,7 @@ function markerPanel(){
      if(!text||text.length>limit)throw Error();
      const pack=JSON.parse(text),current=markerState.active;
      if(JSON.stringify(pack)===JSON.stringify(current)){
-       message=()=>t('Up to date','Установлена последняя версия из этого пакета','已是最新版本','Ya está actualizado');
+       message=()=>t('Up to date','Метки уже обновлены','已是最新版本','Ya está actualizado');
      }else{
        diff=previewPack(pack,current,markerIndex);
        candidate=pack;message=null;
@@ -95,9 +101,9 @@ function markerPanel(){
  }
  check.onclick=async()=>{
    if(busy)return;
-   candidate=null;busy=true;message=()=>t('Checking…','Проверяю…','正在检查…','Consultando…');draw();
+   candidate=null;busy=true;message=()=>t('Checking…','Проверяем обновления…','正在检查…','Consultando…');draw();
    try{offer(await requestPack())}
-   catch{message=()=>t('GitHub unavailable. For private access sign in to GitHub CLI or choose a JSON file.','GitHub недоступен. Для приватного репозитория нужен вход в GitHub CLI. Можно открыть JSON с диска.','无法访问 GitHub。请登录 GitHub CLI 或使用本地 JSON。','GitHub no disponible. Usa GitHub CLI o abre un JSON local.')}
+   catch{message=()=>t('GitHub unavailable. For private access sign in to GitHub CLI or choose a JSON file.','GitHub недоступен. Попробуй позже или открой файл JSON.','无法访问 GitHub。请登录 GitHub CLI 或使用本地 JSON。','GitHub no disponible. Usa GitHub CLI o abre un JSON local.')}
    finally{busy=false;draw()}
  };
  file.onclick=()=>input.click();

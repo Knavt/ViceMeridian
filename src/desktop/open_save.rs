@@ -14,6 +14,7 @@ use std::{
 const LIMIT: u64 = 64 * 1024 * 1024;
 const SMALL: u64 = 64 * 1024;
 static PICKED: Mutex<()> = Mutex::new(());
+pub mod roots;
 
 #[derive(Serialize, Clone, Debug)]
 pub struct SaveSource {
@@ -21,6 +22,8 @@ pub struct SaveSource {
     pub label: String,
     pub format: &'static str,
     pub stamp: String,
+    pub modified: u64,
+    pub folder: Option<String>,
 }
 struct Located {
     info: SaveSource,
@@ -53,7 +56,14 @@ fn local(path: &Path) -> bool {
         let Some(Component::Prefix(p)) = path.components().next() else {
             return false;
         };
-        if !matches!(p.kind(), Prefix::Disk(_) | Prefix::VerbatimDisk(_)) {
+        let drive = match p.kind() {
+            Prefix::Disk(letter) | Prefix::VerbatimDisk(letter) => letter,
+            _ => return false,
+        };
+        // A drive letter may be a mapped network share.
+        let root = [drive as u16, 58, 92, 0];
+        // SAFETY: root is a NUL-terminated UTF-16 drive root.
+        if unsafe { windows_sys::Win32::Storage::FileSystem::GetDriveTypeW(root.as_ptr()) } == 4 {
             return false;
         }
     }
@@ -64,10 +74,20 @@ fn local(path: &Path) -> bool {
     })
 }
 fn safe_dir(path: &Path) -> bool {
-    local(path)
-        && path
-            .ancestors()
-            .all(|dir| fs::symlink_metadata(dir).is_ok_and(|m| m.is_dir() && plain(&m)))
+    if !local(path) {
+        return false;
+    }
+    // Reject a junction before probing any of its children.
+    let mut dir = PathBuf::new();
+    for part in path.components() {
+        dir.push(part);
+        if !matches!(part, Component::Prefix(_))
+            && !fs::symlink_metadata(&dir).is_ok_and(|m| m.is_dir() && plain(&m))
+        {
+            return false;
+        }
+    }
+    true
 }
 fn open(path: &Path) -> Option<(File, Metadata)> {
     if !local(path) || !safe_dir(path.parent()?) {
@@ -153,9 +173,16 @@ fn inspect(id: String, label: String, path: PathBuf, version: String) -> Option<
     let file_stamp = stamp(&m)?;
     let info = SaveSource {
         id,
+        folder: None,
         label,
         format,
         stamp: format!("{version}:{file_stamp}"),
+        modified: m
+            .modified()
+            .ok()?
+            .duration_since(UNIX_EPOCH)
+            .ok()?
+            .as_millis() as u64,
     };
     Some(Located {
         info,
@@ -199,31 +226,44 @@ fn slot_name(name: &str) -> Option<&str> {
     (n.len() == 4 && n.bytes().all(|b| b.is_ascii_digit()) && n.parse::<u8>().ok()? <= 15)
         .then_some(slot)
 }
-fn automatic(folder: &Path, filter: Option<&str>) -> Option<Located> {
+fn automatic(folder: &Path, root: &roots::Root, filter: Option<&str>) -> Option<Located> {
     let slot = slot_name(folder.file_name()?.to_str()?)?;
-    let mut hash = DefaultHasher::new();
-    folder.hash(&mut hash);
-    let id = format!("vodka-{:016x}", hash.finish());
+    let id = root.id(folder);
     if filter.is_some_and(|k| k != id) || !safe_dir(folder) {
         return None;
     }
-    let (n, v) = fs::read_dir(folder)
+    let latest = fs::read_dir(folder)
         .ok()?
         .flatten()
         .filter_map(|e| {
             let name = e.file_name();
             let digits = name.to_str()?.strip_prefix('v')?;
-            let n = digits.parse::<u32>().ok()?;
-            if digits != n.to_string() || !safe_dir(&e.path()) {
+            let n = digits.parse::<u64>().ok()?;
+            if n == 0 || digits != n.to_string() || !safe_dir(&e.path()) {
                 return None;
             }
             let m = fs::symlink_metadata(e.path().join("manifest")).ok()?;
             (m.is_file() && plain(&m)).then_some((n, e.path()))
         })
-        .max_by_key(|(n, _)| *n)?;
+        .max_by_key(|(n, _)| *n);
+    let key = roots::folder_id(&root.path);
+    let short = format!("{} · {}", &key[key.len() - 6..], &id[id.len() - 6..]);
+    let Some((n, v)) = latest else {
+        // Older XGameSave containers use an encoded blob name, no versions.
+        if folder.file_name()?.to_str()? != slot {
+            return None;
+        }
+        let label = format!("{} · {slot} · legacy · {short}", root.name);
+        return inspect(
+            id,
+            label,
+            folder.join("Save%20Game%20Data"),
+            "legacy".into(),
+        );
+    };
     let (manifest, tag) = small(&v.join("manifest"))?;
     let blob = data_blob(&manifest, slot)?;
-    let label = format!("VODKA · {slot} · v{n} · {}", &id[id.len() - 6..]);
+    let label = format!("{} · {slot} · v{n} · {short}", root.name);
     inspect(
         id,
         label,
@@ -241,36 +281,44 @@ fn uuid(name: &str) -> bool {
             }
         })
 }
-fn scan(root: &Path, filter: Option<&str>) -> Vec<Located> {
+fn scan(root: &roots::Root, filter: Option<&str>) -> Vec<Located> {
     let mut out = Vec::new();
-    if !safe_dir(root) {
+    if !safe_dir(&root.path) {
         return out;
     }
-    let Ok(entries) = fs::read_dir(root) else {
+    let Ok(entries) = fs::read_dir(&root.path) else {
         return out;
     };
     for entry in entries.flatten() {
         let name = entry.file_name();
         let Some(name) = name.to_str() else { continue };
         let path = entry.path();
-        if name.len() != 16 || !name.bytes().all(|c| c.is_ascii_digit()) || !safe_dir(&path) {
+        if name.len() != 16 || !name.bytes().all(|c| c.is_ascii_hexdigit()) || !safe_dir(&path) {
             continue;
         }
         let Ok(profiles) = fs::read_dir(path) else {
             continue;
         };
         for profile in profiles.flatten() {
-            if !profile.file_name().to_str().is_some_and(uuid) || !safe_dir(&profile.path()) {
+            if !profile
+                .file_name()
+                .to_str()
+                .is_some_and(|s| uuid(s) || s == "default")
+                || !safe_dir(&profile.path())
+            {
                 continue;
             }
             if let Ok(children) = fs::read_dir(profile.path()) {
                 out.extend(
                     children
                         .flatten()
-                        .filter_map(|e| automatic(&e.path(), filter)),
+                        .filter_map(|e| automatic(&e.path(), root, filter)),
                 );
             }
         }
+    }
+    for source in &mut out {
+        source.info.folder = Some(roots::folder_id(&root.path));
     }
     out.sort_by(|a, b| a.info.label.cmp(&b.info.label));
     out
@@ -309,12 +357,9 @@ fn manual(choice: &Choice) -> Option<Located> {
 }
 fn locate(filter: Option<&str>) -> Vec<Located> {
     let mut out = Vec::new();
-    if filter.is_none_or(|k| k.starts_with("vodka-")) {
-        if let Some(root) = std::env::var_os("APPDATA") {
-            out = scan(
-                &PathBuf::from(root).join("app.skuza.vodka/data/7952987A/saves"),
-                filter,
-            );
+    if filter.is_none_or(|k| k.starts_with("vodka-") || k.starts_with("slot-")) {
+        for root in roots::discover(filter.is_none()) {
+            out.extend(scan(&root, filter));
         }
     }
     if filter.is_none_or(|k| k.starts_with("file-")) {
@@ -325,11 +370,25 @@ fn locate(filter: Option<&str>) -> Vec<Located> {
                 .filter_map(manual),
         );
     }
+    out.sort_by(|a, b| {
+        b.info
+            .modified
+            .cmp(&a.info.modified)
+            .then(a.info.label.cmp(&b.info.label))
+    });
     out
 }
 #[tauri::command]
-pub fn save_sources() -> Vec<SaveSource> {
-    locate(None).into_iter().map(|s| s.info).collect()
+pub async fn save_sources() -> Result<Vec<SaveSource>, String> {
+    tauri::async_runtime::spawn_blocking(|| locate(None).into_iter().map(|s| s.info).collect())
+        .await
+        .map_err(|_| "worker".to_string())
+}
+#[tauri::command]
+pub async fn watched_save(id: String) -> Result<SaveSource, String> {
+    tauri::async_runtime::spawn_blocking(move || lookup(&id).map(|s| s.info))
+        .await
+        .map_err(|_| "worker".to_string())?
 }
 #[tauri::command]
 pub fn choose_open_save() -> Result<Option<SaveSource>, String> {
@@ -433,7 +492,7 @@ mod tests {
         }
         bytes
     }
-    fn put(folder: &Path, version: &str, slot: &str, data: &[u8]) {
+    pub(super) fn put(folder: &Path, version: &str, slot: &str, data: &[u8]) {
         let dir = folder.join(version);
         fs::create_dir_all(&dir).unwrap();
         fs::write(
@@ -489,7 +548,8 @@ mod tests {
         put(&auto, "v25", "SARC0015", b"ASAV");
         put(&root.join("extra/SARC0000"), "v1", "SARC0000", doc);
         put(&account.join("SARC0002"), "v1", "SARC0001", doc);
-        let sources = scan(&root, None);
+        let origin = roots::Root::new(root.clone());
+        let sources = scan(&origin, None);
         assert_eq!(sources.len(), 2);
         let s = &sources[0];
         assert!(s.info.label.contains("v10"));
@@ -498,9 +558,9 @@ mod tests {
         assert!(read_checked(s, "old stamp").is_err());
         assert_eq!(sources[1].info.format, "asav");
         assert!(read_checked(&sources[1], &sources[1].info.stamp).is_err());
-        assert!(scan(&root, Some("../other.json")).is_empty());
+        assert!(scan(&origin, Some("../other.json")).is_empty());
         put(&manual, "v14", "SARC0000", b"JSAV");
-        let updated = scan(&root, Some(&s.info.id));
+        let updated = scan(&origin, Some(&s.info.id));
         assert_eq!(updated.len(), 1);
         assert_eq!(updated[0].info.format, "jsav");
         assert_ne!(updated[0].info.stamp, s.info.stamp);

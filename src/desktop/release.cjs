@@ -18,7 +18,7 @@ module.exports=(html,read)=>{
  edit('!radarEnabled || !player.live || !player.hasPos', '!radarEnabled || (!player.live&&!holdFix(player,vmGameSession)) || !player.hasPos');
  edit("  if (player.live) {\n    const sp = Math.round(player.speedKmh);",
    "  if(holdFix(player,vmGameSession)){liveTxt.textContent=[tripText('GPS paused','GPS на паузе','GPS 已暂停','GPS en pausa'),zone].filter(Boolean).join(' · ')}else if (player.live) {\n    const sp = Math.round(player.speedKmh);");
- edit('positionControls(poi);tripCard(poi);','compactLockCard(poi,dist);positionControls(poi);tripCard(poi);suiteCard(poi);');
+ edit('positionControls(poi);tripCard(poi);','compactLockCard(poi);positionControls(poi);tripCard(poi);suiteCard(poi);');
  html=html.replaceAll("(sfId === 'all' || i.sf === sfId)","inSubfilter(i,sfId)")
    .replaceAll("(!sf || sf === 'all' || p.sf === sf)","viewSubfilter(p,sf)")
    .replaceAll("sfActive && sfActive !== 'all' && it.sf !== sfActive","!viewSubfilter(it,sfActive)")
@@ -43,7 +43,6 @@ module.exports=(html,read)=>{
  edit('const result=progressSync.apply(s);','if(vmGuard(s,status))return;const result=progressSync.apply(s);');
  edit("if(!readyToSave)return Promise.reject", "if(vmSwitching||!readyToSave)return Promise.reject");
  edit('function placeTitle(p){',read('game-names.js')+'\nfunction placeTitle(p){\n const name=catalogName(p);if(name)return lockName(p,name);');
- edit("const name=p.n||markerIndex.get(p.id)?.n||p.id;", "const name=catalogName(p)||p.n||markerIndex.get(p.id)?.n||p.id;");
  html=html.replaceAll('T_POI(poi.tier)','itemText(poi.tier)')
    .replaceAll("T('PERDIBLE', 'MISSABLE')","tripText('May become unavailable','Можно упустить навсегда','可能永久错过','Se puede perder para siempre')")
    .replaceAll("T_POI(descTxt)","namedText(T_POI(descTxt))")

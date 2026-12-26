@@ -6,6 +6,7 @@ module.exports=function(html){
  const start=html.indexOf('const RADAR_PRIORITY_CATS'),end=html.indexOf('function playSoftPing',start);
  if(start<0||end<0)throw Error('radar');
  html=html.slice(0,start)+html.slice(end);
+ edit('let best = null, bestD2 = RADAR_RADIUS_M * RADAR_RADIUS_M;\n  for (const it of poiItems)', 'let best = null, bestD2 = RADAR_RADIUS_M * RADAR_RADIUS_M;\n  for (const it of spatial.nearby(player.x,player.y,RADAR_RADIUS_M))');
  edit('let radarMuted = false;', 'let radarMuted = disk.radarMuted !== false;');
  edit('radarMuted = !radarMuted;', 'setRadarMuted(!radarMuted);');
  edit('if (!RADAR_PRIORITY_CATS.has(it.c) && !visibleInGroup(it)) continue;', 'if (!filterAllows(it)) continue;');
@@ -19,38 +20,6 @@ module.exports=function(html){
    writeProgress();
  }
  function checkProximityRadar`);
- edit('box.append(summary,info,action);host.append(box);',`
- const sound=document.createElement('label'),check=document.createElement('input'),caption=document.createElement('span');
- check.type='checkbox';check.id='vm-sound';check.checked=!radarMuted;
- check.onchange=()=>{
-   setRadarMuted(!check.checked);
-   checkProximityRadar(true);
- };
- sound.style.cssText='display:flex;align-items:center;gap:8px;margin:12px 0;cursor:pointer';
- sound.append(check,caption);
- const buttons=document.querySelector('.fd-mini-btns');
- buttons.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:8px 0';
- const progressTitle=document.createElement('strong');
- host.append(sound,progressTitle,buttons,box);
- box.append(summary,info,action);
- const tip=document.createElement('div');
- tip.style.cssText='position:fixed;z-index:99999;background:#171728;color:white;border:1px solid #525267;border-radius:6px;padding:8px 12px;pointer-events:none;font-size:13px';
- tip.hidden=true;document.body.append(tip);
- for(const btn of document.querySelectorAll('.side-btn')){
-   const show=()=>{
-     const r=btn.getBoundingClientRect();
-     tip.textContent=btn.dataset.tip;
-     tip.style.left=r.right+9+'px';tip.style.top=r.top+'px';tip.hidden=false;
-   };
-   btn.onpointerenter=show;btn.onfocus=show;
-   btn.onpointerleave=btn.onblur=()=>tip.hidden=true;
-   btn.addEventListener('click',btn.onblur);
- }`);
- edit("summary.textContent=['Map database'",`caption.textContent=['Proximity alert sound','Звук уведомлений о предметах поблизости','附近物品提示音','Sonido de avisos de proximidad'][lang];
-   progressTitle.textContent=['My progress','Мой прогресс','我的进度','Mi progreso'][lang];
-   document.getElementById('btn-layers').dataset.tip=T('Capas del mapa','Map layers');
-   for(const btn of document.querySelectorAll('.side-btn'))btn.setAttribute('aria-label',btn.dataset.tip);
-   summary.textContent=['Map database'`);
  edit('</head>',`<style>#set-tab-lang .fd-mini-btn{padding:6px 10px;font-size:12px}.side-btn::after,body:has(#info-card[style*="display: block"]) #bottom-right{display:none!important}</style></head>`);
  html=html.replaceAll('VISTA 2D','2D').replaceAll('VISTA 3D','3D');
  edit("const keysDown = new Set();",`const keysDown = new Set();
@@ -76,22 +45,20 @@ module.exports=function(html){
  let frameKey='',pinVersion=0;`);
  edit('const ptrH = isFullPin ? Math.round(sz * 0.24) : 0;', 'const ptrH = 0;');
  edit('function updateProgressUI() {', 'function updateProgressUI() { pinVersion++; if(readyToSave && lastRadarPoiId)checkProximityRadar(true);');
- edit('place(p,sourcePoints.get(p.id),edit);','place(p,sourcePoints.get(p.id),edit); pinVersion++;');
+ edit('place(p,sourcePoints.get(p.id),edit);','place(p,sourcePoints.get(p.id),edit); spatial.rebuild(); pinVersion++;');
  edit('function renderCountyBorders(W, H, dist)', 'function renderCountyBorders(W, H, dist, poiCtx)');
  edit('renderCountyBorders(W, H, dist);','renderCountyBorders(W, H, dist, poiCtx);');
  edit('function renderPoiCanvas(W, H, dist, now) {',`function renderPoiCanvas(W,H,dist,now){
-   if(dist<=2600){
-     frameKey='';
-     return drawPins(W,H,dist,now,poiCtx);
-   }
-   const key=[W,H,poiCanvas.width,poiCanvas.height,dist,...camera.matrixWorldInverse.elements,
+   // The live player and guidance are separate overlays. Static 3D pins
+   // can be reused at street level too while the camera is stationary.
+   const key=[W,H,poiCanvas.width,poiCanvas.height,dist,flatActive,...camera.matrixWorldInverse.elements,
      ...camera.projectionMatrix.elements,showBorders,!!countyData,curDay>.5,selectedPoi?.id,hoveredPoi?.id,
      poiItems.length,pinVersion,hideFound,foundSet.size,...enabledCats,...activeSubFilters].join('|');
    if(key!==frameKey){
      if(staticPins.width!==poiCanvas.width||staticPins.height!==poiCanvas.height){
        staticPins.width=poiCanvas.width;staticPins.height=poiCanvas.height;
-       pinLayer.setTransform(poiCtx.getTransform());
      }
+     pinLayer.setTransform(poiCtx.getTransform());
      drawPins(W,H,dist,0,pinLayer);
      frameKey=key;
    }

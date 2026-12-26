@@ -12,13 +12,13 @@
   check(I.lang===code&&(!label||document.querySelector('.fd-prog-lbl').textContent===label),'language '+code);
   check(poiData.categories.every(c=>I.catName(c)&&(!['en','zh','es'].includes(code)||!/[а-яё]/i.test(I.catName(c)))),'category '+code);
  }
- check(document.querySelector('.vm-catalog button'),'database switch');
- check(!useRevision2||poiItems.some(p=>p.id.startsWith('og6_native-card-')),'revision');
+ check(!document.querySelector('.vm-catalog')&&disk.mapRevision!==1,'current database');
+ check(poiItems.some(p=>p.id.startsWith('og6_native-card-')),'revision');
  I.setLang(old);
  const tab=document.getElementById('set-tab-btn-upd');
  tab.click();
  check(getComputedStyle(tab).display!=='none'&&document.getElementById('set-tab-upd').classList.contains('active'),'update tab');
- if(useRevision2){
+ {
    check(markerState.active.version===bundle.patch.version,'patch version');
    const back=document.querySelector('.vm-pack-row button:last-child');back.click();
    check(!document.getElementById('vm-pack-apply').hidden&&document.querySelectorAll('.vm-changes li').length>0,'rollback preview');
@@ -51,7 +51,7 @@
  const sound=document.querySelector('#vm-sound'),muted=radarMuted;
  sound.click();check(radarMuted!==muted,'mute');sound.click();
  const pete=poiItems.find(p=>p.id==='miss_cap3_pete_rifle');
- check(!useRevision2||pete.x===-763.04&&pete.mapZ===26.259,'Pete');
+ check(pete.x===-763.04&&pete.mapZ===26.259,'Pete');
  enabledCats.clear();check(!filterAllows(pete),'hidden');
  for(const c of poiData.categories)enabledCats.add(c.id);
  enabledCats.delete(pete.extraCat);

@@ -160,14 +160,8 @@
  ok(!toggle.checked&&el('vm-gps-tools').hidden,'GPS default');
  toggle.checked=true;await toggle.onchange();ok(!el('vm-gps-tools').hidden,'GPS edit');
  toggle.checked=false;await toggle.onchange();ok(el('vm-gps-tools').hidden,'GPS hidden');
- await el('vm-here').onclick();
- ok(currentCheck(weapon)===true&&el('vm-here').getAttribute('aria-pressed')==='true','here');
- await el('vm-away').onclick();
- ok(currentCheck(weapon)===false&&locationReport().items.length===1,'away');
- ok(currentCheck({...weapon,x:weapon.x+5})===null,'moved');
- vmReport(weapon);ok(vmDlg.querySelector('select').value==='missing','proposal');vmDlg.close();
- await el('vm-away').onclick();
- ok(currentCheck(weapon)===null&&!locationReport().items.length,'undo');
+ ok(!el('vm-here')&&!el('vm-away')&&!document.querySelector('.vm-place-status'),'no review controls');
+ vmReport(weapon);ok(vmDlg.querySelector('select').value==='position','proposal');vmDlg.close();
  ok(before===[weapon.x,weapon.y,weapon.mapZ].join()&&foundSet.size===prior.size&&[...prior].every(x=>foundSet.has(x)),'isolated');
  const button=el('ic-set-wp');
  ok(button.textContent.includes('Поставить метку в игре')&&!el('vmx-card').parentElement.textContent.includes('VISE'),'labels');

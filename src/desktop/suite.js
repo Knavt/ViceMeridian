@@ -63,7 +63,7 @@ function vmRefresh(){
  vmCaption();if(selectedPoi&&!filterAllows(selectedPoi))hideInfoCard();
  saveCats();updateProgressUI();markRenderDirty();writeProgress();
 }
-const vmQualities={gps:'GPS position|Измерено по GPS|GPS 实测|Medido por GPS',paired:'Sources linked|Источники сопоставлены|已匹配来源|Fuentes vinculadas',review:'Needs review|Требует сверки|待复核|Por verificar',approx:'Approximate|Примерная позиция|大致位置|Aproximada'};
+const vmQualities={gps:'GPS position|Измерено по GPS|GPS 实测|Medido por GPS',paired:'Multiple sources|Несколько источников|多个来源|Varias fuentes',review:'Needs review|Требует сверки|待复核|Por verificar',approx:'Approximate|Примерная позиция|大致位置|Aproximada'};
 function vmQuality(p){
  if(corrections.has(p.id)&&Number.isFinite(p.gameZ))return 'gps';
  if(vmReview.has(p.id)||vmReview.has(p.alt?.id))return 'review';
@@ -76,12 +76,24 @@ function vmDelta(p){
  const d=Math.round(z-player.z);
  return (measured?'':'≈')+(d>0?'↑ ':d<0?'↓ ':'↔ ')+Math.abs(d)+vt(' m| м|米| m');
 }
+function vmDistance(p){
+ const fix=freshStart(true);
+ if(!fix.gps)return '';
+ const d=Math.hypot(p.x-fix.x,p.y-fix.y);
+ const unit=d>=1000?vt('km|км|公里|km'):vt('m|м|米|m');
+ const n=d>=1000?(d/1000).toLocaleString(vmI.lang,{maximumFractionDigits:2}):Math.round(d);
+ const level=Number.isFinite(p.gameZ)&&!disk.levelsOff?vmDelta(p):'';
+ return vt('Distance|До метки|距离|Distancia')+' '+n+' '+unit+(level&&!level.includes('↔')?' · '+level:'');
+}
 let vmHeightAt=0;
 function vmLevels(dist,now){
  if(!vmReady||now-vmHeightAt<100)return;
  vmHeightAt=now;
  const live=freshStart().gps,delta=document.getElementById('vmx-delta');
- if(delta&&selectedPoi)delta.textContent=vmDelta(selectedPoi);
+ if(delta&&selectedPoi){
+   const text=vmDistance(selectedPoi);
+   if(delta.textContent!==text)delta.textContent=text;
+ }
  if(!live||dist>950||disk.levelsOff){if(vmHeights.childElementCount)vmHeights.replaceChildren();return}
  const frag=document.createDocumentFragment(),taken=[];
  for(const h of visibleScreenPois){
@@ -95,9 +107,7 @@ function vmLevels(dist,now){
 function suiteCard(p){
  document.getElementById('vmx-card')?.remove();
  const box=vx(null,'div');box.id='vmx-card';document.getElementById('vm-gps-tools').parentElement.after(box);
- const status=vx(box,'div','','vm-place-status');
- const line=vx(status,'small',vt(vmQualities[vmQuality(p)])+'   ');vx(line,'b',vmDelta(p)).id='vmx-delta';
- locationButtons(status,p);
+ vx(box,'small',vmDistance(p)).id='vmx-delta';
  const favorite=vb(box,vt(vmNames.fav)+(vmFav.has(p.id)?' ✓':''),()=>{
    if(!vmFav.delete(p.id))vmFav.add(p.id);disk.favorites=[...vmFav];suiteCard(p);vmRefresh();
  },vmFav.has(p.id)?'vmx-link accent':'vmx-link');
@@ -291,10 +301,25 @@ function vmSearch(q){
  }
  return matches.concat(fuzzy);
 }
+const vmShortcuts={
+ setup:['Game|Игра|游戏|Juego','M8 6h8c3 0 4 3 5 8s-1 7-4 4l-2-2H9l-2 2c-3 3-5 1-4-4s2-8 5-8ZM6 11h4M8 9v4M15 12h.1M17 10h.1'],
+ profiles:['Profiles|Профили|档案|Perfiles','M3 8h18v12H3zM3 8V4h7l3 4M8 13h8'],
+ account:['Account|Аккаунт|账号|Cuenta','M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21a8 6 0 0 1 16 0'],
+ imports:['Import|Импорт|导入|Importar','M12 3v12M7 10l5 5 5-5M4 15v5h16v-5'],
+ stats:['Progress|Прогресс|进度|Progreso','M4 20h16M6 16v-5M12 16V4M18 16V8']
+};
 function vmCaption(){
  const b=document.getElementById('vmx-filter');if(!b)return;
  b.textContent=vt('More|Ещё|更多|Más')+(vmHasFilter?' •':'');b.title=vt(vmTabs.filters);b.ariaLabel=b.title;b.classList.toggle('accent',vmHasFilter);
- for(const el of document.querySelectorAll('[data-vmx]'))el.textContent=vt(vmTabs[el.dataset.vmx]);
+ for(const el of document.querySelectorAll('[data-vmx]')){
+   const page=el.dataset.vmx;
+   if(page==='packs'){
+     el.textContent=vt('App, translations and photos|Приложение, переводы и фото|应用、翻译和照片|Aplicación, traducciones y fotos');
+   }else{
+     el.title=el.ariaLabel=vt(vmTabs[page]);
+     el.querySelector('span').textContent=vt(vmShortcuts[page][0]);
+   }
+ }
 }
 // Right-button drag belongs to MapControls. A click requires the same
 // rendered pin on press and release, even if another pin moves under it.
@@ -370,7 +395,10 @@ function initSuite(){
  stats.title=vt(vmTabs.stats)+' · 100%';stats.onclick=()=>vmOpen('stats');stats.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stats.click()}};
  for(const [id,pages] of [['lang',['setup','profiles','account','imports','stats']],['upd',['packs']]]){
    const row=vx(null,'div','','vmx-row');document.getElementById('set-tab-'+id).prepend(row);
-   for(const page of pages)vb(row,'',()=>vmOpen(page),'vmx-link').dataset.vmx=page;
+   for(const page of pages){
+     const b=vb(row,'',()=>vmOpen(page),'vmx-link');b.dataset.vmx=page;
+     if(vmShortcuts[page])b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+vmShortcuts[page][1]+'"/></svg><span></span>';
+   }
  }
  searchEl.addEventListener('focus',vmRecent);searchEl.addEventListener('input',vmRecent);
  vmCaption();vmI.onChange(()=>{vmWords=null;vmCaption();if(vmDlg.open&&vmTabs[vmPage])vmOpen(vmPage)});

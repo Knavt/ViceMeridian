@@ -4,7 +4,9 @@ import assert from 'node:assert/strict';
 const html=readFileSync(new URL('ui/index.html',import.meta.url),'utf8');
 const langButtons=Array.from(html.matchAll(/class="set-lang-btn" id="set-lang-(\w+)"/g),m=>m[1]);
 assert.deepEqual(langButtons,['en','ru','zh','es']);
-const early=html.slice(html.indexOf('let off = false, lang'),html.indexOf('const MIN_MS = 3700'));
+const start=html.indexOf('let off = false, lang'),end=html.indexOf('const MIN_MS =',start);
+assert(start>0&&end>start);
+const early=html.slice(start,end);
 const init=html.slice(html.indexOf('const supported=l=>'),html.indexOf('const prefixes=Object.keys(words)'));
 for(const [stored,profile,label] of [[null,null,'Skip'],['en',null,'Skip'],['ru',null,'Пропустить'],['zh',null,'跳过'],['es',null,'Saltar'],['es','ru','Пропустить'],['invalid',null,'Skip']]){
  const skip={};

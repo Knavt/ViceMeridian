@@ -1,4 +1,5 @@
-import {assignSymbols} from './symbols.js';
+import nativeIcons from './native-icons.js';
+import {assignSymbols,symbolCanvas} from './symbols.js';
 const REF_BASE=DATA_BASE+'refs/';
 
 let symbolSources;
@@ -7,14 +8,13 @@ function getIconEntry(file){
   return iconCache.get(file);
 }
 async function preloadIcons(categories,items){
-  symbolSources=assignSymbols({categories,items},pinFillFor,pinFillForItem);
+  symbolSources=assignSymbols({categories,items},pinFillFor,pinFillForItem,nativeIcons);
   await Promise.all(Object.entries(symbolSources).map(async ([file,url])=>{
     const img=new Image();
     img.src=url;
     await img.decode();
-    const canvas=document.createElement('canvas');
-    canvas.width=canvas.height=96;
-    canvas.getContext('2d').drawImage(img,0,0);
+    const canvas=symbolCanvas(img,file);
+    if(file.endsWith('.png'))symbolSources[file]=canvas.toDataURL();
     iconCache.set(file,{canvas,hasDarkOutline:true});
   }));
   pinVersion++;

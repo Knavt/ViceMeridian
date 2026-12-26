@@ -1,4 +1,4 @@
-#lm-splash{position:fixed;inset:0;z-index:2147483000;overflow:hidden;background:#10142a;color:#fff4e3;transition:opacity .55s;cursor:pointer;font:600 14px 'Segoe UI',sans-serif;--edge:7vw}
+#lm-splash{position:fixed;inset:0;z-index:2147483000;overflow:hidden;background:#10142a;color:#fff4e3;transition:opacity .22s;cursor:pointer;font:600 14px 'Segoe UI',sans-serif;--edge:7vw}
 #lm-splash.out{opacity:0;pointer-events:none}
 .vm-pan,.vm-vignette{position:absolute;inset:0}
 .vm-pan{background:url('./coast.svg') 72% center/cover no-repeat;transform:scale(1.09);transform-origin:72% 45%}
@@ -21,9 +21,9 @@
 #lm-splash .lm-skip:hover,#lm-splash .lm-skip:focus-visible{background:#75edd3;color:#0b1528;border-color:#75edd3}
 @media (prefers-reduced-motion:no-preference){
  .play .vm-pan{animation:vmDrift 7s cubic-bezier(.15,.55,.3,1) forwards}
- .play .vm-palm{animation:vmLift .7s both}
- .play .vm-word{animation:vmLift .85s .1s both}
- .play .vm-caption{animation:vmLift .75s .42s both}
+ .play .vm-palm{animation:vmLift .42s both}
+ .play .vm-word{animation:vmLift .52s .06s both}
+ .play .vm-caption{animation:vmLift .45s .22s both}
 }
 @keyframes vmDrift{to{transform:scale(1)}}
 @keyframes vmLift{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:none}}

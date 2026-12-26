@@ -35,7 +35,11 @@ const flags=run(Object.fromEntries(Object.keys(t.lookup).map(k=>[k,1])),[]);
 const inventory=run({},Object.values(t.weapons).flat());
 const stats=run({},Object.keys(t.stat).map(h=>(+h).toString(16).padStart(8,'0')).filter(h=>!Object.values(t.weapons).flat().includes(h)));
 const all=resolveFound([...flags,...stats,...inventory],aliases);
-assert.equal(all.size,2003);
+assert.equal(all.size,2002);
+// The pickup flag and inventory kit both identify the same Crabshack VF5.
+assert.equal(t.lookup[parseInt('9da186b7',16)],'og6_weapon-spawn-024');
+assert.deepEqual(t.weapons.uw_sec_smg_blood,['9da186b7']);
+assert.deepEqual([...resolveFound(run({[parseInt('9da186b7',16)]:1},['9da186b7']),aliases)],['uw_sec_smg_blood']);
 assert(!run({},['a8151ff9']).has('og6_weapon-spawn-066'));
 assert(run({},['a8151ff9','95ce7b6c']).has('og6_weapon-spawn-066'));
 assert.deepEqual([...run({},['a9d4522f'])],['og6_unique-weapon-097']);

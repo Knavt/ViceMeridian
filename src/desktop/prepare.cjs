@@ -12,6 +12,12 @@ replace('<title>Leonida Map - Android</title>',`<title>Leonida Map ${release}</t
 replace('const IS_ANDROID =',`const vmApp=${JSON.stringify({release,version})};\nconst IS_ANDROID =`);
 replace('const IS_ANDROID =',fs.readFileSync(path.join(__dirname,"progress.js"),"utf8")+'\nconst IS_ANDROID =');
 replace("const DATA_BASE = IS_ANDROID ? 'https://appassets.androidplatform.net/data/' : '/data/';","const DATA_BASE = 'http://mapdata.localhost/';");
+// Start reading the independent map layers alongside the language and marker tables.
+const bootFiles=html.match(/const \[mRes, lRes, sRes, pRes, cRes, enRes\] = await (Promise\.all\(\[[\s\S]*?\]\));/);
+if(!bootFiles)throw Error('Map layers');
+replace(bootFiles[0], 'const [mRes, lRes, sRes, pRes, cRes, enRes] = await mapLayers;');
+replace("const DATA_BASE = 'http://mapdata.localhost/';","");
+replace("const vmApp=", "const DATA_BASE = 'http://mapdata.localhost/';\nconst mapLayers = "+bootFiles[1]+";\nmapLayers.catch(()=>{});\nconst vmApp=");
 // Standalone executable updates must not fall back to a previous installation's
 // tables. Only the large reference photos and geometry need the external data.
 for(const file of ['pois.json','labels_es.json','streets.json','county_borders.json','i18n_en.json']){
@@ -31,7 +37,10 @@ replace('const py = Math.max(1.5, it.z || 1.5);','const py = it.mapZ ?? it.z ?? 
 replace('Math.max(2, p.z || 2) + 1.5','(p.mapZ ?? p.z ?? 2) + 1.5');
 replace('best.z || 10','best.gameZ ?? best.mapZ ?? best.z ?? 10');
 html=html.replaceAll('poi.z || 10','poi.gameZ ?? poi.mapZ ?? poi.z ?? 10').replaceAll('wp.z || 10','wp.z ?? 10');
-replace('Z: ${Math.round(poi.z || 0)}','mapZ: ${poi.mapZ ?? "—"} · gameZ: ${poi.gameZ ?? "—"}');
+// Distance comes from the current session. Coordinates belong in the GPS editor.
+html=html.replace(/  const dist = Math\.hypot\(wx - controls\.target\.x,[^\n]+\n  const dStr = [^\n]+\n/,'');
+replace('<div class="ic-meta"><span>X: ${Math.round(wx)} · Y: ${Math.round(wy)}</span><span>${dStr}</span></div>','');
+replace('<div class="ic-meta"><span>X: ${Math.round(poi.x)} · Y: ${Math.round(poi.y)} · Z: ${Math.round(poi.z || 0)}</span><span>${dStr}</span></div>','');
 replace('    ${portalNav}',`    <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">
       <button class="ic-btn" id="lm-capture">\${T('Usar posición del jugador','Use player position')}</button>
       <button class="ic-btn" id="lm-reset" hidden>\${T('Restaurar original','Restore original')}</button>
@@ -70,17 +79,22 @@ const titles=loadJSON(path.join(root,'data/game-names.json'));
 fs.writeFileSync(path.join(output,'catalog.json'),JSON.stringify({layer,tracker,revision,patch,titles,itemLabels}));
 fs.copyFileSync(path.join(__dirname,'packs.mjs'),path.join(output,'packs.js'));
 fs.copyFileSync(path.join(__dirname,'sync.mjs'),path.join(output,'sync.js'));
-for(const file of ['cloud','save-import','open-jsav','session']){
+for(const file of ['cloud','save-import','open-jsav','session','map-index']){
   fs.copyFileSync(path.join(__dirname,file+'.mjs'),path.join(output,file+'.js'));
 }
 fs.copyFileSync(path.join(__dirname,'collections.mjs'),path.join(output,'collections.js'));
 replace('const IS_ANDROID =',fs.readFileSync(path.join(__dirname,'collection-ui.js'),'utf8')+'\nconst IS_ANDROID =');
 replace('function catalogSettings(){',fs.readFileSync(path.join(__dirname,'updates.js'),'utf8')+'\nfunction catalogSettings(){');
 replace('poiData = pRes;','await integrate(pRes); poiData = pRes;');
-replace('if (cat && cat.trackable) {','if (isTracked(it)) {');
-replace('catFoundCounts[it.c] =','if(it.extraCat)catFoundCounts[it.extraCat]=(catFoundCounts[it.extraCat]||0)+1;\n        catFoundCounts[it.c] =');
-
-replace('  filtersBadge.textContent = activeCount','  activeCount=poiItems.filter(p=>visibleInGroup(p)&&(viewSubfilter(p,activeSubFilters.get(p.c))||enabledCats.has(p.extraCat))).length;\n  filtersBadge.textContent = activeCount');
+const countStart=html.indexOf('  let trackTotal = 0, trackFound = 0;'),countEnd=html.indexOf('  const pct = trackTotal',countStart);
+if(countStart<0||countEnd<countStart||countEnd-countStart>800)throw Error('Progress counters');
+replace(html.slice(countStart,countEnd),'  const {trackTotal,trackFound,catFoundCounts}=spatial.counts(foundSet);\n');
+replace('    portalItems = poiItems.filter', '    spatial=makeMapIndex(poiItems,isTracked);\n    portalItems = poiItems.filter');
+replace("  fdList.innerHTML = '';", "  categoryRows.clear();fdList.innerHTML = '';");
+replace('      gDiv.appendChild(row);','      categoryRows.set(c.id,row);gDiv.appendChild(row);');
+replace('const row = fdList.querySelector(`.fd-cat[data-cat="${cat.id}"]`);','const row = categoryRows.get(cat.id);');
+replace('  let activeCount = 0;', '  const activeCount=countActive();');
+replace('    if (on) activeCount += shownCatTotal;', '');
 html=html.replaceAll('enabledCats.has(it.c)','visibleInGroup(it)').replaceAll('enabledCats.has(p.c) && (!sf','visibleInGroup(p) && (!sf')
  .replaceAll('!cat || !cat.trackable','!cat || !isTracked(it)')
  .replaceAll('if (it.c !== onlyCat)','if (it.c !== onlyCat && it.extraCat !== onlyCat)')
@@ -92,7 +106,9 @@ replace('Object.entries(data.notes)', 'Object.entries(markerNotes(data.notes,nul
 
 html=require("./stage3.cjs")(html);
 replace('const poiDescLoc = T_POI(poi.d);',"const poiDescLoc = lockCard(poi) ? '' : descriptionFor(poi);");
-replace("const howTxt = T_POI(poi.h || cat.guide || '');","const howTxt = lockCard(poi) ? '' : poi.h ? descriptionFor(poi,'h') : descriptionFor(cat,'guide');");
+// Category/source notes describe the catalog, not an action at this marker.
+replace("const howTxt = T_POI(poi.h || cat.guide || '');",`const hint = lockCard(poi)||!poi.h ? '' : descriptionFor(poi,'h').trim();
+  const howTxt = hint && hint!==descriptionFor(poi).trim() ? labelHtml(hint) : '';`);
 replace("const pD = p.d ? T_POI(p.d) : '';","const pD = descriptionFor(p);");
 replace('T_POI(descTxt)','poi.d ? descriptionFor(poi) : T_POI(descTxt)');
 replace('    ${gtaviRowsHtml}', '    ${poiDescLoc && poi.d && poiDescLoc !== poi.d ? `<details class="vm-original"><summary>${T("Original","Original text")}</summary><p class="ic-desc">${escHtml(poi.d)}</p></details>` : ""}\n    ${gtaviRowsHtml}');
@@ -108,10 +124,11 @@ const copyEnd=html.indexOf('  // Wire official reference photo',copyStart);
 if(codeStart<0||codeEnd<0||copyStart<0||copyEnd<0||copyEnd-copyStart>850)throw Error('POI code template');
 html=html.slice(0,codeStart)+'  const codeBanner=codePanel(poi);\n'+html.slice(codeEnd,copyStart)+
  html.slice(copyEnd);
-replace("const descTxt = poi.d || (cat && cat.guide ? cat.guide : '');","const descTxt = lockCard(poi) ? '' : poi.d || cat?.guide || '';");
+replace("const descTxt = poi.d || (cat && cat.guide ? cat.guide : '');","const descTxt = lockCard(poi) ? '' : poi.d || '';");
 replace('${T_POI(poi.n)}${extraTags}', '${T_POI(poi.n)}${miniCode(poi)}${extraTags}');
 replace('class="pr-name">${T_POI(poi.n)}','class="pr-name">${T_POI(poi.n)}${miniCode(poi)}');
 
+fs.writeFileSync(path.join(output,'native-icons.js'),'export default '+JSON.stringify(require('./native-icons.cjs')())+';');
 fs.copyFileSync(path.join(__dirname,'symbols.mjs'),path.join(output,'symbols.js'));
 const legacyIcons=html.indexOf('// Official GTA VI blip PNG'),iconEnd=html.indexOf('let hoveredPoi = null;',legacyIcons);
 if(legacyIcons<0||iconEnd<0)throw Error('Marker renderer template');
@@ -122,6 +139,12 @@ replace('width:16px;height:16px;border-radius:4px;border:1px solid #161822;backg
 replace('width:11px;height:11px;object-fit:contain;${inkT}', 'width:20px;height:20px;object-fit:contain;');
 html=require("./refinements.cjs")(html.replaceAll("\r\n","\n"));
 html=require("./stage8.cjs")(html);
+// Validate the assembled scripts too. Build-time fragments may be valid individually.
+for(const [,type,body] of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)){
+ if(type.includes('importmap')||!body.trim())continue;
+ const check=require('node:child_process').spawnSync(process.execPath,['--check',type.includes('module')?'--input-type=module':'--input-type=commonjs'],{input:body,encoding:'utf8'});
+ if(check.status!==0)throw check.error||Error(check.stderr);
+}
 fs.writeFileSync(path.join(output,"index.html"),html);
 const db=loadJSON(path.join(output,'pois.json'));
 if(db.total!==db.items.length||new Set(db.items.map(i=>i.id)).size!==db.total)throw Error('POI integrity');

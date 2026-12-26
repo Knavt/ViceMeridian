@@ -107,11 +107,177 @@ export function symbolSvg(name, color) {
     (light?'<path d="'+light+'" fill="none" stroke="white" stroke-width="2" opacity=".9"/>':'')+'</svg>';
 }
 
-// Materialize the same small set of SVGs for both renderers. Only the in-memory
-// presentation model changes. Personal pins, pack IDs and source data stay intact.
-export function assignSymbols(db,categoryFill,itemFill) {
+// Use an exact game pictogram when available. A generic source icon
+// (e.g. the gym for a race) is not a match. Keep the SVG for those groups.
+const gameCategories=new Map([
+  ['ambient_arcade','arcades'],
+  ['store_gun','armerias'],
+  ['ambient_atm','atms og6_towatm'],
+  ['location_bank','bancos og6_bank'],
+  ['store_barber','barberias'],
+  ['activity_gym','gimnasios'],
+  ['location_gang_hideout','guaridas og6_gang'],
+  ['index_story','misiones'],
+  ['activity_bridge_flight','og6_bridge vuelo'],
+  ['collectible_card','og6_card'],
+  ['ambient_collectible_doubloons','og6_doubloon'],
+  ['secret','og6_easteregg secretos'],
+  ['ambient_treasure_chest','og6_loot'],
+  ['ambient_collectible_meteorite','og6_meteorite'],
+  ['store_gun_range','og6_range'],
+  ['robbery_safe','og6_safe cajas_fuertes'],
+  ['activity_stunt_jump','og6_stunt saltos'],
+  ['collectible_kentons_treasure','og6_treasure'],
+  ['ambient_collectible_underwater','og6_underwater submarino'],
+  ['store_clothes','ropa'],
+  ['store_tattoo','tatuajes'],
+  ['location_dock','botes'],
+  ['store_paynspray','talleres'],
+  ['store_pawn','empeno og6_fence'],
+  ['store_gas_station','combustible'],
+  ['store_convenience','comercios og6_store'],
+  ['store_food','bares_comida og6_food'],
+  ['house','propiedades og6_safehouse'],
+  ['location_nightclub','clubes'],
+].flatMap(([file,keys])=>keys.split(' ').map(key=>[key,'blip_'+file+'.png'])));
+const gameTypes=new Map([
+  ['store_gun','ammu-nation'],
+  ['ambient_arcade','arcade'],
+  ['ambient_atm','atm towable-atm'],
+  ['location_bank','bank'],
+  ['store_bar','bar'],
+  ['store_food','cafe-takeout food-and-drink street-food'],
+  ['collectible_card','collectible-card'],
+  ['store_convenience','convenience-store'],
+  ['ambient_collectible_doubloons','doubloon'],
+  ['store_electronics','electronics phone-store'],
+  ['location_charge_station','ev-charger'],
+  ['store_shoe','footwear'],
+  ['location_gang_hideout','gang-compound'],
+  ['store_gas_station','gas-station'],
+  ['activity_gym','gym'],
+  ['store_barber','haircut'],
+  ['location_helipad','helipad'],
+  ['store_liquor','liquor-store'],
+  ['location_dock','marina'],
+  ['ambient_collectible_meteorite','meteorite'],
+  ['location_nightclub','nightclub'],
+  ['store_paynspray','pay-n-spray'],
+  ['location_police_station','police-station'],
+  ['store_gun_range','shooting-range'],
+  ['index_story','side-mission'],
+  ['activity_stunt_jump','stunt-jump'],
+  ['store_tattoo','tattoo'],
+  ['activity_bridge_flight','under-the-bridge'],
+  ['ambient_collectible_underwater','underwater'],
+  ['store_mod_vehicle','vehicle-mod-shop'],
+].flatMap(([file,keys])=>keys.split(' ').map(key=>[key,'blip_'+file+'.png'])));
+const gameItems=new Map([
+  ['robbery_safe','code_belpoint_dock_1578 code_blanc_giroux_1632 code_burg_pelican_80085'],
+  ['robbery_safe','code_burg_sub_80085 code_casa_empeno_1680 code_covgari_0502 code_donovan_0104'],
+  ['robbery_safe','code_fleeca_oceanbeach_9283 code_icegem_2532 code_kingfishers_dock_6769'],
+  ['robbery_safe','code_kowalski_1282 code_legendary_jewelry_7468 code_richardson_jewelry_6815'],
+  ['robbery_safe','code_rococo_rich_5853 code_roval_7256 code_shady_grove_mall_0161 code_skala_2407'],
+  ['store_clothes','og6_clothing-007 og6_clothing-008 og6_clothing-009 og6_clothing-014 og6_clothing-015'],
+  ['store_clothes','og6_clothing-016 og6_clothing-017 og6_clothing-018 og6_clothing-019 og6_clothing-020'],
+  ['store_clothes','og6_clothing-022 og6_clothing-024 og6_clothing-025 og6_clothing-026 og6_clothing-027'],
+  ['store_clothes','og6_clothing-028 og6_clothing-029 og6_clothing-030 og6_clothing-031 og6_clothing-033'],
+  ['store_clothes','og6_clothing-034 og6_clothing-035 og6_clothing-036 og6_clothing-037 og6_clothing-038'],
+  ['store_clothes','og6_clothing-039 og6_clothing-040 og6_clothing-041 og6_clothing-042'],
+  ['store_food_burgershot','og6_food-and-drink-016 og6_food-and-drink-024 og6_street-food-192'],
+  ['store_food_pollodiablo','og6_food-and-drink-020 og6_food-and-drink-025 og6_food-and-drink-029 og6_food-and-drink-033'],
+  ['store_food_pollodiablo','og6_street-food-184'],
+  ['store_food_tacobomb','og6_food-and-drink-026 og6_food-and-drink-028 og6_food-and-drink-032'],
+  ['location_hotel','og6_landmark-007 og6_landmark-063 og6_safehouse-004 v_0x105bf018_1772_-201'],
+  ['location_hotel','v_0x3bb760c3_1928_1867 v_0x3d215ac2_1960_1571 v_0x43ba6882_1673_1812 v_0x4a7523ba_1915_416'],
+  ['location_hotel','v_0x60bccb4d_-4238_7338 v_0x6764947f_-3028_-4114 v_0x70c234ce_1964_-270'],
+  ['location_hotel','v_0x716df5c8_-5152_-3125 v_0xa6c23ac3_1916_575 v_0xa9bf2eb0_-947_-930'],
+  ['location_hotel','v_0xaf41f043_1926_969 v_0xb0dbc094_-6809_3962 v_0xb5adc506_-1140_-972'],
+  ['location_hotel','v_0xca9f8abe_-735_-462 v_0xcb7bfc2a_1929_1821 v_0xda19f32c_-4952_-3526'],
+  ['location_hotel','v_0xdc06d4ef_-5326_3443 v_0xdc06d4ef_-5366_3490 v_0xdcc3d74d_1952_862'],
+  ['location_hotel','v_0xe407b875_-2806_4514 v_0xfc486849_-4059_741'],
+  ['store_mall','og6_landmark-013 v_0x5b2dda9c_-792_-253'],
+  ['location_strip_club','og6_nightclub-002 og6_nightclub-003'],
+  ['house','og6_safehouse-003 og6_safehouse-005 v_0x33d5374f_-467_1232 v_0x4fdf20e8_-2350_-5537'],
+  ['house','v_0xe8e19f36_-29_-939'],
+  ['store_pawn','og6_smash-n-grab-004 og6_smash-n-grab-005 og6_smash-n-grab-009 og6_smash-n-grab-014'],
+  ['store_pawn','og6_smash-n-grab-018 og6_smash-n-grab-020 og6_smash-n-grab-027'],
+  ['store_jewelry','og6_smash-n-grab-007 og6_smash-n-grab-012 og6_smash-n-grab-013 og6_smash-n-grab-015'],
+  ['store_jewelry','og6_smash-n-grab-025 og6_smash-n-grab-026 og6_smash-n-grab-029 og6_smash-n-grab-030'],
+  ['store_jewelry','og6_smash-n-grab-032'],
+  ['store_mod_bike','og6_vehicle-mod-shop-008 og6_vehicle-mod-shop-013'],
+  ['location_police_station','v_0x045d4402_-2645_-3518 v_0xaeda53cf_-1276_-1415 v_0xfefda97b_-793_804'],
+].flatMap(([file,keys])=>keys.split(' ').map(key=>[key,'blip_'+file+'.png'])));
+// Legacy blips that describe a different service.
+const preferDrawing=new Set([
+  'v_0x73d70265_-278_-44','v_0xac8494b7_-2767_769','v_0x4c89ea30_-6859_297',
+  'v_0x9d8ef090_-280_51','v_0xd6e83e46_-322_3960','v_0x1fb0d2b1_275_512',
+  'v_0x885bc2a2_-2793_792','v_0x2535651f_-307_5','v_0x8a812fb9_-269_-49',
+  'v_0xe5e040a8_-1778_-82','v_0x34ac0d68_-2032_1147','v_0xab510062_-56_1934',
+  'v_0x290b13ef_-1985_198','v_0x6f238bcf_-596_1886','v_0xad1f8b5c_-1705_-2177',
+  'v_0x220f3734_1570_1310','v_0x198039bd_-2388_-5858','v_0x0213e27a_1807_505',
+  'v_0x03d58b59_-303_-15','v_0x2cf35049_-2782_736','v_0x557589b8_1689_1243',
+  'v_0x41638674_-266_-44','v_0xbe78ee15_-2178_-5768','v_0xfc09488a_1845_1312',
+  'v_0xe5780132_-3171_-6654','v_0x5fe498ba_-1212_17','v_0x32799967_-6250_-690',
+  'v_0x2cd14432_-310_32','v_0xa12e9333_-2780_787','v_0x47bd0bef_-312_3',
+  'v_0xec515c51_-308_-6','v_0xb1015c40_-322_154','v_0x380b7111_-2942_-6400',
+  'v_0x3cc94b50_-214_-69','v_0x9263f619_1845_1349','v_0x36847191_-6372_3572',
+  'ec_failed_launch_debris_-5420_7892','ec_failed_launch_debris_-5927_7658','ec_failed_launch_debris_-4831_7892',
+  'ec_failed_launch_debris_-4225_7815','ec_yardsale_signs_01a_-6328_2823','ec_yardsale_signs_01b_-6456_3289',
+  'ec_yardsalekeys_poster__-2120_-5585','ec_yardsalekeys_poster__-2138_-5398','ec_yardsalekeys_poster__-2319_-5804',
+  'og6_street-food-190'
+ ]);
+
+// The catalog contains 64px transparent blips, some with their own outline.
+// Add contrast only to silhouettes that otherwise disappear over roads.
+export function symbolCanvas(img,file){
+  const canvas=document.createElement('canvas');
+  const size=96;
+  canvas.width=canvas.height=size;
+  const ctx=canvas.getContext('2d');
+  ctx.drawImage(img,0,0,size,size);
+  if(!file.endsWith('.png'))return canvas;
+  const rgba=ctx.getImageData(0,0,size,size).data;
+  let dark=0,light=0;
+  for(let i=0;i<rgba.length;i+=4){
+    if(rgba[i+3]<140)continue;
+    if(rgba[i]<55)dark++;
+    if(rgba[i]>180)light++;
+  }
+  if(dark>45&&light>20)return canvas;
+  const mask=document.createElement('canvas');
+  mask.width=mask.height=size;
+  const ink=mask.getContext('2d');
+  ink.drawImage(canvas,0,0);
+  ink.globalCompositeOperation='source-in';
+  ink.fillStyle=dark>light?'white':'#101626';
+  ink.fillRect(0,0,size,size);
+  ctx.globalCompositeOperation='destination-over';
+  for(let i=0;i<16;i++){
+    const angle=Math.PI*i/8;
+    ctx.drawImage(mask,4*Math.cos(angle),4*Math.sin(angle));
+  }
+  ctx.globalCompositeOperation='source-over';
+  return canvas;
+}
+
+function nativeItem(p){
+  if(preferDrawing.has(p.id)||p.ic?.startsWith('custom_'))return;
+  const item=gameItems.get(p.id)||gameItems.get(p.alt?.id);
+  if(item)return item;
+  if(p.ic?.startsWith('blip_'))return p.ic;
+  if(p.c==='cajas_fuertes'&&p.sf==='cofres')return 'blip_ambient_treasure_chest.png';
+  const type=id=>id?.startsWith('og6_')&&gameTypes.get(id.slice(4).replace(/-\d+$/,''));
+  return type(p.id)||type(p.alt?.id)||gameCategories.get(p.c);
+}
+
+export function assignSymbols(db,categoryFill,itemFill,native) {
   const icons=Object.create(null), cats=new Map();
-  function register(name,fill){
+  function register(file,name,fill){
+    if(file&&Object.hasOwn(native,file)){
+      icons[file]=native[file];
+      return file;
+    }
     const key=name+'-'+fill.slice(1)+'.svg';
     icons[key]??='data:image/svg+xml;base64,'+btoa(symbolSvg(name,fill));
     return key;
@@ -119,17 +285,18 @@ export function assignSymbols(db,categoryFill,itemFill) {
   const override=file=>overrides[file?.replace(/^(blip|custom)_|\.(png|svg)$/g,'')];
   for(const cat of db.categories){
     const name=categories[cat.id],color=categoryFill(cat.id,cat.color);
-    cat.icon=register(name,color);
+    cat.icon=register(gameCategories.get(cat.id),name,color);
     cats.set(cat.id,{name,color,icon:cat.icon});
   }
   for(const p of db.items){
     const cat=cats.get(p.c);
     const fill=p.c==='og6_safe'&&p.sf==='claves'?'#34d399':itemFill(p,cat.color);
-    const key=register(override(p.ic)||cat.name,fill);
+    const file=nativeItem(p);
+    const key=register(file,override(p.ic)||cat.name,fill);
     if(key!==cat.icon)p.ic=key;
     else delete p.ic;
-    if(p.inc)p.inc=p.inc.map(file=>register(override(file)||'pin',fill));
+    if(p.inc)p.inc=p.inc.map(file=>register(file,override(file)||'pin',fill));
   }
-  icons['waypoint.svg']='data:image/svg+xml;base64,'+btoa(symbolSvg('pin','#5aeafa'));
+  register('blip_waypoint.png','pin','#5aeafa');
   return icons;
 }

@@ -13,13 +13,13 @@ function load(version,personal=new Set()){
 }
 const old=load(1),now=load(2);
 const duplicates=Object.entries(rev.duplicates);
-assert.equal(duplicates.length,310);
+assert.equal(duplicates.length,536);
 assert.equal(now.byId.size,14043-duplicates.length);
 assert.equal(now.byId.size,now.db.total);
 assert.equal(old.byId.size,13526);
 assert.equal(now.aliases.size,1112+duplicates.length);
 assert.equal(rev.audit.length,1062);
-assert.equal(now.ambiguous.length,778);
+assert.equal(now.ambiguous.length,659);
 const legacy=loadWithoutPairs();
 function loadWithoutPairs(){
  const db=json('../../data/pois.json');
@@ -46,6 +46,20 @@ assert.equal(now.aliases.get('og6_easter-egg-068'),'og6_easter-egg-064');
 assert.equal(now.aliases.get('og6_easter-egg-308'),'ec_trash_island_01a_-7797_-3407');
 assert.equal(json('safes.json')['og6_easter-egg-064'].door,'3612');
 assert(!now.byId.get('og6_scoop-container-312').img);
+assert(!layer.categories.some(c=>/Open GTA 6 Map/.test(c.guide)));
+assert.equal(now.aliases.get('og6_weapon-spawn-024'),'uw_sec_smg_blood');
+assert.equal(now.aliases.get('og6_easter-egg-036'),'og6_hidden-package-018');
+const vehicles=duplicates.filter(([,id])=>id.startsWith('uveh_')&&id.includes('_scoop_'));
+assert.equal(vehicles.length,12);
+for(const [id,primary] of vehicles){
+ const car=now.byId.get(primary);
+ assert.equal(car.sf,'scoop');
+ assert.equal(car.extraCat,'og6_special');
+ assert.equal(car.x,car.alt.x);
+ assert.equal(car.y,car.alt.y);
+ assert.equal(car.z,car.alt.z);
+}
+assert.equal([...now.db.items,...json('../../updates/catalog-v2.json').add].filter(x=>x.c==='og6_scoop').length,419);
 for(const [a,b,,,,reason] of rev.audit){
  assert(old.ambiguous.some(x=>x[0]===a&&x[1]===b));
  assert(now.byId.has(a)&&now.byId.has(now.aliases.get(b)||b));
@@ -86,9 +100,9 @@ Object.assign(tables.lookup,rev.lookup);
 const ids=new Set([...now.byId.keys(),...now.aliases.keys()]);
 const run=(found,done=[])=>resolveFound(collect({playing:true,events:[],found,done},tables,ids),now.aliases);
 assert.equal(run(Object.fromEntries(Object.keys(rev.lookup).map(k=>[k,1]))).size,37);
-assert.equal(run(Object.fromEntries(Object.keys(tables.lookup).map(k=>[k,1])),[...Object.keys(tables.stat).map(h=>(+h).toString(16).padStart(8,'0')),...Object.values(weapons).flat()]).size,2003);
+assert.equal(run(Object.fromEntries(Object.keys(tables.lookup).map(k=>[k,1])),[...Object.keys(tables.stat).map(h=>(+h).toString(16).padStart(8,'0')),...Object.values(weapons).flat()]).size,2002);
 for(const c of now.db.categories)assert.equal(c.count,now.db.items.filter(i=>i.c===c.id||i.extraCat===c.id).length);
 for(const item of rev.items)assert([item.x,item.y,item.z].every(Number.isFinite)&&!item.estimated);
 for(const item of [...json('../../data/pois.json').items,...layer.items,...rev.items])if(item.d)assert(descriptions[textIndex[item.id][0]]);
 for(const row of descriptions)assert(row.length===4&&row.every(s=>s.trim()&&!/[<>]/.test(s)));
-console.log('PASS v1/v2, 1062 decisions, protected edits, category counts, 2003 direct checks, 4 languages');
+console.log('PASS v1/v2, 1062 decisions, protected edits, category counts, 2002 direct checks, 4 languages');

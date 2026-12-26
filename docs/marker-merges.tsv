@@ -309,3 +309,229 @@ portal	portal_11	og6_vice-city-portal-012	4.48	4.57	Same numbered LPL substation
 portal	portal_12	og6_vice-city-portal-013	1.92	5.46	Same numbered LPL substation and step. Keep the route sequence.
 portal	og6_vice-city-portal-001	og6_easter-egg-081	30.68	38.79	Badger tower, first portal switch.
 portal	og6_vice-city-portal-014	og6_easter-egg-085	41.79	5.93	Reactor 2, final portal step.
+secrets	ec_drug_overdose_confet_1584_-173	og6_easter-egg-300	4.47	6.48	Последствия вечеринки на высоте, совпадает высота поверхности крыши 84,62 м.
+secrets	ec_keylento_partytube_-1861_-5341	og6_easter-egg-029	10.79	2.95	Вечеринка в доме Key Lento, дом на одной поверхности высотой 10,7–11 м.
+secrets	ec_tree_protesters_01_0_-1584_6448	og6_easter-egg-304	12.84	21.83	Один лагерь защитников деревьев, уличный протест и палатки в кронах.
+secrets	ec_bridge_jumper_blood__-4432_7429	og6_easter-egg-062	10.00	31.85	Смертельный прыжок с моста, верхняя точка прыжка и тело под мостом.
+secrets	v_0x8b38f1b3_-476_-313	og6_easter-egg-112	9.13	0.32	Телестудия Megamundo на одном этаже.
+vehicle	uveh_sandkingxt_cmp_ind_weed_grow_pre_-5360_-1142	og6_standout-vehicle-060	3.28	21.91	Cultivator Sandking, вариант 0x57a00fa1 — North Mariana County.
+vehicle	uveh_emperor_unique_lowrider_preset1_-285_1773	og6_standout-vehicle-114	12.45	0.23	Sunrise Emperor, вариант 0x9cc2e20e — Stockyard.
+vehicle	uveh_toros_cmp_san4san_drug_house_pre_-771_1710	og6_standout-vehicle-041	12.64	1.49	Charred Toros, вариант 0x842a9a8f — La Perle.
+vehicle	uveh_gauntlet4_cmp_finalchapter_carwa_-2777_4062	og6_standout-vehicle-027	15.82	5.14	Devil's Rope Gauntlet, вариант 0xd6b5257b — Ambrosia.
+vehicle	uveh_blista2_unique_portgellhorn_allt_-6384_3451	og6_standout-vehicle-132	18.85	0.25	She's All That Blista, вариант 0x328dcdd4 — Port Gellhorn.
+vehicle	uveh_growler_unique_southbeach_midlyf_1639_-235	og6_standout-vehicle-141	25.30	6.57	Hornet Growler, вариант 0xf39a8e8f — Ocean Beach.
+vehicle	uveh_youga2_excon_hippynftguy_preset1_-4704_5895	og6_standout-vehicle-310	26.37	2.27	Interdimensional Youga, вариант 0x481945fb — Kalaga National Park.
+vehicle-scoop	uveh_oubliette_coquette_scoop_laperle_-1060_1450	og6_standout-vehicle-288	136.85	8.28	Oubliette Coquette, вариант 0xbbb49691 — La Perle, og6_scoop-container-103 в 10.77 м, scoop_32be1eb2 в 0.69 м.
+vehicle-scoop	uveh_chrome_street_blazer_scoop_kelly_-5370_3570	og6_standout-vehicle-297	160.70	7.33	Chrome Street Blazer, вариант 0x8bcd6c57 — Gellhorn, og6_scoop-container-057 в 10.44 м, scoop_fa2eef9d в 12.96 м.
+vehicle-scoop	uveh_cuban_hermes_scoop_draper_-7605_4695	og6_standout-vehicle-298	241.13	8.29	Cuban Hermes, вариант 0xb432af1a — Draper Island, og6_scoop-container-366 в 27.86 м, в описании контейнера прямо указан Cuban Hermes.
+vehicle-scoop	uveh_lagoon_schafter_scoop_oceanbeach_1750_1220	og6_vehicle-spawn-143	256.59	0.06	Lagoon Schafter, вариант 0xc632596d — Ocean Beach в 1 м от OG6, og6_scoop-container-324 в 6 м, scoop_719317b9 в 4.52 м.
+vehicle-scoop	uveh_muckspreader_bandito_scoop_hamlet_-2680_-3610	og6_standout-vehicle-309	258.92	4.46	Muckspreader Bandito, вариант 0x6843c29c — Boone Speedway, og6_scoop-container-151 в 10.2 м, scoop_455823d4 в 7.16 м.
+vehicle-scoop	uveh_obsidian_sovereign_scoop_draper_-7510_4990	og6_standout-vehicle-293	278.61	7.77	Obsidian Sovereign, вариант 0x927d9791 — Draper Island, og6_scoop-container-020 в 3.61 м, scoop_3506d003 в 8.94 м.
+vehicle-scoop	uveh_bullion_gauntlet_scoop_millport_-1150_6780	og6_standout-vehicle-308	456.48	20.84	Bullion Gauntlet, вариант 0xf6f782c9 — Millport, og6_scoop-container-033 в 15.81 м, scoop_255e0388 в 9.87 м.
+vehicle-scoop	uveh_monster_futo_scoop_gellhorn_-6160_3760	og6_standout-vehicle-305	552.81	9.92	Monster Futo, вариант 0xb5999686 — Port Gellhorn, og6_scoop-container-042 в 6.73 м, scoop_c4513797 в 21.76 м.
+vehicle-scoop	uveh_caliente_picador_scoop_quarry_-3780_-1430	og6_standout-vehicle-065	652.91	30.71	Caliente Picador, вариант 0x5795aecd — Breakwater Quarry, og6_scoop-container-012 в 12.21 м, scoop_bd22296c в 10.25 м.
+vehicle-scoop	uveh_royal_sanchez_scoop_mariana_-3120_-1280	og6_vehicle-spawn-127	1098.14	19.58	Royal Sanchez, вариант 0x4adb02d1 — Breakwater Quarry в 1 м от OG6, og6_scoop-container-343 в 6.04 м, scoop_0238a859 в 6.62 м.
+stat	v_0x59124834_-420_1621	og6_convenience-store-024	11.38	10.70	247 - Bayside, совпадение EN и игрового stat 0x59124834.
+stat	v_0x02ac6134_-1426_6359	og6_convenience-store-058	7.71	6.61	247 - Millport, совпадение EN и игрового stat 0x02ac6134.
+stat	v_0xcb1a5297_-305_4237	og6_convenience-store-010	7.80	10.25	247 - Waning Sands, совпадение EN и игрового stat 0xcb1a5297.
+stat	v_0xf2f92fff_-1100_1204	og6_convenience-store-074	12.82	6.55	Blessed Food Market, совпадение EN и игрового stat 0xf2f92fff.
+stat	v_0xd8e7cb0b_-1835_374	og6_convenience-store-030	5.78	14.34	Delgado & Sons, совпадение EN и игрового stat 0xd8e7cb0b.
+stat	v_0x9adfda57_-1098_731	og6_convenience-store-048	10.61	7.41	Emilio's Auto Center Food Store, совпадение EN и игрового stat 0x9adfda57.
+stat	v_0x79eca914_-1707_-1772	og6_convenience-store-012	4.83	8.56	RON Stop'N'Snack - Southside, совпадение EN и игрового stat 0x79eca914.
+stat	v_0x73d254b9_-3764_2955	og6_convenience-store-068	13.16	9.54	Tucker's Citrus Farms, совпадение EN и игрового stat 0x73d254b9.
+stat	v_0xba991f38_-701_1156	og6_convenience-store-075	4.10	6.78	Xero Food Mart - Crosstown, совпадение EN и игрового stat 0xba991f38.
+stat	v_0x83fed7a1_-1572_-88	og6_convenience-store-035	10.51	6.78	Xero Food Mart - Salton, совпадение EN и игрового stat 0x83fed7a1.
+stat	v_0x8c147a96_-5332_1098	og6_convenience-store-026	20.44	5.75	Xero Food Mart - South Kelly County, совпадение EN и игрового stat 0x8c147a96.
+stat	v_0xdfb782a4_159_4041	og6_convenience-store-053	11.76	8.30	Xero Food Mart - Waning Sands, совпадение EN и игрового stat 0xdfb782a4.
+stat	v_0x58cf004b_1659_1341	og6_smash-n-grab-025	12.13	12.33	Ayoka Jewelers, совпадение EN и игрового stat 0x58cf004b.
+stat	v_0xcbac4a98_-1215_-1715	og6_smash-n-grab-007	6.81	9.90	Donovan Banks & Co., совпадение EN и игрового stat 0xcbac4a98.
+stat	v_0x16ac21b3_-202_4058	og6_smash-n-grab-032	8.95	16.95	Kowalski, совпадение EN и игрового stat 0x16ac21b3.
+stat	v_0x66a032cd_1958_1341	og6_smash-n-grab-026	10.10	13.15	Marshal's, совпадение EN и игрового stat 0x66a032cd.
+stat	v_0x77f44c32_-1453_-590	og6_smash-n-grab-009	10.74	9.34	Pawn City, совпадение EN и игрового stat 0x77f44c32.
+stat	v_0xcaa6518e_-305_171	og6_smash-n-grab-013	7.89	11.05	Peacock, совпадение EN и игрового stat 0xcaa6518e.
+stat	v_0xdf2db5c7_-2787_759	og6_smash-n-grab-015	3.31	12.37	The Jewelry Place, совпадение EN и игрового stat 0xdf2db5c7.
+stat	v_0x4d08abbc_-1161_1109	og6_smash-n-grab-018	3.26	6.71	White Sand Jewelry Pawn, совпадение EN и игрового stat 0x4d08abbc.
+stat	v_0xd28cd5fa_-1193_226	og6_smash-n-grab-014	9.46	7.70	Fast Cash, совпадение EN и игрового stat 0xd28cd5fa.
+stat	v_0x1dcac6d7_1745_1317	og6_bank-014	14.66	22.10	Lombank - Ocean Beach, совпадение EN и игрового stat 0x1dcac6d7.
+stat	v_0x22a6e5a1_-2800_4370	og6_convenience-store-060	7.96	6.29	Cane Grocery, совпадение EN и игрового stat 0x22a6e5a1.
+stat	v_0xc36b9e22_1729_1015	og6_liquor-store-011	15.22	12.68	Corked Wine Bank, совпадение EN и игрового stat 0xc36b9e22.
+stat	v_0xcbcf59dd_-662_1218	og6_liquor-store-007	15.64	6.17	Dutch Courage, совпадение EN и игрового stat 0xcbcf59dd.
+stat	v_0xd55baccd_-2823_-3421	og6_convenience-store-020	10.94	6.58	Globe Oil Food Center - Hamlet, совпадение EN и игрового stat 0xd55baccd.
+stat	v_0x63149819_-5145_-3186	og6_convenience-store-017	6.28	7.66	Jim's Mini Mart, совпадение EN и игрового stat 0x63149819.
+stat	v_0x66766cdb_-1300_-403	og6_liquor-store-005	7.66	9.36	Liquor Store, совпадение EN и игрового stat 0x66766cdb.
+stat	v_0x9b4c698d_-2589_-3051	og6_convenience-store-016	9.50	15.49	LTD Food Mart - Hamlet, совпадение EN и игрового stat 0x9b4c698d.
+stat	v_0x74b5f13b_-1070_1265	og6_liquor-store-006	6.79	7.21	Palmis Liquor, совпадение EN и игрового stat 0x74b5f13b.
+stat	v_0xd51cefaa_-399_1262	og6_liquor-store-008	9.66	7.20	Uncle Jack's Liquor - Bayside, совпадение EN и игрового stat 0xd51cefaa.
+stat	v_0x75489175_-820_-973	og6_liquor-store-004	7.87	15.01	Uncle Jack's Liquor - Tequesta, совпадение EN и игрового stat 0x75489175.
+stat	v_0x1bbcb6f3_-6536_-184	og6_convenience-store-036	5.35	7.24	Xero Food Mart - Capri, совпадение EN и игрового stat 0x1bbcb6f3.
+stat	v_0xbecb39d8_-304_93	og6_smash-n-grab-012	6.71	11.25	All That Glitters, совпадение EN и игрового stat 0xbecb39d8.
+stat	v_0x6f2e2636_1611_123	og6_convenience-store-051	11.05	14.16	LTD Food Mart - Ocean Beach, совпадение EN и игрового stat 0x6f2e2636.
+stat	v_0x2b95adf0_-4039_7183	og6_convenience-store-072	2.16	6.89	247 - West Kalaga, совпадение EN и игрового stat 0x2b95adf0.
+service	v_0xd30d554d_1989_-88	og6_cafe-takeout-118	0.64	14.84	Romeo Cole Ice Cream, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x8ab42149_-6574_3760	og6_street-food-104	1.17	7.39	Grill Seekers Bar & Grill, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x403e50e9_-1303_-1634	og6_clothing-035	1.28	5.18	Nola - Peacock Bay, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xe4fbbc5b_-315_117	og6_footwear-004	1.80	4.23	Podium Sports - Downtown, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x4c1cee71_-1294_-1640	og6_clothing-007	1.92	12.67	Slinger - Peacock Bay, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x3a127545_-217_-40	og6_street-food-184	2.20	9.34	Pollo Diablo - Downtown, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x535d1894_-6808_197	og6_cafe-takeout-027	2.33	5.92	Brewtiful Coffee Co. - Capri, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x044c3c63_-6892_273	og6_clothing-033	2.34	5.50	Nola - Capri, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xf84f55df_2084_1373	og6_bar-101	2.40	11.80	Crystal Beach Club Outdoor Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x4d7eef27_-2795_748	og6_pool-009	2.42	3.37	Pool - Tisha-Wocka Flea Market, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xac0eb327_-937_-987	og6_cafe-takeout-041	2.80	8.08	Mamma Cita's Cafe - Tequesta, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xfe3961f6_-7389_2203	og6_street-food-107	3.04	3.78	Cody's Famous Fresh Road Grill - Gellhorn, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x9a94a4aa_-578_-594	og6_bar-085	2.97	5.72	Rico Huxley Hotels Rooftop Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x575f6c07_-1130_-2059	og6_bar-006	3.19	8.12	Peacock Bay South Tower Rooftop Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x2806b5e2_-912_-997	og6_footwear-016	3.51	9.64	Podium Sports - Tequesta, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xd81e9a0a_-3773_4903	og6_street-food-114	3.92	10.07	Skully's Pizza, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x34ac0d68_-2032_1147	og6_car-wash-004	3.97	5.47	RON Car Wash - Balsero, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x9df93157_-384_-562	og6_bar-084	4.03	6.15	La Terraza Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x373eea2d_-854_75	og6_cafe-takeout-111	4.15	8.73	Coffee Break Cafe & Deli, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x654e08fc_-234_4037	og6_footwear-013	4.31	3.66	Callus - Waning Sands, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xed04a63a_-2879_825	og6_street-food-130	4.36	10.24	Hernandez Produce, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xdc29a165_-6934_326	og6_footwear-002	4.46	4.00	Callus - Capri, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xe316cb9b_-686_-838	og6_electronics-002	4.50	6.49	Tech Point - Tequesta, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xdf99360c_-1265_-1654	og6_cafe-takeout-102	4.55	7.07	Milk King - Peacock Bay, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x6a857d2a_-6324_-6440	og6_pool-016	4.79	7.15	Pool - Riquezas Keys, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x14d08afa_-302_117	og6_cafe-takeout-094	4.88	9.30	Spin-Itch! - Downtown, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x494c50e9_-280_3963	og6_footwear-012	4.97	4.57	Podium Sports - Waning Sands, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xa6113b2a_1950_635	og6_bar-055	5.07	9.98	Ocean View Poolside Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xbb5262b2_-892_-1033	og6_clothing-008	5.33	5.65	Slinger - Tequesta, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xa54820ea_1819_66	og6_bar-074	5.39	5.70	Básica Living Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x91837c54_267_507	og6_street-food-055	5.53	12.25	Chihuahua Hotdogs - Waxman Island, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x2cd14432_-310_32	og6_clothing-051	5.70	3.35	Sea Swell Gifts, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x2535bb59_-2639_-4666	og6_street-food-150	5.91	3.67	Under The Bun, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x03d58b59_-303_-15	og6_clothing-055	6.00	8.86	Dock Ring Souvenirs, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x09a89abc_-1388_6437	og6_food-and-drink-033	6.08	7.05	Pollo Diablo - Millport, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x5fe498ba_-1212_17	og6_clothing-049	6.13	7.46	Little Cuba Souvenir Store, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x59907ece_-181_4048	og6_clothing-042	6.24	12.04	Ferruccio Tucci - Waning Sands, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x4cbb1968_-233_2324	og6_clothing-014	6.32	12.20	This / That - Decor District, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x59e5aaa1_1383_241	og6_bar-072	6.26	5.83	Harrison Harbor Rooftop Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x5da8564d_-1737_-2417	og6_footwear-017	6.36	8.93	Podium Sports - Southside, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xecf905f1_-831_-1424	og6_bar-095	6.53	5.87	Tequesta East Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x8a812fb9_-269_-49	og6_clothing-057	6.58	9.68	Knick Knack Paddle Shack, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x69f52d9e_-1066_-1241	og6_cafe-takeout-043	6.62	11.32	Spin-Itch! - Tequesta, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x13c92460_-244_2176	og6_clothing-040	7.01	12.34	Nola - Decor District, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xb98b913f_-205_3999	og6_cafe-takeout-073	6.96	10.59	Tasty Temaki - Waning Sands, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x2ecd479d_1974_-306	og6_bar-131	7.09	5.03	Acai Dreams Rooftop Pool Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x263e2aae_-974_1562	og6_bar-050	7.24	14.11	Conch King Outdoor Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x1a4ec97e_-6960_461	og6_cafe-takeout-024	7.16	9.40	Volcano Coffee Co. - Capri, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xa89e2559_-279_3736	og6_mini-golf-002	7.18	8.17	Frontier Adventure Golf, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x9cb4b8e4_-1281_-1627	og6_bar-032	7.31	9.46	Bonds Bistro, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xa33a92a7_-2883_759	og6_street-food-012	7.38	5.73	Elena's Fruit Market, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x25aac4d7_-938_1647	og6_electronics-008	7.43	4.90	Best Priced Electrical Supplies, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x0560ec1b_-302_163	og6_cafe-takeout-093	7.50	7.50	Alderney Joe's - Downtown, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x5cd74f39_-274_282	og6_food-and-drink-034	7.71	6.24	Chacey's - Downtown, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x2f79ceb6_-3351_5342	og6_bar-112	7.67	5.60	Paradise Wines Vineyard Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xb2d46cfc_-1307_2541	og6_food-and-drink-026	7.70	12.21	Taco Bomb - Belville, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x9263f619_1845_1349	og6_clothing-063	7.69	7.51	Waves, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xe265a47d_-1980_157	og6_cafe-takeout-106	7.78	7.53	Alderney Joe's - Salton, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xf4560e6f_44_-1659	og6_street-food-143	7.91	3.78	Brodies Snack Bar - Catalan Key, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x4464a6eb_-181_4007	og6_cafe-takeout-082	7.94	6.49	Milk King - Waning Sands, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x4b799833_-161_-67	og6_food-and-drink-037	7.86	9.33	Peewees - Downtown, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x3a10d57a_-302_156	og6_cafe-takeout-065	8.09	7.50	Brewtiful Coffee Co. - Downtown, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x08891d21_-283_94	og6_food-and-drink-036	8.13	9.14	Marbles - Downtown, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x0c2a85b8_2094_1041	og6_bar-111	8.27	7.73	Golden Sands Poolside Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xfc09488a_1845_1312	og6_clothing-062	8.44	4.27	Larry's Lagoon, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x47bd0bef_-312_3	og6_clothing-052	8.42	8.22	Starboard Souvenirs, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x9899469b_-1092_-1381	og6_bar-093	8.46	6.72	Full Plate Brasserie Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x90f7d04d_1934_830	og6_bar-122	8.91	4.20	Calique Rooftop Pool Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xa2d09ceb_-1220_-120	og6_bar-024	8.88	7.79	Riverbank Waterside Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xf3608310_1880_1370	og6_clothing-031	8.85	11.30	Endzone - Washington Beach, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x1c4d0dc9_-1186_58	og6_footwear-015	8.86	6.93	WHS - Little Cuba, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xe8712bc0_-240_3952	og6_clothing-020	9.07	8.33	This / That - Waning Sands, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xbfcc5995_1935_488	og6_bar-060	9.06	14.44	The Banana Hole, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x6ec7a41e_1940_490	og6_bar-053	9.10	8.83	The Banana Hole Main Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x94f901cc_1948_2025	og6_bar-119	9.25	7.15	La Villette Poolside Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x82dbcd4b_-683_472	og6_bar-124	9.27	3.07	Pink Deck Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x3cc94b50_-214_-69	og6_clothing-059	9.34	10.93	Washed Ashore Souvenirs, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xcf606978_-768_-282	og6_clothing-009	9.40	7.60	Slinger - Downtown, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x818c93eb_-738_888	og6_electronics-006	9.45	3.56	Cell Phone Zone, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xec515c51_-308_-6	og6_clothing-054	9.69	9.38	Sunshine Sally's, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x9717e189_-253_2212	og6_clothing-041	9.90	8.69	Ferruccio Tucci - Decor District, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x30ce78e8_1625_133	og6_gas-station-042	10.14	1.06	LTD Gas - Ocean Beach, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x70db70f1_-2907_-6384	og6_bar-015	10.12	0.76	The Wonder Whale Picnic Area, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xeec4fc57_-3776_4914	og6_bar-113	10.16	3.05	Thrillbilly Mud Club Drinks Tent, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xeb28ff69_3_-937	og6_pool-010	10.20	6.44	Pool - Pegassi Residences, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x2d6a1fb6_-253_1828	og6_street-food-044	10.31	1.15	Crust Fund - Stockyard, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x9db8dbd4_1414_1273	og6_cafe-takeout-088	10.35	1.68	Torreri Bread - Ocean Beach, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x3ba85269_1891_1601	og6_gym-005	10.39	13.49	Y Hotel Fitness Club, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x4fed42ea_2124_316	og6_street-food-053	10.38	5.52	La Sombrilla - Ocean Beach, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xae957629_2013_-87	og6_bar-128	10.36	11.86	Romeo Cole Restaurant Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x2535651f_-307_5	og6_clothing-053	10.47	3.06	Vice Style, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xfe69e330_1168_-1505	og6_cafe-takeout-122	10.48	2.37	Scoop Daddy, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x8ec35afd_1647_1745	og6_gas-station-035	10.57	2.37	RON Gas - Washington Beach, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x20c6c798_1593_1314	og6_cafe-takeout-087	10.55	6.20	Mezzasega Espresso - Ocean Beach, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x677722e1_-1338_528	og6_food-and-drink-023	10.59	2.40	Peewees - Rockridge, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x6376511e_-1770_-2504	og6_food-and-drink-014	10.74	2.19	Chacey's - Southside, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x5f55d97f_-519_-142	og6_bar-081	10.69	9.63	Flavors Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x9f3a1d68_-5403_1154	og6_bar-019	10.75	7.05	The Hog House Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x1a7dca3d_-264_1839	og6_ammu-nation-004	10.82	14.30	Iron & Oak, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xc4cf404b_-1182_11	og6_bar-026	10.76	4.71	El Rincon Notorio Restaurant, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xff37176b_2018_-71	og6_bar-127	10.80	0.98	Romeo Cole Cocktail Hut, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x3f25a897_-3087_4308	og6_food-and-drink-031	10.91	0.09	Marbles - Ambrosia, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x4320775c_939_2909	og6_gas-station-046	10.96	9.10	Xero Gas - Washington Beach, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xa0865a0b_2015_-54	og6_bar-080	11.07	1.16	Romeo Cole Beachside Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xe6cf5278_-2259_-5265	og6_bar-136	11.17	3.84	The Rusty Anchor Outdoor Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xafecf08b_586_-2105	og6_bar-099	11.18	2.34	Tipsy Palms Beach Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x26c63c26_1576_512	og6_electronics-013	11.33	11.79	Aural Expert, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xb1d2df11_1825_1021	og6_garage-008	11.40	8.25	Atlantic Court Garage, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xd9cb6218_-6850_162	og6_cafe-takeout-104	11.41	13.23	Sugar Shack, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x0213e27a_1807_505	og6_clothing-060	11.42	3.20	Coastal Souvenirs, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xbe78ee15_-2178_-5768	og6_clothing-046	11.35	3.85	Key Lento Kahuna, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x3cad7cb8_1794_-490	og6_bar-103	11.51	1.28	Fin & Farm Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xa50cdd12_1820_1591	og6_bar-049	11.52	7.92	Hotel Valetta Poolside Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x13a1aa39_2000_1159	og6_bar-144	11.59	14.94	VYB Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x220f3734_1570_1310	og6_clothing-065	11.61	0.60	Beach Please, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xb1015c40_-322_154	og6_clothing-050	11.65	6.16	Telegraphe, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x420d80ee_-345_2086	og6_cafe-takeout-048	11.90	3.50	Mezzasega Espresso - Decor District, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x96111c13_-760_651	og6_ammu-nation-016	12.00	6.14	Pawn & Gun - Crosstown, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x1e9ae0c9_1671_1861	og6_bar-044	12.32	7.33	Hotel Sapphire Lounge Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x3444e5da_1738_1833	og6_bar-045	12.30	9.82	Hotel Sapphire Poolside Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xcc840dfc_-6322_-6534	og6_bar-018	12.40	9.07	Chicky's Tiki Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x9eb155fe_1511_2053	og6_garage-007	12.46	11.79	Bonita Court Garage, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xd4764cc9_-2320_159	og6_food-and-drink-021	12.69	0.67	Chacey's - Salton, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x49850e10_-1170_222	og6_bar-025	12.68	6.50	Trouble & Strife, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x4cbe5b97_-361_1729	og6_bar-040	12.92	11.78	Courtyard Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xaec0c782_2057_-278	og6_bar-130	13.40	6.73	Barra Rosa Pool Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x9f9d5ccd_-2275_-3469	og6_street-food-148	13.44	2.13	Chumbox Seafood, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xbdcb784e_-2143_-5533	og6_ammu-nation-006	13.60	9.52	Chuck's Tackle & Shot, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x44f0833e_2009_1785	og6_bar-038	13.60	14.59	Albany Hotel Outdoor Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x91e23d92_-1561_4380	og6_street-food-160	13.59	5.86	La Parrilla Cubana, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xdb6118b4_1951_862	og6_garage-014	13.78	9.40	Shore Court Garage, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xad1f8b5c_-1705_-2177	og6_car-wash-005	13.89	2.19	Xero Car Wash - Southside, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x3ab1ff72_-1656_-2370	og6_food-and-drink-011	13.92	0.54	Peewees - Southside, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0xc6160d96_-1625_-494	og6_food-and-drink-020	13.95	14.86	Pollo Diablo - VCIA, единственная пара с этим названием, совпадают EN/RU и назначение.
+service	v_0x480d6074_106_583	og6_bar-068	14.65	4.64	Wildland Zoo Beach Bar, единственная пара с этим названием, совпадают EN/RU и назначение.
+vehicle-scoop	uveh_pixel_elegy_scoop_capri_-6780_-110	og6_standout-vehicle-292	183.39	8.84	Pixel Elegy, 3f809001. Capri building site, near SCOOP 082 with the bulldozer, portable toilets and pallets.
+vehicle-scoop	uveh_flipside_enduro_scoop_kalaga_-4030_6880	og6_standout-vehicle-303	546.44	32.25	Flipside Enduro, 098bd363. West Kalaga trail by roadside container 185. The mill has separate loot by the office.
+og6_safehouse	og6_garage-016	og6_safehouse-007	3.16	0.00	Both entries describe Vanessa’s Del Rio Boulevard garage and the laptop clue. Same elevation. Keep the illustrated marker with 92665. The property record above remains separate.
+og6_special	og6_standout-vehicle-001	og6_vehicle-spawn-023	4.44	0.66	Martha’s Declasse in the same abandoned shed. The adjacent scrapbook identifies Martha and Lyle. Keep the named Vamos with photo.
+og6_special	og6_standout-vehicle-075	og6_vehicle-spawn-266	6.87	0.17	One uniquely painted LCC Avarus at the Hamlet garage. The two photos show the same bike inside and outside.
+og6_package	og6_hidden-package-217	og6_hidden-package-213	4.12	0.82	Bags of weed on the pallet next to the yellow box in the same ruins. One photo shows the cardboard box beside the broken wall, the other the same stash from the opposite side.
+og6_package	og6_hidden-package-379	og6_hidden-package-369	6.20	0.00	Same crystal pack on the bed in the cat house. Both photos show the same cardboard box, bottles and round bowl.
+og6_package	og6_hidden-package-267	og6_hidden-package-015	2.86	0.00	Jewelry box by the helm of the same wrecked boat at the same elevation. Reported value varies. The separate cash box 026 is retained.
+og6_flamingo	og6_hidden-package-029	og6_cocaine-flamingo-061	2.47	3.70	Same corner of the white house by the hedge and mailbox in both photos. Preserve the only collection ID 846649222 and its measured position.
+og6_loot	og6_yellow-loot-box-899	og6_yellow-loot-box-884	6.00	0.00	Both photos show the box on the same curved block beside the parking roof ramp and table. Keep the nearer marker for yellow_box_e6fdea27.
+og6_event	og6_random-event-1086	og6_random-event-116	4.24	0.29	Same Final Chapter beating and rescue of a former member. Keep the illustrated event with the garage lead.
+og6_event	og6_random-event-335	og6_random-event-387	12.04	0.12	Same woman loading a sofa onto a pickup for the Hyde Island manhunt. Keep the photo of the pickup.
+og6_event	og6_random-event-806	og6_random-event-829	6.00	0.16	Both show the same red car on the dirt pull-off and describe the ride offered to Beefslap.
+og6_event	og6_random-event-722	og6_random-event-882	9.43	0.57	Both describe the same injured hunter and hospital ride. Same clearing and victim in both photos. Keep Todd and Paul.
+og6_event	og6_random-event-138	og6_random-event-1135	44.72	0.05	Same named character Zach poking a dead animal outside the Starlet Motel. Keep the photo and interaction. The phone encounter with Vicki remains separate.
+og6_event	og6_random-event-441	og6_random-event-1185	15.56	0.44	Same isolated Skunk Ape effigy in the swamp, one illustrated wooden figure in this area. Keep the photo. A separate creature sighting is retained.
+bares_comida	v_0x39fe52a3_-6379_3579	v_0x263e0d6a_-6379_3579	0.00	0.00	Delights Cabaret bar. Same bar subtype, original title, description, icon and XYZ. Both names include Delights Cabaret Bar.
+zonas_poi	v_0x84a80d87_-2146_-777	v_0x31f4ae82_-2146_-777	0.00	0.00	Short and complete labels for Vice Civic Center at identical XYZ. Keep the complete name and preserve the alternative label.
+zonas_poi	v_0x84a80d87_-1585_-167	v_0x31f4ae82_-1585_-167	0.00	0.00	Short and complete labels for Vice Civic Center at identical XYZ. Keep the complete name and preserve the alternative label.
+zonas_poi	v_0xc32264bb_-2208_150	v_0x9a82f920_-2208_150	0.00	0.00	Short and complete labels for Vice City Airport Central at identical XYZ. Keep the complete name and preserve the alternative label.
+zonas_poi	v_0x6862caf4_-1540_1195	v_0x327f87fa_-1540_1195	0.00	0.00	Short and complete labels for Port Gellhorn at identical XYZ. Keep the complete name and preserve the alternative label.
+zonas_poi	v_0xe5dc6721_-1545_-209	v_0x9cb35e85_-1545_-209	0.00	0.00	Short and complete labels for Manatees Stadium at identical XYZ. Keep the complete name and preserve the alternative label.
+lugares	v_0x5a5404db_-6363_3890	v_0x65faedad_-6363_3890	0.20	0.00	Generic and named place for the same WHS establishment. Confirmed by the adjacent service listing. Keep the named place.
+lugares	v_0x5a5404db_-1184_58	v_0x65faedad_-1184_58	0.22	0.00	Generic and named place for the same WHS establishment. Confirmed by the adjacent service listing. Keep the named place.
+lugares	v_0x3561f16a_-2776_4334	v_0x93b89d7c_-2776_4335	0.32	0.30	Generic and named place for the same Captain Starlings Barber Shop establishment. Confirmed by the adjacent service listing. Keep the named place.
+lugares	v_0xf707f125_-990_-1019	v_0xd64e1f39_-990_-1019	0.32	0.20	Generic and named place for the same Gino’s Nitrogen Ice Cream establishment. Confirmed by the adjacent service listing. Keep the named place.
+lugares	v_0xa2201fb4_-2605_-3593	v_0x31e11456_-2605_-3592	1.08	0.10	Generic and named place for the same Hamlet Thrift establishment. Confirmed by the adjacent service listing. Keep the named place.
+lugares	v_0x79822480_-4953_-3356	v_0x93b89d7c_-4953_-3355	1.12	0.00	Generic and named place for the same Lori Scott Hair & Beauty establishment. Confirmed by the adjacent service listing. Keep the named place.
+lugares	v_0x5a5404db_1573_1225	v_0x65faedad_1573_1226	1.30	0.00	Generic and named place for the same WHS establishment. Confirmed by the adjacent service listing. Keep the named place.
+clubes	v_0x3abbfc43_-3488_-4485	v_0x17137020_-3479_-4494	12.73	1.50	Sunrise RV Park in Lago Cottonmouth. Same title in all four languages and same venue. Keep the pin by the Kingfishers compound.
+clubes	v_0x559abacd_-2491_-3373	v_0x8d0f205e_-2497_-3337	36.17	0.10	Nova Auto Junkyard in Hamlet. Same proper name in all four languages and same lot. Keep the marker by Nova Auto Repair and the M7 yard.
+secrets	og6_hidden-package-018	og6_easter-egg-036	22.74	0.10	Same Pelican Valley lab puzzle. Keep the instructions for restoring power and the 0072 code. The giant crab itself is separate.
+weapon	uw_sec_smg_blood	og6_weapon-spawn-024	25.25	15.40	Crabshack VF5 in Pelican Valley. Same unique variant on the pickup photo. Use GTAVIMap weapon_crabshack_vf5 and retain inventory check 9da186b7.

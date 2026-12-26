@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {symbolSvg} from './symbols.mjs';
+import nativeIcons from './native-icons.cjs';
+import {symbolSvg,assignSymbols} from './symbols.mjs';
 
 const read=name=>fs.readFileSync(new URL(name,import.meta.url));
 const ico=read('icons/icon.ico');
@@ -26,4 +27,20 @@ assert(!html.includes('traceGtaPin(')&&!html.includes('ICON_BASE'));
 assert(html.includes('const REF_BASE=')&&html.includes('await preloadIcons('));
 assert.throws(()=>symbolSvg('card','red"/><script>'));
 assert.throws(()=>symbolSvg('unknown','#abc123'));
-console.log('Verified ICO sizes, SVG symbol renderer and embedded map tables');
+const native=nativeIcons();
+assert.equal(read('ui/native-icons.js').toString(),'export default '+JSON.stringify(native)+';');
+const categories=['og6_card','og6_flamingo','og6_scoop','og6_loot','cajas_fuertes','og6_shop','og6_food','og6_event','og6_stunt'].map(id=>({id}));
+const items=[{c:'og6_shop',id:'og6_haircut-002'},{c:'og6_food',id:'og6_food-and-drink-016'},{c:'cajas_fuertes',sf:'cofres'},{c:'og6_event',ic:'custom_ufo.svg'}];
+const files=assignSymbols({categories,items},()=>'#ffd166',()=>'#ffd166',native);
+assert.equal(categories[0].icon,'blip_collectible_card.png');
+assert.match(categories[1].icon,/^flamingo-/);
+assert.match(categories[2].icon,/^scoop-/);
+assert.equal(categories[3].icon,'blip_ambient_treasure_chest.png');
+assert.equal(items[0].ic,'blip_store_barber.png');
+assert.equal(items[1].ic,'blip_store_food_burgershot.png');
+assert.equal(items[2].ic,'blip_ambient_treasure_chest.png');
+assert.match(items[3].ic,/^alien-/);
+for(const [name,url] of Object.entries(files)){
+ if(name.endsWith('.png'))assert.deepEqual(Buffer.from(url.split(',')[1],'base64'),read('../../data/icons/'+name));
+}
+console.log('Verified ICO, native GTA blips, SVG fallback and embedded map tables');

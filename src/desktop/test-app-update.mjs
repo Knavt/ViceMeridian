@@ -28,7 +28,9 @@ runInNewContext(installed+'\n'+read('components.js')+`
  vmPacks({});
 `,ctx);
 assert.ok(labels.includes('Application · '+app.release));
-const check=buttons.find(b=>b.text==='GitHub').click;
+const updates=buttons.filter(b=>b.text==='Check GitHub');
+assert.equal(updates.length,3,'application, translations and photos');
+const check=updates[0].click;
 await check();
 assert.ok(labels.includes('No newer version'));
 assert.ok(!buttons.some(b=>b.text==='View releases'));

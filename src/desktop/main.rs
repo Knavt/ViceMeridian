@@ -22,12 +22,26 @@ const LEONIDA_PHONE_PICS: &[(&str, &[u8])] = &[
 ];
 // Los puntos van en módulos de scripts/lib/ (VISE limita cada .luau a 256 KB).
 // La lista de partes la escribe generar_app_telefono.js (cambia con la cantidad de datos).
-const LEONIDA_PHONE_DATA: &[(&str, &str)] = &[
-    ("leonida_phone_data_1.luau", include_str!("../../mod/lib/leonida_phone_data_1.luau")),
-    ("leonida_phone_data_2.luau", include_str!("../../mod/lib/leonida_phone_data_2.luau")),
-    ("leonida_phone_data_3.luau", include_str!("../../mod/lib/leonida_phone_data_3.luau")),
-    ("leonida_phone_data_4.luau", include_str!("../../mod/lib/leonida_phone_data_4.luau")),
+const LEONIDA_PHONE_DATA: &[(&str, &[u8])] = &[
+    ("leonida_phone_data_1.luau", include_bytes!(concat!(env!("OUT_DIR"), "/leonida_phone_data_1.luau.br"))),
+    ("leonida_phone_data_2.luau", include_bytes!(concat!(env!("OUT_DIR"), "/leonida_phone_data_2.luau.br"))),
+    ("leonida_phone_data_3.luau", include_bytes!(concat!(env!("OUT_DIR"), "/leonida_phone_data_3.luau.br"))),
+    ("leonida_phone_data_4.luau", include_bytes!(concat!(env!("OUT_DIR"), "/leonida_phone_data_4.luau.br"))),
 ];
+
+fn phone_table(packed: &[u8]) -> std::io::Result<Vec<u8>> {
+    let mut text = Vec::new();
+    brotli_decompressor::Decompressor::new(packed, 8192).read_to_end(&mut text)?;
+    Ok(text)
+}
+
+#[test]
+fn phone_tables_round_trip() {
+    for (name, packed) in LEONIDA_PHONE_DATA {
+        let file = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../mod/lib").join(name);
+        assert_eq!(phone_table(packed).unwrap(), fs::read(file).unwrap());
+    }
+}
 
 fn phone_script_up_to_date(scripts_dir: &Path) -> bool {
     let main_ok = fs::read_to_string(scripts_dir.join("leonida_phone.luau"))
@@ -35,8 +49,8 @@ fn phone_script_up_to_date(scripts_dir: &Path) -> bool {
         .unwrap_or(false);
     main_ok
         && LEONIDA_PHONE_DATA.iter().all(|(name, body)| {
-            fs::read_to_string(scripts_dir.join("lib").join(name))
-                .map(|c| c == *body)
+            fs::read(scripts_dir.join("lib").join(name))
+                .and_then(|current| phone_table(body).map(|expected| current == expected))
                 .unwrap_or(false)
         })
         && scripts_dir.join("leonida_map").join("fuente.ttf").is_file()
@@ -70,7 +84,7 @@ fn install_phone_files(scripts_dir: &Path) -> Result<(), String> {
     let lib_dir = scripts_dir.join("lib");
     fs::create_dir_all(&lib_dir).map_err(|e| format!("No se pudo crear scripts/lib: {e}"))?;
     for (name, body) in LEONIDA_PHONE_DATA {
-        fs::write(lib_dir.join(name), body)
+        phone_table(body).and_then(|bytes| fs::write(lib_dir.join(name), bytes))
             .map_err(|e| format!("No se pudo instalar {name}: {e}"))?;
     }
     fs::write(scripts_dir.join("leonida_phone.luau"), LEONIDA_PHONE_LUAU)
@@ -2250,6 +2264,38 @@ fn open_firewall_port(state: tauri::State<'_, Arc<SharedApp>>, port: Option<u16>
     ))
 }
 
+fn map_response(data: &Path, photos: &Path, decoded: &str) -> tauri::http::Response<Vec<u8>> {
+    // Serve user-attached reference photos from %APPDATA%\ViceMeridian\photos\
+    if let Some(rest) = decoded.strip_prefix("/user_photos/") {
+        if let Some(full) = safe_join(photos, rest) {
+            if let Ok(bytes) = fs::read(&full) {
+                return tauri::http::Response::builder()
+                    .status(200)
+                    .header("Content-Type", "image/jpeg")
+                    .header("Access-Control-Allow-Origin", "*")
+                    .header("Cache-Control", "no-cache")
+                    .body(bytes)
+                    .unwrap();
+            }
+        }
+    } else if let Some(full) = safe_join(data, decoded) {
+        if let Ok(bytes) = geometry::read(&full) {
+            return tauri::http::Response::builder()
+                .status(200)
+                .header("Content-Type", mime_for_path(&full))
+                .header("Access-Control-Allow-Origin", "*")
+                .header("Cache-Control", "public, max-age=3600")
+                .body(bytes)
+                .unwrap();
+        }
+    }
+    tauri::http::Response::builder()
+        .status(404)
+        .header("Access-Control-Allow-Origin", "*")
+        .body(Vec::new())
+        .unwrap()
+}
+
 fn mime_for_path(p: &Path) -> &'static str {
     if p.extension().and_then(|e| e.to_str()) == Some("webp") {return "image/webp";}
     match p.extension().and_then(|s| s.to_str()).unwrap_or("").to_ascii_lowercase().as_str() {
@@ -2378,38 +2424,15 @@ fn main() {
                 .build(),
         )
         .manage(shared)
-        .register_uri_scheme_protocol("mapdata", move |_ctx, req| {
-            let uri_path = req.uri().path();
-            let decoded = uri_path.replace("%20", " ");
-            // Serve user-attached reference photos from %APPDATA%\ViceMeridian\photos\
-            if let Some(rest) = decoded.strip_prefix("/user_photos/") {
-                if let Some(full) = safe_join(&photos_dir_for_proto, rest) {
-                    if let Ok(bytes) = fs::read(&full) {
-                        return tauri::http::Response::builder()
-                            .status(200)
-                            .header("Content-Type", "image/jpeg")
-                            .header("Access-Control-Allow-Origin", "*")
-                            .header("Cache-Control", "no-cache")
-                            .body(bytes)
-                            .unwrap();
-                    }
-                }
-            } else if let Some(full) = safe_join(&data_dir_for_proto, &decoded) {
-                if let Ok(bytes) = geometry::read(&full) {
-                    return tauri::http::Response::builder()
-                        .status(200)
-                        .header("Content-Type", mime_for_path(&full))
-                        .header("Access-Control-Allow-Origin", "*")
-                        .header("Cache-Control", "public, max-age=3600")
-                        .body(bytes)
-                        .unwrap();
-                }
-            }
-            tauri::http::Response::builder()
-                .status(404)
-                .header("Access-Control-Allow-Origin", "*")
-                .body(Vec::new())
-                .unwrap()
+        .register_asynchronous_uri_scheme_protocol("mapdata", move |_ctx, req, responder| {
+            // WebView2 invokes the handler on the UI thread. The map requests at
+            // most 10 chunks concurrently. Move disk reads and VMG1 decoding off it.
+            let data = data_dir_for_proto.clone();
+            let photos = photos_dir_for_proto.clone();
+            let path = req.uri().path().replace("%20", " ");
+            tauri::async_runtime::spawn_blocking(move || {
+                responder.respond(map_response(&data, &photos, &path));
+            });
         })
         .setup(move |app| {
             {
@@ -2438,6 +2461,10 @@ fn main() {
             vicenav::cloud_request,
             vicenav::tracker_export,
             open_save::save_sources,
+            open_save::watched_save,
+            open_save::roots::save_folders,
+            open_save::roots::choose_save_folder,
+            open_save::roots::forget_save_folder,
             open_save::choose_open_save,
             open_save::read_open_save,
             last_vise_stats,

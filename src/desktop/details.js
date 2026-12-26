@@ -98,7 +98,7 @@ function codePanel(p){
 
 // Only the lock card uses this layout. The shared header is cleared by
 // textContent and the body is rebuilt every time another marker opens.
-function compactLockCard(p,dist){
+function compactLockCard(p){
  if(!lockCard(p))return;
  const heading=icTitle.textContent;
  const category=icBody.querySelector('.ic-cat-row');
@@ -115,11 +115,6 @@ function compactLockCard(p,dist){
  const area=vx(header,'span','','vm-lock-area');
  area.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>';
  vx(area,'span',district==='Декор'?'Район Декор':district);
- if(player.hasPos){
-   const km=dist>=1000,units=km?vt('km|км|公里|km'):vt('m|м|米|m');
-   const n=km?(dist/1000).toLocaleString(vmI.lang,{maximumFractionDigits:2}):Math.round(dist);
-   vx(area,'span',n+' '+units,'vm-lock-distance');
- }
  category.remove();
  const actions=icBody.querySelector('.ic-actions');
  const zoom=document.getElementById('ic-zoom-3d');
@@ -129,14 +124,12 @@ function compactLockCard(p,dist){
 
  const gps=document.getElementById('vm-gps-tools').parentElement;
  const user=icBody.querySelector('.ic-user-box');
- const metadata=icBody.querySelector('.ic-meta');
- metadata.lastElementChild.remove();
  const extra=vx(icBody,'details','','vm-lock-extra');
  const summary=vx(extra,'summary',vt('Details|Подробнее|详情|Detalles'));
  if(p.img||photoMetaSet.has(p.id)||userNotes[p.id]){
    vx(summary,'span',p.img||photoMetaSet.has(p.id)?vt('Photo|Фото|图片|Foto'):vt('Note|Заметка|笔记|Nota'));
  }
- extra.append(gps,user,metadata);
+ extra.append(gps,user);
  if(disk.editPosition)extra.open=true;
  infoCard.scrollTop=0;
 }

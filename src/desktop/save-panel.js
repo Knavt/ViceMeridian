@@ -3,6 +3,13 @@ import {readOpenJsav} from './open-jsav.js';
 const saveText={
  files:'Choose JSON files|Выбрать JSON|选择 JSON 文件|Elegir archivos JSON',
  choose:'Choose a JSAV or JSON file|Выбрать файл JSAV или JSON|选择 JSAV 或 JSON 文件|Elegir archivo JSAV o JSON',
+ folder:'Add folder|Добавить папку|添加文件夹|Añadir carpeta',
+ refresh:'Rescan|Обновить список|重新扫描|Buscar de nuevo',
+ noSlots:'No story slots found. Add a launcher or saves folder.|Сюжетные слоты не найдены. Добавь папку лаунчера или saves.|未找到故事存档。请添加启动器或 saves 文件夹。|No hay partidas. Añade una carpeta del lanzador o de partidas.',
+ badFolder:'Choose a local launcher, data, 7952987A or saves folder with saved games.|Выбери локальную папку лаунчера, data, 7952987A или saves с сохранениями.|请选择本地启动器、data、7952987A 或 saves 存档文件夹。|Elige una carpeta local del lanzador, data, 7952987A o saves con partidas.',
+ limit:'Up to 24 folders. Remove an extra one first.|Можно добавить до 24 папок. Сначала убери лишнюю.|最多 24 个文件夹。请先移除一个。|Máximo de 24 carpetas. Quita una primero.',
+ forget:'Forget folder|Убрать из списка|忘记文件夹|Olvidar carpeta',
+ pinned:'Added folders|Добавленные папки|已添加的文件夹|Carpetas añadidas',
  watch:'Sync changes automatically|Следить за изменениями|自动同步更改|Sincronizar cambios',
  pause:'Stop watching|Остановить автоимпорт|停止自动导入|Detener importación',
  lost:'Linked file unavailable or changed. Check the slot.|Файл недоступен или изменился. Проверь привязку слота.|文件不可用或已更改，请检查槽位。|Archivo no disponible o modificado. Revisa la ranura.',
@@ -56,15 +63,17 @@ async function vmReadSource(source){
 }
 async function vmWatchSlot(){
  const link=disk.saveLink;
- if(!link?.fileId||vmPulling||vmSwitching||vmHold||vmPause||vmDlg.open||!useRevision2||vmCloud.busy)return;
+ if(!link?.fileId||vmPulling||vmSwitching||vmHold||vmPause||vmDlg.open||vmCloud.busy)return;
  vmPulling=true;
  try{
-   const source=(await invoke('save_sources')).find(s=>s.id===link.fileId);
+   const source=await invoke('watched_save',{id:link.fileId});
+   if(disk.saveLink!==link||vmSwitching)return;
    if(!source||!source.stamp||link.format!==source.format)throw Error('unavailable');
-   if(source.stamp===link.stamp){vmStableStamp='';return}
+   if(source.stamp===link.stamp){vmStableStamp='';if(saveText.lost.split('|').includes(vmSaveNote))vmSaveNote='';return}
    // Wait for the same size and timestamp on two polls. Native code also
    // validates the selected slot and stamp before and after the read.
-   if(vmStableStamp!==source.stamp){vmStableStamp=source.stamp;return}
+   const stamp=source.id+'|'+source.stamp;
+   if(vmStableStamp!==stamp){vmStableStamp=stamp;return}
    const result=vmPreview(await vmReadSource(source),link.slotId);
    if(result.slotId!==link.slotId||result.format!==link.kind||result.needsPlaces)throw Error('slot');
    if(disk.saveLink!==link||vmSwitching||vmHold||vmPause||vmDlg.open||vmCloud.busy)return;
@@ -72,13 +81,13 @@ async function vmWatchSlot(){
    if(disk.saveLink!==link||vmSwitching)return;
    vmSaveNote=new Date().toLocaleTimeString()+' · '+sv('added')+' +'+count;
    if(count)showWpToast(vmSaveNote);
-   link.stamp=source.stamp;vmStableStamp='';await flushProgress();
- }catch{vmSaveNote=sv('lost')}
+   link.stamp=source.stamp;link.label=source.label;vmStableStamp='';await flushProgress();
+ }catch{vmStableStamp='';if(disk.saveLink===link)vmSaveNote=sv('lost')}
  finally{vmPulling=false}
 }
 async function vmAutoSave(){
  const link=disk.saveLink;
- if(!link||link.fileId||vmPulling||vmSwitching||vmHold||vmPause||vmDlg.open||!useRevision2||!link.slotId)return;
+ if(!link||link.fileId||vmPulling||vmSwitching||vmHold||vmPause||vmDlg.open||!link.slotId)return;
  vmPulling=true;
  try{
    const inputs=await invoke('tracker_export',{port:link.port});
@@ -102,32 +111,66 @@ function vmImports(main){
  vx(info,'strong',(disk.runName||vt('Default|Основной|默认|Principal'))+'  ·  '+foundSet.size);
  vx(info,'small',vt('Live progress is read while you play. Open JSAV v3 and JSON can also sync directly from disk.|Прогресс поступает из запущенной игры. Открытые JSAV v3 и JSON можно синхронизировать прямо с диска.|游玩时读取实时进度。也可直接同步本地开放的 JSAV v3 和 JSON。|Durante la partida se lee el progreso. También se sincronizan JSAV v3 abiertos y JSON desde el disco.'));
  vx(info,'small',vt('Preview locally. Only confirmed finds are added after backup. Linked accounts sync the new marks.|Сверка на ПК. Перед добавлением подтверждённых находок создаётся копия. При привязке к аккаунту новые отметки попадут на сайт.|本机预览，备份后只添加确认项。关联账号将同步标记。|Vista previa local y copia antes de añadir. Las marcas se sincronizan si has vinculado una cuenta.'));
- if(!useRevision2){vx(info,'p',vt('Select map v2 first.|Сначала включи карту v2.|请先启用地图 v2。|Activa el mapa v2.'));return}
  const buttons=vr(info);
  vb(buttons,vt('Preview last VISE snapshot|Проверить последние данные VISE|查看最近的 VISE 快照|Ver últimos datos de VISE'),()=>load(()=>invoke('last_vise_stats')),'accent');
  vb(buttons,sv('history'),()=>load(async()=>({playing:true,found:{},events:[],actions:await invoke('vise_history')})));
  const sources=vx(main,'section');
  const head=vr(sources);vx(head,'strong',vt('Local saves|Локальные сохранения|本地存档|Partidas locales'),'grow');
+ const refresh=vb(head,sv('refresh'),()=>reload());
+ vb(head,sv('folder'),async()=>{
+   try{
+     if(await invoke('choose_save_folder')&&main.isConnected)await reload();
+   }catch(e){message.textContent=sv(e==='limit'?'limit':e==='folder'?'badFolder':'lost')}
+ });
  vb(head,sv('choose'),async()=>{
    try{
      const source=await invoke('choose_open_save');
      if(source&&main.isConnected)showSource(source);
    }catch(e){out.replaceChildren();vx(out,'p',e==='asav'?sv('protected'):sv('invalid'),'bad')}
  });
- const slots=vx(sources,'div','','vm-cloud-body');
+ const message=vx(sources,'small'),slots=vx(sources,'div','','vm-cloud-body');
+ const pinned=vx(sources,'details');
  function showSource(source){
    if(source.format==='asav'){out.replaceChildren();vx(out,'p',sv('protected'));return}
    load(()=>vmReadSource(source),null,source);
  }
- invoke('save_sources').then(list=>{
-   if(!main.isConnected)return;
-   for(const source of list){
-     const line=vr(slots);
-     vx(line,'span',source.label+'  ·  '+source.format.toUpperCase());
-     if(source.format==='asav')vx(line,'small',sv('protected'));
-     else if(source.format!=='unknown')vb(line,vt('Review|Проверить|预览|Revisar'),()=>showSource(source));
-   }
- }).catch(()=>vx(slots,'small',sv('lost')));
+ let scanId=0;
+ async function reload(){
+   const request=++scanId;refresh.disabled=true;
+   message.textContent=cw('loading');slots.replaceChildren();pinned.hidden=true;
+   ++ticket;out.replaceChildren();
+   try{
+     const [list,folders]=await Promise.all([invoke('save_sources'),invoke('save_folders')]);
+     if(!main.isConnected||request!==scanId)return;
+     message.textContent=list.length?vt('Newest first. Check the source before linking a slot.|Сначала свежие сохранения. Перед привязкой проверь источник слота.|按修改时间降序。绑定前请确认来源。|Más recientes primero. Comprueba el origen antes de vincular.'):sv('noSlots');
+     for(const source of list){
+       const line=vr(slots),desc=vx(line,'span');
+       vx(desc,source.id===disk.saveLink?.fileId?'b':'span',source.label);
+       vx(desc,'br');
+       vx(desc,'small',new Date(source.modified).toLocaleString()+'  ·  '+source.format.toUpperCase());
+       if(['jsav','json'].includes(source.format))vb(line,vt('Review|Проверить|预览|Revisar'),()=>showSource(source));
+     }
+     if(list.some(s=>s.format==='asav'))vx(slots,'small',sv('protected'));
+     pinned.replaceChildren();pinned.hidden=!folders.length;
+     vx(pinned,'summary',sv('pinned')+' · '+folders.length);
+     for(const folder of folders){
+       const line=vr(pinned);vx(line,'span',folder.label);
+       vb(line,sv('forget'),async()=>{
+         const current=disk.saveLink;
+         const linked=current?.folder===folder.id||list.some(s=>s.id===current?.fileId&&s.folder===folder.id);
+         if(linked&&!confirm(sv('pause')+' · '+current.label+'?'))return;
+         await invoke('forget_save_folder',{id:folder.id});
+         if(linked&&current===disk.saveLink){
+           disk.saveLink=null;vmSaveNote=vmStableStamp='';await flushProgress();
+           if(main.isConnected)vmOpen('imports');
+           return;
+         }
+         await reload();
+       });
+     }
+   }catch{if(request===scanId)message.textContent=sv('lost')}
+   finally{if(request===scanId)refresh.disabled=false}
+ }
  if(disk.saveLink?.fileId){
    vx(sources,'strong','↻  '+disk.saveLink.label);
    vx(sources,'small',vmSaveNote||vt('Checking every 5 seconds|Проверка каждые 5 секунд|每 5 秒检查|Comprobar cada 5 segundos'));
@@ -142,13 +185,14 @@ function vmImports(main){
  const port=vmSelect(row,vt('Port|Порт|端口|Puerto'),Array.from({length:10},(_,i)=>[8080+i,8080+i]),disk.saveLink?.port||8080);
  const out=vx(main,'div','','vm-cloud-body');
  let ticket=0;
+ reload();
  async function load(source,portNo,local=null){
    const n=++ticket;out.replaceChildren();vx(out,'small',cw('loading'));
    try{
      const input=await source();
      if(n!==ticket||!main.isConnected)return;
      preview(input,portNo,undefined,local);
-   }catch(e){out.replaceChildren();vx(out,'p',e==='missing'?vt('No VISE data yet.|Данных VISE пока нет.|暂无 VISE 数据。|Aún no hay datos VISE.'):portNo&&!e?.code?sv('offline'):sv('invalid'),'bad')}
+   }catch(e){if(n!==ticket||!main.isConnected)return;out.replaceChildren();vx(out,'p',e==='missing'?vt('No VISE data yet.|Данных VISE пока нет.|暂无 VISE 数据。|Aún no hay datos VISE.'):portNo&&!e?.code?sv('offline'):sv('invalid'),'bad')}
  }
  file.onchange=()=>{
    const files=[...file.files];file.value='';
@@ -197,7 +241,7 @@ function vmImports(main){
      vb(box,sv('watch'),async()=>{
        if(!confirm(sv('watch')+' · '+local.label+' → '+(disk.runName||'PC')+'?'))return;
        if(vmHasFinds(result))await vmAcceptSave(result);
-       disk.saveLink={fileId:local.id,format:local.format,label:local.label,stamp:local.stamp,slotId:result.slotId,kind:result.format};
+       disk.saveLink={fileId:local.id,folder:local.folder,format:local.format,label:local.label,stamp:local.stamp,slotId:result.slotId,kind:result.format};
        vmSaveNote=vmStableStamp='';await flushProgress();vmOpen('imports');
      });
    }

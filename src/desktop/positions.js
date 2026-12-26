@@ -18,11 +18,21 @@ async function loadSurface(tile){
   const count=view.getUint32(4,true);
   return [new Float32Array(bytes,16,count*3),new Uint32Array(bytes,16+24*count,view.getUint32(8,true))];
 }
+function positionDetails(p){
+  const fmt=n=>n.toLocaleString(vmI.lang,{maximumFractionDigits:1,useGrouping:false});
+  const units=vt(' m| м| 米| m'),parts=['X '+fmt(p.x),'Y '+fmt(p.y)];
+  const surface=p.mapZ??p.z;
+  if(Number.isFinite(surface))parts.push(vt('Map height|Высота на карте|地图高度|Altura del mapa')+' '+fmt(surface)+units);
+  if(Number.isFinite(p.gameZ))parts.push(vt('Game height|Высота в игре|游戏高度|Altura en el juego')+' '+fmt(p.gameZ)+units);
+  return parts.join(' · ');
+}
 function positionControls(p){
   const capture=document.getElementById('lm-capture');
   const reset=document.getElementById('lm-reset');
   const msg=document.getElementById('lm-position-msg');
   const accept=document.getElementById('lm-accept');
+  const tools=document.getElementById('vm-gps-tools');
+  tools.prepend(vx(null,'small',positionDetails(p),'vm-pin-coordinates'));
   setPositionControls();
   reset.hidden=!corrections.has(p.id);
   async function apply(edit){
@@ -49,7 +59,7 @@ function positionControls(p){
       if(!data){msg.textContent=T('Sin posición GPS actual','No fresh GPS position');return;}
       const mapZ=await surfaceAt(data.x,data.y,manifest.base.concat(manifest.bld),loadSurface);
       if(mapZ===null)throw Error(T('Sin superficie','No map surface'));
-      msg.textContent='Δ '+Math.hypot(data.x-p.x,data.y-p.y).toFixed(1)+' m · X '+data.x+' · Y '+data.y+' · mapZ '+mapZ+' · gameZ '+data.gameZ+' · '+(data.headingRad*180/Math.PI).toFixed(1)+'°';
+      msg.textContent=positionDetails({...data,mapZ});
       if(!disk.editPosition||!capture.isConnected||selectedPoi!==p)return;
       accept.hidden=false;
       accept.onclick=async()=>{

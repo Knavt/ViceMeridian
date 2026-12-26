@@ -8,6 +8,7 @@ import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 import {merge,applyRevision} from '../../src/desktop/collections.mjs';
 import {installPack} from '../../src/desktop/packs.mjs';
+import nativeIcons from '../../src/desktop/native-icons.cjs';
 import {assignSymbols} from '../../src/desktop/symbols.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
@@ -20,7 +21,7 @@ const data=[
     'safes.json','tracker/ids.json','tracker/weapons.json','tracker/inventory.json'])
 ];
 const logic=['data/mobile_ui.html',...desktop(['collections.mjs','packs.mjs','details.js',
-  'symbols.mjs','journal.js','road-links.mjs','portal.mjs'])];
+  'symbols.mjs','native-icons.cjs','journal.js','road-links.mjs','portal.mjs'])];
 const lock='data/catalog.lock.json';
 const read=(file,dir=root)=>fs.readFileSync(path.join(dir,file),'utf8').replaceAll('\r\n','\n');
 const json=(file,dir)=>JSON.parse(read(file,dir));
@@ -46,7 +47,7 @@ function snapshot(){
   ctx.applyCodes(db.items,db.categories);
   const html=read('data/mobile_ui.html');
   vm.runInContext(html.slice(html.indexOf('const GTA_PIN_FILL ='),html.indexOf('// Official GTA VI blip PNG')),ctx);
-  const icons=assignSymbols(db,ctx.pinFillFor,ctx.pinFillForItem);
+  const icons=assignSymbols(db,ctx.pinFillFor,ctx.pinFillForItem,nativeIcons());
   const ids=new Set();
   for(const p of db.items){
     assert(p.id&&!ids.has(p.id)&&Number.isFinite(p.x)&&Number.isFinite(p.y),p.id);

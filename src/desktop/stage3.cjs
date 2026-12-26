@@ -13,9 +13,12 @@ module.exports=function desktop(html){
  .replaceAll('Leonida Map · Interactive Map','Leonida Interactive Map')
  .replaceAll('Leonida Map · Mapa Interactivo','Leonida · Mapa interactivo');
  fs.copyFileSync(path.join(__dirname,'icons/meridian.svg'),path.join(__dirname,'ui/meridian.svg'));
- html=html.replace(/<span class="lm-ico"><svg[\s\S]*?<\/svg><\/span>/g,'<span class="lm-ico"><img src="./meridian.svg" width="100%" height="100%" alt=""></span>')
+ html=html.replace(/<span class="lm-ico"><svg[\s\S]*?<\/svg><\/span>/g,'<span class="lm-ico"><img src="./meridian.svg" width="32" height="32" alt=""></span>')
    .replaceAll('Leonida · Mapa interactivo','ViceMeridian');
- edit(" + (player.hasPos ? ' de vos' : '')",'');
+ const ref=html.indexOf('  const refX = player.hasPos',html.indexOf('function openPoiCard(poi)'));
+ const portal=html.indexOf('  let portalNav =',ref);
+ if(ref<0||portal<0||portal-ref>480)throw Error('Card distance template');
+ html=html.slice(0,ref)+html.slice(portal);
  edit("prompt('Nombre del marcador:', st || `Marcador ", "prompt(tripText('Pin name','Название метки','标记名称','Nombre del marcador'), st || `${tripText('Pin','Метка','标记','Marcador')} ");
  edit("sp.textContent = (window.LEONIDA_I18N && window.LEONIDA_I18N.isEn()) ? 'Your PC' : 'Tu PC';","sp.textContent = window.LEONIDA_I18N.t('Tu PC','Your PC');");
  edit('async function updGetJson(path) {',"async function updGetJson(path) {\n  if(!GH_UPD_BASE) return null;");
@@ -89,6 +92,19 @@ module.exports=function desktop(html){
  if(/id="btn-portal-tour"/i.test(html))throw Error('Legacy UI');
  edit('const matches = [];\n  for (const l of labelObjs)',"const matches = [];\n  const categoryHits=new Set(poiData.categories.filter(c=>window.LEONIDA_I18N.catName(c).toLowerCase().includes(q)).map(c=>c.id));\n  for (const l of labelObjs)");
  edit('p.alt?.n.toLowerCase()', 'categoryHits.has(p.c)||categoryHits.has(p.extraCat)||p.alt?.n.toLowerCase()');
+ // The camera often stays put for thousands of frames. Only scan again
+ // if its streaming radius or center changed, or if a request failed.
+ edit('function streamChunks() {', 'let streamedView=null;\nfunction streamChunks() {');
+ edit('  // 1) Prioritize base chunks', `  if(loadedBase===manifest.base.length&&loadedBld===manifest.bld.length)return;
+  if(streamedView&&streamedView.x===tx&&streamedView.z===tz&&streamedView.dist===dist)return;
+  streamedView=null;
+  // 1) Prioritize base chunks`);
+ edit('      loadChunk(pendingBld.shift()[1], \'bld\');\n    } else {\n      break;', `      loadChunk(pendingBld.shift()[1], 'bld');
+    } else {
+      streamedView={x:tx,z:tz,dist};
+      break;`);
+ edit('    entry.status = 0;', '    entry.status = 0;streamedView=null;');
+ edit('    updateLoaderUI();', "    if (bucket === 'base') updateLoaderUI();");
  // Keep streaming while the opaque splash covers the map. Draw once after
  // the title settles so the fade has a ready frame. Skip resumes immediately.
  edit('renderer.setAnimationLoop(now => {',`const startupCover=document.getElementById('lm-splash');
@@ -113,6 +129,8 @@ renderer.setAnimationLoop(now => {`);
       },650);
       hide();
     }`);
- edit('const MIN_MS = 3700;', 'const MIN_MS = 3700; window.vmRevealAt=performance.now()+MIN_MS-400;');
+ edit('const MIN_MS = 3700;', "const MIN_MS = matchMedia('(prefers-reduced-motion: reduce)').matches?0:900; window.vmRevealAt=performance.now()+MIN_MS-180;");
+ edit('if (gone || !loaded) return;', 'if (gone || !loaded || sp.dataset.ready) return; sp.dataset.ready="1";');
+ edit('setTimeout(() => sp.remove(), 650);','setTimeout(() => sp.remove(), 260);');
  return html;
 };
