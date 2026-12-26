@@ -67,7 +67,7 @@ const art = {
 };
 
 const categories = {
-  portal:'bolt',perdibles:'warning',armas_unicas:'gun',saltos:'ramp',helipads:'plane',saltos_base:'chute',
+  portal:'bolt',perdibles:'warning',armas_unicas:'gun',jump_reference:'warning',helipads:'plane',saltos_base:'chute',
   secretos:'secret',submarino:'diving',pistas:'meteor',cajas_fuertes:'safe',guaridas:'gang',veh_raros:'car',
   pesca_caza:'fish',atms:'atm',arcades:'arcade',armerias:'gun',bancos:'bank',empeno:'jewel',talleres:'wrench',
   propiedades:'house',ropa:'shirt',barberias:'scissors',tatuajes:'heart',gimnasios:'gym',bares_comida:'burger',
@@ -129,7 +129,7 @@ const gameCategories=new Map([
   ['ambient_collectible_meteorite','og6_meteorite'],
   ['store_gun_range','og6_range'],
   ['robbery_safe','og6_safe cajas_fuertes'],
-  ['activity_stunt_jump','og6_stunt saltos'],
+  ['activity_stunt_jump','og6_stunt'],
   ['collectible_kentons_treasure','og6_treasure'],
   ['ambient_collectible_underwater','og6_underwater submarino'],
   ['store_clothes','ropa'],
@@ -243,7 +243,7 @@ function group(color,ids,blips=''){
   for(const id of ids.split(' '))layers.set(id,color);
   for(const name of blips.split(' '))if(name)masks.set('blip_'+name+'.png',color);
 }
-group(purple,'saltos saltos_base og6_stunt og6_knife og6_bridge og6_basejump',
+group(purple,'saltos_base og6_stunt og6_knife og6_bridge og6_basejump',
   'activity_stunt_jump activity_bridge_flight');
 group(purple,'submarino pesca_caza og6_underwater og6_hunting og6_fishing og6_bret og6_kittylab og6_meditation og6_event',
   'ambient_collectible_underwater collectible_kentons_treasure');
@@ -267,7 +267,7 @@ group(landmark,'lugares og6_building og6_civic','location_monument location_poli
 group(flamingo,'og6_flamingo');
 group('#ff8189','perdibles');
 group('#70daf1','pistas og6_waink');
-group('#bdcde1','zonas_poi og6_other');
+group('#bdcde1','zonas_poi og6_other jump_reference');
 
 // A single mask may represent both an ordinary ATM and a towable one, or
 // a dive site and a treasure. Include the tint in the cache key in that case.

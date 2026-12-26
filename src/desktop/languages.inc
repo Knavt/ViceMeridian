@@ -23,4 +23,4 @@ window.LEONIDA_I18N = {
  t(es,en){return translate(es,en,this.lang)},
  catName(c){return localized(c,I18N_CAT_EN,this.lang)},
  groupName(g){return localized(g,I18N_GRP_EN,this.lang,true)},
- sfLabel(sf){return sf?translate(sf.label,I18N_SF_EN[sf.id]||sf.label,this.lang):''},
+ sfLabel(sf){if(sf?.names)return sf.names[{en:0,ru:1,zh:2,es:3}[this.lang]];return sf?translate(sf.label,I18N_SF_EN[sf.id]||sf.label,this.lang):''},

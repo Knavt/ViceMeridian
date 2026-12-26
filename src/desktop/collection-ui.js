@@ -126,7 +126,9 @@ async function integrate(db){
  if(enabledCats.delete('vuelo')){
    enabledCats.add('og6_bridge');enabledCats.add('og6_knife');
  }
+ if(enabledCats.delete('saltos'))enabledCats.add('og6_stunt');
  for(const view of disk.views||[]){
+   if(view.cats?.includes('saltos'))view.cats=[...new Set(view.cats.map(id=>id==='saltos'?'og6_stunt':id))];
    if(view.cats?.includes('vuelo'))view.cats=[...new Set(view.cats.flatMap(id=>id==='vuelo'?['og6_bridge','og6_knife']:[id]))];
  }
  const personal=new Set([...Object.keys(userNotes),...corrections.keys(),...Object.keys(disk.entrances||{}),...Object.keys(disk.placeChecks||{})]);

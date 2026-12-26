@@ -13,13 +13,13 @@ function load(version,personal=new Set()){
 }
 const old=load(1),now=load(2);
 const duplicates=Object.entries(rev.duplicates);
-assert.equal(duplicates.length,578);
+assert.equal(duplicates.length,629);
 assert.equal(now.byId.size,14043-duplicates.length);
 assert.equal(now.byId.size,now.db.total);
 assert.equal(old.byId.size,13526);
 assert.equal(now.aliases.size,1112+duplicates.length);
 assert.equal(rev.audit.length,1062);
-assert.equal(now.ambiguous.length,659);
+assert.equal(now.ambiguous.length,641);
 const legacy=loadWithoutPairs();
 function loadWithoutPairs(){
  const db=json('../../data/pois.json');
@@ -33,7 +33,7 @@ for(const [id,target] of duplicates){
  const primary=now.byId.get(target);
  assert.equal(now.aliases.get(id),target,id);
  assert.equal(primary.alt.id,id);
- assert(primary.c===primary.alt.c||primary.extraCat===primary.alt.c,id);
+ assert(primary.c===primary.alt.c||primary.extraCat===primary.alt.c||primary.c==='saltos_base'&&id.startsWith('og6_base-jump-'),id);
  assert(protectedPairs.byId.has(id)&&protectedPairs.byId.has(target),id);
  assert.deepEqual([...resolveFound([id,target],now.aliases)],[target]);
 }
@@ -61,7 +61,12 @@ for(const [id,primary] of vehicles){
 }
 assert.equal([...now.db.items,...json('../../updates/catalog-v2.json').add].filter(x=>x.c==='og6_scoop').length,419);
 for(const [a,b,,,,reason] of rev.audit){
- assert(old.ambiguous.some(x=>x[0]===a&&x[1]===b));
+ if(a==='v_0x36847191_-6372_3572'&&b==='og6_nightclub-002'){
+   // The pool table now belongs to the arcade layer. Keep the nightclub separate.
+   assert.equal(now.byId.get(a).c,'og6_arcade');
+   assert.equal(now.aliases.get('og6_pool-005'),a);
+   assert.notEqual(now.aliases.get(b),a);
+ }else assert(old.ambiguous.some(x=>x[0]===a&&x[1]===b));
  assert(now.byId.has(a)&&now.byId.has(now.aliases.get(b)||b));
  if(reason.startsWith('weapon_')){
    assert.deepEqual(weapons[a],weapons[b]);
@@ -76,7 +81,7 @@ for(const [,id] of same)assert(kept.byId.has(id));
 const protectedIds=new Set([...Object.keys(rev.positions),...Object.keys(rev.links),...Object.keys(rev.withdrawn)]);
 const edited=load(2,protectedIds);
 const added=new Map(rev.items.map(p=>[p.id,p]));
-for(const id of protectedIds)assert.equal(edited.byId.get(id).x,(old.byId.get(id)||added.get(id)).x,id);
+for(const id of protectedIds)assert.equal(edited.byId.get(id).x,(old.byId.get(id)||added.get(id)||layer.items.find(p=>p.id===id)).x,id);
 for(const id of Object.keys(rev.withdrawn))assert(!now.byId.has(id));
 assert(!now.aliases.has('og6_gang-compound-002'));
 assert.equal(now.aliases.get('og6_weapon-spawn-096'),'uw_sec_sniper_kalaga');
@@ -105,10 +110,11 @@ for(const line of flights){
  assert.deepEqual([p.x,p.y,p.mapZ],[+x,+y,+z],id);
  assert.deepEqual(tables.known[id].slice(1),[+x,+y],id);
 }
-for(const [id,count] of [['og6_bridge',202],['og6_knife',40],['helipads',68]]){
+for(const [id,count] of [['og6_bridge',202],['og6_knife',40],['helipads',68],['og6_stunt',130],['saltos_base',25],['og6_basejump',61],['jump_reference',150]]){
  const c=now.db.categories.find(c=>c.id===id);
  assert.equal(c.count,count,id);
- if(id!=='helipads')assert(c.group==='secretos'&&c.defaultOn,id);
+ if(['og6_stunt','saltos_base','og6_bridge','og6_knife'].includes(id))assert(c.group==='secretos'&&c.defaultOn,id);
+ if(id==='jump_reference')assert(!c.trackable&&!c.defaultOn);
 }
 assert(!now.db.categories.some(c=>c.id==='vuelo'));
 for(const k of Object.keys(rev.lookup))assert(!tables.lookup[k]);
@@ -116,9 +122,9 @@ Object.assign(tables.lookup,rev.lookup);
 const ids=new Set([...now.byId.keys(),...now.aliases.keys()]);
 const run=(found,done=[])=>resolveFound(collect({playing:true,events:[],found,done},tables,ids),now.aliases);
 assert.equal(run(Object.fromEntries(Object.keys(rev.lookup).map(k=>[k,1]))).size,37);
-assert.equal(run(Object.fromEntries(Object.keys(tables.lookup).map(k=>[k,1])),[...Object.keys(tables.stat).map(h=>(+h).toString(16).padStart(8,'0')),...Object.values(weapons).flat()]).size,2009);
+assert.equal(run(Object.fromEntries(Object.keys(tables.lookup).map(k=>[k,1])),[...Object.keys(tables.stat).map(h=>(+h).toString(16).padStart(8,'0')),...Object.values(weapons).flat()]).size,2024);
 for(const c of now.db.categories)assert.equal(c.count,now.db.items.filter(i=>i.c===c.id||i.extraCat===c.id).length);
 for(const item of rev.items)assert([item.x,item.y,item.z].every(Number.isFinite)&&!item.estimated);
 for(const item of [...json('../../data/pois.json').items,...layer.items,...rev.items])if(item.d)assert(descriptions[textIndex[item.id][0]]);
 for(const row of descriptions)assert(row.length===4&&row.every(s=>s.trim()&&!/[<>]/.test(s)));
-console.log('PASS v1/v2, 1062 decisions, protected edits, category counts, 2009 direct checks, 4 languages');
+console.log('PASS v1/v2, 1062 decisions, protected edits, category counts, 2024 direct checks, 4 languages');

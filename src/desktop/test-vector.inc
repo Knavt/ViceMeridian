@@ -9,7 +9,7 @@
  const gl=renderer.getContext();
  out.samples=gl.getParameter(gl.SAMPLES);
  for(const [id,r,g,b,done] of [['og6_card',255,212,100],['og6_meteorite',255,212,100],
-    ['saltos',170,129,222],['og6_stunt',249,249,249,true],['og6_safehouse',34,232,205],
+    ['og6_stunt',170,129,222],['og6_stunt',249,249,249,true],['og6_safehouse',34,232,205],
     ['og6_towatm',73,172,89],['og6_scoop',255,212,100],['og6_knife',249,249,249,true]]){
    const file=displaySymbol(catById.get(id).icon,done),canvas=getIconEntry(file).canvas;
    const rgba=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
@@ -382,7 +382,7 @@
  foundSet.clear();for(const id of prior)foundSet.add(id);
  enabledCats.clear();enabledCats.add('og6_card');enabledCats.add('og6_meteorite');
  buildFilterDrawer();updateProgressUI();
- for(const id of ['og6_stunt','saltos','og6_drone','og6_race','og6_safehouse','og6_flamingo','og6_towatm','og6_scoop','og6_streetart','propiedades','bancos','og6_gang','og6_safe','og6_bridge'])enabledCats.add(id);
+ for(const id of ['og6_stunt','saltos_base','og6_drone','og6_race','og6_safehouse','og6_flamingo','og6_towatm','og6_scoop','og6_streetart','propiedades','bancos','og6_gang','og6_safe','og6_bridge'])enabledCats.add(id);
  buildFilterDrawer();updateProgressUI();
  await shot(9,-979,564,2300,0);
  ok(!batchFull&&batchOn&&batchHits.length&&gl.getError()===gl.NO_ERROR,'redraw after growth');

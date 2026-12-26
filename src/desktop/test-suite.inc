@@ -55,7 +55,7 @@
  const snap=async index=>{await sleep(900);await invoke('capture_demo',{index});await sleep(400)};
  hideInfoCard();vmFav.clear();disk.favorites=[];enabledCats.clear();
  out.cats=poiData.categories.filter(c=>poiItems.some(p=>p.c===c.id&&p.img)).map(c=>c.id).slice(0,20);
- for(const id of ['og6_card','secretos','saltos','armas_unicas','submarino','ograffiti'])if(catById.has(id))enabledCats.add(id);
+ for(const id of ['og6_card','secretos','og6_stunt','armas_unicas','submarino','ograffiti'])if(catById.has(id))enabledCats.add(id);
  if(!enabledCats.size)enabledCats.add(p.c);
  buildFilterDrawer();updateProgressUI();force2D=true;
  const city=labelObjs.find(l=>l.nameEn==='Vice City')||p;

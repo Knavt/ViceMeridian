@@ -7,7 +7,7 @@ const types={
   'gas-station':'combustible',marina:'botes','convenience-store':'comercios',
 };
 const groups={og6_bank:'bancos',og6_safehouse:'propiedades',og6_fence:'empeno',og6_gang:'guaridas',
-  og6_loot:'cajas_fuertes',og6_safe:'cajas_fuertes',og6_stunt:'saltos',og6_basejump:'saltos_base',
+  og6_loot:'cajas_fuertes',og6_safe:'cajas_fuertes',og6_stunt:'jump_reference',og6_basejump:'saltos_base',
   og6_arcade:'arcades',og6_special:'veh_raros',og6_fishing:'pesca_caza',og6_underwater:'submarino',
   og6_easteregg:'secretos'};
 const tight=new Set(['og6_gang','og6_basejump','og6_stunt','og6_safehouse','og6_bank','og6_fence']);
@@ -146,11 +146,11 @@ export function collect(packet,tables,available){
 // silently change the decisions of revision 1.
 export function applyRevision(db,result,rev,personal=new Set()){
  // Keep the two actual flight challenges next to the jumps in both maps.
- const flights=['og6_bridge','og6_knife'].map(id=>db.categories.find(c=>c.id===id));
- const slot=db.categories.findIndex(c=>c.id==='saltos');
+ const flights=['og6_stunt','og6_bridge','og6_knife'].map(id=>db.categories.find(c=>c.id===id));
+ const slot=db.categories.findIndex(c=>c.id==='saltos_base');
  if(slot>=0&&flights.every(Boolean)){
    db.categories=db.categories.filter(c=>!flights.includes(c));
-   db.categories.splice(slot+1,0,...flights);
+   db.categories.splice(slot,0,...flights);
  }
  const points=new Map(db.items.map(p=>[p.id,p]));
  const cats=new Map(db.categories.map(c=>[c.id,c]));
@@ -250,6 +250,20 @@ export function applyRevision(db,result,rev,personal=new Set()){
  }
  result.ambiguous=result.ambiguous.filter(([,id])=>!result.aliases.has(id));
  db.items=db.items.filter(p=>!result.aliases.has(p.id)&&!excluded.has(p.id));
+ // Four old stunt records have a verified ramp. Keep their primary IDs.
+ // All other old references are opt-in and must not count as jumps.
+ const references=cats.get('jump_reference'),baseJumps=cats.get('saltos_base');
+ for(const p of db.items){
+   if(references&&p.c==='jump_reference'&&p.extraCat==='og6_stunt'){
+     references.count--;p.c='og6_stunt';delete p.extraCat;
+   }
+   if(baseJumps&&p.c==='saltos_base'&&p.alt?.id.startsWith('og6_base-jump-')){
+     cats.get('og6_basejump').count--;delete p.extraCat;
+   }
+   if(baseJumps&&p.c==='og6_basejump'&&p.id.startsWith('og6_base-jump-')){
+     cats.get('og6_basejump').count--;baseJumps.count++;p.c='saltos_base';
+   }
+ }
  db.total=db.items.length;
  return result;
 }
