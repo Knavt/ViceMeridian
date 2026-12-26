@@ -4,7 +4,7 @@ Revision 1 combines the original 4,926 locations with 9,418 Open GTA 6 Map entri
 
 Revision 2 adds 812 points. Its first pass merged 217 reviewed pairs, consolidated 75 identical service rows, redirected two duplicate IDs and withdrew one record. Together with revision 1, that accounts for 1,112 aliases.
 
-The `duplicates` table in [revision2.json](../../data/revision2.json) lists [629 reviewed pairs](../../docs/marker-merges.tsv). A clean profile has 1,741 aliases and 13,414 locations before the pack. The v2.3 pack adds 29 locations and adjusts 1,893 positions, bringing the [total](../../data/catalog.lock.json) to **13,443 locations across 87 categories**.
+The `duplicates` table in [revision2.json](../../data/revision2.json) lists [946 reviewed pairs](../../docs/marker-merges.tsv). The `sites` table connects [29 further records](../../docs/gang-sites.tsv) to gang locations. A clean profile has 2,087 aliases and 13,068 locations before the pack. The v2.3 pack adds 29 locations and adjusts 1,893 positions, bringing the [total](../../data/catalog.lock.json) to **13,097 locations across 70 categories**.
 
 The desktop app loads older profiles on the current map and retains their progress and personal edits. The revision 1 toggle has been removed. The updates panel can still restore a previous v2 marker pack when one is available.
 

@@ -17,12 +17,13 @@ export function makeActionIndex(items){
  const requests=new Set(randyModels.values()),deliveries=new Set(),containers=new Set(),blocked=new Set(),aliases=new Set();
  for(const p of items){
    if(p.c==='og6_request'&&requests.has(p.id))deliveries.add(p.id);
-   const paired=p.extraCat==='og6_loot'&&p.alt?.c==='og6_loot';
+   const paired=(p.c==='og6_loot'||p.extraCat==='og6_loot')&&p.alt?.c==='og6_loot';
    if(paired)aliases.add(p.alt.id);
    // Original chest markers sometimes supply the canonical ID. A combination
    // safe, a door or a different type of container is not a yellow loot box.
-   const chest=paired&&p.sf==='cofres'&&!p.code&&!p.doorCode;
-   const group=targets.get(chest?p.extraCat:p.c);
+   if(p.c==='og6_loot'&&(p.sf==='cofres'||p.code||p.doorCode))continue;
+   const chest=paired&&(p.sf==='cofres'||p.sf==='yellow')&&!p.code&&!p.doorCode;
+   const group=targets.get(chest?'og6_loot':p.c);
    if(!group)continue;
    group.push(p);containers.add(p.id);
    const original=chest?p.alt:p;

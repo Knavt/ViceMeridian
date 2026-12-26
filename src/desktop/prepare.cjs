@@ -104,7 +104,7 @@ replace('for (const id of data.found) {','for (const oldId of data.found) {const
 replace('Object.entries(data.notes)', 'Object.entries(markerNotes(data.notes,null,canonical))');
 
 html=require("./stage3.cjs")(html);
-replace('const poiDescLoc = T_POI(poi.d);',"const poiDescLoc = lockCard(poi) ? '' : descriptionFor(poi);");
+replace('const poiDescLoc = T_POI(poi.d);',"const poiDescLoc = lockCard(poi)||genericBox(poi) ? '' : descriptionFor(poi);");
 // Category/source notes describe the catalog, not an action at this marker.
 replace("const howTxt = T_POI(poi.h || cat.guide || '');",`const hint = lockCard(poi)||!poi.h ? '' : descriptionFor(poi,'h').trim();
   const howTxt = hint && hint!==descriptionFor(poi).trim() ? labelHtml(hint) : '';`);
@@ -123,7 +123,7 @@ const copyEnd=html.indexOf('  // Wire official reference photo',copyStart);
 if(codeStart<0||codeEnd<0||copyStart<0||copyEnd<0||copyEnd-copyStart>850)throw Error('POI code template');
 html=html.slice(0,codeStart)+'  const codeBanner=codePanel(poi);\n'+html.slice(codeEnd,copyStart)+
  html.slice(copyEnd);
-replace("const descTxt = poi.d || (cat && cat.guide ? cat.guide : '');","const descTxt = lockCard(poi) ? '' : poi.d || '';");
+replace("const descTxt = poi.d || (cat && cat.guide ? cat.guide : '');","const descTxt = lockCard(poi)||genericBox(poi) ? '' : poi.d || '';");
 replace('${T_POI(poi.n)}${extraTags}', '${T_POI(poi.n)}${miniCode(poi)}${extraTags}');
 replace('class="pr-name">${T_POI(poi.n)}','class="pr-name">${T_POI(poi.n)}${miniCode(poi)}');
 

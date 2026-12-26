@@ -13,23 +13,36 @@ function load(version,personal=new Set()){
 }
 const old=load(1),now=load(2);
 const duplicates=Object.entries(rev.duplicates);
-assert.equal(duplicates.length,629);
-assert.equal(now.byId.size,14043-duplicates.length);
+assert.equal(duplicates.length,946);
+const sites=Object.entries(rev.sites);
+assert.equal(sites.length,29);
+const protectedSites=load(2,new Set(Object.keys(rev.sites)));
+for(const [id,primary] of sites){
+ assert.equal(now.aliases.get(id),primary);
+ assert(protectedSites.byId.has(id)&&protectedSites.byId.has(primary));
+}
+const reviewed=duplicates.length+sites.length;
+assert.equal(now.byId.size,14043-reviewed);
 assert.equal(now.byId.size,now.db.total);
 assert.equal(old.byId.size,13526);
-assert.equal(now.aliases.size,1112+duplicates.length);
+assert.equal(now.aliases.size,1112+reviewed);
 assert.equal(rev.audit.length,1062);
-assert.equal(now.ambiguous.length,641);
+assert.equal(now.ambiguous.length,431);
 const legacy=loadWithoutPairs();
 function loadWithoutPairs(){
  const db=json('../../data/pois.json');
- return applyRevision(db,merge(db,layer,weapons),{...rev,duplicates:{}});
+ return applyRevision(db,merge(db,layer,weapons),{...rev,duplicates:{},sites:{}});
 }
 for(const [id,target] of legacy.aliases)assert.equal(now.aliases.get(id),target,id);
-const protectedPairs=load(2,new Set(duplicates.map(([id])=>id)));
+const protectedPairs=load(2,new Set([...duplicates,...sites].map(([id])=>id)));
 const checklist=readFileSync(new URL('../../docs/marker-merges.tsv',import.meta.url),'utf8').trim().split(/\r?\n/).slice(1);
 assert.deepEqual(checklist.map(line=>line.split('\t').slice(1,3).reverse()),duplicates);
 for(const [id,target] of duplicates){
+ if(rev.sites[target]){
+   assert.equal(now.aliases.get(id),rev.sites[target],id);
+   assert(protectedPairs.byId.has(id)&&protectedPairs.byId.has(target),id);
+   continue;
+ }
  const primary=now.byId.get(target);
  assert.equal(now.aliases.get(id),target,id);
  assert.equal(primary.alt.id,id);
@@ -67,7 +80,7 @@ for(const [a,b,,,,reason] of rev.audit){
    assert.equal(now.aliases.get('og6_pool-005'),a);
    assert.notEqual(now.aliases.get(b),a);
  }else assert(old.ambiguous.some(x=>x[0]===a&&x[1]===b));
- assert(now.byId.has(a)&&now.byId.has(now.aliases.get(b)||b));
+ assert(now.byId.has(now.aliases.get(a)||a)&&now.byId.has(now.aliases.get(b)||b));
  if(reason.startsWith('weapon_')){
    assert.deepEqual(weapons[a],weapons[b]);
    assert.equal(now.byId.get(a).x,rev.positions[a].x);

@@ -304,7 +304,7 @@ function itemColor(p,file,name,base){
   if(name==='alien')return secret;
   if(name==='package')return yellow;
   if(p.c==='pesca_caza'&&p.sf==='legendario')return gold;
-  if(p.c==='og6_special'&&p.id.startsWith('og6_vehicle-spawn-'))return car;
+  if((p.c==='og6_special'||p.c==='veh_raros')&&p.id.startsWith('og6_vehicle-spawn-'))return car;
   if(p.c==='og6_other'){
     if(/^og6_(car-meet|shipwreck|strangers)-/.test(p.id))return purple;
     if(p.id.startsWith('og6_wyman-car-'))return car;

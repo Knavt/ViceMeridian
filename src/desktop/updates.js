@@ -1,4 +1,4 @@
-import {limit,loadPacks,previewPack,installPack} from './packs.js';
+import {limit,loadPacks,previewPack,installPack,currentLayers,currentView} from './packs.js';
 let markerState,markerIndex,personalIds;
 function installMarkers(db,personal,aliases){
  markerIndex=new Map(db.items.map(p=>[p.id,{id:p.id,n:p.n,x:p.x,y:p.y,z:p.mapZ??p.z}]));

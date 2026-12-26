@@ -90,6 +90,10 @@ let aliasMap=new Map(),availableIds=new Set();
 const canonical=id=>aliasMap.get(id)||id;
 // A reviewed door can sit on an existing car, objective or landmark. Only
 // the dedicated code view spans categories, never the progress counters.
+// A location-only chest label repeats the card heading and district.
+function genericBox(p){
+ return p.c==='og6_loot'&&/^Caja \/ lockbox robable en /.test(p.d||'');
+}
 function codeView(cat,sf){
  return cat==='cajas_fuertes'&&sf==='claves';
 }
@@ -120,17 +124,12 @@ function countActive(){
  }
  return activeTotal;
 }
-const isTracked=p=>catById.get(p.c)?.trackable||catById.get(p.extraCat)?.trackable;
+const isTracked=p=>p.trackable??(catById.get(p.c)?.trackable||catById.get(p.extraCat)?.trackable);
 async function integrate(db){
- // Old filters named this layer after both flight challenges.
- if(enabledCats.delete('vuelo')){
-   enabledCats.add('og6_bridge');enabledCats.add('og6_knife');
- }
- if(enabledCats.delete('saltos'))enabledCats.add('og6_stunt');
- for(const view of disk.views||[]){
-   if(view.cats?.includes('saltos'))view.cats=[...new Set(view.cats.map(id=>id==='saltos'?'og6_stunt':id))];
-   if(view.cats?.includes('vuelo'))view.cats=[...new Set(view.cats.flatMap(id=>id==='vuelo'?['og6_bridge','og6_knife']:[id]))];
- }
+ const selected=currentLayers([...enabledCats]);
+ enabledCats.clear();
+ for(const id of selected)enabledCats.add(id);
+ for(const view of disk.views||[])currentView(view);
  const personal=new Set([...Object.keys(userNotes),...corrections.keys(),...Object.keys(disk.entrances||{}),...Object.keys(disk.placeChecks||{})]);
  for(const key of initialPhotos)personal.add(key);
  const result=merge(db,bundle.layer,tables.weapons,personal);

@@ -9,7 +9,7 @@
  const gl=renderer.getContext();
  out.samples=gl.getParameter(gl.SAMPLES);
  for(const [id,r,g,b,done] of [['og6_card',255,212,100],['og6_meteorite',255,212,100],
-    ['og6_stunt',170,129,222],['og6_stunt',249,249,249,true],['og6_safehouse',34,232,205],
+    ['og6_stunt',170,129,222],['og6_stunt',249,249,249,true],['propiedades',34,232,205],
     ['og6_towatm',73,172,89],['og6_scoop',255,212,100],['og6_knife',249,249,249,true]]){
    const file=displaySymbol(catById.get(id).icon,done),canvas=getIconEntry(file).canvas;
    const rgba=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
@@ -62,12 +62,14 @@
    const bar=nearest.parentElement;
    ok(bar.scrollWidth<=bar.clientWidth&&[nearest,...actions].every(b=>b.clientWidth>=44&&b.scrollWidth<=b.clientWidth&&b.offsetHeight===nearest.offsetHeight&&b.offsetTop===nearest.offsetTop),'action sizes '+lang);
    ok(fdList.offsetTop<=150&&!document.getElementById('fd-sub-tray'),'compact heading '+lang);
+   const titles=[...fdList.querySelectorAll('.fd-cat .fd-cname')].map(el=>el.textContent.trim().toLowerCase());
+   ok(titles.length===poiData.categories.length&&new Set(titles).size===titles.length,'unique category labels '+lang);
    const vehicle=categoryRows.get('veh_raros'),expand=vehicle.querySelector('.fd-expand');
    const options=vehicle.nextElementSibling;
    vehicle.querySelector('.fd-cat-toggle').click();
    ok(!options.hidden&&expand.getAttribute('aria-expanded')==='true'&&options.id===expand.getAttribute('aria-controls'),'inline options '+lang);
    ok(options.offsetLeft>vehicle.offsetLeft&&options.offsetTop>=vehicle.offsetTop+vehicle.offsetHeight-1&&options.scrollWidth<=options.clientWidth,'option placement '+lang);
-   ok(options.querySelectorAll('[data-sf]').length===6&&options.querySelector('.fd-sf-near'),'vehicle options '+lang);
+   ok(options.querySelectorAll('[data-sf]').length===8&&options.querySelector('.fd-sf-near'),'vehicle options '+lang);
    options.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
    ok(options.hidden&&enabledCats.has('veh_raros'),'collapse via Escape '+lang);
    expand.click();
@@ -220,9 +222,7 @@
  ok(!filteredLocks.some(p=>p.id==='og6_safe-006'),'office safe has no keypad');
  ok(filteredLocks.some(p=>p.id==='safe_-6368_3226'&&p.code==='0300'),'keypad included');
  ok(filteredLocks.some(p=>p.id==='og6_safe-109'&&p.code==='02605'),'secondary included');
- enabledCats.add('og6_safe');
- ok(poiItems.filter(filterAllows).length===102,'combined sources');
- enabledCats.delete('og6_safe');
+ ok(!categoryRows.has('og6_safe')&&!locksRow.nextElementSibling.querySelector('[data-sf="cofres"]'),'one safe category without boxes');
  for(const [word,id] of [['1010','code_1010_storage_61484'],['8554013','og6_waink-curiosity-059'],['0212','og6_hidden-package-331'],['92665','code_vanessa_lockup_92665'],['5710','og6_safe-062'],['5951','safe_-1176_1110'],['731997','og6_safe-045'],['0521','og6_safe-057'],['955214','og6_safe-102'],['02605','og6_safe-109'],['0072','safe_-3953_-4097'],['80085','safe_-8779_-6756']]){
    const match=vmSearch(word).find(m=>m.poi?.id===id);
    ok(match&&match.tag===word,'lookup '+word);
@@ -242,18 +242,23 @@
  for(const obsolete of ['1578','8120','7654'])ok(!vmSearch(obsolete).some(m=>m.poi===dock),'old dock number');
  ok(canonical('og6_safe-070')==='safe_-3953_-4097','laboratory alias');
  hideInfoCard();activeSubFilters.clear();
- ok(!filterAllows(poiItems.find(p=>p.id==='og6_safe-109')),'secondary catalog still hidden outside code view');
+ ok(filterAllows(poiItems.find(p=>p.id==='og6_safe-109')),'all safes in one category');
+ ok(poiItems.filter(filterAllows).every(lockCard),'safes without boxes');
  force2D=true;
  const paired=poiItems.find(p=>p.id==='safe_1770_677');
  ok(paired?.code==='5853'&&canonical('code_rococo_rich_5853')===paired.id,'safe pair');
- for(const sf of ['grandes','claves','cofres']){
+ for(const sf of ['grandes','claves']){
    activeSubFilters.set('cajas_fuertes',sf);
-   ok(filterAllows(paired)===(sf!=='cofres'),'filter '+sf);
+   ok(filterAllows(paired),'filter '+sf);
  }
  activeSubFilters.clear();buildFilterDrawer();updateProgressUI();
  flyTo(paired.x,paired.y,500,0,0,300);await sleep(1150);
  ok(visibleScreenPois.filter(h=>h.poi.x===paired.x&&h.poi.y===paired.y).length===1,'one safe');
- enabledCats.add('og6_safe');buildFilterDrawer();updateProgressUI();
+ enabledCats.clear();enabledCats.add('og6_loot');
+ activeSubFilters.set('og6_loot','yellow');
+ const boxes=poiItems.filter(filterAllows);
+ ok(boxes.length===1153&&boxes.every(p=>p.c==='og6_loot'&&!codeFilterPoint(p)),'yellow boxes only');
+ activeSubFilters.clear();enabledCats.add('cajas_fuertes');buildFilterDrawer();updateProgressUI();
  flyTo(-289,2214,750,0,0,300);await sleep(1200);
  openPoiCard(crate);
  await sleep(300);await invoke('capture_demo',{index:0});await sleep(450);
@@ -382,7 +387,7 @@
  foundSet.clear();for(const id of prior)foundSet.add(id);
  enabledCats.clear();enabledCats.add('og6_card');enabledCats.add('og6_meteorite');
  buildFilterDrawer();updateProgressUI();
- for(const id of ['og6_stunt','saltos_base','og6_drone','og6_race','og6_safehouse','og6_flamingo','og6_towatm','og6_scoop','og6_streetart','propiedades','bancos','og6_gang','og6_safe','og6_bridge'])enabledCats.add(id);
+ for(const id of ['og6_stunt','saltos_base','og6_drone','og6_race','og6_flamingo','og6_towatm','og6_scoop','og6_streetart','propiedades','bancos','guaridas','cajas_fuertes','og6_bridge'])enabledCats.add(id);
  buildFilterDrawer();updateProgressUI();
  await shot(9,-979,564,2300,0);
  ok(!batchFull&&batchOn&&batchHits.length&&gl.getError()===gl.NO_ERROR,'redraw after growth');

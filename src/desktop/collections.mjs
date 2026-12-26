@@ -248,6 +248,20 @@ export function applyRevision(db,result,rev,personal=new Set()){
    if(b.d&&(!a.d||a.c==='secretos'||a.c==='portal'||b.c==='og6_loot'))a.d=b.d;
    result.merged.push([primary,id,Math.round(distance(a,b)),'verified-pair']);
  }
+ // A third catalogue listed gang operations as clubs. Redirect only
+ // reviewed site IDs, including older spellings, straight to the final pin.
+ const sites=new Map();
+ for(const [id,primary] of Object.entries(rev.sites||{})){
+   const old=points.get(id),current=points.get(primary);
+   if(!old||!current||personal.has(id)||personal.has(primary)||personal.has(old.alt?.id)||
+      result.aliases.has(id)||result.aliases.has(primary)||excluded.has(id)||excluded.has(primary))continue;
+   sites.set(id,primary);
+   result.aliases.set(id,primary);
+   result.merged.push([primary,id,Math.round(distance(old,current)),'site']);
+   cats.get(old.c).count--;
+   if(old.extraCat)cats.get(old.extraCat).count--;
+ }
+ if(sites.size)for(const [id,target] of result.aliases)if(sites.has(target))result.aliases.set(id,sites.get(target));
  result.ambiguous=result.ambiguous.filter(([,id])=>!result.aliases.has(id));
  db.items=db.items.filter(p=>!result.aliases.has(p.id)&&!excluded.has(p.id));
  // Four old stunt records have a verified ramp. Keep their primary IDs.

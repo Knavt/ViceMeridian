@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-import {validatePack,installPack,previewPack,loadPacks,empty} from './packs.mjs';
+import {validatePack,installPack,previewPack,loadPacks,empty,currentLayers,currentView} from './packs.mjs';
 import {merge,applyRevision} from './collections.mjs';
 const read=f=>JSON.parse(readFileSync(new URL(f,import.meta.url)));
 const db=read('../../data/pois.json'),pack=read('../../updates/catalog-v2.json');
@@ -42,8 +42,36 @@ const mismatch=new Map(index);
 mismatch.delete(pack.moves[0].id);
 assert.equal(loadPacks(null,pack,mismatch).active.version,0);
 const protectedId=pack.moves[0].id;
+const combined=[
+ ['secretos','og6_easteregg'],['armas_unicas','og6_unique'],['veh_raros','og6_special','og6_spawn']
+];
+const expected=combined.map(ids=>new Set([...db.items,...pack.add].filter(p=>ids.includes(p.c)||ids.includes(p.extraCat)).map(p=>p.id)));
 const kept=installPack(db,pack,new Set([protectedId]));
 assert.equal(kept,1);
+for(const [i,[id,...old]] of combined.entries()){
+ assert.deepEqual(currentLayers([...old,id]),[id]);
+ assert.deepEqual(currentLayers(old),[id]);
+ assert(!db.categories.some(c=>old.includes(c.id)));
+ assert(!db.items.some(p=>old.includes(p.c)||old.includes(p.extraCat)));
+ assert.deepEqual(new Set(db.items.filter(p=>p.c===id||p.extraCat===id).map(p=>p.id)),expected[i]);
+ assert.equal(db.categories.find(c=>c.id===id).group,id==='veh_raros'?'og6g1':'secretos');
+}
+assert.deepEqual(currentLayers([]),[]);
+for(const legacy of ['og6_food','og6_shop','og6_building','og6_store','og6_gang','og6_safehouse','og6_bank','og6_fishing','og6_hunting']){
+ const layers=currentLayers([legacy]);
+ assert.deepEqual(currentLayers(layers),layers);
+ for(const id of layers)assert(db.categories.some(c=>c.id===id),id);
+}
+assert(db.items.filter(p=>p.c==='clubes').every(p=>!p.id.startsWith('cmp_')));
+for(const p of db.items)assert(db.categories.some(c=>c.id===p.c)&&(!p.extraCat||db.categories.some(c=>c.id===p.extraCat)),p.id);
+const view={cats:['cajas_fuertes','og6_loot','og6_safe'],sub:[['cajas_fuertes','cofres'],['pistas','snapmatic']]};
+currentView(view);
+assert.deepEqual(view,{cats:['og6_loot','cajas_fuertes'],sub:[['pistas','snapmatic']]});
+assert.deepEqual(currentLayers(['vuelo','og6_bridge','saltos']),['og6_bridge','og6_knife','og6_stunt']);
+assert(!db.items.some(p=>p.extraCat===p.c));
+const vehicles=db.items.filter(p=>p.c==='veh_raros');
+for(const sf of db.categories.find(c=>c.id==='veh_raros').subfilters)
+ assert.equal(sf.count,vehicles.filter(p=>p.sf===sf.id).length);
 assert.deepEqual(db.items.find(p=>p.id===protectedId),index.get(protectedId));
 assert.equal(db.total,read('../../data/catalog.lock.json').points);
 assert.equal(db.items.filter(p=>p.c==='og6_scoop').length,419);

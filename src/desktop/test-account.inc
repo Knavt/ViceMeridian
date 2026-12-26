@@ -22,7 +22,7 @@
    const island=remapped('og6_easter-egg-308'),bunker=remapped('og6_easter-egg-068');
    test(disk.mapRevision!==1&&!document.querySelector('.vm-catalog'),'only current catalog');
    test(island?.id==='ec_trash_island_01a_-7797_-3407'&&placeTitle(island).includes('Остров из мусора'),'island title');
-   test(filterMember(island,'secretos')&&filterMember(island,'og6_easteregg'),'island categories');
+   test(filterMember(island,'secretos')&&!filterMember(island,'og6_easteregg'),'island categories');
    test(bunker?.doorCode==='3612'&&bunker.x===-1799&&bunker.y===8522&&placeTitle(bunker).includes('клонированными телами'),'bunker door');
    test(!vmPoints.has('og6_easter-egg-068')&&!vmPoints.has('og6_easter-egg-308'),'obsolete markers');
    test(catalogSearch('Garbage Island').some(hit=>hit.poi===island),'island search');

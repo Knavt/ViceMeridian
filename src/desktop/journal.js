@@ -13,7 +13,7 @@ function vmStats(main){
  function count(g,p){g.total++;if(foundSet.has(p.id)){g.found++;if(owned.has(p.id))g.auto++}}
  for(const p of poiItems)if(isTracked(p)){
    count(summary,p);
-   for(const [map,id] of [[totals,catById.get(p.c)?.trackable?p.c:p.extraCat],[areas,vmArea(p)]]){
+   for(const [map,id] of [[totals,p.trackable||catById.get(p.c)?.trackable?p.c:p.extraCat],[areas,vmArea(p)]]){
      if(!map.has(id))map.set(id,{total:0,found:0,auto:0});count(map.get(id),p);
    }
  }

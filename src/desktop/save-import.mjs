@@ -281,7 +281,7 @@ export function previewSaveImport(input,{items,tables,canonical=id=>id,collect,s
          if(p.c==='standouts'&&k){
            const point=index.get(canonical('og6_'+p.id));
            const raw=point?.id==='og6_'+p.id?point:point?.alt;
-           const match=raw?.c==='og6_special'&&raw.id==='og6_'+p.id&&
+           const match=(raw?.c==='og6_special'||raw?.c==='veh_raros')&&raw.id==='og6_'+p.id&&
              /^standout-vehicle-\d+$/.test(p.id)&&Number.isFinite(p.wx)&&Number.isFinite(p.wy)&&
              Math.hypot(raw.x-p.wx,raw.y-p.wy)<=4;
            // Multiple spawn points do not tell us which one was visited.
