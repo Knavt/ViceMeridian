@@ -15,7 +15,28 @@ const old=load(1),now=load(2);
 const duplicates=Object.entries(rev.duplicates);
 assert.equal(duplicates.length,1071);
 const sites=Object.entries(rev.sites);
-assert.equal(sites.length,655);
+assert.equal(sites.length,658);
+assert.equal(now.byId.get('og6_public-transport-012').r,'Condado de Kelly');
+assert.equal(now.byId.get('og6_public-transport-014').r,'Condado de Lummox');
+for(const [id,primary] of [
+ ['miss_cap2_dwnply_car','uveh_schutzen_mis_club_viral_video_pr_-464_1741'],
+ ['miss_cap2_sfb1000','uveh_sfb1000_mis_club_heli_preset1_-1117_1211'],
+ ['miss_cap4_tempesta_raul','uveh_tempesta_mis_robber_gtvhcl_after_-1825_442']
+]){
+ assert.equal(rev.sites[id],primary,id);
+ assert.equal(now.aliases.get(id),primary,id);
+ assert.deepEqual([...resolveFound([id],now.aliases)],[primary],id);
+ assert.deepEqual([...resolveFound([id,primary],now.aliases)],[primary],id);
+}
+{
+ const plane=now.byId.get('miss_cap3_pete_plane'),mission=now.byId.get('v_0x4ac3eb03_-780_4374');
+ const coords=p=>[p.x,p.y,p.z];
+ assert.deepEqual(coords(plane),coords(mission));
+ for(const point of [plane,now.byId.get('miss_cap3_pete_rifle')]){
+  assert.equal(point.ch,'Cap. 4',point.id);
+  assert.equal(point.sf,'Cap. 4',point.id);
+ }
+}
 assert.equal(now.aliases.get('og6_random-event-032'),'og6_easter-egg-005');
 for(const id of ['ec_circle_hell_spire_01_-7516_6468','ec_circle_hell_spire_03_-7506_6535']){
  assert.equal(rev.withdrawn[id],null);

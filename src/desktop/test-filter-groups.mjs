@@ -33,12 +33,13 @@ addFilterGroups(categories,items);
 const cats=byId(categories),points=byId(items);
 assert.equal(cats.size,68);
 assert(!cats.has('og6_towatm'));
-assert.equal(points.size,12220);
+assert.equal(points.size,12217);
+assert.equal(aliases.size,2809);
 assert.deepEqual(items.map(p=>[p.id,p.x,p.y,p.mapZ??p.z]),original);
 assert.deepEqual(items.map(p=>isProgressPoint(p,cats)),[...tracked.values()]);
 const progress=markerIndex(items,p=>isProgressPoint(p,cats)).counts(new Set());
 const cards=items.filter(p=>p.c==='og6_card');
-assert.equal(progress.trackTotal-cards.length+cats.get('og6_card').size,11164);
+assert.equal(progress.trackTotal-cards.length+cats.get('og6_card').size,11161);
 assert.equal(items.length-progress.trackTotal,943);
 
 const sizes=id=>Object.fromEntries(cats.get(id).subfilters.map(s=>[s.id,s.count]));
@@ -82,7 +83,15 @@ for(const id of ['arcades','armas_unicas','zonas_poi']){
  for(const s of cats.get(id).subfilters)assert.equal(s.count,all.filter(p=>p.sf===s.id||p.alsoSf===s.id).length,s.id);
 }
 assert.equal(points.get('v_0xa89e2559_-279_3736').sf,'site_other');
-assert.equal(points.get('miss_prol_lucia_pistol').sf,'Prólogo');
+const lucia=points.get('miss_prol_lucia_pistol');
+assert.deepEqual([lucia.ch,lucia.c,lucia.sf],['Prólogo','armas_unicas','other_weapon']);
+for(const id of ['miss_prol_lucia_pistol','miss_cap2_roxy_smg','miss_cap2_baeluxe_smg','miss_cap2_baeluxe_bat','miss_cap4_raul_yacht_1','miss_cap4_raul_yacht_2']){
+ const p=points.get(id);
+ assert.equal(p.c,'armas_unicas',id);
+ assert(!p.miss&&p.extraCat!==p.c,id);
+}
+assert.equal(points.get('miss_cap3_pete_rifle').sf,'Cap. 4');
+assert.equal(points.get('miss_cap3_pete_plane').sf,'Cap. 4');
 assert(!items.some(p=>p.c==='og6_towatm'||p.extraCat==='og6_towatm'||p.extraCat==='atms'));
 for(const p of items.filter(p=>p.c==='atms')){
  assert.equal(p.trackable,tracked.get(p.id));
@@ -119,4 +128,4 @@ const fixtures=[
 addFilterGroups([{id:'guaridas'},{id:'atms',trackable:false},{id:'og6_towatm',trackable:true}],fixtures);
 assert.deepEqual(fixtures.map(p=>p.sf),['atm_standard','atm_towable','atm_towable','gang_other']);
 assert.deepEqual(fixtures.slice(0,3).map(p=>p.trackable),[false,true,false]);
-console.log('PASS 43 gang locations, 39 operations, 340 regular and 133 towable ATM pins, 11164 goals');
+console.log('PASS 43 gang locations, 39 operations, 340 regular and 133 towable ATM pins, 11161 goals');

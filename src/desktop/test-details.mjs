@@ -39,6 +39,8 @@ const live=merge(current,json('../../data/open-map.json'),tables.weapons);
 applyRevision(current,live,json('../../data/revision2.json'));
 installPack(current,json('../../updates/catalog-v2.json'),new Set());
 ctx.applyCodes(current.items,current.categories);
+// Some districts come from the lock detail, applied after the marker pack.
+for(const p of current.items)assert(!/^[a-z]+$/.test(p.r||''),p.id);
 const titleDb=json('../../data/game-names.json');
 const locks=current.items.filter(ctx.lockCard);
 const keyed=current.items.filter(p=>p.code);

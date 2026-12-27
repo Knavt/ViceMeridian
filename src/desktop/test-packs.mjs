@@ -146,7 +146,8 @@ function visit(p){
 }
 for(const p of db.items)visit(p);
 assert.equal(db.items.filter(p=>p.rewardFor).length,6);
-assert.equal(db.items.filter(p=>p.requires&&!p.rewardFor).length,365);
+assert.equal(db.items.filter(p=>p.requires&&!p.rewardFor).length,364);
+assert.deepEqual(pointsById.get('uveh_tempesta_mis_robber_gtvhcl_after_-1825_442').requires,['v_0x69804b7d_-2642_826']);
 assert.deepEqual(pointsById.get('og6_random-event-862').requires,['og6_random-event-922']);
 assert.equal(pointsById.get('og6_random-event-687').requires.length,3);
 assert.equal(pointsById.get('uveh_maverick_stunts_underthebridge_p_-814_4400').requires.length,202);

@@ -1,18 +1,18 @@
 {
   "version": "2.5",
-  "points": 12220,
+  "points": 12217,
   "categories": 70,
-  "aliases": 2806,
+  "aliases": 2809,
   "symbols": 108,
   "codes": 131,
   "codeFilter": 102,
-  "digest": "d4e896460990d5e9f64d3f51ce317ebece051b36c16d98aa4459e0d2da5360c3",
+  "digest": "f3ec5159d48414a7aab5bc09aa26aad37e2926c6ea4971502e6dd0d2f7487568",
   "data": {
-    "data/pois.json": "e64c3e788d0e8ece7d2dab2bcae38f0b0a183bd437f9618a4dda697888b32863",
+    "data/pois.json": "d21866aa2c8897d82f2245c9eedd907897e859bc231336cbbfcbd5ffbf532dd4",
     "data/open-map.json": "d9a0780e513df172cee5c54c8047c8090e4f531fe727cc2a8f1b6fec8d673294",
-    "data/revision2.json": "d598d48c2927607a50510ad3f40dc90e0b52770e46d58699474e74482eaf6d8d",
-    "data/descriptions.json": "d36be6d213f27f152ef345371aeeafcaee3de37a44e30db8abd5eb886b0535e8",
-    "data/game-names.json": "79378016b005972567baec1fc224fee24b867cc6783047a2c007770e42a8b569",
+    "data/revision2.json": "9e6960aa0c923b951c9102c540ed5b3a488f06a8204a81c502ad6f1c207a1e4a",
+    "data/descriptions.json": "486ee0c080b28431bc81a89b39accab6c48c5a0ec7635f7fee3a11f433707d9d",
+    "data/game-names.json": "bc63fb1206a4963e90127c6c2970190a6f65e92868b297be0ef44b8921781c39",
     "data/labels_es.json": "8e0dd7040984b1f3d94e5be1477775e1ec008e06ecac5a438dd49a59bc365674",
     "data/streets.json": "1c9b3e71845f45039aa06ec53c60debe6989d3cefce41cac0fd8c163c2699e98",
     "data/county_borders.json": "ca223389afcd0070c3dbc542d7ef26a5f08ca776aa6e38f8a10381a75200c2c5",
@@ -20,7 +20,7 @@
     "data/i18n_en.json": "48427a697642cb191ad205aba8f10b8ecfc9c84930baaa1e6890231409ba3089",
     "updates/catalog-v2.json": "9208fe5d12db71e58e53f9eb4aa2ffcb070444bdfe25f2c784395a01c3fca0d1",
     "src/desktop/categories.txt": "d54f43d76b7f09b361aa1eb0232aec8b2cde49f008134fbd7e734b60d606346c",
-    "src/desktop/districts.txt": "15d98e1f3b788dc9768b48e176671808588d0aea8151bf99a58830963eb27a04",
+    "src/desktop/districts.txt": "d324fdaf1f1f39be2299afab132e2ec93ed33b2231d6c77f93d6c74c7abd64a8",
     "src/desktop/item-labels.txt": "0ba922aa4b38654db9a74a721ada9f6270ab408652ed77fae0fc105627ed71a8",
     "src/desktop/labels.txt": "6e82924631c8ca525e743f6faa96d1b531f3c74de83281775442c76ebecfbacd",
     "src/desktop/streets.txt": "ae0a1fe402d3b6047dd7cd2a0bc7660eb87c41a250da55b7afd78398fa8b2938",
@@ -41,7 +41,7 @@
     "src/desktop/portal.mjs": "6b5ad9fd0d8287f56869237fb2abbe4e20fefb2eb606973f3c8fe0aaf1d72f2b"
   },
   "published": {
-    "updates/map-db.json": "7159de70b2a977b6009e84eb6de3d883ccc8f60e1783c931ed0cd6186a095aeb",
-    "updates/map-db.br": "cc0b82abebf0906fe7ee33d00313a557aec6a8b6e4929216f9b4df787813ba4a"
+    "updates/map-db.json": "ff89d90c797c0971362402980e94e839e2543e274291455b673ce1caf8bc3294",
+    "updates/map-db.br": "9a6d67cb778f3347c9a3612f385b3827213ba5a7873c0eb1d5e3a53186f93e5b"
   }
 }

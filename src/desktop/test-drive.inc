@@ -30,7 +30,7 @@
  ensure(!el('vm-flat'),'obsolete tiles');click('btn-layers');
  ensure(!document.querySelector('[data-hp="feat"]')&&el('help-modal').textContent.includes('NOTICE.txt'),'credits');
  ensure(!el('vm-route-source')&&!el('filter-drawer').contains(el('vm-trip')),'dropdown');
- enabledCats.clear();enabledCats.add('perdibles');enabledCats.add('armas_unicas');activeSubFilters.set('perdibles','Prólogo');
+ enabledCats.clear();enabledCats.add('perdibles');enabledCats.add('armas_unicas');activeSubFilters.set('perdibles','Cap. 4');
  updateProgressUI();hideInfoCard();click('vm-route');click('vm-plan');await waitPlan();
  const expected=poiItems.filter(p=>filterAllows(p)&&!foundSet.has(p.id));
  ensure(trip&&trip.legs.length===expected.length&&trip.legs.every(l=>expected.includes(l.stop)),'multiple filters');
