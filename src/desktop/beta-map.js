@@ -67,6 +67,21 @@ const vmPauseMap=(()=>{
  let demoHide,previewCategories,previewSub;
  let index,language,query='',filters=false,page=0,items=[],selection=null,expanded='',near,lastVersion=-1,group=null;
  let timer,padTimer,paintKey='',lastPad=[];
+ let lastFrame=-Infinity,lastCamera='',movingUntil=0;
+ // The narrow panel contains only controls. Do not render a hidden 3D
+ // scene behind it. A live GPS or an animated waypoint alone should not
+ // keep the full-screen overlay redrawing at the monitor refresh rate.
+ function frameDue(now){
+   if(!shown)return true;
+   if(panel||busy||now-lastFrame<32)return false;
+   const p=camera.position,t=controls.target;
+   const view=[p.x,p.y,p.z,t.x,t.y,t.z].map(n=>Math.round(n*100)).join(',');
+   if(anim||keysDown.size||view!==lastCamera||!paintKey) movingUntil=now+100;
+   if(now>movingUntil&&now-lastFrame<240&&lastHover===hoveredPoi&&lastPins===pinVersion)return false;
+   lastFrame=now;lastCamera=view;lastHover=hoveredPoi;lastPins=pinVersion;
+   return true;
+ }
+ let lastHover,lastPins;
  const pageSize=32;
  const label=c=>vmI.catName(c);
  const cfg=()=>vmBetaSettings;
@@ -392,6 +407,8 @@ const vmPauseMap=(()=>{
    else if(clicked(2)){if(filters)document.activeElement?.closest('.vmp-cat')?.firstChild.click();else mark()}
  }
  function view(){
+   lastFrame=-Infinity;lastCamera='';lastHover=null;
+   if(panel){visibleScreenPois=[];paintKey=''}
    document.body.classList.toggle('vmp-side',panel);scaleBtn.hidden=panel;
    window.dispatchEvent(new Event('resize'));
    refresh(true);
@@ -442,5 +459,6 @@ const vmPauseMap=(()=>{
    try{if(vmBulkDialog?.open)vmBulkDialog.close();if(!preview)await invoke('pause_layout',{mode:dismiss?'dismiss':'close'})}
    finally{restore();busy=false}
  }
- return {init,settings,binding,active:()=>shown,click,tip,paint,mark};
+ return {init,settings,binding,active:()=>shown,frameDue,click,tip,paint,mark,
+   shortcuts:()=>({key:shortcut(),gps:gpsKey(),found:foundKey(),active:enabled(),quick:!!(cfg().enabled&&cfg().controls)})};
 })();

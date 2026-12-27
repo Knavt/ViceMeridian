@@ -162,6 +162,11 @@ function syncCategory(row,c,on,active){
      if(size)option.querySelector('.sf-n').textContent=score(option.dataset.sf,size);
    }
    if(!Array.isArray(active))return active==='allLocations'?String(c.count):score(active,selected?selected.size:c.size);
+   // Reports describe locations, while a confirmed edition may have two locations.
+   if(hasChoice(active,'unassigned'))return String(selectedCount(c,active));
+   const editions=c.subfilters.filter(s=>hasChoice(active,s.id));
+   const found=editions.reduce((sum,s)=>sum+(counts.get(s.id)||0),0);
+   return found+'/'+editions.reduce((sum,s)=>sum+s.size,0);
  }
  if(Array.isArray(active))return selectedCount(c,active)+'/'+c.count;
 }

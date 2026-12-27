@@ -14,7 +14,7 @@ const log=require('./beta-journal.cjs')(read('journal.js')).split('function vmSt
 const settled=()=>new Promise(r=>setImmediate(r));
 const configs=[];
 function check(name,fn){configs.push([name,fn])}
-async function route({fromPlayer=true,auto=true,hideFound=false,points,personal=false}={}){
+async function route({fromPlayer=true,auto=true,hideFound=false,points,personal=false,offline=false}={}){
  const stops=points||['A','B','C','D'].map((id,i)=>({id,x:(i+1)*100,y:0,gameZ:i+2,c:'shop'}));
  let now=10000,pending=[],saved=Promise.resolve(),errors=[],workers=[];
  const sent=[],elements=new Map();
@@ -45,8 +45,12 @@ async function route({fromPlayer=true,auto=true,hideFound=false,points,personal=
  const ui=vm.runInContext(source+'\n'+log+'\ninitTrips();vmPrevious=new Set(foundSet);tripUi;',c);
  const current=()=>vm.runInContext('trip',c);
  ui.toggle();if(personal)get('mine').onclick();
+ if(offline){c.player.live=false;c.player.hasPos=false;c.vmGameSession=null}
  get('plan').onclick();await settled();
- assert.ok(current());assert.equal(sent.length,0);
+ assert.ok(current());
+ const target=current().legs[current().legs[0].origin&&current().legs.length>1?1:0].stop;
+ assert.deepEqual(sent,auto&&!offline?[{x:target.x,y:target.y,z:target.gameZ,label:target.id,liveOnly:true}]:[]);
+ sent.length=0;
  function find(id,{automatic=false,advance=true}={}){
    c.foundSet.add(id);c.vmLog(automatic,advance);
    if(automatic)ui.pickup({picked:new Set([id])},saved);
@@ -89,7 +93,7 @@ check('pause timeout',async()=>{
 });
 for(const [key,cancel] of Object.entries({
  stop:r=>r.get('stop').onclick(),rollback:r=>{r.c.foundSet.delete('A');r.ui.progress()},
- invalidate:r=>r.ui.invalidateGPS(),superseded:r=>r.c.wpRequest++,replan:r=>r.get('plan').onclick(),
+ invalidate:r=>r.ui.invalidateGPS(),superseded:r=>r.c.wpRequest++,session:r=>r.c.vmGameSession++,
  off:r=>{r.get('auto-wp').checked=false;r.get('auto-wp').onchange()},
  filters:r=>{r.c.enabledCats.clear();r.ui.progress()}
 }))check('cancel during pause / '+key,async()=>{
@@ -119,6 +123,29 @@ check('no GPS start, origin found',async()=>{
 check('no GPS start, next stop found',async()=>{
  const r=await route({fromPlayer:false});assert.equal(r.current().legs[0].origin,true);
  r.find('B');await settled();assert.equal(r.sent[0]?.label,'C');
+ assert(!r.current().legs[0].origin);assert.match(r.get('leg').textContent,/① C/);
+});
+for(const personal of [true,false])check('rebuild after driving / personal='+personal,async()=>{
+ const r=await route({personal});r.c.player.x=430;r.get('plan').onclick();await settled();
+ assert.deepEqual(r.sent,[{label:'D',x:400,y:0,z:5,liveOnly:true}]);
+ r.get('skip-leg').onclick();await settled();assert.equal(r.sent.length,1);
+ r.c.enabledCats.clear();r.ui.progress();await settled();assert.equal(r.sent.length,1);
+});
+check('rebuild replaces pending pickup, waits for fresh GPS',async()=>{
+ const r=await route();r.live(false);r.find('A');await settled();
+ r.c.player.x=430;r.get('plan').onclick();await settled();
+ assert.equal(r.sent.length,0);r.live(true);await r.tick();
+ assert.deepEqual(r.sent.map(p=>p.label),['D']);
+});
+check('new manual GPS wins before a worker returns',async()=>{
+ const r=await route();r.get('plan').onclick();r.c.wpRequest++;await settled();
+ assert.equal(r.sent.length,0);
+});
+check('no waypoint when disabled or game offline',async()=>{
+ for(const options of [{auto:false},{offline:true}]){
+   const r=await route(options);r.get('plan').onclick();await settled();
+   r.live(true);r.c.vmGameSession=2;await r.tick();assert.equal(r.sent.length,0);
+ }
 });
 (async()=>{
  let passed=0;

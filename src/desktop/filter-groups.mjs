@@ -36,12 +36,41 @@ for(const [key,,pins,aliases=[]] of gangSections){
  for(const n of aliases)gangByPin.set('og6_gang-operation-'+String(n).padStart(3,'0'),'gang_'+key);
 }
 
+// A group pin can mark a row of ATMs. These twelve positions match a
+// towable unit in the world, activity and robbery tables (within 7 cm).
+// Keep the original group IDs and their independent completion states.
+const groupsWithTowable=new Set([
+ 'atm_-319_-1024','atm_-904_-108','atm_-665_-792','atm_-854_-989',
+ 'atm_1500_1827','atm_1515_1809','atm_1709_1348','atm_1595_418',
+ 'atm_1730_63','atm_1355_508','atm_-6965_325','atm_-1450_2783'
+]);
 function section(id,label){
  return {id,names:label.split('|'),count:0};
 }
 
+// An activity may share its pin with a landmark or a mission. Preserve
+// the primary filter (e.g. chapter) when indexing the second category.
+function indexSharedPlaces(byId,items){
+ const golf=byId.get('arcades')?.subfilters?.find(s=>s.id==='mini_golf');
+ const guns=byId.get('armas_unicas')?.subfilters?.find(s=>s.id==='other_weapon');
+ const races=byId.get('zonas_poi')?.subfilters?.find(s=>s.id==='site_race');
+ if(!golf&&!guns&&!races)return;
+ for(const p of items){
+   if(golf&&p.extraCat==='arcades'&&p.alt?.id?.startsWith('og6_mini-golf-')&&!p.alsoSf){
+     p.alsoSf=golf.id;golf.count++;
+   }
+   if(guns&&p.extraCat==='armas_unicas'&&!p.alsoSf&&!byId.get('armas_unicas').subfilters.some(s=>s.id===p.sf)){
+     p.alsoSf=guns.id;guns.count++;
+   }
+   if(races&&p.c==='zonas_poi'&&!p.sf&&p.id.startsWith('og6_race-')){
+     p.sf=races.id;races.count++;
+   }
+ }
+}
+
 export function addFilterGroups(categories,items){
  const byId=new Map(categories.map(c=>[c.id,c]));
+ indexSharedPlaces(byId,items);
  const gangs=byId.get('guaridas'),atm=byId.get('atms'),tow=byId.get('og6_towatm');
  if(gangs){
    const sections=new Map(gangSections.map(([key,label])=>{
@@ -61,7 +90,7 @@ export function addFilterGroups(categories,items){
  // and completion states independent. A dual-category pin counts only once.
  for(const p of items){
    if(p.c!=='atms'&&p.c!=='og6_towatm')continue;
-   const sf=p.c==='og6_towatm'||p.extraCat==='og6_towatm'?towable:standard;
+   const sf=p.c==='og6_towatm'||p.extraCat==='og6_towatm'||groupsWithTowable.has(p.id)?towable:standard;
    p.trackable??=!!(byId.get(p.c)?.trackable||byId.get(p.extraCat)?.trackable);
    p.c='atms';
    if(p.extraCat==='atms'||p.extraCat==='og6_towatm')delete p.extraCat;

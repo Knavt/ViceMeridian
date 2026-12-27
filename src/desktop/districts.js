@@ -125,8 +125,24 @@ function initLocalHelp(){
     ['R',t('Route planner','Планировщик маршрута','路线规划','Planificador de ruta')],
     ['F + '+t('Click','ЛКМ','单击','Clic'),markInGame()],
     ['Shift + F',t('Clear waypoint','Снять метку GPS','清除目标点','Borrar destino')],
-    ['T',t('Player trail','След игрока','玩家轨迹','Rastro del jugador')]
+    ['T',t('Player trail','След игрока','玩家轨迹','Rastro del jugador')],
+    ['N',t('Face north','Север сверху','朝北','Orientar al norte')],
+    [',',t('Settings','Настройки','设置','Ajustes')],
+    ['Ctrl + Shift + M',t('Show or hide ViceMeridian','Показать или скрыть ViceMeridian','显示或隐藏 ViceMeridian','Mostrar u ocultar ViceMeridian')]
    ];
+   const panel=vmPauseMap.shortcuts();
+   if(panel.active){
+     bindings.push(
+       ['Alt + '+panel.key,t('Map panel over the game','Панель карты поверх игры','游戏上方的地图面板','Panel de mapa sobre el juego')],
+       ['Ctrl + F',t('Search in panel','Поиск в панели','在面板中搜索','Buscar en el panel')],
+       [panel.gps,t('Panel · send selected pin to GPS','Панель · отправить выбранную точку в GPS','面板 · 将所选点发送到 GPS','Panel · enviar punto al GPS')],
+       [panel.found,t('Panel · toggle found','Панель · поставить или снять отметку','面板 · 切换找到状态','Panel · cambiar estado')],
+       ['Esc',t('Close map panel','Закрыть панель карты','关闭地图面板','Cerrar el panel')]
+     );
+   }else bindings.push(['—',t('Enable the panel in Settings → Game','Включить панель можно в настройках на вкладке «Игра»','在设置 → 游戏中启用面板','Activa el panel en Ajustes → Juego')]);
+   if(panel.quick)bindings.push(
+     ['Alt + N',t('VISE quick menu · Enter for GPS, F8 to mark','Быстрое меню VISE · Enter для GPS, F8 для отметки','VISE 快捷菜单 · Enter 导航，F8 标记','Menú rápido VISE · Enter para GPS, F8 para marcar')]
+   );
    for(const [code,caption] of bindings){
      const key=document.createElement('kbd'),desc=document.createElement('span');
      key.textContent=code;desc.textContent=caption;pane.append(key,desc);
@@ -140,5 +156,11 @@ function initLocalHelp(){
    input.placeholder=t('Search places, streets, items…','Места, улицы, предметы…','搜索地点、街道、物品…','Buscar lugares, calles y objetos…');
    if(document.getElementById('search-results').style.display==='block')input.dispatchEvent(new Event('input'));
  };
+ // Refresh the key hints when the user returns from game settings.
+ let lastKeys=JSON.stringify(vmPauseMap.shortcuts());
+ vmDlg.addEventListener('close',()=>{
+   const keys=JSON.stringify(vmPauseMap.shortcuts());
+   if(keys!==lastKeys){lastKeys=keys;update()}
+ });
  I.onChange(update);update();
 }

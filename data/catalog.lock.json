@@ -6,19 +6,19 @@
   "symbols": 108,
   "codes": 131,
   "codeFilter": 102,
-  "digest": "5b8b67ba45ca107177e8b93df945ae6d6b326c9f992d00c4b9adaca77348b020",
+  "digest": "d4e896460990d5e9f64d3f51ce317ebece051b36c16d98aa4459e0d2da5360c3",
   "data": {
     "data/pois.json": "e64c3e788d0e8ece7d2dab2bcae38f0b0a183bd437f9618a4dda697888b32863",
     "data/open-map.json": "d9a0780e513df172cee5c54c8047c8090e4f531fe727cc2a8f1b6fec8d673294",
-    "data/revision2.json": "29e9536708dec03898881e7e61d365c14cc5de7a61daaa7e9fc896a73b1cd435",
-    "data/descriptions.json": "f624d455d831455719deb120953038fbd475629f5ac061ad8d888178574ed69a",
-    "data/game-names.json": "39db326d210ddc9ee6da363133133d429a507e1f35661f326d7227b28605ad0a",
+    "data/revision2.json": "d598d48c2927607a50510ad3f40dc90e0b52770e46d58699474e74482eaf6d8d",
+    "data/descriptions.json": "d36be6d213f27f152ef345371aeeafcaee3de37a44e30db8abd5eb886b0535e8",
+    "data/game-names.json": "79378016b005972567baec1fc224fee24b867cc6783047a2c007770e42a8b569",
     "data/labels_es.json": "8e0dd7040984b1f3d94e5be1477775e1ec008e06ecac5a438dd49a59bc365674",
     "data/streets.json": "1c9b3e71845f45039aa06ec53c60debe6989d3cefce41cac0fd8c163c2699e98",
     "data/county_borders.json": "ca223389afcd0070c3dbc542d7ef26a5f08ca776aa6e38f8a10381a75200c2c5",
     "data/manifest.json": "d5dc35e73ab9a65c5fbeb1220bac2ceac3e72272e8694e6383074ec4c7506d10",
     "data/i18n_en.json": "48427a697642cb191ad205aba8f10b8ecfc9c84930baaa1e6890231409ba3089",
-    "updates/catalog-v2.json": "ba8d948310144640c2fdfff6539e9898756eefafe8bf75dcb500c1e3e3eb969b",
+    "updates/catalog-v2.json": "9208fe5d12db71e58e53f9eb4aa2ffcb070444bdfe25f2c784395a01c3fca0d1",
     "src/desktop/categories.txt": "d54f43d76b7f09b361aa1eb0232aec8b2cde49f008134fbd7e734b60d606346c",
     "src/desktop/districts.txt": "15d98e1f3b788dc9768b48e176671808588d0aea8151bf99a58830963eb27a04",
     "src/desktop/item-labels.txt": "0ba922aa4b38654db9a74a721ada9f6270ab408652ed77fae0fc105627ed71a8",
@@ -41,7 +41,7 @@
     "src/desktop/portal.mjs": "6b5ad9fd0d8287f56869237fb2abbe4e20fefb2eb606973f3c8fe0aaf1d72f2b"
   },
   "published": {
-    "updates/map-db.json": "b5f95aaaf9fe16866ebf763dab851b6974a930bb347f92e8aef04aba4571610f",
-    "updates/map-db.br": "3c3f6d15e127ca825a0ec3e8cad25651181f8da67cc9c6f5bd3fe1d48100c9af"
+    "updates/map-db.json": "7159de70b2a977b6009e84eb6de3d883ccc8f60e1783c931ed0cd6186a095aeb",
+    "updates/map-db.br": "cc0b82abebf0906fe7ee33d00313a557aec6a8b6e4929216f9b4df787813ba4a"
   }
 }

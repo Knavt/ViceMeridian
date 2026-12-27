@@ -48,6 +48,16 @@ function releaseNotes(repo, tag, sha, runId) {
   const prefix = download + '/ViceMeridian-' + tag.slice(1);
   return [
     '**Windows x64**  ·  [Setup](' + prefix + '-Setup.exe)  ·  [Portable ZIP](' + prefix + '-Portable.zip)  ·  [SHA-256](' + download + '/SHA256SUMS.txt)',
+    ...(tag === 'v2.2.3' ? [
+      '### Что нового в 2.2.3',
+      [
+        '- Включите «Ставить метку маршрута в игре». Теперь кнопки «Построить» и «Перестроить» передают цель в GPS. Если игра на паузе, приложение ждёт свежих координат.',
+        '- Снизили нагрузку на видеокарту при работе с панелью поверх игры. Уведомление GPS теперь помещается над кнопками. В справке указаны клавиши панели.',
+        '- Исправили выбор ближайшей точки с кодом и подсчёт собранных карточек при выборе нескольких серий. Базы можно найти по названию банды.',
+        '- Уточнили 56 названий и высоту 81 значка. Добавили в фильтр буксируемых банкоматов ещё 12 групп. Из 473 меток банкоматов 133 отмечены зелёным.'
+      ].join('\n'),
+      '**In 2.2.3** · Planning or rebuilding a route now sends the destination to GPS when enabled. The map panel uses less GPU time. GPS messages are compact, and Help lists panel shortcuts. Fixed nearest-pin selection and card counts, updated 56 labels and 81 pin heights, and identified 12 more groups with towable ATMs.'
+    ] : []),
     ...(tag === 'v2.2.2' ? [
       '### Что нового в 2.2.2',
       [

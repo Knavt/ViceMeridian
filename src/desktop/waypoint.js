@@ -12,7 +12,9 @@ async function submitDestination(wp,label='',liveOnly=false){
    if(!res.ok){console.error(res.error);showWpToast(failed,'err');return}
    pendingWpAck={seq:res.seq,label,mode:wp?'set':'clear'};
    if(!res.live){
-     showWpToast(t('Queued until GTA starts','Команда в очереди до запуска GTA','已排队，等待 GTA 启动','En espera hasta que se inicie GTA'));
+     // GPS samples also stop when the pause map is open. Only an ACK
+     // confirms the waypoint. A quiet GPS stream says nothing about launch.
+     showWpToast(t('GPS queued · waiting for the game','GPS в очереди · жду ответа игры','导航指令已排队，等待游戏响应','GPS en cola · esperando al juego'));
    }else{
      wpTimeout=setTimeout(()=>{
        if(pendingWpAck?.seq===res.seq)showWpToast(t('No reply from VISE yet','Пока нет подтверждения от VISE','尚未收到 VISE 确认','VISE aún no ha respondido'),'err');

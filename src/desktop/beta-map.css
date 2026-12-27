@@ -1,14 +1,16 @@
 /* A narrow panel leaves the game's own pause map visible. */
 body.vmp-open > :not(#canvas-wrap,#poi-canvas,#labels-layer,#poi-tooltip,#wp-toast,#vm-pause,.vmp-scale,#trip-layer,.vm-bulk){visibility:hidden!important;pointer-events:none!important}
 body.vmp-open #poi-tooltip{z-index:1100;pointer-events:none}
-body.vmp-open #wp-toast{z-index:1150}
-body.vmp-open.vmp-side #wp-toast{max-width:95vw;white-space:normal;bottom:66px}
+body.vmp-open #wp-toast{z-index:1150;box-sizing:border-box;width:max-content;max-width:min(440px,calc(100vw - 28px));white-space:normal;overflow-wrap:anywhere;line-height:1.4;border-radius:14px}
+/* The base toast is anchored at the top. Use only one vertical anchor in the side panel. */
+body.vmp-open.vmp-side #wp-toast{top:auto;bottom:66px}
 .vmp-options{align-items:end;flex-wrap:wrap}
 .vmp-options label{display:flex;flex-flow:column;gap:4px;font-size:12px}
 .vmp-options select{max-width:125px}
 .vmp,.vmp-scale{position:fixed;z-index:1000;display:flex;gap:8px;font:600 13px/1.35 "Segoe UI",sans-serif;color:#edf4ff;box-sizing:border-box;text-align:left;user-select:none;color-scheme:dark}
 .vmp{background:#101626;box-shadow:0 8px 35px #02061477;top:16px;bottom:16px;left:16px;width:min(356px,calc(100vw - 32px));border:1px solid #435068;border-radius:14px;padding:13px;flex-direction:column;overflow:hidden}
 .vmp-side .vmp{inset:0;width:100%;border-radius:0;box-shadow:none;background:#101626}
+body.vmp-side :is(#canvas-wrap,#poi-canvas,#labels-layer,#trip-layer,#poi-tooltip){visibility:hidden!important;pointer-events:none!important}
 .vmp *,.vmp-scale *{box-sizing:border-box}
 .vmp header,.vmp .vmp-tabs,.vmp .vmp-bar,.vmp footer,.vmp .vmp-buttons,.vmp .vmp-detail>div,.vmp .vmp-cat{display:flex;align-items:center;gap:6px;flex:none}
 .vmp header strong{font-size:12px;letter-spacing:2px;color:#88efd9;font-weight:850;margin-right:auto;white-space:nowrap}

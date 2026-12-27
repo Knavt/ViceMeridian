@@ -97,12 +97,12 @@ function unpack(b){
  assert.equal(await total('guaridas'),'8/43');
  await toggle('atms');
  await choice('atms','atm_towable');
- assert.equal(await total('atms'),'121/473');
+ assert.equal(await total('atms'),'133/473');
  await choice('atms','atm_standard');
  assert.deepEqual(await picked('atms'),['atm_standard','atm_towable']);
  assert.equal(await total('atms'),'473/473');
  await choice('atms','atm_standard');
- assert.equal(await page.locator('#filters-badge').textContent(),'129');
+ assert.equal(await page.locator('#filters-badge').textContent(),'141');
  await page.waitForFunction(()=>{
    const choices=new Map(JSON.parse(sessionStorage.getItem('testProfile')||'{}').betaV1?.subFilters);
    return choices.get('atms')==='atm_towable'&&choices.get('guaridas')?.length===2;
@@ -118,16 +118,34 @@ function unpack(b){
  await toggle('cajas_fuertes');
  await choice('cajas_fuertes','claves');
  assert.equal(await page.locator('#filters-badge').textContent(),'102');
+ // This reviewed door belongs to a cottage. Locating it must not enable
+ // every building. Exercise both the category and the global actions.
+ await page.evaluate(()=>window.receivers['leonida-live']({payload:{hasPos:true,updatedAt:Date.now(),x:-1880.7,y:7020.8,z:63.5}}));
+ // The global search skips reference locations, so the nearest tracked
+ // candidate here is a bunker door, another cross-layer code.
+ for(const [selector,title] of [['#fd-sub-cajas_fuertes .fd-sf-near',/Неувядающие листья/],['#btn-nearest-unfound',/Бункер с клонированными телами/]]){
+   await press(selector);
+   assert.match(await page.locator('#info-card').innerText(),title);
+   assert.equal(await page.locator('#filters-badge').textContent(),'102');
+   assert.equal(await page.locator('.fd-cat[data-cat=lugares] .fd-cat-toggle').getAttribute('aria-pressed'),'false');
+ }
+ await page.evaluate(()=>window.receivers['leonida-live']({payload:{hasPos:false,updatedAt:0}}));
  await choice('cajas_fuertes','grandes');
  // 47 of the 76 large safes are already included among the 102 coded locations.
  assert.equal(await page.locator('#filters-badge').textContent(),'131');
  assert.equal(await total('cajas_fuertes'),'131/378');
  await press('.fd-category-actions button:nth-child(2)');
  await toggle('og6_card');
- await choice('og6_card','clubfutbol');await choice('og6_card','unassigned');
+ await choice('og6_card','clubfutbol');await choice('og6_card','manatees');
+ assert.equal(await total('og6_card'),'0/54');
+ await choice('og6_card','manatees');await choice('og6_card','unassigned');
  assert.equal(await page.locator('#filters-badge').textContent(),'141');
+ assert.equal(await total('og6_card'),'141');
  await choice('og6_card','allLocations');assert.deepEqual(await picked('og6_card'),['allLocations']);
  assert.equal(await page.locator('#filters-badge').textContent(),'593');
+ await page.locator('#search').fill('Последний чаптер');
+ assert.equal(await page.locator('#search-results .sr-tag').filter({hasText:'Базы банд'}).count(),4);
+ await page.locator('#search').fill('');
  await press('.fd-category-actions button:last-child');
  await page.evaluate(()=>window.receivers['vm-pause-map']({payload:'toggle'}));
  await page.locator('#vm-pause input[type=search]').waitFor();
@@ -135,8 +153,26 @@ function unpack(b){
  await page.setViewportSize({width:370,height:720});
  await search.fill('scoop');await page.waitForFunction(()=>document.querySelector('.vmp-row')?.innerText.toLowerCase().includes('scoop'));
  await rows.first().click();
- await page.locator('.vmp-go').click();
- assert(await page.evaluate(()=>window.calls.some(([cmd,p])=>cmd==='set_waypoint'&&Number.isFinite(p.x))));
+ for(const [width,height,shortcut] of [[370,720,false],[445,1420,true],[320,568,true]]){
+   await page.setViewportSize({width,height});
+   const before=await page.evaluate(()=>{
+     document.querySelector('#wp-toast').classList.remove('show');
+     return window.calls.filter(([cmd])=>cmd==='set_waypoint').length;
+   });
+   if(shortcut)await page.keyboard.press('F7');
+   else await page.locator('.vmp-go').click();
+   await page.waitForFunction(n=>window.calls.filter(([cmd,p])=>cmd==='set_waypoint'&&Number.isFinite(p.x)).length>n&&
+     document.querySelector('body.vmp-side #wp-toast.show')?.textContent.trim(),before);
+   const size=await page.locator('#wp-toast').evaluate(async toast=>{
+     if(toast.textContent.includes('до запуска GTA'))throw Error('Paused GPS is not proof of a closed game');
+     await Promise.allSettled(toast.getAnimations().map(a=>a.finished));
+     const r=toast.getBoundingClientRect(),actions=document.querySelector('.vmp-buttons').getBoundingClientRect();
+     return {x:r.x,y:r.y,w:r.width,h:r.height,gap:actions.top-r.bottom,overflow:toast.scrollWidth-toast.clientWidth};
+   });
+   assert(size.h>0&&size.h<=90&&size.w>0&&size.w<=width-24&&size.overflow<=1,JSON.stringify(size));
+   assert(Math.abs(size.x+size.w/2-width/2)<1&&size.y>=0&&size.gap>=6&&size.gap<=40,JSON.stringify(size));
+ }
+ await page.setViewportSize({width:370,height:720});
  await page.locator('.vmp-buttons button').last().click();
  await page.waitForFunction(()=>document.querySelector('.vmp-buttons')?.childElementCount===0);
  await page.locator('.vmp-bar input').uncheck();

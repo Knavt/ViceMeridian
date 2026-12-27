@@ -102,12 +102,13 @@ const atm=desktop.categories.find(c=>c.id==='atms');
 assert(!desktop.categories.some(c=>c.id==='og6_towatm'));
 const standard=desktop.items.filter(p=>p.c==='atms'&&p.sf==='atm_standard');
 const towable=desktop.items.filter(p=>p.c==='atms'&&p.sf==='atm_towable');
-assert.deepEqual([atm.count,standard.length,towable.length],[473,352,121]);
+assert.deepEqual([atm.count,standard.length,towable.length],[473,340,133]);
+assert.equal(towable.filter(p=>rows.get(p.id).c==='og6_towatm').length,121);
 assert.notEqual(towable[0].ic,atm.icon);
 assert.equal(sources[towable[0].ic],native['blip_ambient_atm.png']);
 assert.equal(sources[atm.icon],native['blip_ambient_atm.png']);
 for(const p of [...standard,...towable]){
- const tow=rows.get(p.id).c==='og6_towatm';
+ const tow=p.sf==='atm_towable';
  assert.equal(sprite(p),tow?'blip_robbery_atm':'blip_ambient_atm',p.id);
  assert.equal(readRGB(p),tow?0x49ac59:0xd9e6f9,p.id);
  assert.equal(symbolColor(displaySymbol(p.ic||atm.icon,true)),tow?'#49ac59':'#d9e6f9',p.id);

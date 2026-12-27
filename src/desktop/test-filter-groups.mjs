@@ -25,6 +25,9 @@ const dual=items.filter(p=>p.c==='og6_towatm'&&p.extraCat==='atms');
 const towIds=new Set(items.filter(p=>p.c==='og6_towatm').map(p=>p.id));
 assert.equal(dual.length,8);
 assert.equal(towIds.size,121);
+for(const id of ['atm_-319_-1024','atm_-904_-108','atm_-665_-792','atm_-854_-989',
+ 'atm_1500_1827','atm_1515_1809','atm_1709_1348','atm_1595_418',
+ 'atm_1730_63','atm_1355_508','atm_-6965_325','atm_-1450_2783'])towIds.add(id);
 
 addFilterGroups(categories,items);
 const cats=byId(categories),points=byId(items);
@@ -53,7 +56,7 @@ assert.deepEqual(snapshot.get('atms'),['atm_standard','atm_towable']);
 assert.equal(choices.get('atms'),'atm_standard');
 toggleChoice(selected,choices,'atms','atm_standard');
 assert(!selected.has('atms')&&!choices.has('atms'));
-assert.deepEqual(sizes('atms'),{atm_standard:352,atm_towable:121});
+assert.deepEqual(sizes('atms'),{atm_standard:340,atm_towable:133});
 assert.deepEqual(sizes('guaridas'),{
  gang_king:3,gang_kolt:5,gang_m7:2,gang_polilla:2,gang_final:4,
  gang_s4s:5,gang_ptt:3,gang_guardia:3,gang_criminal:13,gang_other:3
@@ -70,6 +73,16 @@ for(const id of ['atms','guaridas']){
 }
 assert.equal(cats.get('atms').count,473);
 assert.equal(cats.get('guaridas').count,43);
+assert.equal(sizes('arcades').mini_golf,3);
+assert.equal(sizes('armas_unicas').other_weapon,69);
+assert.equal(sizes('zonas_poi').site_race,30);
+for(const id of ['arcades','armas_unicas','zonas_poi']){
+ const all=items.filter(p=>p.c===id||p.extraCat===id);
+ for(const p of all)assert(cats.get(id).subfilters.some(s=>s.id===p.sf||s.id===p.alsoSf),p.id);
+ for(const s of cats.get(id).subfilters)assert.equal(s.count,all.filter(p=>p.sf===s.id||p.alsoSf===s.id).length,s.id);
+}
+assert.equal(points.get('v_0xa89e2559_-279_3736').sf,'site_other');
+assert.equal(points.get('miss_prol_lucia_pistol').sf,'Prólogo');
 assert(!items.some(p=>p.c==='og6_towatm'||p.extraCat==='og6_towatm'||p.extraCat==='atms'));
 for(const p of items.filter(p=>p.c==='atms')){
  assert.equal(p.trackable,tracked.get(p.id));
@@ -106,4 +119,4 @@ const fixtures=[
 addFilterGroups([{id:'guaridas'},{id:'atms',trackable:false},{id:'og6_towatm',trackable:true}],fixtures);
 assert.deepEqual(fixtures.map(p=>p.sf),['atm_standard','atm_towable','atm_towable','gang_other']);
 assert.deepEqual(fixtures.slice(0,3).map(p=>p.trackable),[false,true,false]);
-console.log('PASS 43 gang locations, 39 operations, 352 regular and 121 towable ATM pins, 11164 goals');
+console.log('PASS 43 gang locations, 39 operations, 340 regular and 133 towable ATM pins, 11164 goals');

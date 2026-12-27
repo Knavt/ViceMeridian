@@ -41,6 +41,12 @@ function indexCatalog(items){
  const index=[];
  for(const p of items){
    const names=new Set(),extra=new Set();
+   // Base names need not mention their gang. Include the translated filter
+   // labels in both desktop and pause-map searches.
+   if(p.c==='guaridas'||p.c==='atms'){
+     const section=catById.get(p.c)?.subfilters?.find(s=>s.id===p.sf);
+     for(const label of section?.names||[])extra.add(catalogKey(label));
+   }
    for(const point of [p,p.alt,p.safeLabel]){
      if(!point)continue;
      const row=catalogEntry(point);

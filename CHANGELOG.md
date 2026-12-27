@@ -1,5 +1,13 @@
 # ViceMeridian
 
+## 2.2.3 · Windows x64
+
+- Enable “Set route waypoint in game” to send the destination to GPS when you plan or rebuild a route. If the game is paused, the app waits for a fresh GPS reading.
+- Reduced GPU use in the map panel, kept GPS messages above the buttons and added panel shortcuts to Help.
+- Fixed nearest-pin selection for code locations and collection counts across multiple card sets. Search for a gang by name to find its bases.
+- Corrected 56 names, one description and 81 map pin heights. Card series no longer appear as districts.
+- Marked 12 more ATM groups in green. Of the 473 ATM pins, 133 include a towable machine and 340 are standard.
+
 ## 2.2.2 · Windows x64
 
 - Aligned filter counts and added multiple selections within a category. Selections return when you reopen the app or load a saved preset.

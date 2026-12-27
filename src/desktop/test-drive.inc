@@ -61,7 +61,8 @@
  live();click('vm-from-player');await waitPlan();
  ensure(trip.start.gps&&!trip.legs[0].origin,'GPS start');
  live();ensure(el('vm-auto-wp').checked,'auto by default');click('vm-plan');await waitPlan();
- ensure(sent.length===0&&trip.start.gps&&player.z===0,'no first point');
+ ensure(sent.length===1&&sent[0][0]===trip.legs[0].stop.x&&sent[0][1]===trip.legs[0].stop.y&&sent[0][3]&&trip.start.gps&&player.z===0,'rebuilt route sends its first stop');
+ sent.length=0;
  click('vm-skip-leg');await waitPlan();ensure(trip.legs.length===5&&sent.length===0,'skip');
  const manual=trip.legs[0].stop.id;foundSet.add(manual);updateProgressUI();await waitPlan();
  ensure(trip.legs.length===4&&!sent.length,'manual');

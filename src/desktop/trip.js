@@ -141,9 +141,9 @@ function initTrips(){
    only.disabled=auto.checked||(!mine&&hideFound);
    only.checked=only.disabled||disk.tripUnfound!==false;
    fromPlayer.nextElementSibling.textContent=t('Start at player when GPS is available','Старт от игрока при наличии GPS','有定位时从玩家位置出发','Salir del jugador si hay GPS');
-   auto.nextElementSibling.textContent=t('Next GPS pin after pickup','Следующая метка в игре после подбора','拾取后发送下个目标点','Siguiente destino al recoger');
+   auto.nextElementSibling.textContent=t('Set route waypoint in game','Ставить метку маршрута в игре','在游戏中设置路线目标点','Marcar el destino en el juego');
    ui('route-tip').textContent=auto.checked?
-     t('Automatic and manual finds.','При ручной и автоматической отметке.','支持手动与自动标记。','Para marcas manuales y automáticas.'):
+     t('On plan, rebuild and pickup.','При построении, перестроении и после подбора.','规划、重新规划和拾取后发送。','Al calcular, recalcular y recoger.'):
      mine?t('Add places from their cards.','Добавляйте точки из карточек.','在地点卡片中添加。','Añade lugares desde sus fichas.'):
      t('Uses active filters and subfilters.','Учитываются включённые категории и подфильтры.','使用已启用的类别和筛选条件。','Usa las categorías y los filtros activos.');
    if(pending.some(p=>portalStep(p)!==undefined)){
@@ -154,7 +154,7 @@ function initTrips(){
    build.disabled=busy||!pending.length;
    reset.hidden=!running;reset.textContent=t('Stop','Сбросить','停止','Detener');
    const gps=trip?trip.start.gps:fromPlayer.checked&&freshStart(true).gps;
-   const source=gps?t('Player GPS','От игрока · GPS','玩家定位','GPS del jugador'):
+   const source=trip?.start.previous?t('From previous stop','От предыдущей точки','从上一站出发','Desde la parada anterior'):gps?t('Player GPS','От игрока · GPS','玩家定位','GPS del jugador'):
      t('Start at the first pin','Старт с первой метки','从第一个标记出发','Salida desde la primera marca');
    const first=nextLeg();
    info.textContent=message||source;
@@ -169,7 +169,7 @@ function initTrips(){
        (trip.total/1000).toFixed(1)+t(' km',' км',' 公里',' km');
      info.textContent=source+' · '+exact+' · '+distance+
        '\n'+t('Dashed = off road','Пунктир — вне дорог','虚线为非道路路段','Discontinua = sin carretera');
-     next.textContent=(gps?'① ':'② ')+tripName(first.stop)+' · '+Math.round(first.meters)+t(' m',' м',' 米',' m');
+     next.textContent=(trip.legs[0].origin?'② ':'① ')+tripName(first.stop)+' · '+Math.round(first.meters)+t(' m',' м',' 米',' m');
      skip.textContent=t('Skip','Пропустить','跳过','Omitir');
    }
    renderList(trip?trip.legs.map(l=>l.stop):mine?portalOrder(entries()):[]);
@@ -181,12 +181,16 @@ function initTrips(){
    if(infoCard.style.display==='block'){hideInfoCard();panel.hidden=false}
    else panel.hidden=!panel.hidden;update();
  }
- function planTrip(stops,permit=null){
+ function planTrip(stops,permit=null,requested=null){
    cancel();running=true;prior=stops;lastSource=sourceKey();
    if(permit){const left=new Set(stops);stops=itinerary.filter(p=>left.has(p))}
    itinerary=stops;
    if(!stops.length){message=t('Route complete','Маршрут завершён','路线完成','Ruta terminada');update();return}
    const fix=fromPlayer.checked?freshStart(true):null;
+   // When continuing a pinned route the completed stop is the origin.
+   // The next uncollected stop must not become a second origin.
+   const previous=permit&&byId.get(permit.id);
+   const departure=fix?.gps?fix:previous?{x:previous.x,y:previous.y,z:previous.mapZ??previous.z,gps:false,previous:true}:null;
    busy=true;update();
    const id=generation;
    const fail=()=>{if(id!==generation)return;stop();message=t('Route unavailable','Ошибка расчёта','路线不可用','Ruta no disponible');update()};
@@ -198,23 +202,25 @@ function initTrips(){
        worker.terminate();tripWorker=null;busy=false;
        for(const leg of data.legs)leg.stop=stops[leg.index];
        const origin=data.legs[0].stop;
-       const start=fix?.gps?fix:{x:origin.x,y:origin.y,z:origin.mapZ??origin.z,gps:false};
+       const start=departure||{x:origin.x,y:origin.y,z:origin.mapZ??origin.z,gps:false};
        itinerary=data.legs.map(l=>l.stop);
        trip={...data,start};tripRev++;update();markRenderDirty();
-       if(permit)afterPickup(permit,id).catch(console.error);
+       if(permit||requested)sendTarget(permit||requested,id).catch(console.error);
      };
      worker.onerror=fail;
-     worker.postMessage({start:fix?.gps?fix:null,stops:stops.map(routePoint),roads:routeRoads,ordered:!!permit});
+     worker.postMessage({start:departure,stops:stops.map(routePoint),roads:routeRoads,ordered:!!permit});
    }catch{fail()}
  }
- async function afterPickup(proof,id){
-   await proof.saved;
+ function gpsTicket(){return {ticket:++paintTicket,wp:wpRequest,session:vmGameSession}}
+ async function sendTarget(proof,id){
+   if(proof.saved)await proof.saved;
    // A minimized WebView may have no paint frames. Commit and GPS freshness are independent.
    const current=()=>id===generation&&proof.ticket===paintTicket&&trip&&auto.checked&&
-     foundSet.has(proof.id)&&wpRequest===proof.wp&&!trip.legs.some(l=>l.stop.id===proof.id);
+     wpRequest===proof.wp&&(!proof.session||vmGameSession===proof.session)&&
+     (!proof.id||(foundSet.has(proof.id)&&!trip.legs.some(l=>l.stop.id===proof.id)));
    for(let i=0;current()&&i<=360;i++){
      if(freshStart().gps){
-       const p=trip.legs[0].stop;
+       const p=(nextLeg()||trip.legs[0]).stop;
        if(!p.id||!foundSet.has(p.id))await setGameWaypoint(p.x,p.y,p.gameZ??p.mapZ??p.z??10,tripName(p),true);
        return;
      }
@@ -231,7 +237,7 @@ function initTrips(){
      if(target&&proof===target&&target!==id&&trip?.legs[0]?.origin)skipped.add(trip.legs[0].stop);
      const commit=saved||Promise.resolve().then(()=>flushProgress());
      commit.catch(console.error);
-     progress({id:proof,saved:commit,ticket:++paintTicket,wp:wpRequest});
+     progress({id:proof,saved:commit,...gpsTicket()});
    }else progress();
  }
  function sourceKey(){return mine?'mine':JSON.stringify([[...enabledCats].sort(),[...activeSubFilters],hideFound])}
@@ -259,7 +265,13 @@ function initTrips(){
    else update();
  };
  auto.onchange=()=>{invalidateGPS();disk.tripAutoNext=auto.checked;writeProgress();progress()};
- build.onclick=()=>{skipped.clear();planTrip(eligible())};
+ build.onclick=()=>{
+   skipped.clear();
+   // Only the explicit button can send a new first target. Background
+   // recalculations (filters, edits and undo) must not overwrite manual GPS.
+   const requested=auto.checked&&(player.live||vmGameSession)?gpsTicket():null;
+   planTrip(eligible(),null,requested);
+ };
  reset.onclick=()=>{stop();update()};
  next.onclick=()=>visit(nextLeg()?.stop);
  skip.onclick=()=>{

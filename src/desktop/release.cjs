@@ -25,6 +25,9 @@ module.exports=(html,read)=>{
  edit("const sfActive = activeSubFilters.get(it.c);\n    if (sfActive && sfActive !== 'all' && it.sf !== sfActive && !(selectedPoi && selectedPoi.id === it.id)) continue;","");
  edit("if (it.c !== onlyCat && it.extraCat !== onlyCat) continue;","if (!filterMember(it,onlyCat,onlySf)) continue;");
  edit("if (onlySf && onlySf !== 'all' && it.sf !== onlySf) continue;", '');
+ // A code or secondary membership can belong to another primary category.
+ // A global nearest search already limits candidates to the active layers.
+ edit('enabledCats.add(best.c);','if(onlyCat)enabledCats.add(onlyCat);');
  edit('const {trackTotal,trackFound,catFoundCounts}=spatial.counts(foundSet);',
    'const {trackTotal,trackFound,catFoundCounts}=collectionCounts();');
  edit('for(const p of poiItems)if(isTracked(p)){','for(const p of progressItems())if(isTracked(p)){');
@@ -41,6 +44,7 @@ module.exports=(html,read)=>{
    }`);
  edit('if (e.button === 2 || e.ctrlKey) manualPitch = true;', 'if (e.ctrlKey && e.button !== 2) manualPitch = true;');
  edit("    openPoiCard(hit.poi);", "    if(vmPauseMap.active())vmPauseMap.click(hit);else openHitCard(hit);");
+ edit('renderer.setAnimationLoop(now => {', 'renderer.setAnimationLoop(now => {\n  if (!vmPauseMap.frameDue(now)) return;');
  edit("function renderPoiCanvas(W,H,dist,now){","function renderPoiCanvas(W,H,dist,now){if(vmPauseMap.active()){batchOn=false;vmPauseMap.paint(W,H,dist);return;}");
  edit("    const poi = hit.poi;\n    hoveredPoi = poi;", "    if(vmPauseMap.active()&&hit.group){vmPauseMap.tip(hit);return;}\n    const poi = hit.poi;\n    hoveredPoi = poi;");
  edit('renderPoiCanvas(W, H, dist, now);tripPaint++;','renderPoiCanvas(W, H, dist, now);tripPaint++;vmLevels(dist,now);');

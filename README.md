@@ -19,7 +19,7 @@
 
 Expand a category with its arrow, then select several filters. Click a selected filter again to remove it. ViceMeridian restores your selection when you reopen the app. The counts line up across categories and their nested options.
 
-Choose several gangs to compare their hideouts among 43 locations. Under **ATMs**, choose from 352 standard and 121 towable ATM pins. Where two pins overlap, the green towable ATM symbol appears on top.
+Choose several gangs to compare their hideouts among 43 locations. Under **ATMs**, choose from 340 standard pins and 133 green pins. The green pins include 12 groups with a towable machine. Where two pins overlap, the green ATM symbol appears on top.
 
 ## Explore street by street
 
@@ -63,10 +63,14 @@ Want the map on your phone? Open **Settings → Wi-Fi**, start sharing and scan 
 | Mark the remaining items in a category | Right-click its name and confirm. This includes hidden items and creates a backup. |
 | Rotate the map | Hold the right mouse button and drag |
 | Switch to the overhead map / center on the player | **Space** / **C** |
-| Place a personal pin / set a waypoint | **M** / **F** |
-| Open the game panel / search it / close it | **Alt + M** / **Ctrl + F** / **Esc** |
+| Place a personal pin / set a waypoint | **M**, then click / **F**, then click |
+| Clear the GPS waypoint / open route planner | **Shift + F** / **R** |
+| Open the map panel with the game focused / search it / close it | **Alt + M** / **Ctrl + F** / **Esc** |
 | Send the selected stop to GPS / toggle its status in the panel | **F7** / **F8** |
 | Show or hide the desktop window | **Ctrl + Shift + M** |
+| VISE quick menu in game / GPS / mark found / close | **Alt + N** / **Enter** / **F8** / **Backspace** |
+
+These are the defaults. Check **Settings → Game → Game map** to view or change panel shortcuts. The pink book beside **More** opens **Album**.
 
 [Route planning](docs/routes.md) · [Build and test](src/desktop/README.md) · [Changes](CHANGELOG.md) · [Credits and licensing](docs/NOTICE.md)
 
