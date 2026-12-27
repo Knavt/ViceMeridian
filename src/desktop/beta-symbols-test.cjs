@@ -3,11 +3,14 @@
 const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs');
 const {merge,applyRevision}=require('./collections.mjs'),{installPack}=require('./packs.mjs');
 const {assignSymbols}=require('./symbols.mjs');
+const {groupMarkers}=require('./marker-groups.mjs'),{addFilterGroups}=require('./filter-groups.mjs');
 const {catalog,pois:db}=require('../../.github/scripts/database.cjs').build(path.resolve(__dirname,'../..'),{});
 const merged=merge(db,catalog.layer,catalog.tracker.weapons);
 applyRevision(db,merged,catalog.revision);
 installPack(db,catalog.patch,new Set());
 const native=require('./native-icons.cjs')();
+const desktop=groupMarkers(db.categories,db.items.map(p=>({...p})));
+addFilterGroups(desktop.categories,desktop.items);
 assignSymbols(db,native);
 
 const code=fs.readFileSync(path.join(__dirname,'beta-symbols.js'),'utf8');
@@ -88,3 +91,30 @@ for(const p of db.items){
 }
 assert(colors.size>=10);
 console.log('Verified RGB palette on all markers:',colors.size,'colours',Object.fromEntries([...colors].map(([rgb,count])=>[rgb.toString(16),count])));
+
+// Check the Windows view after the two ATM layers have become subfilters.
+const markerUI=fs.readFileSync(path.join(__dirname,'marker-ui.js'),'utf8');
+const {icons,order}=new Function('assignSymbols','nativeIcons',
+ markerUI.slice(markerUI.indexOf('function vmDesktopSymbols('),markerUI.indexOf('async function preloadIcons('))+
+ 'return {icons:vmDesktopSymbols,order:vmOrderAtmPins}')(assignSymbols,native);
+const sources=icons(desktop.categories,desktop.items);
+const atm=desktop.categories.find(c=>c.id==='atms');
+assert(!desktop.categories.some(c=>c.id==='og6_towatm'));
+const standard=desktop.items.filter(p=>p.c==='atms'&&p.sf==='atm_standard');
+const towable=desktop.items.filter(p=>p.c==='atms'&&p.sf==='atm_towable');
+assert.deepEqual([atm.count,standard.length,towable.length],[473,352,121]);
+assert.notEqual(towable[0].ic,atm.icon);
+assert.equal(sources[towable[0].ic],native['blip_ambient_atm.png']);
+assert.equal(sources[atm.icon],native['blip_ambient_atm.png']);
+for(const p of [...standard,...towable]){
+ const tow=rows.get(p.id).c==='og6_towatm';
+ assert.equal(sprite(p),tow?'blip_robbery_atm':'blip_ambient_atm',p.id);
+ assert.equal(readRGB(p),tow?0x49ac59:0xd9e6f9,p.id);
+ assert.equal(symbolColor(displaySymbol(p.ic||atm.icon,true)),tow?'#49ac59':'#d9e6f9',p.id);
+}
+for(const key of ['poi','it']){
+ const other={c:'bancos'},selected=standard[1],hovered=towable[1];
+ const pins=[towable[0],other,selected,standard[0],hovered,towable[2],standard[2]].map(p=>({[key]:p}));
+ order(pins,selected,hovered);
+ assert.deepEqual(pins.map(row=>row[key]),[standard[0],other,selected,standard[2],hovered,towable[0],towable[2]]);
+}

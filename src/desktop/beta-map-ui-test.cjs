@@ -38,7 +38,8 @@ function unpack(b){
  await page.addInitScript(()=>{
    window.calls=[];window.receivers={};
    window.__TAURI__={core:{invoke:async(cmd,param)=>{
-     if(cmd==='load_progress')return JSON.stringify({lang:'ru',onboarded:true,goals:{1:100},betaGameV1:{enabled:true,blips:true,controls:true}});
+     if(cmd==='load_progress')return sessionStorage.getItem('testProfile')||JSON.stringify({lang:'ru',onboarded:true,goals:{1:100},betaGameV1:{enabled:true,blips:true,controls:true}});
+     if(cmd==='save_progress'){sessionStorage.setItem('testProfile',param.json);return}
      if(cmd==='get_live_state')return {hasPos:false,updatedAt:0};
      if(cmd==='is_marker_preview'||cmd==='wifi_requested')return false;
      if(cmd==='check_database')return {digest:window.testDatabase};
@@ -84,6 +85,50 @@ function unpack(b){
  await page.locator('.vm-bulk button').first().click();
  await page.waitForFunction(()=>!document.querySelector('.vm-bulk'));
  assert.equal(await page.evaluate(()=>window.calls.filter(([k])=>k==='checkpoint').length),0);
+ const press=selector=>page.locator(selector).evaluate(b=>b.click());
+ const toggle=id=>press('.fd-cat[data-cat="'+id+'"] .fd-expand');
+ const choice=(id,sf)=>press('#fd-sub-'+id+' [data-sf="'+sf+'"]');
+ const picked=id=>page.locator('#fd-sub-'+id+' [data-sf][aria-pressed=true]').evaluateAll(rows=>rows.map(b=>b.dataset.sf));
+ const total=id=>page.locator('.fd-cat[data-cat="'+id+'"] .fd-cnt').textContent();
+ await press('.fd-category-actions button:nth-child(2)');
+ await toggle('guaridas');
+ await choice('guaridas','gang_king');await choice('guaridas','gang_kolt');
+ assert.deepEqual(await picked('guaridas'),['gang_king','gang_kolt']);
+ assert.equal(await total('guaridas'),'8/43');
+ await toggle('atms');
+ await choice('atms','atm_towable');
+ assert.equal(await total('atms'),'121/473');
+ await choice('atms','atm_standard');
+ assert.deepEqual(await picked('atms'),['atm_standard','atm_towable']);
+ assert.equal(await total('atms'),'473/473');
+ await choice('atms','atm_standard');
+ assert.equal(await page.locator('#filters-badge').textContent(),'129');
+ await page.waitForFunction(()=>{
+   const choices=new Map(JSON.parse(sessionStorage.getItem('testProfile')||'{}').betaV1?.subFilters);
+   return choices.get('atms')==='atm_towable'&&choices.get('guaridas')?.length===2;
+ });
+ await page.reload();await page.waitForFunction(()=>window.receivers['vm-pause-map']!==undefined);
+ await toggle('guaridas');await toggle('atms');
+ assert.deepEqual(await picked('guaridas'),['gang_king','gang_kolt']);
+ assert.deepEqual(await picked('atms'),['atm_towable']);
+ await choice('guaridas','gang_king');assert.deepEqual(await picked('guaridas'),['gang_kolt']);
+ await choice('guaridas','gang_kolt');assert.deepEqual(await picked('guaridas'),[]);
+ await choice('guaridas','all');assert.deepEqual(await picked('guaridas'),['all']);
+ await press('.fd-category-actions button:nth-child(2)');
+ await toggle('cajas_fuertes');
+ await choice('cajas_fuertes','claves');
+ assert.equal(await page.locator('#filters-badge').textContent(),'102');
+ await choice('cajas_fuertes','grandes');
+ // 47 of the 76 large safes are already included among the 102 coded locations.
+ assert.equal(await page.locator('#filters-badge').textContent(),'131');
+ assert.equal(await total('cajas_fuertes'),'131/378');
+ await press('.fd-category-actions button:nth-child(2)');
+ await toggle('og6_card');
+ await choice('og6_card','clubfutbol');await choice('og6_card','unassigned');
+ assert.equal(await page.locator('#filters-badge').textContent(),'141');
+ await choice('og6_card','allLocations');assert.deepEqual(await picked('og6_card'),['allLocations']);
+ assert.equal(await page.locator('#filters-badge').textContent(),'593');
+ await press('.fd-category-actions button:last-child');
  await page.evaluate(()=>window.receivers['vm-pause-map']({payload:'toggle'}));
  await page.locator('#vm-pause input[type=search]').waitFor();
  const search=page.locator('.vmp-find input'),rows=page.locator('.vmp-row');
@@ -100,7 +145,13 @@ function unpack(b){
  await rows.first().click({button:'right'});
  assert.match(await page.locator('.vmp-buttons').innerText(),/Найдено/);
  await page.locator('.vmp-tabs button').nth(1).click();
- assert.equal(await page.locator('.vmp-cat').count(),69);
+ assert.equal(await page.locator('.vmp-cat').count(),68);
+ await page.locator('.vmp-label').filter({hasText:'Базы банд'}).locator('..').locator('.vmp-expand').click();
+ await page.locator('.vmp-sub [data-sf=gang_king]').click();
+ await page.locator('.vmp-sub [data-sf=gang_m7]').click();
+ assert.equal(await page.locator('.vmp-sub [data-sf][aria-pressed=true]').count(),2);
+ await page.locator('.vmp-sub [data-sf=all]').click();
+ await page.locator('.vmp-expand[aria-expanded=true]').click();
  await page.locator('.vmp-label').first().click();
  assert.equal(await page.locator('.vmp-sub').count(),0);
  await page.locator('.vmp-expand').first().click();assert(await page.locator('.vmp-sub button').count()>=2);

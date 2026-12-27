@@ -62,7 +62,7 @@ function buildBatch(dist,reset=false){
    const isFound=foundSet.has(it.id);
    if(hideFound&&(isFound||vmCardDone(it)))continue;
    const cat=catById.get(it.c),isPortal=it.c==='portal';
-   const dense=it.c==='og6_loot'||it.c==='cajas_fuertes'||it.c==='lugares'||it.c==='bares_comida'||it.c==='atms';
+   const dense=it.c==='og6_loot'||it.c==='cajas_fuertes'||it.c==='lugares'||it.c==='bares_comida'||(it.c==='atms'&&it.sf!=='atm_towable');
    const sz=isPortal?(level===2?20:25):level===2?(dense?8:16):level?(dense?16:21):25;
    const icon=pinIcon(it,cat,isFound);
    const fill=symbolColor(icon,it.fill||cat?.color);
@@ -89,6 +89,7 @@ function buildBatch(dist,reset=false){
    }
    batchList.push({poi:it,sx:0,sy:0,r:Math.max(sz*.62,11),offset,slot:slots.get(id),opacity:isFound?.62:1});
  }
+ if(enabledCats.has('atms'))vmOrderAtmPins(batchList);
  if(slots.size!==initialSize)batchTex.needsUpdate=true;
 }
 function drawBatch(W,H,dist,now){

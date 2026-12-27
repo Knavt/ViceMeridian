@@ -30,6 +30,6 @@ module.exports=source=>{
  if(!source.includes("saveFound();updateProgressUI();"))throw Error('Journal hook');
  source=source.replace("saveFound();updateProgressUI();","saveFound(false,false);updateProgressUI();");
  if(!source.includes("vmBlank=()=>({found"))throw Error('Journal hook');
- source=source.replace("vmBlank=()=>({found","vmBlank=()=>({betaV1:{},tripAutoNext:true,found");
+ source=source.replace("vmBlank=()=>({found","vmBlank=()=>({betaV1:{},cats:null,tripAutoNext:true,found");
  return source;
 };

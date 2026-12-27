@@ -27,8 +27,9 @@ const vmToolsRules=(()=>{
      const [cat,id]=tuple;
      if(!categories.has(cat)||sub.has(cat))return null;
      if(id==='all')continue;
-     if(!(cat==='og6_card'&&id==='allLocations')&&!categories.get(cat).subfilters?.some(f=>f.id===id))return null;
-     sub.set(cat,id);
+     const choice=normalChoice(categories.get(cat),id);
+     if(!choice)return null;
+     sub.set(cat,choice);
    }
    const filters={};
    for(const [key,value] of Object.entries(row.filters)){
@@ -214,7 +215,7 @@ function vmBetaFields(grid,fields){
 }
 function vmToolsApply(view){
  enabledCats.clear();for(const id of view.cats)if(catById.has(id))enabledCats.add(id);
- activeSubFilters.clear();for(const [k,v] of view.sub)if(catById.has(k))activeSubFilters.set(k,v);
+ activeSubFilters.clear();for(const [k,v] of restoreChoices(view.sub,catById))activeSubFilters.set(k,v);
  vmCriteria={...view.filters};setHideFound(view.hideFound);
  activeKey=null;buildFilterDrawer();dropHiddenSelection();vmRefresh();
  if(vmDlg.open)vmDlg.close();
@@ -225,7 +226,7 @@ function vmBetaCyclePreset(delta=1){
  const all=vmToolsViews(),pins=all.filter(v=>v.pinned),views=pins.length?pins:all;
  if(!views.length||vmSwitching||!vmReady)return '';
  const matches=v=>v.cats.length===enabledCats.size&&v.cats.every(id=>enabledCats.has(id))&&
-   v.sub.length===activeSubFilters.size&&v.sub.every(([k,x])=>activeSubFilters.get(k)===x)&&
+   v.sub.length===activeSubFilters.size&&v.sub.every(([k,x])=>JSON.stringify(activeSubFilters.get(k))===JSON.stringify(x))&&
    Object.keys(v.filters).length===Object.keys(vmCriteria).length&&
    Object.entries(v.filters).every(([k,x])=>vmCriteria[k]===x)&&v.hideFound===hideFound;
  let i=views.findIndex(v=>v.name===vmToolsLast&&matches(v));
@@ -295,6 +296,7 @@ function vmBetaPresets(main,draft=()=>vmCriteria){
      if(parsed?.views?.length+vmToolsViews().length>40)return feedback(full,true);
      if(Array.isArray(parsed?.views))for(const view of parsed.views){
        if(Array.isArray(view?.cats)&&view.cats.length<=200)view.cats=groupLayers(view.cats,poiData.categories);
+       migrateAtms(view);
      }
      const rows=vmToolsRules.mergeViews(vmToolsViews(),parsed,catById,options());
      if(!rows)throw Error();

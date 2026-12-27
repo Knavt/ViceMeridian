@@ -11,7 +11,9 @@ function vmTrackSession(s){
  }
  updateLiveUI();updateClock();checkProximityRadar(true);markRenderDirty();
 }
-import {merge,applyRevision,collect,resolveFound,inSubfilter,cardProgress,cardLabels,isCardReport,cardStops,selectedCardKeys,searchTerms} from './collections.js';
+import {merge,applyRevision,collect,resolveFound,inSubfilter as matchesOne,cardProgress,cardLabels,isCardReport,cardStops,selectedCardKeys,searchTerms} from './collections.js';
+import {hasChoice,normalChoice,toggleChoice,migrateAtms,restoreChoices} from './filter-selection.js';
+import {addFilterGroups} from './filter-groups.js';
 const [bundle,translations,savedMarkers,initialPhotos]=await Promise.all([
  vmData('catalog'),
  vmData('descriptions'),
@@ -96,11 +98,11 @@ const canonical=id=>aliasMap.get(id)||id;
 function genericBox(p){
  return p.c==='og6_loot'&&/^Caja \/ lockbox robable en /.test(p.d||'');
 }
-function codeView(cat,sf){
- return cat==='cajas_fuertes'&&sf==='claves';
+function inSubfilter(p,sf){
+ return Array.isArray(sf)?sf.some(id=>matchesOne(p,id)):matchesOne(p,sf);
 }
 function filterMember(p,cat,sf){
- if(codeView(cat,sf))return codeFilterPoint(p);
+ if(cat==='cajas_fuertes'&&hasChoice(sf,'claves')&&codeFilterPoint(p))return true;
  return (p.c===cat||p.extraCat===cat)&&inSubfilter(p,sf);
 }
 function revealCategory(p){
@@ -124,15 +126,13 @@ function* progressItems(){
  }
  yield* editions.values();
 }
-function codeViewActive(){
- return enabledCats.has('cajas_fuertes')&&activeSubFilters.get('cajas_fuertes')==='claves';
+function codeViewActive(enabled,subsets){
+ return enabled.has('cajas_fuertes')&&hasChoice(subsets.get('cajas_fuertes'),'claves');
 }
-function viewSubfilter(p,sf){
- return inSubfilter(p,sf)||(!!p.doorCode&&codeViewActive());
-}
-function visibleInGroup(p){
- if((lockCard(p)||p.doorCode)&&codeViewActive())return codeFilterPoint(p);
- return enabledCats.has(p.c)||(!!p.extraCat&&enabledCats.has(p.extraCat));
+function visibleInGroup(p,enabled=enabledCats,subsets=activeSubFilters){
+ return enabled.has(p.c)&&inSubfilter(p,subsets.get(p.c))||
+   !!p.extraCat&&enabled.has(p.extraCat)&&inSubfilter(p,subsets.get(p.extraCat))||
+   !!p.doorCode&&codeViewActive(enabled,subsets);
 }
 import {markerIndex as makeMapIndex} from './map-index.js';
 import {groupLayers,groupMarkers,isProgressPoint} from './marker-groups.js';
@@ -185,7 +185,7 @@ function countActive(){
  if(key!==activeKey){
    activeKey=key;activeTotal=0;
    for(const p of poiItems){
-     if(visibleInGroup(p)&&(viewSubfilter(p,activeSubFilters.get(p.c))||enabledCats.has(p.extraCat)))activeTotal++;
+     if(filterAllows(p))activeTotal++;
    }
  }
  return activeTotal;
@@ -198,11 +198,18 @@ async function integrate(db){
  applyRevision(db,result,revision,personal);
  installMarkers(db,personal,result.aliases);
  Object.assign(db,groupMarkers(db.categories,db.items));
- const selected=groupLayers(currentLayers([...enabledCats]),db.categories);
+ addFilterGroups(db.categories,db.items);
+ const saved={cats:groupLayers(currentLayers([...enabledCats]),db.categories),
+   sub:Array.isArray(disk.betaV1?.subFilters)?disk.betaV1.subFilters.slice():[]};
+ migrateAtms(saved);
+ const categories=new Map(db.categories.map(c=>[c.id,c]));
  enabledCats.clear();
- for(const id of selected)enabledCats.add(id);
+ for(const id of saved.cats)if(categories.has(id))enabledCats.add(id);
+ activeSubFilters.clear();
+ for(const [id,value] of restoreChoices(saved.sub,categories))activeSubFilters.set(id,value);
  for(const view of disk.views||[]){
    currentView(view);
+   migrateAtms(view);
    if(Array.isArray(view.cats))view.cats=groupLayers(view.cats,db.categories);
  }
  cardPoints=db.items.filter(p=>p.c==='og6_card');

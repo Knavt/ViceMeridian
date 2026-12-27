@@ -5,6 +5,7 @@ const disk=JSON.parse((await invoke('load_progress')) || '{}');
 // Separate portable copies can share a WebView storage origin. Only the active profile supplies private fields.
 for(const key of ['found','notes','markers'])if(disk[key]===undefined)localStorage.removeItem(progressKeys[key]);
 for(const [field,key] of Object.entries(progressKeys)){
+ if(field==='cats'&&disk.cats===null){localStorage.removeItem(key);continue}
  if(disk[field]!==undefined)localStorage.setItem(key,field==='hideFound'?Number(disk[field]):typeof disk[field]==='string'?disk[field]:JSON.stringify(disk[field]));
 }
 let progressTimer,writeChain=Promise.resolve(),readyToSave=false;
@@ -16,6 +17,7 @@ function writeProgress(){
 function flushProgress(){
  if(!readyToSave)return Promise.reject(Error("Map not ready"));
  clearTimeout(progressTimer);
+ (disk.betaV1??={}).subFilters=[...activeSubFilters];
  const json=JSON.stringify({...disk,found:[...foundSet,...[...aliasMap].filter(([,id])=>foundSet.has(id)).map(([id])=>id)],cats:[...enabledCats],markers:customMarkers,notes:userNotes,hideFound,todMode,lang:window.LEONIDA_I18N.lang});
  writeChain=writeChain.catch(()=>{}).then(()=>invoke('save_progress',{json}));
  if(disk.cloudLink)writeChain.then(vmQueueCloud,()=>{});

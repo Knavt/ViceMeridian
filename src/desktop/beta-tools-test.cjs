@@ -22,7 +22,7 @@ function element(host,tag,text='',cls=''){
    querySelector(){return this.children.find(x=>x.cls==='vmt-stack')}};
  host?.children.push(e);return e;
 }
-const c=vm.createContext({disk:{views:[]},catById,vmPoints,poiItems:db.items,enabledCats:new Set(),activeSubFilters:new Map(),
+const c=vm.createContext({...require('./filter-selection.mjs'),disk:{views:[]},catById,vmPoints,poiItems:db.items,enabledCats:new Set(),activeSubFilters:new Map(),
  vmReady:true,vmSwitching:false,vmCriteria:{},hideFound:false,vmDlg:{open:false},activeKey:null,
  vmRefresh(){},setHideFound(on){c.hideFound=on},dropHiddenSelection(){},buildFilterDrawer(){},showWpToast(){},
  vmArea:p=>p.county,districtNames:new Map([['centre',{en:'Center'}]]),normPlace:s=>s.toLowerCase(),
@@ -43,6 +43,15 @@ const options=new Map([['fav',new Set(['1'])],['region',new Set(['center'])],['v
 const a={name:'Карточки',cats:['og6_card'],filters:{fav:'1',region:'center'},sub:[['og6_card','allLocations']],hideFound:true,pinned:true};
 const b={name:'Заведения',cats:[visits[0].c],filters:{visit:'no'},sub:[],hideFound:false,pinned:true};
 const packet={type:'ViceMeridian.filters',version:1,views:[a,b]};
+const multi={...a,sub:[['og6_card',['unassigned',cards[0].sf]]]};
+const imported=rules.view(JSON.parse(JSON.stringify(multi)),catById,options);
+assert.deepEqual(imported.sub[0][1].slice().sort().join(','),[cards[0].sf,'unassigned'].sort().join(','));
+for(const ids of [[],['unknown','unassigned'],['allLocations','unassigned'],['unassigned','unassigned']]){
+ assert.equal(rules.view({...a,sub:[['og6_card',ids]]},catById,options),null);
+}
+c.disk.views=[imported,b];c.vmToolsApply(JSON.parse(JSON.stringify(imported)));
+assert.equal(c.vmBetaCyclePreset(1),b.name);
+c.disk.views=[];
 const merged=rules.mergeViews([a],JSON.parse(JSON.stringify(packet)),catById,options);
 assert.equal(merged.length,3);assert.equal(merged[1].name,'Карточки (2)');
 for(const bad of [{cats:['missing']},{filters:{visit:'ok'}},{sub:[['og6_card','missing']]},{hideFound:1},{name:' '}])

@@ -58,6 +58,7 @@ body.vmp-open.vmp-side #wp-toast{max-width:95vw;white-space:normal;bottom:66px}
 .vm-bulk button:focus-visible{outline:2px solid #ffdb89;outline-offset:2px}
 .vmp .vmp-sub{padding:2px 6px 8px 31px;display:flex;flex-wrap:wrap;gap:5px}
 .vmp .vmp-sub button{padding:5px 7px;font-size:12px}
+.vmp .vmp-sub button[data-sf][aria-pressed=true]::before{content:"✓ "}
 .vmp footer{justify-content:space-between;border-top:1px solid #2d3950;padding-top:7px}
 .vmp footer button{padding:4px 12px;min-width:50px}
 .vmp .vmp-buttons button,.vmp footer button:only-child{flex:1}

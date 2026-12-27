@@ -36,7 +36,7 @@ function vmBetaSnapshot(){
    for(const p of poiItems){
      const d=(p.x-x)**2+(p.y-y)**2;
      if(d>=max||foundSet.has(p.id)||seen.has(p.id)||ownedCards.has(p.cardKey)||sentCards.has(p.cardKey)||!filterAllows(p))continue;
-     if(isCardReport(p)&&activeSubFilters.get('og6_card')!=='unassigned')continue;
+     if(isCardReport(p)&&!hasChoice(activeSubFilters.get('og6_card'),'unassigned'))continue;
      let j=picks.length;
      while(j>0&&picks[j-1].d>d)j--;
      picks.splice(j,0,{p,d});

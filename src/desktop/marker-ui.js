@@ -13,8 +13,35 @@ function pinFillForItem(item,fallback){
 function getIconEntry(file){
   return iconCache.get(file);
 }
+function vmDesktopSymbols(categories,items){
+  // The desktop combines ATM filters, but the two original tints still need
+  // separate atlas entries. Request both from the shared HUD palette.
+  const tow={id:'og6_towatm'};
+  const sources=assignSymbols({categories:[...categories,tow],items},nativeIcons);
+  const atm=categories.find(c=>c.id==='atms');
+  for(const option of atm?.subfilters||[])option.icon=option.id==='atm_towable'?tow.icon:atm.icon;
+  for(const p of items)if(p.c==='atms'&&p.sf==='atm_towable'){
+    p.ic=tow.icon;
+    p.fill=tow.color;
+  }
+  return sources;
+}
+function vmOrderAtmPins(rows,selected,hovered){
+  // Stable partition in ATM slots only. Leave other layers, clusters and
+  // active pins in their original draw order, with no changes to the POIs.
+  let slots,towing,next=0;
+  for(let i=0;i<rows.length;i++){
+    const row=rows[i],p=row.it||row.poi;
+    if(p.c!=='atms'||row.group||p===selected||p===hovered)continue;
+    if(p.sf==='atm_towable')(towing??=[]).push(row);
+    if(!towing)continue;
+    (slots??=[]).push(i);
+    if(p.sf!=='atm_towable')rows[slots[next++]]=row;
+  }
+  if(towing)for(const row of towing)rows[slots[next++]]=row;
+}
 async function preloadIcons(categories,items){
-  symbolSources=assignSymbols({categories,items},nativeIcons);
+  symbolSources=vmDesktopSymbols(categories,items);
   await Promise.all(Object.entries(symbolSources).map(async ([file,url])=>{
     const img=new Image();
     img.src=url;

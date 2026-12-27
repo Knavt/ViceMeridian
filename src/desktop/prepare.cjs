@@ -64,7 +64,7 @@ const loadJSON=file=>JSON.parse(fs.readFileSync(file,'utf8'));
 
 fs.copyFileSync(path.join(__dirname,'packs.mjs'),path.join(output,'packs.js'));
 fs.copyFileSync(path.join(__dirname,'sync.mjs'),path.join(output,'sync.js'));
-for(const file of ['cloud','save-import','open-jsav','session','map-index','marker-groups']){
+for(const file of ['cloud','save-import','open-jsav','session','map-index','marker-groups','filter-selection','filter-groups']){
   fs.copyFileSync(path.join(__dirname,file+'.mjs'),path.join(output,file+'.js'));
 }
 fs.copyFileSync(path.join(__dirname,'collections.mjs'),path.join(output,'collections.js'));
@@ -80,10 +80,9 @@ replace('const row = fdList.querySelector(`.fd-cat[data-cat="${cat.id}"]`);','co
 replace('  let activeCount = 0;', '  const activeCount=countActive();');
 replace('    if (on) activeCount += shownCatTotal;', '');
 replace('cntEl.textContent = cat.trackable ?', 'cntEl.textContent = (cat.trackable || catFoundCounts[cat.id]) ?');
-html=html.replaceAll('enabledCats.has(it.c)','visibleInGroup(it)').replaceAll('enabledCats.has(p.c) && (!sf','visibleInGroup(p) && (!sf')
+html=html.replaceAll('enabledCats.has(it.c)','visibleInGroup(it)')
  .replaceAll('!cat || !cat.trackable','!cat || !isTracked(it)')
- .replaceAll('if (it.c !== onlyCat)','if (it.c !== onlyCat && it.extraCat !== onlyCat)')
- .replaceAll("if (sfActive && sfActive !== 'all' && it.sf !== sfActive","if (!enabledCats.has(it.extraCat) && sfActive && sfActive !== 'all' && it.sf !== sfActive");
+ .replaceAll('if (it.c !== onlyCat)','if (it.c !== onlyCat && it.extraCat !== onlyCat)');
 replace('p.n.toLowerCase().includes(q) || pN','p.alt?.n.toLowerCase().includes(q) || p.alt?.d?.toLowerCase().includes(q) || p.n.toLowerCase().includes(q) || pN');
 replace('    ${missBanner}', '    ${poi.alt ? `<div class="ic-desc">${escHtml(poi.alt.n)}</div>` : ""}\n    ${missBanner}');
 replace('for (const id of data.found) {','for (const oldId of data.found) {const id=canonical(oldId);');
@@ -138,7 +137,6 @@ html=require("./refinements.cjs")(html.replaceAll("\r\n","\n"));
 html=require("./stage8.cjs")(html);
 replace('const matches=vmSearch(term,q),shown=', 'const matches=vmSearch(term,q).filter(vmBetaHit),shown=');
 replace('if(shown.has(p))continue;', 'if(shown.has(p)||!vmBetaGeo(p))continue;');
-replace('if(visibleInGroup(p)&&(viewSubfilter(p,activeSubFilters.get(p.c))||enabledCats.has(p.extraCat)))activeTotal++','if(vmAllows(p)&&visibleInGroup(p)&&(viewSubfilter(p,activeSubFilters.get(p.c))||enabledCats.has(p.extraCat)))activeTotal++');
 html=html.replaceAll('\n        saveFound();','\n        saveFound(false,false);');
 // Validate the assembled scripts too. Build-time fragments may be valid individually.
 for(const [,type,body] of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)){

@@ -30,8 +30,8 @@ async function invoke(command,args){
    }
    case 'save_progress':{
      // Saving filters or changing language must never submit a PC save.
-     const {favorites,focusV1,views,tripList,entrances}=JSON.parse(args.json);
-     localStorage.setItem(lanPrefs,JSON.stringify({favorites,focusV1,views,tripList,entrances}));
+     const {favorites,focusV1,views,tripList,entrances,betaV1}=JSON.parse(args.json);
+     localStorage.setItem(lanPrefs,JSON.stringify({favorites,focusV1,views,tripList,entrances,betaV1:{subFilters:betaV1?.subFilters}}));
      return;
    }
    case 'list_poi_photos':return [];

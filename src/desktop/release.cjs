@@ -19,23 +19,25 @@ module.exports=(html,read)=>{
  edit("  if (player.live) {\n    const sp = Math.round(player.speedKmh);",
    "  if(holdFix(player,vmGameSession)){liveTxt.textContent=[tripText('GPS paused','GPS на паузе','GPS 已暂停','GPS en pausa'),zone].filter(Boolean).join(' · ')}else if (player.live) {\n    const sp = Math.round(player.speedKmh);");
  edit('positionControls(poi);tripCard(poi);','compactLockCard(poi);positionControls(poi);tripCard(poi);suiteCard(poi);');
- html=html.replaceAll("(!sf || sf === 'all' || p.sf === sf)","viewSubfilter(p,sf)")
-   .replaceAll("sfActive && sfActive !== 'all' && it.sf !== sfActive","!viewSubfilter(it,sfActive)")
-   .replaceAll("onlySf && onlySf !== 'all' && it.sf !== onlySf","!inSubfilter(it,onlySf)");
+ // Use one union for both memberships, code-only doors and multi-selection.
+ edit("const sf = activeSubFilters.get(p.c);\n  const visible = enabledCats.has(p.c) && (!sf || sf === 'all' || p.sf === sf)","const visible = filterAllows(p)");
+ edit("const sfActive = activeSubFilters.get(it.c);\n      if (sfActive && sfActive !== 'all' && it.sf !== sfActive) continue;","");
+ edit("const sfActive = activeSubFilters.get(it.c);\n    if (sfActive && sfActive !== 'all' && it.sf !== sfActive && !(selectedPoi && selectedPoi.id === it.id)) continue;","");
  edit("if (it.c !== onlyCat && it.extraCat !== onlyCat) continue;","if (!filterMember(it,onlyCat,onlySf)) continue;");
- edit('if (!inSubfilter(it,onlySf)) continue;', '');
+ edit("if (onlySf && onlySf !== 'all' && it.sf !== onlySf) continue;", '');
  edit('const {trackTotal,trackFound,catFoundCounts}=spatial.counts(foundSet);',
    'const {trackTotal,trackFound,catFoundCounts}=collectionCounts();');
  edit('for(const p of poiItems)if(isTracked(p)){','for(const p of progressItems())if(isTracked(p)){');
  edit('let best = null, bestD2 = Infinity;',`let best = null, bestD2 = Infinity;
   const foundCards=selectedCardKeys(cardPoints,foundSet);
-  const reports=(onlyCat?onlySf:activeSubFilters.get('og6_card'))==='unassigned';`);
+  const reports=hasChoice(onlyCat?onlySf:activeSubFilters.get('og6_card'),'unassigned');`);
  edit('if (foundSet.has(it.id)) continue;',
    'if(foundSet.has(it.id)||foundCards.has(it.cardKey)||(!reports&&isCardReport(it)))continue;');
  edit('if(!mine)return poiItems.filter(filterAllows);',`if(!mine){
      const available=poiItems.filter(filterAllows),fix=fromPlayer.checked&&freshStart(true);
      const collected=only.checked||hideFound?selectedCardKeys(cardPoints,foundSet):new Set();
-     return cardStops(available,collected,activeSubFilters.get('og6_card'),fix?.gps?fix:available[0]);
+     const mode=hasChoice(activeSubFilters.get('og6_card'),'unassigned')?'unassigned':'all';
+     return cardStops(available,collected,mode,fix?.gps?fix:available[0]);
    }`);
  edit('if (e.button === 2 || e.ctrlKey) manualPitch = true;', 'if (e.ctrlKey && e.button !== 2) manualPitch = true;');
  edit("    openPoiCard(hit.poi);", "    if(vmPauseMap.active())vmPauseMap.click(hit);else openHitCard(hit);");

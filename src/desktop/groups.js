@@ -31,12 +31,12 @@ function initCategoryActions(){
  function selectAll(show){
    enabledCats.clear();
    expandedCategories.clear();
+   activeSubFilters.clear();
    if(show){
      // A saved subcategory such as "With codes" would exclude other markers.
-     activeSubFilters.clear();
      activeSubFilters.set('og6_card','allLocations');
      for(const cat of poiData.categories)enabledCats.add(cat.id);
-   }else if(activeSubFilters.get('og6_card')==='allLocations')activeSubFilters.delete('og6_card');
+   }
    refreshCategories();
  }
  const clear=vb(bar,'',()=>selectAll(false),'vmx-link');
@@ -54,11 +54,25 @@ function initCategoryActions(){
  }
  label();vmI.onChange(label);
 }
+function categoryOptions(c){
+ const options=[null,...c.subfilters||[]];
+ if(c.id==='og6_card')options.push({id:'allLocations',names:cardLabels.locations,count:c.count,size:0});
+ return options;
+}
+// Count a large safe with a code just once when both filters are active.
+const unionCounts=new WeakMap();
+function selectedCount(c,active){
+ if(!unionCounts.has(active)){
+   unionCounts.set(active,poiItems.filter(p=>filterMember(p,c.id,active)).length);
+ }
+ return unionCounts.get(active);
+}
 function selectSubcategory(c,sf){
- enabledCats.add(c.id);
  const id=sf?.id||'all';
- if(sf)activeSubFilters.set(c.id,id);else activeSubFilters.delete(c.id);
+ const prev=enabledCats.has(c.id)&&activeSubFilters.get(c.id);
+ toggleChoice(enabledCats,activeSubFilters,c.id,id);
  refreshCategories();
+ if(!enabledCats.has(c.id)||prev&&id!=='all'&&id!=='allLocations')return;
  const matching=poiItems.filter(p=>filterMember(p,c.id,id));
  const name=sf?vmI.sfLabel(sf):vmI.catName(c);
  showWpToast(name+' · '+matching.length,'ok');
@@ -104,12 +118,15 @@ function appendCategory(group,c){
  expand.title=vt('Subcategories|Подкатегории|子分类|Subcategorías')+' · '+name;
  expand.setAttribute('aria-label',expand.title);
  expand.setAttribute('aria-controls',list.id);
- const cards=c.id==='og6_card',options=[null,...c.subfilters];
- if(cards)options.push({id:'allLocations',names:cardLabels.locations,count:c.count,size:0});
+ const cards=c.id==='og6_card',options=categoryOptions(c);
  for(const sf of options){
    const label=sf?vmI.sfLabel(sf):cards?tripText(...cardLabels.collections):vt(vmNames.all);
    const option=vb(list,label,()=>selectSubcategory(c,sf),'fd-sub-option');
    option.dataset.sf=sf?.id||'all';
+   if(sf?.icon&&symbolSources[sf.icon]){
+     const icon=document.createElement('img');
+     icon.alt='';icon.width=icon.height=16;icon.src=symbolSources[sf.icon];option.prepend(icon);
+   }
    vx(option,'span',sf?.count??c.count,'sf-n');
    if(cards){
      const locations=sf?.count??c.subfilters.reduce((n,s)=>n+(s.size?s.count:0),0);
@@ -134,7 +151,7 @@ function syncCategory(row,c,on,active){
  row.lastElementChild.setAttribute('aria-expanded',open);
  list.hidden=!open;
  if(open)for(const option of list.querySelectorAll('[data-sf]')){
-   option.setAttribute('aria-pressed',on&&option.dataset.sf===active);
+   option.setAttribute('aria-pressed',on&&hasChoice(active,option.dataset.sf));
  }
  if(c.id==='og6_card'){
    const counts=cardProgress(cardPoints,foundSet);
@@ -144,8 +161,9 @@ function syncCategory(row,c,on,active){
      const size=Number(option.dataset.size);
      if(size)option.querySelector('.sf-n').textContent=score(option.dataset.sf,size);
    }
-   return active==='allLocations'?String(c.count):score(active,selected?selected.size:c.size);
+   if(!Array.isArray(active))return active==='allLocations'?String(c.count):score(active,selected?selected.size:c.size);
  }
+ if(Array.isArray(active))return selectedCount(c,active)+'/'+c.count;
 }
 function groupButtons(el,g){
  const head=el.querySelector('.fd-group-head');

@@ -13,6 +13,8 @@ module.exports=function stage(html){
      frameKey='';return;
    }`);
  edit('function drawPins(W,H,dist,now,poiCtx){','function drawPins(W,H,dist,now,poiCtx,overlay=false){');
+ edit('drawList.sort((a, b) => b.depth - a.depth);',"drawList.sort((a, b) => b.depth - a.depth);\n  if(!overlay&&enabledCats.has('atms'))vmOrderAtmPins(drawList,selectedPoi,hoveredPoi);");
+ edit("|| it.c === 'atms';","|| (it.c === 'atms' && it.sf !== 'atm_towable');");
  edit(`  const drawList = [];
   for (let i = 0; i < poiItems.length; i++) {
     const it = poiItems[i];`,`  const drawList = [];

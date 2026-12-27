@@ -71,6 +71,16 @@
 #filter-drawer .fd-sf-near::after{content:"→"}
 #fd-sub-og6_card .fd-sub-option{text-align:left;white-space:normal}
 #filter-drawer .fd-sub-option[aria-pressed=true]{background:#214a47;color:#92ffe0}
+#filter-drawer .fd-sub-option{justify-content:flex-start;overflow-wrap:anywhere}
+#filter-drawer .sf-n{margin-inline-start:auto}
+#filter-drawer .fd-sub-option::before{
+  content:"";display:grid;place-items:center;flex:none;width:12px;height:12px;
+  border:1px solid #70859d;border-radius:3px;font:800 10px/1 "Segoe UI",sans-serif
+}
+#filter-drawer .fd-sub-option[aria-pressed=true]::before{
+  content:"✓";background:var(--vm-go);border-color:var(--vm-go);color:#102b31
+}
+#filter-drawer [data-sf="atm_towable"] .sf-n{color:#79df89}
 #filter-drawer :is(.fd-expand,.fd-sub-option,.fd-sf-near):hover{background:var(--vm-hover);color:white}
 #vm-steps{display:grid;gap:4px;margin:6px 0}
 #vm-steps summary{cursor:pointer;color:var(--vm-go);padding:4px 0}

@@ -179,7 +179,7 @@ const vmPauseMap=(()=>{
    if(selection&&hide.checked&&(foundSet.has(selection.id)||vmCardDone(selection)))clearSelection();
    const rows=query?data():poiItems.map(p=>({p}));
    items=vmPauseSort(rows,query,near,hide.checked,foundSet,p=>preview?
-     (previewCategories.has(p.c)&&inSubfilter(p,previewSub.get(p.c))||previewCategories.has(p.extraCat)):filterAllows(p),vmCardDone);
+     visibleInGroup(p,previewCategories,previewSub):filterAllows(p),vmCardDone);
    const scroll=list.scrollTop;
    list.replaceChildren();footer.replaceChildren();
    modeBtn.textContent=panel?vt('Map|Карта|地图|Mapa'):vt('Panel|Панель|面板|Panel');
@@ -215,15 +215,15 @@ const vmPauseMap=(()=>{
      if(!preview)line.oncontextmenu=e=>vmCompleteCategory(e,cat);
      if(open){
        const wrapper=vx(list,'div','','vmp-sub');
-       const options=[null,...cat.subfilters||[]];
+       const options=categoryOptions(cat);
        for(const sf of options){
-         const text=sf?vmI.sfLabel(sf):vt('All in category|Вся категория|全部|Toda la categoría');
+         const text=sf?vmI.sfLabel(sf):id==='og6_card'?tripText(...cardLabels.collections):vt('All in category|Вся категория|全部|Toda la categoría');
          const sub=vb(wrapper,text,()=>{
-           checked.add(id);
-           if(sf)subsets.set(id,sf.id);else subsets.delete(id);
-           filters=false;changed();list.scrollTop=0;
+           toggleChoice(checked,subsets,id,sf?.id||'all');
+           changed();
          });
-         sub.setAttribute('aria-pressed',has&&(subsets.get(id)||'all')===(sf?.id||'all'));
+         sub.dataset.sf=sf?.id||'all';
+         sub.setAttribute('aria-pressed',has&&hasChoice(subsets.get(id),sub.dataset.sf));
        }
        vb(wrapper,vt('Only this category|Только эта категория|仅此类别|Solo esta categoría'),()=>{
          checked.clear();checked.add(id);filters=false;changed();list.scrollTop=0;
@@ -324,6 +324,7 @@ const vmPauseMap=(()=>{
    if(cache.width!==poiCanvas.width||cache.height!==poiCanvas.height){cache.width=poiCanvas.width;cache.height=poiCanvas.height}
    layer.setTransform(poiCtx.getTransform());layer.clearRect(0,0,w,h);
    visibleScreenPois=panel?[]:vmPauseGroups(items,m,w,h,dist,selection);
+   vmOrderAtmPins(visibleScreenPois,selection,hoveredPoi);
    const c=layer;c.save();
    for(const {poi:p,sx,sy,r,group:g} of visibleScreenPois){
      const cat=catById.get(p.c),fill=pinFillForItem(p,cat?.color||'#fff'),done=foundSet.has(p.id);

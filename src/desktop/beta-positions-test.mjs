@@ -122,9 +122,15 @@ assert.equal(disk.positionEditsV1,undefined);
 assert.equal(disk.betaV1.positions.records.length,1);
 const journal=bundleJournal(file('journal.js').toString());
 runInNewContext(journal.slice(journal.indexOf('const vmBlank='),journal.indexOf('async function vmCheckpoint')),ctx);
+disk.cats=['atms','guaridas'];
+disk.betaV1.subFilters=[['guaridas',['gang_king','gang_kolt']]];
 const other=ctx.vmProfileChange(structuredClone(disk),'other','Another save');
 assert.equal(other.betaV1.positions,undefined);
+assert.equal(other.cats,null);
+assert.equal(other.betaV1.subFilters,undefined);
 const original=ctx.vmProfileChange(other,'default');
+assert.deepEqual(original.cats,disk.cats);
+assert.deepEqual(original.betaV1.subFilters,disk.betaV1.subFilters);
 assert.deepEqual(init(rows,original.betaV1.positions).point('crate'),entry);
 // Use the actual card and settings callbacks on a minimal DOM.
 const byName=new Map();

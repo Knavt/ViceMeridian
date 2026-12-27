@@ -20,10 +20,13 @@
  out.labels=labelObjs.length;out.streets=streetNames.length;
  const gl=renderer.getContext();
  out.samples=gl.getParameter(gl.SAMPLES);
+ const towPin=poiItems.find(p=>p.c==='atms'&&p.sf==='atm_towable');
+ ok(towPin&&pinIcon(towPin,catById.get('atms'))!==catById.get('atms').icon,'distinct towable ATM icon');
  for(const [id,r,g,b,done] of [['og6_card',255,212,100],['og6_meteorite',255,212,100],
     ['og6_stunt',170,129,222],['og6_stunt',249,249,249,true],['propiedades',34,232,205],
-    ['og6_towatm',73,172,89],['og6_scoop',255,212,100],['og6_knife',249,249,249,true]]){
-   const file=displaySymbol(catById.get(id).icon,done),canvas=getIconEntry(file).canvas;
+    ['atms',217,230,249],['atm_towable',73,172,89],['og6_scoop',255,212,100],['og6_knife',249,249,249,true]]){
+   const file=id==='atm_towable'?pinIcon(towPin,catById.get('atms')):displaySymbol(catById.get(id).icon,done);
+   const canvas=getIconEntry(file).canvas;
    const rgba=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
    let tinted=0,outline=0,clear=0;
    for(let i=0;i<rgba.length;i+=4){
@@ -134,6 +137,8 @@
  const club=seriesList.querySelector('[data-sf="clubfutbol"]');
  ok(club.querySelector('.sf-n').textContent.endsWith('/30'),'card edition count');
  club.click();
+ ok(cardPoints.filter(filterAllows).length===possibleCards.length+30,'card set with possible locations');
+ reported.click();
  ok(cardPoints.filter(filterAllows).every(p=>p.cardKey&&p.sf==='clubfutbol'),'card set filter');
  seriesList.querySelector('[data-sf="all"]').click();
  cardRow.lastElementChild.click();
@@ -305,7 +310,7 @@
  enabledCats.clear();enabledCats.add('og6_loot');
  activeSubFilters.set('og6_loot','yellow');
  const boxes=poiItems.filter(filterAllows);
- ok(boxes.length===1150&&boxes.every(p=>p.c==='og6_loot'&&!codeFilterPoint(p)),'yellow boxes only');
+ ok(boxes.length===1143&&boxes.every(p=>p.c==='og6_loot'&&!codeFilterPoint(p)),'yellow boxes only');
  activeSubFilters.clear();enabledCats.add('cajas_fuertes');buildFilterDrawer();updateProgressUI();
  flyTo(-289,2214,750,0,0,300);await sleep(1200);
  openPoiCard(crate);
@@ -476,7 +481,7 @@
  foundSet.clear();for(const id of prior)foundSet.add(id);
  enabledCats.clear();enabledCats.add('og6_card');enabledCats.add('og6_meteorite');
  buildFilterDrawer();updateProgressUI();
- for(const id of ['og6_stunt','saltos_base','og6_drone','og6_race','og6_flamingo','og6_towatm','og6_scoop','og6_streetart','propiedades','bancos','guaridas','cajas_fuertes','og6_bridge'])enabledCats.add(id);
+ for(const id of ['og6_stunt','saltos_base','og6_drone','og6_race','og6_flamingo','atms','og6_scoop','og6_streetart','propiedades','bancos','guaridas','cajas_fuertes','og6_bridge'])enabledCats.add(id);
  buildFilterDrawer();updateProgressUI();
  await shot(9,-979,564,2300,0);
  ok(!batchFull&&batchOn&&batchHits.length&&gl.getError()===gl.NO_ERROR,'redraw after growth');

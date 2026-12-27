@@ -35,6 +35,7 @@ const vmBetaSpriteLayers=new Map(Object.entries({
 // A subcategory or source ID is meaningful only within its current layer.
 // For example, several old hidden-package IDs now represent cards or SCOOP.
 const vmBetaSpriteDetails=new Map(Object.entries({
+  'atms/atm_towable':'robbery_atm',
   'talleres/motos':'store_mod_bike','talleres/paynspray':'store_paynspray','talleres/lavado':'store_car_wash',
   'empeno/joyeria':'store_jewelry','bancos/loan':'store_loans','ropa/zapatos':'store_shoe',
   'combustible/ev':'location_charge_station','botes/deposito':'impounded',
