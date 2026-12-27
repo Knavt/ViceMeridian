@@ -21,6 +21,7 @@ node .github/scripts/test-release.cjs
 node .github/scripts/catalog.mjs check
 Set-Location src/desktop
 node prepare.cjs $env:VM_RAW
+node test-waypoint-heights.cjs
 foreach ($test in Get-ChildItem 'test-*.mjs') {
     if ($test.Name -eq 'test-heights.mjs') { node $test.Name $env:VM_RAW }
     else { node $test.Name }

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {collect} from './collections.mjs';
-import {makeProgressSync,makeActionIndex} from './sync.mjs';
+import {makeProgressSync,makeActionIndex,makeCalibration} from './sync.mjs';
 const tables={lookup:{10:'card',11:'book',12:'manual'},stat:{27:'jump'},multi:{},known:{art:['art',50,50]},weapons:{rifle:['00900aaa']}};
 const all=new Set(['card','book','manual','jump','rifle','art']);
 const disk={},found=new Set(['card']);
@@ -116,6 +116,31 @@ assert.equal(plain.match({...loot,x:11,z:2.5}),'scoop');
 assert.equal(plain.match({...loot,x:11,z:5}),null);
 assert.equal(plain.match(yellow),null);
 console.log('PASS precise SCOOP coordinates, stacked objects, ambiguous keys and edited pins');
+{
+ const id='og6_yellow-loot-box-019';
+ const pin={id,c:'og6_loot',sf:'yellow',n:'Yellow loot box',x:-7247.62,y:3417.244,mapZ:5.492};
+ const phone={...yellow,x:-7247.6201171875,y:3417.244384765625,z:6.937544822692871};
+ const nearby={...yellow,x:-7243.165074577684,y:3418.2864093490934,z:5.8425797815434635};
+ for(const p of [pin,{...pin,gameZ:phone.z}]){
+   const ix=makeActionIndex([p]);
+   for(const fresh of [true,false]){
+     assert.equal(ix.match({...nearby,fresh}),null);
+     assert.equal(ix.match({...phone,fresh}),id);
+   }
+   const cal=makeCalibration([p],ix);
+   for(const session of [1,2])cal.observe([nearby],'live',session);
+   assert.deepEqual(cal.ids(),[]);
+   for(const session of [3,4])cal.observe([phone],'live',session);
+   assert.deepEqual(cal.point(id),p.gameZ===undefined?{x:phone.x,y:phone.y,gameZ:phone.z}:undefined);
+ }
+ const other={...pin,id:'other-box'},ix=makeActionIndex([other]);
+ assert.equal(ix.match(nearby),other.id);
+ assert.equal(ix.match({...nearby,fresh:false}),null);
+ const cal=makeCalibration([other],ix);
+ for(const session of [1,2])cal.observe([nearby],'live',session);
+ assert.equal(cal.point(other.id).gameZ,nearby.z);
+}
+console.log('PASS phone box 019 opening and calibration ignore the neighbouring yellow box');
 const chest={...box,id:'chest',c:'cajas_fuertes',extraCat:'og6_loot',alt:box,sf:'cofres'};
 assert.equal(makeActionIndex([chest]).match(yellow),'chest');
 assert.equal(makeActionIndex([{...chest,code:'1234'}]).match(yellow),null);

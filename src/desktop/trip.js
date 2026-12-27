@@ -221,7 +221,7 @@ function initTrips(){
    for(let i=0;current()&&i<=360;i++){
      if(freshStart().gps){
        const p=(nextLeg()||trip.legs[0]).stop;
-       if(!p.id||!foundSet.has(p.id))await setGameWaypoint(p.x,p.y,p.gameZ??p.mapZ??p.z??10,tripName(p),true);
+       if(!p.id||!foundSet.has(p.id))await setGameWaypoint(p.x,p.y,p.gameZ??p.mapZ??p.z??10,tripName(p),true,p.id?(p.mapZ??p.z):undefined);
        return;
      }
      await new Promise(resolve=>setTimeout(resolve,250));

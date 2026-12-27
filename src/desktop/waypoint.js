@@ -1,9 +1,10 @@
 // A file written to VISE is only a queued command. Wait for its sequence in the live log.
 let wpRequest=0,wpTimeout;
-async function submitDestination(wp,label='',liveOnly=false){
+async function submitDestination(wp,label='',liveOnly=false,mapZ){
  const index=++wpRequest,t=tripText;
  clearTimeout(wpTimeout);pendingWpAck=null;lastLocalWpSendAt=Date.now();
- applyLocalWaypoint(wp);
+ // The local beam and its label follow the pin on the mesh. VISE needs the object's height.
+ applyLocalWaypoint(wp,mapZ);
  const failed=t('Could not send waypoint. Check VISE.','Не удалось передать точку. Проверьте VISE.','无法发送目标点，请检查 VISE。','No se pudo enviar el destino. Revisa VISE.');
  showWpToast(t('Marking in game…','Установка метки в игре…','正在游戏中标记…','Marcando en el juego…'));
  try{
@@ -22,7 +23,7 @@ async function submitDestination(wp,label='',liveOnly=false){
    }
  }catch(e){if(index===wpRequest)showWpToast(failed,'err')}
 }
-function setGameWaypoint(x,y,z=10,label='',liveOnly=false){return submitDestination({x,y,z},label,liveOnly)}
+function setGameWaypoint(x,y,z=10,label='',liveOnly=false,mapZ){return submitDestination({x,y,z},label,liveOnly,mapZ)}
 function clearGameWaypoint(){return submitDestination(null)}
 function onLiveData(d) {
  if(d?.hasPos===false&&d.updatedAt===0){

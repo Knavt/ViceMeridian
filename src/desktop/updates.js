@@ -1,6 +1,14 @@
 import {loadPacks,installPack,currentLayers,currentView} from './packs.js';
 let markerState;
 function installMarkers(db,personal,aliases){
+ // A note, entrance or photo keeps the original ID available through merge.
+ // Its base position must still match the current catalog. registerPositions
+ // applies the user's own coordinates last and uses this base for Reset.
+ if(personal.size)for(const p of db.items){
+   if(!personal.has(p.id))continue;
+   const coord=bundle.revision.positions[p.id];
+   if(coord)Object.assign(p,coord,{mapZ:coord.z});
+ }
  const markerIndex=new Map(db.items.map(p=>[p.id,{id:p.id,n:p.n,x:p.x,y:p.y,z:p.mapZ??p.z}]));
  // Reviewed duplicates in the optional pack are still valid additions.
  // installPack hides them after validation, preserving all other additions.
@@ -8,15 +16,26 @@ function installMarkers(db,personal,aliases){
  markerState=loadPacks(savedMarkers,bundle.patch,markerIndex);
  // A downloaded snapshot includes its own matching patch. Keep an explicit
  // rollback/import for this snapshot, but never revive an older map's patch.
- if(savedMarkers&&vmDatabase?.remote&&!markerState.recovered){
+ if(savedMarkers&&!markerState.recovered){
    const owner=JSON.parse(savedMarkers).databaseDigest;
-   if(owner!==vmDatabase.digest&&(owner||markerState.active.version<=bundle.patch.version)){
+   if(owner?owner!==vmDatabase.digest:vmDatabase.remote&&markerState.active.version<=bundle.patch.version){
      markerState=loadPacks(null,bundle.patch,markerIndex);
    }
  }
  review.patch=markerState.active.version;
  const firstAddition=db.items.length;
- review.protected=installPack(db,markerState.active,personal);
+ review.protected=installPack(db,markerState.active,new Set());
+ // A legacy rollback can point at different XY. Never attach an object's
+ // height from the current release to a different location.
+ if(markerState.active!==bundle.patch){
+   const active=new Map(db.items.map(p=>[p.id,p]));
+   const targets=new Map(bundle.patch.moves.map(m=>[m.id,m]));
+   for(const m of markerState.active.moves)if(!targets.has(m.id))targets.set(m.id,bundle.revision.positions[m.id]??m);
+   for(const [id,m] of targets){
+     const p=active.get(id);
+     if(p&&Number.isFinite(p.gameZ)&&(p.x!==m.x||p.y!==m.y))delete p.gameZ;
+   }
+ }
  // A marker-only feed cannot carry translations. Bundled descriptions
  // remain available by stable ID, including the 20 earlier SCOOP additions.
  for(const p of db.items.slice(firstAddition)){

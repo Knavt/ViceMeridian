@@ -42,12 +42,23 @@ for(const [reply,base] of [
 }
 // An offline build must render exactly the same data as its published snapshot.
 for(const key of keys)assert.equal(read('./ui/'+key+'.json').toString(),JSON.stringify(db[key]),key);
-if(manifest.revision===8){
+if(manifest.revision>=8){
  const audit=read('../../docs/heights-8.tsv').toString().trim().split(/\r?\n/).slice(1).map(line=>line.split('\t'));
  const keys=new Set(audit.map(([id])=>id));
  assert.equal(keys.size,4621);
  assert.equal(audit.length,keys.size);
  assert.equal(audit.filter(row=>row[4]!==row[5]).length,32);
+ if(manifest.revision>=9){
+   const changes=read('../../docs/heights-9.tsv').toString().trim().split(/\r?\n/).slice(1);
+   const byId=new Map(audit.map(row=>[row[0],row]));
+   assert.equal(changes.length,5);
+   for(const line of changes){
+     const [id,x,y,z,previous,next,source]=line.split('\t'),row=byId.get(id);
+     assert(row&&source,id);
+     assert.deepEqual([row[1],row[2],row[3],row[5]],[x,y,z,previous],id);
+     row[5]=next;
+   }
+ }
  for(const personal of [new Set(),keys]){
    const {pois,catalog:b}=structuredClone(db);
    const result=merge(pois,b.layer,b.tracker.weapons,personal);

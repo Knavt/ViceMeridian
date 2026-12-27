@@ -67,6 +67,13 @@ module.exports=function stage(html){
  const sidebar=html.indexOf('// Sidebar toggles',marker);
  if(marker<0||sidebar<marker||sidebar-marker>1800)throw Error('Marker buttons template');
  html=html.slice(0,marker)+read('point-picker.js')+'\n'+html.slice(sidebar);
+ // Keep the same split for the controller, album and map picker.
+ edit('setGameWaypoint(p.x,p.y,p.gameZ??p.mapZ??p.z??10,placeTitle(p))',
+      'setGameWaypoint(p.x,p.y,p.gameZ??p.mapZ??p.z??10,placeTitle(p),false,p.mapZ??p.z)');
+ edit('setGameWaypoint(p.x,p.y,p.gameZ??z,row.name)',
+      'setGameWaypoint(p.x,p.y,p.gameZ??z,row.name,false,p.mapZ??p.z)');
+ edit('setGameWaypoint(x,y,z,p.name||street||markInGame())',
+      'setGameWaypoint(x,y,z,p.name||street||markInGame(),false,p.id?(p.mapZ??p.z):undefined)');
  html=html.replace(/<!-- Center Crosshair -->\s*<svg id="reticle"[\s\S]*?<\/svg>/,'')
           .replace(/  #reticle \{[^}]*\}/,'');
  edit("  if (e.button !== 0 || !downPos) return;",`  if(e.button!==0)return;

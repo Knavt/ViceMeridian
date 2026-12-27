@@ -8,6 +8,7 @@ const html=read('ui/index.html');
 assert.ok(html.includes(`<title>ViceMeridian ${app.release}</title>`));
 assert.match(app.release,/^\d+\.\d+\.\d+$/);
 if(app.release==='2.2.3')assert.equal(app.version,22008);
+if(app.release==='2.2.4')assert.equal(app.version,22009);
 const config=JSON.parse(read('tauri.conf.json'));
 assert.equal(config.version,app.release);
 assert.equal(read('Cargo.lock').match(/^name = "leonida-knavt"\r?\nversion = "([^"]+)"/m)?.[1],app.release);

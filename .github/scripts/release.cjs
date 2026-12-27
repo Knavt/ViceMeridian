@@ -48,6 +48,15 @@ function releaseNotes(repo, tag, sha, runId) {
   const prefix = download + '/ViceMeridian-' + tag.slice(1);
   return [
     '**Windows x64**  ·  [Setup](' + prefix + '-Setup.exe)  ·  [Portable ZIP](' + prefix + '-Portable.zip)  ·  [SHA-256](' + download + '/SHA256SUMS.txt)',
+    ...(tag === 'v2.2.4' ? [
+      '### Что нового в 2.2.4',
+      [
+        '- Заметка, фото, вход или результат проверки больше не возвращают метку на старое место после перезапуска. Исправлена повторная привязка задания Пита к стройке. Ваши ручные координаты остаются в приоритете.',
+        '- Луч GPS на 3D-карте привязан к значку. В игру передаётся высота самого объекта.',
+        '- Исправлен ложный зачёт соседнего ящика. База №9 включает 4 621 дополнительную игровую высоту и 37 поправок высоты значков по сравнению с базой №7.'
+      ].join('\n'),
+      '**In 2.2.4** · Saved notes, photos and entrances keep the current pin location. Manual positions still take priority. The 3D beam follows the pin while game GPS uses the object height. Includes database 9 and a fix for a nearby loot box triggering the wrong marker.'
+    ] : []),
     ...(tag === 'v2.2.3' ? [
       '### Что нового в 2.2.3',
       [

@@ -37,8 +37,11 @@ replace('const IS_ANDROID =',fs.readFileSync(path.join(__dirname,'positions.js')
 replace('poiItems = pRes.items;', 'poiItems = pRes.items; registerPositions(poiItems);');
 replace('const py = Math.max(1.5, it.z || 1.5);','const py = it.mapZ ?? it.z ?? 1.5;');
 replace('Math.max(2, p.z || 2) + 1.5','(p.mapZ ?? p.z ?? 2) + 1.5');
-replace('best.z || 10','best.gameZ ?? best.mapZ ?? best.z ?? 10');
-html=html.replaceAll('poi.z || 10','poi.gameZ ?? poi.mapZ ?? poi.z ?? 10').replaceAll('wp.z || 10','wp.z ?? 10');
+replace('best.z || 10, best.n)','best.gameZ ?? best.mapZ ?? best.z ?? 10, best.n, false, best.mapZ ?? best.z)');
+html=html.replaceAll('poi.z || 10, poi.n)','poi.gameZ ?? poi.mapZ ?? poi.z ?? 10, placeTitle(poi), false, poi.mapZ ?? poi.z)');
+replace('function applyLocalWaypoint(wp) {','function applyLocalWaypoint(wp,mapZ) {');
+replace('z: wp.z || 10','z: mapZ ?? wp.z ?? 10');
+replace('Math.max(2, wp.z || 2)','mapZ ?? Math.max(2, wp.z ?? 2)');
 // Distance comes from the current session. Coordinates belong in the GPS editor.
 html=html.replace(/  const dist = Math\.hypot\(wx - controls\.target\.x,[^\n]+\n  const dStr = [^\n]+\n/,'');
 replace('<div class="ic-meta"><span>X: ${Math.round(wx)} · Y: ${Math.round(wy)}</span><span>${dStr}</span></div>','');

@@ -9,6 +9,8 @@ const randyModels=new Map(Object.entries({
 const objectTypes=new Map([['30c4edff75b22870','og6_scoop'],['1beed6bac0323ac3','og6_loot']]);
 // Keep the inclusive limits stable when subtracting large world coordinates.
 const pinTolerance=.10+1e-9,objectTolerance=.20+1e-9;
+// Phone box 95a6a5c1 has a separate loot box (1ca49b32) just 4.575 m away.
+const containerRadius=(id,radius)=>id==='og6_yellow-loot-box-019'?4:radius;
 // Multiple possible objects share these approximate pins, including stacks.
 const ambiguousContainers=new Set([
  ...['226','227','235','236','245','298','392'].map(n=>'og6_scoop-container-'+n),
@@ -71,7 +73,7 @@ export function makeActionIndex(items,scoopObjects={}){
    const radius=a.fresh?8:4;
    let hit=null;
    for(const p of group){
-     if(Math.hypot(a.x-p.x,a.y-p.y)>radius)continue;
+     if(Math.hypot(a.x-p.x,a.y-p.y)>containerRadius(p.id,radius))continue;
      if(Number.isFinite(p.gameZ)&&Math.abs(p.gameZ-a.z)>2)continue;
      const ref=bindings.get(p);
      if(hit||exactOnly.has(p.id)||(ref&&aligned(p,ref)&&Math.abs(ref[2]-a.z)>2))return null;
@@ -118,7 +120,7 @@ export function makeCalibration(items,actions,scoopObjects={},settings={},manual
        const d=Math.hypot(p.x-x,p.y-y);
        if(d>16)continue;
        // Reject the whole stack, including other floors and known bindings.
-       if(d>8||best||p.fixed||manual.has(p.id))return;
+       if(d>containerRadius(p.id,8)||best||p.fixed||manual.has(p.id))return;
        best=p;
      }
    }

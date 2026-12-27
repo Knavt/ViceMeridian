@@ -302,7 +302,7 @@ const vmPauseMap=(()=>{
  function navigate(){
    if(!selection||preview)return;
    const p=selection;
-   return setGameWaypoint(p.x,p.y,p.gameZ??p.mapZ??p.z??10,placeTitle(p));
+   return setGameWaypoint(p.x,p.y,p.gameZ??p.mapZ??p.z??10,placeTitle(p),false,p.mapZ??p.z);
  }
  function mark(p=selection){
    if(!p||preview||vmBulkDialog)return;

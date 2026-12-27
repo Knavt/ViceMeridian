@@ -1,5 +1,11 @@
 # ViceMeridian
 
+## 2.2.4 · Windows x64
+
+- Notes, photos, entrances and location checks now keep updated marker coordinates across restarts. Resetting a manual position restores the current catalog location.
+- Keep the local GPS beam on the map surface and send the object's height to the game. Ignore stale heights after a rollback to a different position.
+- Prevent opening a nearby loot box from marking the wrong one. Include database 9 with five additional 3D pin corrections.
+
 ## 2.2.3 · Windows x64
 
 - Enable “Set route waypoint in game” to send the destination to GPS when you plan or rebuild a route. If the game is paused, the app waits for a fresh GPS reading.
