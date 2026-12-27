@@ -48,6 +48,15 @@ function releaseNotes(repo, tag, sha, runId) {
   const prefix = download + '/ViceMeridian-' + tag.slice(1);
   return [
     '**Windows x64**  ·  [Setup](' + prefix + '-Setup.exe)  ·  [Portable ZIP](' + prefix + '-Portable.zip)  ·  [SHA-256](' + download + '/SHA256SUMS.txt)',
+    ...(tag === 'v2.2.1' ? [
+      '### Что нового в 2.2.1',
+      [
+        '- Уточнили 550 названий и координаты 76 меток. Бар отеля Bello теперь отмечен на Капри, а пистолет Kalinga .50 — у сейфа на складе Black Eagle.',
+        '- На 101 метке SCOOP заменили «контейнер» на «ящик». Семь чёрных ящиков перенесли в «Другие ящики», восемь предметов добавили в фильтр «Уникальное оружие».',
+        '- Объединили 15 дублей, в том числе шесть сейфов. На карте 12 220 мест, в прогрессе 11 164 цели.'
+      ].join('\n'),
+      '**In 2.2.1** · Updated 550 labels and 76 pin locations, corrected SCOOP crate labels and weapon filters, and merged 15 duplicate locations.'
+    ] : []),
     ...(tag === 'v2.2.0' ? [
       '### Что нового в 2.2',
       [

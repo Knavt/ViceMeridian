@@ -48,7 +48,15 @@ const combined=[
  ['secretos','og6_easteregg'],['armas_unicas','og6_unique'],['veh_raros','og6_special','og6_spawn']
 ];
 const expected=combined.map(ids=>new Set([...db.items,...pack.add.filter(p=>!db.packAliases.has(p.id))].filter(p=>ids.includes(p.c)||ids.includes(p.extraCat)).map(p=>p.id)));
+const uniqueWeapons=expected[combined.findIndex(([id])=>id==='armas_unicas')];
+for(const id of ['miss_cap2_roxy_smg','miss_cap2_baeluxe_smg','miss_cap2_baeluxe_bat',
+ 'og6_weapon-spawn-020','og6_weapon-spawn-028','og6_weapon-spawn-033','og6_weapon-spawn-037','og6_weapon-spawn-050'])uniqueWeapons.add(id);
 const kept=installPack(db,pack,new Set([protectedId]));
+for(const n of ['055','094','549','669','1089','1094','1097']){
+ const box=db.items.find(p=>p.id==='og6_yellow-loot-box-'+n);
+ assert.equal(box.c,'og6_loot');assert.equal(box.sf,'cofres');
+}
+for(const n of ['054','056'])assert.equal(db.items.find(p=>p.id==='og6_race-'+n).c,'zonas_poi');
 assert.equal(kept,1);
 for(const [i,[id,...old]] of combined.entries()){
  assert.deepEqual(currentLayers([...old,id]),[id]);

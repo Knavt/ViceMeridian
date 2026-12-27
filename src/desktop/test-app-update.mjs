@@ -38,7 +38,7 @@ for(const kind of ['photos','translations'])feeds[kind]={schema:1,version:0,kind
 let digest='same',reloads=0,saved=0,failSave=false;
 const ctx={
  TextEncoder,vmPoints:new Map(),vt:s=>s.split('|')[language.lang==='ru'?1:0],vmError:e=>{throw e},
- window:{LEONIDA_I18N:language},languageIndex:{ru:1,en:0},vmDatabase:{points:12231,digest},
+ window:{LEONIDA_I18N:language},languageIndex:{ru:1,en:0},vmDatabase:{points:JSON.parse(read('../../data/catalog.lock.json')).points,digest},
  document:{getElementById:get,createElement:element},location:{reload(){reloads++}},
  flushProgress:async()=>{if(failSave)throw Error('disk');saved++},
  invoke:async(name,args={})=>{

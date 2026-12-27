@@ -1,18 +1,18 @@
 {
   "version": "2.5",
-  "points": 12231,
+  "points": 12220,
   "categories": 70,
-  "aliases": 2797,
+  "aliases": 2806,
   "symbols": 108,
   "codes": 131,
   "codeFilter": 102,
-  "digest": "3a7416e0516bb6cd26700bb2383415ab9a08e907b895c571054f87e484486575",
+  "digest": "5b8b67ba45ca107177e8b93df945ae6d6b326c9f992d00c4b9adaca77348b020",
   "data": {
     "data/pois.json": "e64c3e788d0e8ece7d2dab2bcae38f0b0a183bd437f9618a4dda697888b32863",
     "data/open-map.json": "d9a0780e513df172cee5c54c8047c8090e4f531fe727cc2a8f1b6fec8d673294",
-    "data/revision2.json": "248fbc047e59f91857bab00836ac7dd1e612134d6b6b3b599ed1965af65d2626",
-    "data/descriptions.json": "031f60fd0ea6954072a079c1d8044b3cffc61e9dca710712cd8d8cafb919e413",
-    "data/game-names.json": "f2092b80738852f9905e05303e7fc118f17564dd1bea5d764c388443aed87ba2",
+    "data/revision2.json": "29e9536708dec03898881e7e61d365c14cc5de7a61daaa7e9fc896a73b1cd435",
+    "data/descriptions.json": "f624d455d831455719deb120953038fbd475629f5ac061ad8d888178574ed69a",
+    "data/game-names.json": "39db326d210ddc9ee6da363133133d429a507e1f35661f326d7227b28605ad0a",
     "data/labels_es.json": "8e0dd7040984b1f3d94e5be1477775e1ec008e06ecac5a438dd49a59bc365674",
     "data/streets.json": "1c9b3e71845f45039aa06ec53c60debe6989d3cefce41cac0fd8c163c2699e98",
     "data/county_borders.json": "ca223389afcd0070c3dbc542d7ef26a5f08ca776aa6e38f8a10381a75200c2c5",
@@ -31,8 +31,8 @@
   },
   "logic": {
     "data/mobile_ui.html": "e7a82715fedfb21716c94aec3b7715a2fbdd3ebd6b2e576fd052ffcd532211e8",
-    "src/desktop/collections.mjs": "5d734512c7a83f0c44f189e33282d5a5edb3c27d76a601a90fa772af4c2e0ab9",
-    "src/desktop/packs.mjs": "99bd6c96d2ef9620d57adb18e499ce028a1bd42b37f2eca06d511bce44fe3d0a",
+    "src/desktop/collections.mjs": "6abfe3703d5b5418c6050969d1cf8b4c49c3fb2538c090cdd870a9978c452df9",
+    "src/desktop/packs.mjs": "d06ec2a0f3440c63d4da3a2db122f62c6c6b52e4caf01c594a70867fdebc673d",
     "src/desktop/details.js": "8a292f8891039106f8405af014128119f47c3fe628a6cfcf00071813ccae5561",
     "src/desktop/symbols.mjs": "1dd0472c0e4d3cfee89d33b40db3470b9e3bb9036d4e390201687efc6de4321b",
     "src/desktop/native-icons.cjs": "10258fbdf6182a96b53c4374cec3643e50ca90e7af6da44ae374e82781f82371",
@@ -41,7 +41,7 @@
     "src/desktop/portal.mjs": "6b5ad9fd0d8287f56869237fb2abbe4e20fefb2eb606973f3c8fe0aaf1d72f2b"
   },
   "published": {
-    "updates/map-db.json": "569753919d63ec3d548577845450e519668866954c9bbe3b45b4f2bdec722264",
-    "updates/map-db.br": "fa9e2af265c7e0b32d7e63708bd976e7ed17f41f44fa81eafd21d3ce3de960d1"
+    "updates/map-db.json": "b5f95aaaf9fe16866ebf763dab851b6974a930bb347f92e8aef04aba4571610f",
+    "updates/map-db.br": "3c3f6d15e127ca825a0ec3e8cad25651181f8da67cc9c6f5bd3fe1d48100c9af"
   }
 }

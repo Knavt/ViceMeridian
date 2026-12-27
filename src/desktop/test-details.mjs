@@ -42,13 +42,13 @@ ctx.applyCodes(current.items,current.categories);
 const titleDb=json('../../data/game-names.json');
 const locks=current.items.filter(ctx.lockCard);
 const keyed=current.items.filter(p=>p.code);
-assert.equal(locks.length,384);
+assert.equal(locks.length,378);
 assert(!locks.some(p=>p.sf==='cofres'||p.sf==='yellow'));
 assert(!current.categories.some(c=>c.id==='og6_safe'));
 const crates=current.items.filter(p=>p.c==='og6_loot');
 assert(crates.every(p=>!ctx.lockCard(p)&&!ctx.codeFilterPoint(p)&&!p.code&&!p.doorCode));
 const actions=makeActionIndex(crates);
-assert.equal(actions.containers.size,1150);
+assert.equal(actions.containers.size,1143);
 for(const sf of current.categories.find(c=>c.id==='og6_loot').subfilters)
  assert.equal(sf.count,crates.filter(p=>p.sf===sf.id).length);
 for(const p of crates){

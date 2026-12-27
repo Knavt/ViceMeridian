@@ -178,6 +178,9 @@ function combineLayers(db,cats){
    if(source==='og6_food'&&p.c==='bares_comida'){
      p.sf=p.id.startsWith('og6_bar-')?'bar':p.id.startsWith('og6_cafe-')?'cafe':p.id.startsWith('og6_street-')?'rapida':'restaurante';
    }
+   const override=db.filterOverrides?.[p.id];
+   if(override?.sf)p.sf=override.sf;
+   if(override?.extraCat)p.extraCat=override.extraCat;
    if(wasTracked!==tracked(p))p.trackable=wasTracked;
    const c=cats.get(p.c);
    c.count++;

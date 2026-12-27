@@ -1,5 +1,11 @@
 # ViceMeridian
 
+## 2.2.1 · Windows x64
+
+- Updated 550 map labels and corrected 76 pin locations, including the Hotel Bello bar on Capri and the Kalinga .50 in the Black Eagle warehouse safe.
+- Relabeled 101 SCOOP crates, moved seven black boxes to Other boxes and added eight items to the Unique weapons filter.
+- Merged 15 duplicate locations, including six safes. The map now shows 12,220 locations and 11,164 progress goals across 69 categories.
+
 ## 2.2.0 · Windows x64
 
 - Open the pause map with Alt + M, search for a location and send a single GPS waypoint. Manual finds now advance the current route as well.

@@ -15,7 +15,7 @@ const old=load(1),now=load(2);
 const duplicates=Object.entries(rev.duplicates);
 assert.equal(duplicates.length,1071);
 const sites=Object.entries(rev.sites);
-assert.equal(sites.length,640);
+assert.equal(sites.length,655);
 assert.equal(now.aliases.get('og6_random-event-032'),'og6_easter-egg-005');
 for(const id of ['ec_circle_hell_spire_01_-7516_6468','ec_circle_hell_spire_03_-7506_6535']){
  assert.equal(rev.withdrawn[id],null);
@@ -28,10 +28,10 @@ for(const [id,primary] of sites){
  assert(protectedSites.byId.has(id)&&protectedSites.byId.has(primary));
 }
 const reviewed=duplicates.length+sites.length;
-assert.equal(now.byId.size,13915-reviewed);
+assert.equal(now.byId.size,13919-reviewed);
 assert.equal(now.byId.size,now.db.total);
 assert.equal(old.byId.size,13528);
-assert.equal(now.aliases.size,1084+reviewed+now.db.packAliases.size);
+assert.equal(now.aliases.size,1078+reviewed+now.db.packAliases.size);
 assert.equal(rev.audit.length,1062);
 assert.equal(now.ambiguous.length,363);
 assert.equal(now.aliases.get('og6_random-event-1132'),'og6_random-event-862');
@@ -117,7 +117,18 @@ for(const [a,b,,,,reason] of rev.audit){
 }
 for(const [k,v] of old.aliases)assert.equal(now.aliases.get(k),rev.sites[v]||v);
 const same=now.merged.filter(t=>t[3]==='identical');
-assert.equal(same.length,49);
+assert.equal(same.length,11);
+// A source signature used to collapse unrelated bars onto the Hotel Bello pin.
+const igigi='v_0x6ded9d8f_-331_860',bello='v_0x287d8848_-331_860';
+assert.equal(now.aliases.get(igigi),'og6_bar-063');
+assert.equal(load(2,new Set(['og6_bar-063'])).byId.has(igigi),true);
+const bar=now.byId.get(bello);
+assert.deepEqual([bar.r,bar.x,bar.y,bar.mapZ,bar.gameZ],['Capri',-6736.853,265.149,16,18.277]);
+assert.equal(now.aliases.get('safe_116_360'),'og6_safe-028');
+for(const id of ['arc_1609_-2384','v_0x6a3e84ad_1300_1600']){
+ assert(!now.byId.has(id)&&!now.aliases.has(id));
+ assert(load(2,new Set([id])).byId.has(id));
+}
 const kept=load(2,new Set(same.map(t=>t[1])));
 for(const [,id] of same)assert(kept.byId.has(id));
 const protectedIds=new Set([...Object.keys(rev.positions),...Object.keys(rev.links),...Object.keys(rev.withdrawn)]);
@@ -167,6 +178,10 @@ assert.equal(run(Object.fromEntries(Object.keys(rev.lookup).map(k=>[k,1]))).size
 assert.equal(run(Object.fromEntries(Object.keys(tables.lookup).map(k=>[k,1])),[...Object.keys(tables.stat).map(h=>(+h).toString(16).padStart(8,'0')),...Object.values(weapons).flat()]).size,2047);
 for(const c of now.db.categories)assert.equal(c.count,now.db.items.filter(i=>i.c===c.id||i.extraCat===c.id).length);
 for(const item of rev.items)assert([item.x,item.y,item.z].every(Number.isFinite)&&!item.estimated);
-for(const item of [...json('../../data/pois.json').items,...layer.items,...rev.items])if(item.d)assert(descriptions[textIndex[item.id][0]]);
+for(const item of [...json('../../data/pois.json').items,...layer.items,...rev.items]){
+ const d=rev.sourceLabels[item.id]?.d??item.d;
+ if(d)assert(descriptions[textIndex[item.id][0]],item.id);
+ if(rev.sourceLabels[item.id]?.d==='')assert(!now.byId.get(item.id).d&&!textIndex[item.id],item.id);
+}
 for(const row of descriptions)assert(row.length===4&&row.every(s=>s.trim()&&!/[<>]/.test(s)));
 console.log('PASS v1/v2, 1062 decisions, protected edits, category counts, 2047 direct checks, 4 languages');

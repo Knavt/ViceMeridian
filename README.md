@@ -11,7 +11,7 @@
 
 **Nine cards, one trip.** Choose a district and hide the cards you already own. Add the others to **My route** and let ViceMeridian order the stops along the road network. With live GPS connected, checking off your current stop can send the next one straight to the game. You can also plan the entire trip offline.
 
-| 12,231 map locations | 11,174 progress goals | 480 card editions | 69 map categories |
+| 12,220 map locations | 11,164 progress goals | 480 card editions | 69 map categories |
 | --- | --- | --- | --- |
 | Search names, addresses and safe codes | Track each playthrough separately | Collect all 18 sets | Save combinations of layers and filters |
 
@@ -37,7 +37,7 @@ Want the map on your phone? Open **Settings → Wi-Fi**, start sharing and scan 
 | [![A vehicle variant with a photo, ratings, map shortcut and GPS button](docs/screens/album-22.jpg)](docs/screens/album-22.jpg) | [![The journal tracks operations and their individual rewards separately](docs/screens/tasks-22.jpg)](docs/screens/tasks-22.jpg) |
 | Browse 280 vehicle variants, 140 weapon entries, 244 animals and 55 trophies. Filter by what’s missing, then jump to the map where a location is known. | Review 39 operations and 96 individual valuables. Completing an operation leaves any unconfirmed loot on your list. |
 
-**What counts?** Open **Map locations** above the progress bar for a breakdown. In the [default catalog](docs/marker-updates.md), 944 reference locations are for navigation. The 593 card locations represent 480 collectible editions. Finding the same edition at another address counts once. The separate **100%** checklist tracks game objectives.
+**What counts?** Open **Map locations** above the progress bar for a breakdown. In the [default catalog](docs/marker-updates.md), 943 reference locations are for navigation. The 593 card locations represent 480 collectible editions. Finding the same edition at another address counts once. The separate **100%** checklist tracks game objectives.
 
 **What updates automatically?** With compatible VISE scripts, supported pickups, deliveries and game counters update as you play. Driving past a pin doesn’t collect it. Manual corrections survive a repeated sync. You can also preview a supported local save before importing it. Protected ASAV files require live tracking. [Tracking coverage](docs/progress.md) · [Save formats](docs/save-import.md) · [Album sources](docs/album.md)
 

@@ -4,9 +4,9 @@ Revision 1 combines the original 4,926 locations with 9,418 Open GTA 6 Map entri
 
 Revision 2 adds 812 points. Its first pass merged 217 reviewed pairs, consolidated 75 identical service rows, redirected two duplicate IDs and withdrew one record. Together with revision 1, that accounts for 1,112 aliases.
 
-The `duplicates` table in [revision2.json](../../data/revision2.json) lists [1,071 reviewed pairs](../../docs/marker-merges.tsv). The `sites` table connects [640 further records](../../docs/reviewed-sites.tsv) to verified locations. A clean profile has 2,797 aliases and 12,204 locations before the pack. The v2.5 pack contains 29 entries, adds 27 distinct locations and adjusts 2,411 positions, bringing the [total](../../data/catalog.lock.json) to **12,231 locations across 70 source categories**.
+The `duplicates` table in [revision2.json](../../data/revision2.json) lists [1,071 reviewed pairs](../../docs/marker-merges.tsv). The `sites` table connects [655 further records](../../docs/reviewed-sites.tsv) to verified locations. A clean profile has 2,806 aliases and 12,193 locations before the pack. The v2.5 pack contains 29 entries, adds 27 distinct locations and adjusts 2,411 positions, bringing the [total](../../data/catalog.lock.json) to **12,220 locations across 70 source categories**.
 
-The app preserves progress and personal edits. The 2.2 interface redistributes the catch-all layer across the other 69 categories. Of the 12,231 places, 944 are reference points. The 593 card locations count as 480 editions, leaving 11,174 progress goals.
+The app preserves progress and personal edits. The 2.2 interface redistributes the catch-all layer across the other 69 categories. Of the 12,220 places, 943 are reference points. The 593 card locations count as 480 editions, leaving 11,164 progress goals.
 
 Each reviewed pair maps an old ID to a primary marker. Both IDs remain valid. A local position edit, note or photo on either marker keeps that pair separate. The [catalog review](../../docs/marker-updates.md) documents the evidence and the limits of the checks. See also [CATALOG-RU.md](CATALOG-RU.md) and [test-revision.mjs](test-revision.mjs).
 

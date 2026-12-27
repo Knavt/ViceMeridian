@@ -307,7 +307,7 @@ export function applyRevision(db,result,rev,personal=new Set()){
  // Collapse only byte-identical public service rows. Do not lose data tied to either ID.
  const signatures=new Map();
  for(const p of db.items){
-   if(excluded.has(p.id)||personal.has(p.id)||result.aliases.has(p.id)||p.alt||cats.get(p.c).trackable||
+   if(excluded.has(p.id)||personal.has(p.id)||result.aliases.has(p.id)||rev.withdrawn?.[p.id]||p.alt||cats.get(p.c).trackable||
       !['bares_comida','comercios','combustible'].includes(p.c))continue;
    const {id,...fields}=p,key=JSON.stringify(fields),first=signatures.get(key);
    if(!first){signatures.set(key,id);continue}
@@ -356,6 +356,13 @@ export function applyRevision(db,result,rev,personal=new Set()){
  if(sites.size)for(const [id,target] of result.aliases)if(sites.has(target))result.aliases.set(id,sites.get(target));
  result.ambiguous=result.ambiguous.filter(([,id])=>!result.aliases.has(id));
  db.items=db.items.filter(p=>!result.aliases.has(p.id)&&!excluded.has(p.id));
+ // Search in both clients includes the original label in addition to translations.
+ for(const [id,label] of Object.entries(rev.sourceLabels||{})){
+   const p=points.get(id);
+   if(p)Object.assign(p,label);
+ }
+ // Resolve exceptions after pack and layer defaults, before counting filters.
+ db.filterOverrides=rev.filterOverrides;
  // Apply category corrections after the historical source joins. Keep the
  // original IDs for photos, progress, and notes on every client.
  for(const [id,category] of Object.entries(rev.categories||{})){

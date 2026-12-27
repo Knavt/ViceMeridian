@@ -59,9 +59,9 @@ function unpack(b){
  const category=page.locator('.fd-cat[data-cat=og6_card]');
  await category.waitFor({state:'attached'});
  assert.equal(await page.locator('.fd-cat[data-cat=og6_other]').count(),0);
- assert.equal(await page.locator('.fd-catalog b').textContent(),'12231');
- assert.match(await page.locator('.fd-catalog p').textContent(),/944.*593.*480/);
- assert.match(await page.locator('.fd-progress').innerText(),/11\s?174/);
+ assert.equal(await page.locator('.fd-catalog b').textContent(),'12220');
+ assert.match(await page.locator('.fd-catalog p').textContent(),/943.*593.*480/);
+ assert.match(await page.locator('.fd-progress').innerText(),/11\s?164/);
  const expand=category.locator('.fd-expand'),box=category.locator('.fd-cat-toggle');
  await box.evaluate(b=>{if(b.getAttribute('aria-pressed')==='true')b.click();b.click()});
  assert.equal(await expand.getAttribute('aria-expanded'),'false');

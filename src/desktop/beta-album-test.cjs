@@ -78,7 +78,7 @@ const card=cards.find(c=>c.points.length>1);
 assert(api.complete(card,new Set(),new Set([card.points[1].id])));
 assert.equal(places.filter(x=>x.group==='reports').length,111);
 assert.equal(places.filter(x=>x.group==='og6_scoop').length,434);
-assert.equal(places.filter(x=>x.group==='yellow').length,1150);
+assert.equal(places.filter(x=>x.group==='yellow').length,1143);
 assert.equal(arsenal.filter(x=>x.group==='kit').length,129);
 assert.equal(arsenal.filter(x=>x.group==='manual').length,11);
 assert.equal(items.length,892);
