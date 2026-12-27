@@ -50,6 +50,8 @@ module.exports=(html,read)=>{
  edit('renderPoiCanvas(W, H, dist, now);tripPaint++;','renderPoiCanvas(W, H, dist, now);tripPaint++;vmLevels(dist,now);');
  edit('if (hideFound && isFound && !(selectedPoi', 'if (hideFound && (isFound || vmCardDone(it)) && !(selectedPoi');
  edit('function filterAllows(p){','function filterAllows(p){if(!vmAllows(p))return false;');
+ edit('if (on) enabledCats.add(c.id);','if (on) showWholeCategory(c.id);');
+ edit('      saveCats();\n      updateProgressUI();\n      dropHiddenSelection();','      refreshCategories();');
  html=html.replaceAll('if (!visibleInGroup(it)) continue;', 'if (!vmAllows(it)||!visibleInGroup(it)) continue;');
  edit('const matches=districtSearch(term);','const matches=vmSearch(term);');
  edit('if (matches.length >= 24) break;', 'if(matches.length>=16)break;if(shown.has(p))continue;');

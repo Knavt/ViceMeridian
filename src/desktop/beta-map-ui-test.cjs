@@ -114,6 +114,22 @@ function unpack(b){
  await choice('guaridas','gang_king');assert.deepEqual(await picked('guaridas'),['gang_kolt']);
  await choice('guaridas','gang_kolt');assert.deepEqual(await picked('guaridas'),[]);
  await choice('guaridas','all');assert.deepEqual(await picked('guaridas'),['all']);
+ // Group actions reset only that group's subcategories, including card reports.
+ await choice('guaridas','gang_king');await choice('guaridas','gang_kolt');
+ await toggle('og6_card');await choice('og6_card','clubfutbol');
+ const groupAction=(id,mode)=>page.locator('.fd-cat[data-cat="'+id+'"]').evaluate((el,m)=>
+   el.closest('.fd-group').querySelector('[data-mode="'+m+'"]').click(),mode);
+ await groupAction('guaridas','none');await groupAction('guaridas','all');
+ assert.deepEqual(await picked('guaridas'),['all']);
+ assert.equal(await total('guaridas'),'0/43');
+ assert.deepEqual(await picked('atms'),['all']);
+ assert.deepEqual(await picked('og6_card'),['clubfutbol']);
+ await page.waitForFunction(()=>{
+   const choices=new Map(JSON.parse(sessionStorage.getItem('testProfile')||'{}').betaV1?.subFilters);
+   return !choices.has('guaridas')&&!choices.has('atms')&&choices.get('og6_card')==='clubfutbol';
+ });
+ await groupAction('og6_card','all');
+ assert.deepEqual(await picked('og6_card'),['allLocations']);
  await press('.fd-category-actions button:nth-child(2)');
  await toggle('cajas_fuertes');
  await choice('cajas_fuertes','claves');
@@ -145,6 +161,19 @@ function unpack(b){
  assert.equal(await page.locator('#filters-badge').textContent(),'593');
  await page.locator('#search').fill('Последний чаптер');
  assert.equal(await page.locator('#search-results .sr-tag').filter({hasText:'Базы банд'}).count(),4);
+ await page.locator('#search').fill('');
+ const filters=page.locator('dialog.vmx[open]');
+ await press('#vmx-filter');
+ await filters.getByRole('button',{name:'Избранное',exact:true}).click();
+ await filters.getByRole('button',{name:'Применить',exact:true}).click();
+ for(const query of ['Drip Drops','Базы банд']){
+   await page.locator('#search').fill(query);
+   assert.equal(await page.locator('#search-results .sr-item:visible').count(),0);
+ }
+ await press('#vmx-filter');
+ await filters.getByRole('button',{name:'Сбросить доп. фильтры',exact:true}).click();
+ await page.locator('#search').fill('Drip Drops');
+ assert.ok(await page.locator('#search-results .sr-item:visible').count());
  await page.locator('#search').fill('');
  await press('.fd-category-actions button:last-child');
  await page.evaluate(()=>window.receivers['vm-pause-map']({payload:'toggle'}));

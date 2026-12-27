@@ -48,6 +48,15 @@ function releaseNotes(repo, tag, sha, runId) {
   const prefix = download + '/ViceMeridian-' + tag.slice(1);
   return [
     '**Windows x64**  ·  [Setup](' + prefix + '-Setup.exe)  ·  [Portable ZIP](' + prefix + '-Portable.zip)  ·  [SHA-256](' + download + '/SHA256SUMS.txt)',
+    ...(tag === 'v2.2.5' ? [
+      '### Что нового в 2.2.5',
+      [
+        '- Заметка на текущей метке больше не создаёт дубликат после перезапуска. Ручная отмена находки сохраняется, даже если в старом профиле осталась копия отметки.',
+        '- После паузы маршрут учитывает установку и снятие цели в игре. Карта теперь замечает перемещения GPS больше двух метров.',
+        '- Команда «Все» в группе сбрасывает вложенный выбор этой группы. Поиск учитывает избранное и другие условия отбора.'
+      ].join('\n'),
+      '**In 2.2.5** · Fixed duplicate pins and progress after adding notes, manual GPS overrides after a pause, small waypoint moves, group filters and filtered search.'
+    ] : []),
     ...(tag === 'v2.2.4' ? [
       '### Что нового в 2.2.4',
       [

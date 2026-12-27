@@ -86,6 +86,49 @@ check('pause and resume',async()=>{
  const r=await route();r.live(false);r.find('A');await settled();await r.tick(10000);
  assert.equal(r.sent.length,0);r.live(true);await r.tick();assert.equal(r.sent[0].label,'B');
 });
+// Run the incoming VISE handler as well as the outgoing route logic.
+function connectGame(r){
+ const {c}=r,template=read('../../data/mobile_ui.html');
+ const start=template.indexOf('// 3) Sync GTA VI in-game clock'),end=template.indexOf('let _liveEs =',start);
+ assert.ok(start>=0&&end>start);
+ Object.assign(c,{
+   waypoint:{x:100,y:0,z:30},lastLocalWpSendAt:c.Date.now(),pendingWpAck:null,
+   applyLocalWaypoint(wp,mapZ){c.waypoint=wp?{...wp,z:mapZ??wp.z}:null},
+   clearTimeout(){},showWpToast(){},pushTrailPoint(){},updateLiveUI(){},updateClock(){},checkProximityRadar(){},
+   async invoke(cmd,args){assert.equal(cmd,'set_waypoint');r.sent.push(args);return {ok:true,live:false,seq:'gps'}}
+ });
+ vm.runInContext(read('waypoint.js')+'\n'+template.slice(start,end),c);
+ return (x,fields={})=>c.onLiveData({hasPos:true,live:true,updatedAt:c.Date.now(),x:1,y:0,z:0,
+   waypoint:x===null?null:{x,y:0,z:5},...fields});
+}
+for(const personal of [false,true])for(const x of [760,null,103,100]){
+ check('game waypoint on resume '+JSON.stringify({personal,x}),async()=>{
+   const r=await route({personal}),frame=connectGame(r);
+   r.live(false);r.find('A',{automatic:true});await settled();await r.tick(5000);
+   assert.equal(r.sent.length,0);
+   frame(x);frame(x);
+   assert.equal(r.c.waypoint?.x??null,x);
+   if(x===100)assert.equal(r.c.waypoint.z,30);
+   await r.tick();
+   assert.deepEqual(r.sent.map(p=>p.name),x===100?['B']:[]);
+   assert.equal(r.c.waypoint?.x??null,x===100?200:x);
+ });
+}
+check('stale game samples and echoes preserve the local target',async()=>{
+ const r=await route(),frame=connectGame(r);
+ frame(750);assert.equal(r.c.waypoint.x,100);
+ await r.tick(2500);
+ frame(505,{live:false});frame(505,{updatedAt:0});frame(null,{hasPos:false});
+ frame(102);assert.equal(r.c.waypoint.x,100);assert.equal(r.c.waypoint.z,30);
+ frame(103);assert.equal(r.c.waypoint.x,103);
+ await r.tick(10000);frame(103);assert.equal(r.c.waypoint.x,103);
+ assert.equal(r.sent.length,0);
+});
+check('manual choice after echo during a pending progress write',async()=>{
+ const r=await route(),frame=connectGame(r),save=r.hold();
+ r.find('A');await settled();frame(100);frame(103);
+ save.resolve();await settled();assert.equal(r.sent.length,0);assert.equal(r.c.waypoint.x,103);
+});
 check('pause timeout',async()=>{
  const r=await route();r.live(false);r.find('A');await settled();
  for(let i=0;i<365;i++)await r.tick();

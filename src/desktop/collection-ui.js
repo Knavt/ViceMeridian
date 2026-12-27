@@ -191,11 +191,38 @@ function countActive(){
  return activeTotal;
 }
 const isTracked=p=>isProgressPoint(p,catById);
+// A note on a current pin must not bring its former IDs back as extra pins.
+// Only keep a legacy row separate if the user has data on that row itself.
+// Resolve against this snapshot (including downloaded databases), never a
+// baked list of IDs. Retry the joins only for profiles with legacy edits.
+function profileCatalog(db,layer,weapons,revision,personal){
+ const draft=personal.size?structuredClone(db):db;
+ const result=merge(draft,layer,weapons);
+ applyRevision(draft,result,revision);
+ if(!personal.size)return result;
+ const legacy=new Set([...personal].filter(id=>result.aliases.has(id)||Object.hasOwn(revision.withdrawn||{},id)));
+ if(!legacy.size){
+   Object.assign(db,draft);
+   return result;
+ }
+ // The original merge also handles pairs of separately edited safe codes.
+ const kept=merge(db,layer,weapons,personal);
+ applyRevision(db,kept,revision,legacy);
+ return kept;
+}
+function profileFinds(found,aliases,tracked){
+ // Older builds saved compatibility copies under every alias. A manually
+ // unchecked primary may have just its old copy left after a split.
+ const resolved=resolveFound(found,aliases);
+ for(const id of tracked?.excluded||[]){
+   if(!found.has(id)&&!aliases.has(id))resolved.delete(id);
+ }
+ return resolved;
+}
 async function integrate(db){
  const personal=new Set([...Object.keys(userNotes),...corrections.keys(),...Object.keys(disk.entrances||{}),...Object.keys(disk.placeChecks||{})]);
  for(const key of initialPhotos)personal.add(key);
- const result=merge(db,bundle.layer,tables.weapons,personal);
- applyRevision(db,result,revision,personal);
+ const result=profileCatalog(db,bundle.layer,tables.weapons,revision,personal);
  installMarkers(db,personal,result.aliases);
  Object.assign(db,groupMarkers(db.categories,db.items));
  addFilterGroups(db.categories,db.items);
@@ -230,7 +257,7 @@ async function integrate(db){
  availableIds=new Set([...db.items.map(i=>i.id),...aliasMap.keys()]);
  review.merged=result.merged.length;
  review.pending=result.ambiguous.length;
- foundSet=resolveFound(foundSet,aliasMap);
+ foundSet=profileFinds(foundSet,aliasMap,disk.trackedV2);
 }
 let progressSync=null;
 // The beta story catalogue has operation owners missing from the shared map

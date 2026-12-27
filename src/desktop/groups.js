@@ -11,6 +11,12 @@ function refreshCategories(){
  updateProgressUI();
  markRenderDirty();
 }
+function showWholeCategory(id){
+ enabledCats.add(id);
+ // The default card view only includes confirmed editions, not all locations.
+ if(id==='og6_card')activeSubFilters.set(id,'allLocations');
+ else activeSubFilters.delete(id);
+}
 function initCategoryActions(){
  // The drawer tracks goals, whereas the map displays every individual place.
  // Explain the difference using this session's actual (possibly edited) data.
@@ -32,11 +38,7 @@ function initCategoryActions(){
    enabledCats.clear();
    expandedCategories.clear();
    activeSubFilters.clear();
-   if(show){
-     // A saved subcategory such as "With codes" would exclude other markers.
-     activeSubFilters.set('og6_card','allLocations');
-     for(const cat of poiData.categories)enabledCats.add(cat.id);
-   }
+   if(show)for(const cat of poiData.categories)showWholeCategory(cat.id);
    refreshCategories();
  }
  const clear=vb(bar,'',()=>selectAll(false),'vmx-link');

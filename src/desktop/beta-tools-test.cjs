@@ -32,6 +32,9 @@ const c=vm.createContext({...require('./filter-selection.mjs'),disk:{views:[]},c
  vmI:{catName:cat=>cat.id,sfLabel:sf=>sf.id},placeTitle:p=>p.id,
  vmBetaNotify:ev=>events.push(ev),setTimeout(){},canonical:s=>s});
 const rules=vm.runInContext(fs.readFileSync(path.join(__dirname,'beta-tools.js'),'utf8')+';vmToolsRules',c);
+const filters=fs.readFileSync(path.join(__dirname,'suite.js'),'utf8');
+c.vmHasFilter=true;c.vmFav=new Set();
+vm.runInContext(filters.slice(filters.indexOf('function vmAllows('),filters.indexOf('function vmRefresh(')),c);
 const cards=db.items.filter(p=>p.c==='og6_card'&&p.cardKey);
 const editions=new Map(cards.map(p=>[p.cardKey,p]));
 const visits=db.items.filter(p=>rules.venues.has(p.c));
@@ -68,8 +71,10 @@ assert.equal(c.hideFound,false);
 assert.equal(c.vmCriteria.visit,'no');
 assert.equal(c.vmBetaCyclePreset(-1),a.name);
 c.vmSwitching=true;assert.equal(c.vmBetaCyclePreset(1),'');c.vmSwitching=false;
-const point={x:2,y:1,county:'A'};
+const point={id:'favorite',x:2,y:1,county:'A'};
 assert.equal(c.vmToolsRegion(point),'center');
+assert.equal(c.vmBetaHit({poi:point}),false);
+c.vmFav.add(point.id);
 assert.ok(c.vmBetaHit({poi:point}));
 assert.equal(c.vmToolsRegion({...point,r:'Beach'}),'beach');
 assert.equal(c.vmToolsRegion({...point,alt:{r:'Beach'}}),'beach');

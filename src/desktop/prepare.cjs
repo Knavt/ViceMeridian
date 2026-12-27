@@ -138,8 +138,8 @@ replace('width:16px;height:16px;border-radius:4px;border:1px solid #161822;backg
 replace('width:11px;height:11px;object-fit:contain;${inkT}', 'width:20px;height:20px;object-fit:contain;');
 html=require("./refinements.cjs")(html.replaceAll("\r\n","\n"));
 html=require("./stage8.cjs")(html);
-replace('const matches=vmSearch(term,q),shown=', 'const matches=vmSearch(term,q).filter(vmBetaHit),shown=');
-replace('if(shown.has(p))continue;', 'if(shown.has(p)||!vmBetaGeo(p))continue;');
+replace('const matches=vmSearch(term,q),shown=', 'const matches=vmSearch(term,q,vmHasFilter?vmAllows:null).filter(vmBetaHit),shown=');
+replace('if(shown.has(p))continue;', 'if(shown.has(p)||!vmAllows(p))continue;');
 html=html.replaceAll('\n        saveFound();','\n        saveFound(false,false);');
 // Validate the assembled scripts too. Build-time fragments may be valid individually.
 for(const [,type,body] of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)){

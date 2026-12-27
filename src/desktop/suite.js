@@ -277,18 +277,18 @@ function vmTypo(a,b){
  return a.slice(i+1)===b.slice(i+1)||a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2);
 }
 let vmWords;
-function vmSearch(q,raw=q){
+function vmSearch(q,raw=q,accept=null){
  const matches=[...districtSearch(q),...streetSearch(q)].sort((a,b)=>a.score-b.score),numeric=/^\d+$/.test(q),alias=vmAliases.find(a=>a.includes(q));
  if(numeric){
    const locks=[],related=[];
    for(const p of poiItems){
-     if(p.code==null)continue;
+     if(p.code==null||accept&&!accept(p))continue;
      const value=p.doorCode===q?q:codeOptions(p).find(code=>normPlace(code)===q);
      if(value)(codeFilterPoint(p)?locks:related).push({name:placeTitle(p),tag:searchTag(p,value),poi:p,x:p.x,y:p.y,dist:700});
    }
    matches.unshift(...locks,...related);
  }
- const names=catalogSearch(q,alias);
+ const names=catalogSearch(q,alias,accept);
  const taken=new Set(matches.map(m=>m.poi));
  const fresh=names.filter(hit=>!taken.has(hit.poi));
  // Exact item names should survive a long list of partial street matches.
@@ -297,7 +297,7 @@ function vmSearch(q,raw=q){
  if(matches.length>=16)return matches;
  if(!numeric&&catalogIndex&&q.length>=3){
    for(const m of matches)taken.add(m.poi);
-   for(const hit of matchWords(raw))if(!taken.has(hit.poi))matches.push(hit);
+   for(const hit of matchWords(raw,accept))if(!taken.has(hit.poi))matches.push(hit);
  }
  if(!numeric&&q.length>=4)for(const l of labelObjs){
    const row=districtRows.get(l.nameEn);
@@ -308,6 +308,7 @@ function vmSearch(q,raw=q){
  vmWords??=poiItems.map(p=>({p,words:[...new Set((isCardReport(p)?cardLabels.report:[placeTitle(p),p.n,p.alt?.n,vmI.catName(catById.get(p.c))]).filter(Boolean).flatMap(s=>[s,...s.split(/[^\p{L}\d]+/u)]).map(normPlace).filter(w=>w.length>=2))]}));
  const fuzzy=[];
  for(const {p,words} of vmWords){
+   if(accept&&!accept(p))continue;
    const exact=words.some(w=>w.includes(q)||alias?.some(a=>w===a||a.length>=4&&w.includes(a)));
    if(!exact&&(fuzzy.length>=10||!words.some(w=>vmTypo(q,w))))continue;
    (exact?matches:fuzzy).push({name:placeTitle(p),tag:searchTag(p),poi:p,x:p.x,y:p.y,dist:700});

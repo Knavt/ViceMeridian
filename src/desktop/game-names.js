@@ -67,7 +67,7 @@ let catalogIndex;
 function searchTag(p,value=p.code){
  return String(value&&codeFilterPoint(p)?value:vmI.catName(catById.get(p.c)));
 }
-function catalogSearch(term,alias){
+function catalogSearch(term,alias,accept){
  const key=catalogKey(term);
  if(!key)return [];
  catalogIndex??=indexCatalog(poiItems);
@@ -77,6 +77,8 @@ function catalogSearch(term,alias){
    let score=names.includes(key)?0:names.some(w=>w.startsWith(key))?1:
      names.some(w=>w.includes(key))?2:extra.includes(key)?3:extra.some(w=>w.includes(key))?4:5;
    if(score===5&&(!alias||!names.some(w=>alias.some(a=>w===a||a.length>=4&&w.includes(a)))))continue;
+   // Apply filters before the result cap so less common favorites stay searchable.
+   if(accept&&!accept(row.p))continue;
    if(buckets[score].length<24)buckets[score].push(row.p);
    if(buckets[0].length>=24)break;
  }
@@ -95,12 +97,13 @@ function catalogDetails(p,q){
  }
  return detailIndex.get(p).includes(q);
 }
-function matchWords(raw){
+function matchWords(raw,accept){
  const words=searchTerms(raw);
  if(!words.length||/^\d+$/.test(raw))return [];
  const names=[],places=[],notes=[];
  for(const row of catalogIndex){
    const {p}=row;
+   if(accept&&!accept(p))continue;
    if(row.key===undefined){
      const cat=catById.get(p.c);
      const series=p.cardKey||p.c==='og6_card'?revision.cards?.sets[p.sf]:null;

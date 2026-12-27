@@ -1,5 +1,11 @@
 # ViceMeridian
 
+## 2.2.5 · Windows x64
+
+- Keep progress on one marker when a current pin has a note, photo, entrance or location check. Respect explicit unmarks and preserve edits on retired pins.
+- Respect manual game GPS changes after a pause and mirror waypoint moves over two metres.
+- Clear nested selections for the selected group with All and apply advanced filters to search results.
+
 ## 2.2.4 · Windows x64
 
 - Notes, photos, entrances and location checks now keep updated marker coordinates across restarts. Resetting a manual position restores the current catalog location.

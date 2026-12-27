@@ -57,7 +57,7 @@ module.exports=function stage(html){
   }
   if (hit) {
     openPoiCard(hit.poi);`);
- const wp=html.indexOf('async function setGameWaypoint('),sync=html.indexOf('  // 2) Mirror GTA',wp);
+ const wp=html.indexOf('async function setGameWaypoint('),sync=html.indexOf('  // 3) Sync GTA VI in-game clock',wp);
  if(wp<0||sync<0||sync-wp>4000)throw Error('Waypoint template');
  html=html.slice(0,wp)+read('waypoint.js')+'\n'+html.slice(sync);
  html=require('./polish.cjs')(html,read);

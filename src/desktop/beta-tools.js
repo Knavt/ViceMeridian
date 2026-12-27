@@ -191,15 +191,14 @@ function vmToolsRegionOptions(){
 function vmBetaAllows(p,f){
  return (!f.region||vmToolsRegion(p)===f.region)&&(!f.visit||vmToolsRules.venues.has(p.c)&&vmToolsVisits.has(p.id)===(f.visit==='yes'));
 }
-function vmBetaGeo(p){
- const f=vmCriteria;
- return (!f.county||vmArea(p)===f.county)&&(!f.r||p.r===f.r||p.alt?.r===f.r)&&vmBetaAllows(p,f);
-}
 function vmBetaHit(hit){
- if(hit.poi)return vmBetaGeo(hit.poi);
- if(vmCriteria.visit)return false;
- if(!vmCriteria.region&&!vmCriteria.county)return true;
- return Number.isFinite(hit.x)&&Number.isFinite(hit.y)&&vmBetaGeo(hit);
+ if(hit.poi)return vmAllows(hit.poi);
+ // Streets and districts are navigation targets, not collectible points.
+ const f=vmCriteria;
+ if(f.visit)return false;
+ if(!f.region&&!f.county)return true;
+ return Number.isFinite(hit.x)&&Number.isFinite(hit.y)&&(!f.county||vmArea(hit)===f.county)&&
+   (!f.r||hit.r===f.r||hit.alt?.r===f.r)&&vmBetaAllows(hit,f);
 }
 function vmBetaFields(grid,fields){
  vmToolsFieldSets.set(grid,fields);

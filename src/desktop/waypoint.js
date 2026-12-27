@@ -39,3 +39,19 @@ function onLiveData(d) {
    else showWpToast(t('Marked in game','Метка в игре установлена','已在游戏中标记','Marcado en el juego')+(pendingWpAck.label?' · '+pendingWpAck.label:''),'ok');
    pendingWpAck=null;
  }
+ // VISE reports a move beyond 2 m. Ignore echoes (including terrain Z) so
+ // they keep the mesh height and don't cancel a pending route advance.
+ if(d?.live&&d.hasPos&&'waypoint' in d){
+   const gw=d.waypoint;
+   if(gw===null||Number.isFinite(gw?.x)&&Number.isFinite(gw?.y)){
+     const changed=gw===null?!!waypoint:!waypoint||Math.hypot(gw.x-waypoint.x,gw.y-waypoint.y)>2;
+     if(!changed)lastLocalWpSendAt=0;
+     else if(!lastLocalWpSendAt||Date.now()-lastLocalWpSendAt>1800){
+       // A new in-game choice supersedes the previous request, including
+       // a route waiting on a worker, a progress write or a fresh GPS fix.
+       ++wpRequest;
+       clearTimeout(wpTimeout);pendingWpAck=null;
+       applyLocalWaypoint(gw);
+     }
+   }
+ }

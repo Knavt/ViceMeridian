@@ -93,6 +93,11 @@ const lang={en:0,ru:1,zh:2,es:3},context={
 runInNewContext(read('game-names.js'),context);
 context.placeTitle=context.catalogName;
 const {catalogName,catalogSearch,namedText,itemText}=context;
+// A match beyond the normal result cap must survive a favorites filter.
+const late=items.findLast(p=>p.c==='og6_scoop');
+assert.equal(catalogSearch('scoop').length,24);
+assert.ok(!catalogSearch('scoop').some(m=>m.poi===late));
+assert.deepEqual(Array.from(catalogSearch('scoop',null,p=>p===late),m=>m.poi.id),[late.id]);
 for(const [id,words] of [['ec_trash_island_01a_-7797_-3407',['Garbage Island','Остров из мусора','Island of Debris']],
  ['og6_easter-egg-064',['Бункер с клонированными телами','Cloned Bodies Bunker','3612']]]){
  for(const word of words)assert.deepEqual(Array.from(catalogSearch(word).filter(m=>m.poi.id===id),m=>m.poi.id),[id],word);
