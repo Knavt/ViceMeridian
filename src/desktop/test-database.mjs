@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import {brotliDecompressSync} from 'node:zlib';
+import {merge,applyRevision} from './collections.mjs';
+import {installPack} from './packs.mjs';
 
 const read=name=>fs.readFileSync(new URL(name,import.meta.url));
 const loader=read('./database.js').toString('utf8');
@@ -40,4 +42,24 @@ for(const [reply,base] of [
 }
 // An offline build must render exactly the same data as its published snapshot.
 for(const key of keys)assert.equal(read('./ui/'+key+'.json').toString(),JSON.stringify(db[key]),key);
+if(manifest.revision===8){
+ const audit=read('../../docs/heights-8.tsv').toString().trim().split(/\r?\n/).slice(1).map(line=>line.split('\t'));
+ const keys=new Set(audit.map(([id])=>id));
+ assert.equal(keys.size,4621);
+ assert.equal(audit.length,keys.size);
+ assert.equal(audit.filter(row=>row[4]!==row[5]).length,32);
+ for(const personal of [new Set(),keys]){
+   const {pois,catalog:b}=structuredClone(db);
+   const result=merge(pois,b.layer,b.tracker.weapons,personal);
+   applyRevision(pois,result,b.revision,personal);
+   installPack(pois,b.patch,personal);
+   const pins=new Map(pois.items.map(p=>[p.id,p]));
+   for(const [id,x,y,z,,surface,ref] of audit){
+     const p=pins.get(id);
+     assert(p&&ref,id);
+     if(personal.has(id))assert.equal(p.gameZ,undefined,id);
+     else assert.deepEqual([p.x,p.y,p.gameZ,p.mapZ??p.z],[+x,+y,+z,+surface],id);
+   }
+ }
+}
 console.log('Verified one source per session, offline fallback and all seven embedded tables.');

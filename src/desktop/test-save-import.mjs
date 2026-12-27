@@ -15,16 +15,18 @@ applyRevision(db,merged,rev);
 installPack(db,json('../../updates/catalog-v2.json'),new Set());
 Object.assign(tables.lookup,rev.lookup);
 Object.assign(tables.weapons,json('tracker/inventory.json'));
-tables.actions=makeActionIndex(db.items);
+tables.actions=makeActionIndex(db.items,rev.scoopObjects);
 const canonical=id=>merged.aliases.get(id)||id;
 const run=(data,opts={})=>previewSaveImport(data,{items:db.items,tables,canonical,collect,...opts});
 const scoop='og6_scoop-container-049',box='safe_-5423_-6308',card='og6_collectible-card-101';
-const xyz=id=>{const {x,y,z}=db.items.find(p=>p.id===id);return [x,y,z]};
+const xyz=id=>{const {x,y,gameZ,mapZ,z}=db.items.find(p=>p.id===id);return [x,y,gameZ??mapZ??z]};
 const a=xyz(scoop),b=xyz(box);
 const object=(type,[x,y,z])=>({'$0x00e97e62':{$data:type},'$0x0c928991':{$x:x,$y:y,$z:z}});
 const typeA='0x30c4edff75b22870',typeB='0x1beed6bac0323ac3';
 const cleared=[object(typeA,a),object(typeB,b),object(typeA,a),object(typeB,a),
- object(typeA,xyz('og6_scoop-container-226')),object('0xdeadbeef75b22870',b),object(typeB,[0,0,0])];
+ object(typeA,xyz('og6_scoop-container-085')),object('0xdeadbeef75b22870',b),object(typeB,[0,0,0])];
+assert(tables.actions.blocked.has('og6_scoop-container-085'));
+assert(!tables.actions.blocked.has('og6_scoop-container-226'));
 const doc={'$0x7a47cb05':{
  '$0x5399d3f4':{'$0x1abb83d2':cleared},
  '$0xe4fcc5fa':{'$0xbc515b02':{'$0x2c99b768':{$data:[0x69818e68,0xd0a624a5|0,0xe23e1294|0]},
@@ -58,6 +60,9 @@ const fromRows={savedContainers:[{subcat:'scoops',x:a[0],y:a[1],z:a[2]},
  {subcat:'yellow-loot-boxes',x:b[0],y:b[1],z:b[2],model:0xc0323ac3},
  {subcat:'scoops',x:a[0],y:a[1],z:a[2],model:0xc0323ac3}]};
 assert.deepEqual(run(fromRows).ids,[scoop,box]);
+const surface=db.items.find(p=>p.id===scoop).mapZ;
+assert(Math.abs(surface-a[2])>2);
+assert.deepEqual(run({savedContainers:[{...fromRows.savedContainers[0],z:surface}]}).ids,[]);
 assert.equal(run(fromRows).skipped,1);
 assert.equal(run({savedContainers:[{...fromRows.savedContainers[0],collected:false},
  {...fromRows.savedContainers[0],observationOnly:true},{...fromRows.savedContainers[0],z:null}]}).ids.length,0);

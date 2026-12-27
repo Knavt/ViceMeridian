@@ -11,19 +11,51 @@ for(const id of result.aliases.keys())if(!db.packAliases.has(id))index.set(id,nu
 assert.equal(loadPacks(null,pack,index).active.version,5);
 const change=fn=>{const p=structuredClone(pack);fn(p);return p};
 assert.equal(previewPack(pack,empty,index).length,pack.moves.length+pack.add.length);
-// Recheck both v2.1 -> v2.2 and v2.2 -> v2.5. An existing profile keeps its
-// installed overlay until the user accepts the proposed move.
-const v22=change(p=>{p.version=2;p.moves=p.moves.slice(0,409)});
+// Reconstruct the pre-database-8 overlay for both historic upgrade paths.
+// The four long-range corrections and 17 new object heights now live in
+// the full database. Older overlays may still have the same IDs in add.
+const legacy=structuredClone(pack),legacyIndex=new Map(index);
+for(const [id,point] of index){
+ if(/^og6_scoop-container-4(?:0[1-9]|1\d)$/.test(id)){
+   const {x,y,z,n,c}=point;
+   legacy.add.push({id,x,y,z,n,c});legacyIndex.delete(id);
+ }
+}
+assert.equal(legacy.add.length,29);
+const folded=['uw_sec_knife_occult','miss_cap2_gil_pistol','miss_cap3_pete_rifle','miss_cap1_brian_pistol'];
+const oldHeights=[59.945,9.049,26.259,13.937];
+for(const [i,id] of folded.entries()){
+ const {x,y,z}=index.get(id);
+ legacyIndex.set(id,{...index.get(id),z:oldHeights[i]});
+ legacy.moves.push({id,x,y,z});
+}
+const v22=structuredClone(legacy);v22.version=2;v22.moves=v22.moves.slice(0,409);
 Object.assign(v22.add.find(p=>p.id==='og6_scoop-container-417'),{x:1969,y:-1034,z:0.18});
 const v21=structuredClone(v22);
 v21.version=1;v21.moves=v21.moves.filter(m=>m.id!=='og6_card-right-wing-005');
 assert.equal(pack.version,5);
-const moved=previewPack(pack,v22,index);
+const moved=previewPack(legacy,v22,legacyIndex);
 assert.equal(moved.length,2003);
 assert(moved.some(({p})=>p.id==='og6_scoop-container-417'));
 assert.equal(v21.moves.length,408);
-assert.deepEqual(previewPack(v22,v21,index).map(m=>m.p.id),['og6_card-right-wing-005']);
-assert.deepEqual(loadPacks(JSON.stringify({active:v21,previous:empty}),pack,index).active,v21);
+assert.deepEqual(previewPack(v22,v21,legacyIndex).map(m=>m.p.id),['og6_card-right-wing-005']);
+assert.deepEqual(loadPacks(JSON.stringify({active:v21,previous:empty}),legacy,legacyIndex).active,v21);
+for(const active of [legacy,v22,v21]){
+ const recovered=loadPacks(JSON.stringify({active,previous:empty}),pack,index);
+ assert.equal(recovered.active,pack);
+ assert(recovered.recovered);
+}
+// Notes, photos and personal corrections suppress the underlying revision.
+// None of them may invalidate all moves by exposing a distant original pin.
+{
+ const personal=new Set([...pack.moves.map(p=>p.id),...folded]);
+ const data=read('../../data/pois.json');
+ const m=merge(data,read('../../data/open-map.json'),read('tracker/weapons.json'),personal);
+ applyRevision(data,m,read('../../data/revision2.json'),personal);
+ const protectedIndex=new Map(data.items.map(p=>[p.id,p]));
+ for(const id of m.aliases.keys())if(!data.packAliases.has(id))protectedIndex.set(id,null);
+ assert.equal(loadPacks(null,pack,protectedIndex).active,pack);
+}
 for(const bad of [
  p=>p.base='old',p=>p.moves[0].x=NaN,p=>p.moves[0].x+=125,
  p=>p.moves.push(p.moves[0]),p=>p.moves[0].id='missing',p=>delete p.moves[0].z,

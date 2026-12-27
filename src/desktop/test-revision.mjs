@@ -49,7 +49,8 @@ for(const [id,primary] of sites){
  assert(protectedSites.byId.has(id)&&protectedSites.byId.has(primary));
 }
 const reviewed=duplicates.length+sites.length;
-assert.equal(now.byId.size,13919-reviewed);
+// Database 8 moved 17 entries out of the optional pack so GPS can use gameZ.
+assert.equal(now.byId.size,13919+17-reviewed);
 assert.equal(now.byId.size,now.db.total);
 assert.equal(old.byId.size,13528);
 assert.equal(now.aliases.size,1078+reviewed+now.db.packAliases.size);
