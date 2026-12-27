@@ -42,13 +42,13 @@
 #filter-drawer .fd-check-lbl{min-height:20px;color:var(--vm-quiet)}
 #filter-drawer .fd-check-lbl input{margin:0}
 #filter-drawer .fd-sync{font-size:10.5px;color:#8ce4cf}
-#filter-drawer .fd-list{padding:0 8px 8px;scroll-padding:4px}
+#filter-drawer .fd-list{--fd-arrow:26px;--fd-count-inset:calc(var(--fd-arrow) + 6px);padding:0 8px 8px;scroll-padding:4px}
 #filter-drawer .fd-cat{color:var(--vm-quiet);border-radius:5px;padding:0;gap:0;align-items:stretch}
 #filter-drawer :is(.fd-cat-toggle,.fd-expand,.fd-sub-option,.fd-sf-near){
   font:inherit;cursor:pointer;color:inherit;background:none;border:none;border-radius:5px;text-align:left
 }
 #filter-drawer .fd-cat-toggle{display:flex;align-items:center;gap:7px;padding:4px 6px;min-width:0;flex:1}
-#filter-drawer .fd-expand{display:grid;place-items:center;width:26px;flex:none}
+#filter-drawer .fd-expand{display:grid;place-items:center;width:var(--fd-arrow);flex:none}
 #filter-drawer .fd-expand::before{
   content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
   transform:rotate(-45deg)
@@ -60,11 +60,16 @@
   display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:24px;
   padding:3px 8px;font:600 11px/1.3 "Segoe UI",sans-serif;color:var(--vm-quiet)
 }
-#filter-drawer .sf-n{font-variant-numeric:tabular-nums;font-size:10px}
+/* Reserve the arrow column inside the toggle so the whole leaf row stays clickable. */
+#filter-drawer .fd-cat-toggle:only-child,#filter-drawer .fd-sub-option{padding-inline-end:var(--fd-count-inset)}
+#filter-drawer .sf-n{font-size:10px}
+@media(max-width:900px),(pointer:coarse){
+  /* Match the touch padding on .fd-cat in the map template. */
+  #filter-drawer .fd-sub-list:not([hidden]){margin-inline-end:8px}
+}
 #filter-drawer .fd-sf-near{color:var(--vm-go)}
 #filter-drawer .fd-sf-near::after{content:"→"}
 #fd-sub-og6_card .fd-sub-option{text-align:left;white-space:normal}
-#fd-sub-og6_card .sf-n{flex-shrink:0}
 #filter-drawer .fd-sub-option[aria-pressed=true]{background:#214a47;color:#92ffe0}
 #filter-drawer :is(.fd-expand,.fd-sub-option,.fd-sf-near):hover{background:var(--vm-hover);color:white}
 #vm-steps{display:grid;gap:4px;margin:6px 0}
@@ -84,7 +89,7 @@
 #filter-drawer .fd-group-name{color:#ccd6e7}
 #filter-drawer .fd-group{margin-top:5px}
 #filter-drawer .fd-group-head{padding:3px 2px;margin-bottom:2px}
-#filter-drawer .fd-cnt{font-variant-numeric:tabular-nums}
+#filter-drawer :is(.fd-cnt,.sf-n){font-variant-numeric:tabular-nums;flex:none;white-space:nowrap}
 #filter-drawer .fd-gact{color:#c5d3e9;padding:3px 4px}
 #filter-drawer .fd-gact:hover{color:var(--vm-go)}
 .fd-category-actions{display:grid;grid-template-columns:1fr auto auto;gap:4px;padding:5px 8px 3px;flex:none}

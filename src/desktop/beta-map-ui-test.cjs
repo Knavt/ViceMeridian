@@ -69,6 +69,15 @@ function unpack(b){
  await expand.evaluate(b=>b.click());
  assert.equal(await box.getAttribute('aria-pressed'),'false');
  assert.equal(await expand.getAttribute('aria-expanded'),'true');
+ const alignment=await page.locator('#filter-drawer').evaluate(panel=>{
+   const visible=selector=>[...panel.querySelectorAll(selector)].filter(el=>el.offsetWidth);
+   const counts=visible('.fd-cnt,.sf-n');
+   const right=counts.map(el=>el.getBoundingClientRect().right);
+   return {leaf:visible('.fd-cat-toggle:only-child').length,branches:visible('.fd-expand').length,
+     options:visible('.sf-n').length,spread:Math.max(...right)-Math.min(...right)};
+ });
+ assert(alignment.leaf&&alignment.branches&&alignment.options);
+ assert(alignment.spread<1,'Filter counter column shifted by '+alignment.spread+'px');
  await expand.evaluate(b=>b.click());
  await box.evaluate(b=>b.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true})));
  assert.match(await page.locator('.vm-bulk').innerText(),/480/);
