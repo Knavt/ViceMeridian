@@ -11,9 +11,15 @@
 
 **Nine cards, one trip.** Choose a district and hide the cards you already own. Add the others to **My route** and let ViceMeridian order the stops along the road network. With live GPS connected, checking off your current stop can send the next one straight to the game. You can also plan the entire trip offline.
 
-| 12,220 map locations | 11,164 progress goals | 480 card editions | 69 map categories |
+| 12,220 map locations | 11,164 progress goals | 480 card editions | 68 map categories |
 | --- | --- | --- | --- |
 | Search names, addresses and safe codes | Track each playthrough separately | Collect all 18 sets | Save combinations of layers and filters |
+
+## Choose what to show
+
+Expand a category with its arrow, then select several filters. Click a selected filter again to remove it. ViceMeridian restores your selection when you reopen the app. The counts line up across categories and their nested options.
+
+Choose several gangs to compare their hideouts among 43 locations. Under **ATMs**, choose from 352 standard and 121 towable ATM pins. Where two pins overlap, the green towable ATM symbol appears on top.
 
 ## Explore street by street
 

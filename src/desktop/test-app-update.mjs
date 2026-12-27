@@ -9,6 +9,7 @@ assert.ok(html.includes(`<title>ViceMeridian ${app.release}</title>`));
 assert.match(app.release,/^\d+\.\d+\.\d+$/);
 const config=JSON.parse(read('tauri.conf.json'));
 assert.equal(config.version,app.release);
+assert.equal(read('Cargo.lock').match(/^name = "leonida-knavt"\r?\nversion = "([^"]+)"/m)?.[1],app.release);
 assert.equal(config.identifier,'com.knavt.vicemeridian');
 assert.equal(config.productName,'ViceMeridian');
 assert.equal(config.app.windows[0].title,'ViceMeridian');

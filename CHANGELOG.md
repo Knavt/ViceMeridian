@@ -1,5 +1,12 @@
 # ViceMeridian
 
+## 2.2.2 · Windows x64
+
+- Aligned filter counts and added multiple selections within a category. Selections return when you reopen the app or load a saved preset.
+- Grouped 43 locations by gang. Choose multiple groups to show their locations together.
+- Combined 352 standard and 121 towable ATM pins in one category. Green towable ATM symbols appear above overlapping standard ATM symbols.
+- The map now has 68 filter categories. The 12,220 locations and 11,164 progress goals are unchanged.
+
 ## 2.2.1 · Windows x64
 
 - Updated 550 map labels and corrected 76 pin locations, including the Hotel Bello bar on Capri and the Kalinga .50 in the Black Eagle warehouse safe.

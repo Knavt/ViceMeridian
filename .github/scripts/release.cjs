@@ -48,6 +48,16 @@ function releaseNotes(repo, tag, sha, runId) {
   const prefix = download + '/ViceMeridian-' + tag.slice(1);
   return [
     '**Windows x64**  ·  [Setup](' + prefix + '-Setup.exe)  ·  [Portable ZIP](' + prefix + '-Portable.zip)  ·  [SHA-256](' + download + '/SHA256SUMS.txt)',
+    ...(tag === 'v2.2.2' ? [
+      '### Что нового в 2.2.2',
+      [
+        '- Выровняли счётчики в списке фильтров. Раскройте категорию стрелкой и выберите несколько пунктов. При следующем запуске выбор восстановится.',
+        '- В разделе «Базы банд» 43 места разбиты по группам. Можно показать сразу несколько банд.',
+        '- В разделе «Банкоматы» теперь 352 обычных банкомата и 121 буксируемый. Если метки накладываются друг на друга, зелёный значок буксируемого банкомата виден поверх обычного.',
+        '- В списке осталось 68 категорий. На карте по-прежнему 12 220 мест, в прогрессе 11 164 цели.'
+      ].join('\n'),
+      '**In 2.2.2** · Filter counts line up in one column. Pick several gangs or other filters at once and keep your selection between sessions. Green towable ATM pins appear above overlapping standard ATM pins.'
+    ] : []),
     ...(tag === 'v2.2.1' ? [
       '### Что нового в 2.2.1',
       [
