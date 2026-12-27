@@ -1,0 +1,72 @@
+/* A narrow panel leaves the game's own pause map visible. */
+body.vmp-open > :not(#canvas-wrap,#poi-canvas,#labels-layer,#poi-tooltip,#wp-toast,#vm-pause,.vmp-scale,#trip-layer,.vm-bulk){visibility:hidden!important;pointer-events:none!important}
+body.vmp-open #poi-tooltip{z-index:1100;pointer-events:none}
+body.vmp-open #wp-toast{z-index:1150}
+body.vmp-open.vmp-side #wp-toast{max-width:95vw;white-space:normal;bottom:66px}
+.vmp-options{align-items:end;flex-wrap:wrap}
+.vmp-options label{display:flex;flex-flow:column;gap:4px;font-size:12px}
+.vmp-options select{max-width:125px}
+.vmp,.vmp-scale{position:fixed;z-index:1000;display:flex;gap:8px;font:600 13px/1.35 "Segoe UI",sans-serif;color:#edf4ff;box-sizing:border-box;text-align:left;user-select:none;color-scheme:dark}
+.vmp{background:#101626;box-shadow:0 8px 35px #02061477;top:16px;bottom:16px;left:16px;width:min(356px,calc(100vw - 32px));border:1px solid #435068;border-radius:14px;padding:13px;flex-direction:column;overflow:hidden}
+.vmp-side .vmp{inset:0;width:100%;border-radius:0;box-shadow:none;background:#101626}
+.vmp *,.vmp-scale *{box-sizing:border-box}
+.vmp header,.vmp .vmp-tabs,.vmp .vmp-bar,.vmp footer,.vmp .vmp-buttons,.vmp .vmp-detail>div,.vmp .vmp-cat{display:flex;align-items:center;gap:6px;flex:none}
+.vmp header strong{font-size:12px;letter-spacing:2px;color:#88efd9;font-weight:850;margin-right:auto;white-space:nowrap}
+.vmp header b{color:#ff91b7}
+.vmp :is(button,select,input),.vmp-scale button{color:#e3ebfe;font:inherit;background:#25314b;border:1px solid transparent;border-radius:7px;padding:6px 10px;cursor:pointer;min-width:0;text-align:center;white-space:normal}
+.vmp button:hover,.vmp-scale button:hover,.vmp select:hover{background:#34455f}
+.vmp button:focus-visible,.vmp input:focus-visible,.vmp select:focus-visible,.vmp-scale button:focus-visible{outline:2px solid #ffce75;outline-offset:-2px}
+.vmp :disabled{opacity:.55;cursor:default}
+.vmp :is(header,.vmp-detail) button:last-child{font-size:18px;line-height:1;padding:5px 8px}
+.vmp .vmp-find input{width:100%;text-align:left;border-color:#3e506e;background:#0a101d;padding:10px 12px;cursor:text;user-select:text}
+.vmp .vmp-find input::placeholder{color:#a5b4c9}
+.vmp .vmp-tabs>*{flex:1 1 30%;min-width:0}
+.vmp .vmp-tabs>:first-child{flex:1.6 0 auto}
+.vmp .vmp-tabs :is(button,select){font-size:12px;padding:7px 6px;max-width:100%;white-space:nowrap}
+.vmp button[aria-pressed=true],.vmp .vmp-go{background:#75efd0;color:#09252c}
+.vmp .vmp-bar{justify-content:space-between;min-height:24px;font-size:12px;color:#b7c9df}
+.vmp .vmp-bar label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.vmp .vmp-bar input{accent-color:#74eed1;margin:0}
+.vmp .vmp-bar button{padding:3px 6px;background:transparent;color:#7aedda}
+.vmp .vmp-list{flex:1;min-height:46px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#435371 transparent;overscroll-behavior:contain}
+.vmp .vmp-row{width:100%;display:flex;gap:9px;align-items:center;text-align:left;padding:9px 6px;min-height:54px;background:transparent;border-bottom:1px solid #222e44}
+.vmp .vmp-row[aria-pressed=true]{background:#19383f;border:1px solid #48c9b0;color:#fff}
+.vmp .vmp-row:hover,.vmp .vmp-label:hover{background:#243249}
+.vmp .vmp-row canvas{flex:none;width:28px;height:28px}
+.vmp .vmp-row>div,.vmp .vmp-label span{min-width:0;flex:1}
+.vmp .vmp-row :is(strong,small){display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;line-height:1.48}
+.vmp .vmp-row small,.vmp .vmp-label small,.vmp footer span{color:#aebed7;font-size:11.5px}
+.vmp .vmp-row>span{flex:none;color:#74efcf;font-size:12px}
+.vmp .vmp-cat{gap:3px}
+.vmp .vmp-check{width:23px;height:23px;padding:0;background:#151e32;border-color:var(--tone)}
+.vmp .vmp-check[aria-pressed=true]{background:var(--tone)}
+.vmp .vmp-label{display:flex;text-align:left;gap:8px;align-items:center;flex:1;background:transparent;padding:8px}
+.vmp button.vmp-label[aria-pressed=true]{background:transparent;color:#f0f5ff}
+.vmp button.vmp-label[aria-pressed=false]{color:#a2b0ca}
+.vmp button.vmp-label:hover{background:#26334d}
+.vmp .vmp-expand{display:grid;place-items:center;padding:0;width:29px;height:32px;background:transparent;flex:none}
+.vmp .vmp-expand:before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg)}
+.vmp .vmp-expand[aria-expanded=true]:before{transform:translateY(-2px) rotate(45deg)}
+.vm-bulk{background:#182034;color:#eef4ff;border:1px solid #465676;border-radius:13px;box-shadow:0 10px 45px #05091299;padding:18px;width:min(352px,calc(100vw - 24px));font:500 14px/1.4 "Segoe UI",sans-serif;box-sizing:border-box}
+.vm-bulk::backdrop{background:#080d1caa}
+.vm-bulk h3{font-size:17px;margin:0 0 10px}
+.vm-bulk p{margin:0 0 4px}
+.vm-bulk small{color:#9eddd5;font-weight:600}
+.vm-bulk div{display:flex;gap:10px;margin-top:18px}
+.vm-bulk button{border:0;border-radius:7px;color:#fff;background:#34425e;flex:1;padding:10px 6px;font:700 13px "Segoe UI",sans-serif;cursor:pointer}
+.vm-bulk button.accent{background:#73edce;color:#0a232c}
+.vm-bulk button:focus-visible{outline:2px solid #ffdb89;outline-offset:2px}
+.vmp .vmp-sub{padding:2px 6px 8px 31px;display:flex;flex-wrap:wrap;gap:5px}
+.vmp .vmp-sub button{padding:5px 7px;font-size:12px}
+.vmp footer{justify-content:space-between;border-top:1px solid #2d3950;padding-top:7px}
+.vmp footer button{padding:4px 12px;min-width:50px}
+.vmp .vmp-buttons button,.vmp footer button:only-child{flex:1}
+.vmp .vmp-detail{border-radius:8px;padding:9px 11px;background:#1f2a40;max-height:28%;overflow:auto;flex-shrink:2}
+.vmp .vmp-detail strong{flex:1;font-size:14px}
+.vmp .vmp-detail p{font-weight:400;line-height:1.42;margin:6px 0;color:#d4dff2}
+.vmp .vmp-detail b{font-size:19px;letter-spacing:3px;color:#84f0d7}
+.vmp-scale{right:16px;bottom:20px}
+.vmp-scale button{background:#101626ee;padding:9px 15px;box-shadow:0 2px 8px #05091455;border-color:#435068}
+.vmp-scale[hidden],.vmp [hidden],.vmp .vmp-detail:empty,.vmp .vmp-buttons:empty{display:none!important}
+@media(max-height:510px){.vmp{gap:4px;padding:7px}.vmp .vmp-detail{max-height:20vh}.vmp .vmp-row{padding:3px;min-height:37px}.vmp .vmp-find input{padding:5px}.vmp .vmp-bar{min-height:18px}}
+@media(max-width:650px){.vmp{max-width:320px}.vmp-side .vmp{max-width:none}.vmp-scale{flex-direction:column}.vmp-scale button:first-child{display:none}}

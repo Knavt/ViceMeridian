@@ -64,7 +64,7 @@ const loadJSON=file=>JSON.parse(fs.readFileSync(file,'utf8'));
 
 fs.copyFileSync(path.join(__dirname,'packs.mjs'),path.join(output,'packs.js'));
 fs.copyFileSync(path.join(__dirname,'sync.mjs'),path.join(output,'sync.js'));
-for(const file of ['cloud','save-import','open-jsav','session','map-index']){
+for(const file of ['cloud','save-import','open-jsav','session','map-index','marker-groups']){
   fs.copyFileSync(path.join(__dirname,file+'.mjs'),path.join(output,file+'.js'));
 }
 fs.copyFileSync(path.join(__dirname,'collections.mjs'),path.join(output,'collections.js'));
@@ -79,6 +79,7 @@ replace("  fdList.innerHTML = '';", "  categoryRows.clear();fdList.innerHTML = '
 replace('const row = fdList.querySelector(`.fd-cat[data-cat="${cat.id}"]`);','const row = categoryRows.get(cat.id);');
 replace('  let activeCount = 0;', '  const activeCount=countActive();');
 replace('    if (on) activeCount += shownCatTotal;', '');
+replace('cntEl.textContent = cat.trackable ?', 'cntEl.textContent = (cat.trackable || catFoundCounts[cat.id]) ?');
 html=html.replaceAll('enabledCats.has(it.c)','visibleInGroup(it)').replaceAll('enabledCats.has(p.c) && (!sf','visibleInGroup(p) && (!sf')
  .replaceAll('!cat || !cat.trackable','!cat || !isTracked(it)')
  .replaceAll('if (it.c !== onlyCat)','if (it.c !== onlyCat && it.extraCat !== onlyCat)')
@@ -135,6 +136,10 @@ replace('width:16px;height:16px;border-radius:4px;border:1px solid #161822;backg
 replace('width:11px;height:11px;object-fit:contain;${inkT}', 'width:20px;height:20px;object-fit:contain;');
 html=require("./refinements.cjs")(html.replaceAll("\r\n","\n"));
 html=require("./stage8.cjs")(html);
+replace('const matches=vmSearch(term,q),shown=', 'const matches=vmSearch(term,q).filter(vmBetaHit),shown=');
+replace('if(shown.has(p))continue;', 'if(shown.has(p)||!vmBetaGeo(p))continue;');
+replace('if(visibleInGroup(p)&&(viewSubfilter(p,activeSubFilters.get(p.c))||enabledCats.has(p.extraCat)))activeTotal++','if(vmAllows(p)&&visibleInGroup(p)&&(viewSubfilter(p,activeSubFilters.get(p.c))||enabledCats.has(p.extraCat)))activeTotal++');
+html=html.replaceAll('\n        saveFound();','\n        saveFound(false,false);');
 // Validate the assembled scripts too. Build-time fragments may be valid individually.
 for(const [,type,body] of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)){
  if(type.includes('importmap')||!body.trim())continue;

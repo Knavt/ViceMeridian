@@ -1,0 +1,206 @@
+// Self-contained UI smoke for the prepared app. No game, network or real profile.
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {chromium}=require(path.join(__dirname,'../../.build/tools/node_modules/playwright-core'));
+const data=process.env.VM_MAP_DATA||'E:/ViceMeridian/data',ui=path.join(__dirname,'ui');
+function unpack(b){
+ if(b.subarray(0,4).toString()!=='VMG1')return b;
+ const v=b.readUInt32LE(4),n=b.readUInt32LE(8),block=require('node:zlib').brotliDecompressSync(b.subarray(16));
+ let out=Buffer.alloc(16+block.length);b.copy(out,0,0,16);out.write('GM3D');let offset=0;
+ for(const [count,width,delta] of [[v,3,true],[v,1],[v,1],[v,1],[n,1,true]]){
+   for(let lane=0;lane<width;lane++){
+     let prev=0;
+     for(let i=0;i<count;i++){
+       const j=offset+lane*count*4+i,word=block[j]|block[j+count]<<8|block[j+count*2]<<16|block[j+count*3]<<24;
+       prev=((delta?prev:0)+word)>>>0;out.writeUInt32LE(prev,16+offset+(i*width+lane)*4);
+     }
+   }
+   offset+=count*width*4;
+ }
+ return out;
+}
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.VM_BROWSER||'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--enable-unsafe-swiftshader','--disable-background-networking']});
+ try{
+ const page=await browser.newPage({locale:'ru-RU',viewport:{width:1280,height:760}}),errors=[];
+ page.setDefaultTimeout(36000);
+ page.on('pageerror',e=>{if(errors.length<5)console.log(e.stack.slice(0,450));errors.push(e.message)});
+ page.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource/.test(m.text())&&errors.length<3)console.log(m.text().slice(0,240))});
+ await page.route('**/*',route=>{
+   const u=new URL(route.request().url()),folder=u.host==='mapdata.localhost'?data:u.host==='vm.localhost'?ui:null;
+   const file=decodeURIComponent(u.pathname).slice(1);
+   if(!folder||!file||file.includes('..')||/[\\:]/.test(file))return route.abort();
+   const f=path.join(folder,file),headers={'Access-Control-Allow-Origin':'*'};
+   if(!fs.existsSync(f)||!fs.statSync(f).isFile())return route.fulfill({status:404,headers});
+   if(file==='manifest.json'&&!process.env.VM_WHOLE){const manifest=JSON.parse(fs.readFileSync(f));manifest.bld=[];manifest.base=manifest.base.filter(p=>p.gx>=-2&&p.gx<=0&&p.gz>=0&&p.gz<=2);return route.fulfill({json:manifest,headers})}
+   if(file.endsWith('.bin'))return route.fulfill({body:unpack(fs.readFileSync(f)),headers});
+   return route.fulfill({path:f,headers});
+ });
+ await page.addInitScript(()=>{
+   window.calls=[];window.receivers={};
+   window.__TAURI__={core:{invoke:async(cmd,param)=>{
+     if(cmd==='load_progress')return JSON.stringify({lang:'ru',onboarded:true,goals:{1:100},betaGameV1:{enabled:true,blips:true,controls:true}});
+     if(cmd==='get_live_state')return {hasPos:false,updatedAt:0};
+     if(cmd==='is_marker_preview'||cmd==='wifi_requested')return false;
+     if(cmd==='check_database')return {digest:window.testDatabase};
+     if(cmd==='list_poi_photos')return [];
+     if(cmd==='checkpoints'){window.calls.push([cmd]);return ['1714758000000-progress.json']}
+     if(cmd==='get_host_status')return {running:false,addresses:[],port:8787};
+     if(cmd==='get_mod_status')return {viseLoader:true,gpsCurrent:true,statsCurrent:true,watchEnabled:true,modUpToDate:true,live:true};
+     if(cmd==='preview_status'&&param.details?.includes('Error'))console.error(param.details);
+     if(['pause_binding','pause_layout','set_waypoint','beta_feed','checkpoint'].includes(cmd))window.calls.push([cmd,param]);
+     if(cmd==='set_waypoint')return {ok:true,live:false};
+     return {};
+   }},event:{listen:async(k,fn)=>{window.receivers[k]=fn;return ()=>{}}}};
+ });
+ const builtin=fs.readFileSync(path.join(ui,'index.html'),'utf8').match(/const vmBuiltin=([^;]+);/);
+ await page.addInitScript(digest=>{window.testDatabase=digest},JSON.parse(builtin[1]).digest);
+ await page.goto('http://vm.localhost/index.html');
+ await page.waitForFunction(()=>window.receivers['vm-pause-map']!==undefined||document.body.innerText.startsWith('ReferenceError')||document.body.innerText.startsWith('TypeError'));
+ const category=page.locator('.fd-cat[data-cat=og6_card]');
+ await category.waitFor({state:'attached'});
+ assert.equal(await page.locator('.fd-cat[data-cat=og6_other]').count(),0);
+ assert.equal(await page.locator('.fd-catalog b').textContent(),'12231');
+ assert.match(await page.locator('.fd-catalog p').textContent(),/944.*593.*480/);
+ assert.match(await page.locator('.fd-progress').innerText(),/11\s?174/);
+ const expand=category.locator('.fd-expand'),box=category.locator('.fd-cat-toggle');
+ await box.evaluate(b=>{if(b.getAttribute('aria-pressed')==='true')b.click();b.click()});
+ assert.equal(await expand.getAttribute('aria-expanded'),'false');
+ await box.evaluate(b=>b.click());
+ await expand.evaluate(b=>b.click());
+ assert.equal(await box.getAttribute('aria-pressed'),'false');
+ assert.equal(await expand.getAttribute('aria-expanded'),'true');
+ await expand.evaluate(b=>b.click());
+ await box.evaluate(b=>b.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true})));
+ assert.match(await page.locator('.vm-bulk').innerText(),/480/);
+ await page.locator('.vm-bulk button').first().click();
+ await page.waitForFunction(()=>!document.querySelector('.vm-bulk'));
+ assert.equal(await page.evaluate(()=>window.calls.filter(([k])=>k==='checkpoint').length),0);
+ await page.evaluate(()=>window.receivers['vm-pause-map']({payload:'toggle'}));
+ await page.locator('#vm-pause input[type=search]').waitFor();
+ const search=page.locator('.vmp-find input'),rows=page.locator('.vmp-row');
+ await page.setViewportSize({width:370,height:720});
+ await search.fill('scoop');await page.waitForFunction(()=>document.querySelector('.vmp-row')?.innerText.toLowerCase().includes('scoop'));
+ await rows.first().click();
+ await page.locator('.vmp-go').click();
+ assert(await page.evaluate(()=>window.calls.some(([cmd,p])=>cmd==='set_waypoint'&&Number.isFinite(p.x))));
+ await page.locator('.vmp-buttons button').last().click();
+ await page.waitForFunction(()=>document.querySelector('.vmp-buttons')?.childElementCount===0);
+ await page.locator('.vmp-bar input').uncheck();
+ await rows.first().click();
+ assert.match(await page.locator('.vmp-buttons').innerText(),/Отменить/);
+ await rows.first().click({button:'right'});
+ assert.match(await page.locator('.vmp-buttons').innerText(),/Найдено/);
+ await page.locator('.vmp-tabs button').nth(1).click();
+ assert.equal(await page.locator('.vmp-cat').count(),69);
+ await page.locator('.vmp-label').first().click();
+ assert.equal(await page.locator('.vmp-sub').count(),0);
+ await page.locator('.vmp-expand').first().click();assert(await page.locator('.vmp-sub button').count()>=2);
+ await page.locator('.vmp-expand').first().click();
+ const cards=page.locator('.vmp-label').filter({hasText:'Карточки'}).first();
+ await cards.click({button:'right'});
+ assert.match(await page.locator('.vm-bulk').innerText(),/480/);
+ await page.locator('.vm-bulk button.accent').click();
+ await page.waitForFunction(()=>!document.querySelector('.vm-bulk'));
+ assert.equal(await page.evaluate(()=>window.calls.filter(([k])=>k==='checkpoint').length),1);
+ await cards.click({button:'right'});
+ assert.equal(await page.locator('.vm-bulk').count(),0);
+ await page.locator('.vmp footer button').last().click();
+ await page.locator('.vmp-tabs button').first().click();
+ await page.locator('.vmp-mode').click();
+ await page.setViewportSize({width:1280,height:760});
+ await page.waitForTimeout(1000);
+ assert.equal(await page.locator('#labels-layer .map-label').evaluateAll(labels=>
+   labels.filter(el=>!el.style.transform&&getComputedStyle(el).display!=='none').length),0);
+ const pathOut=path.resolve(__dirname,'../../.build');
+ await page.screenshot({path:path.join(pathOut,'beta3-overview.png')});
+ await search.fill('метеорит');await page.waitForFunction(()=>document.querySelector('.vmp-row')?.innerText.toLowerCase().includes('метеорит'));
+ await rows.first().click();await page.waitForTimeout(950);
+ await page.screenshot({path:path.join(pathOut,'beta3-detail.png')});
+ const chosen=await page.locator('.vmp-row[aria-pressed=true]').getAttribute('data-point');
+ const aim=await page.evaluate(()=>{
+   const r=document.querySelector('#vm-pause').getBoundingClientRect();
+   return {x:Math.round(innerWidth/2+(r.width+12)/2),y:Math.round(innerHeight/2)};
+ });
+ await page.mouse.click(aim.x,aim.y,{button:'right'});
+ await page.waitForFunction(()=>document.querySelector('.vmp-buttons').innerText.includes('Отменить'));
+ await page.mouse.click(aim.x,aim.y,{button:'right'});
+ await page.waitForFunction(()=>document.querySelector('.vmp-buttons').innerText.includes('Найдено'));
+ assert.equal(await page.locator('.vmp-row[aria-pressed=true]').getAttribute('data-point'),chosen);
+ await page.keyboard.press('Escape');
+ await page.waitForFunction(()=>!document.querySelector('#vm-pause'));
+ const modes=await page.evaluate(()=>window.calls.filter(([k])=>k==='pause_layout').map(([,v])=>v.mode));
+ assert.deepEqual(modes.slice(-3),['panel','map','close']);
+ const nav=page.locator('.vmx[open] nav');
+ const prefs=()=>page.locator('#btn-settings').evaluate(b=>b.click());
+ await prefs();
+ assert.equal(await nav.locator('button').count(),6);
+ assert.equal(await page.locator('#set-tab-btn-upd,.vm-pack-summary').count(),0);
+ assert(await page.locator('#vm-database-check').isVisible()&&await page.locator('#vm-app-check').isVisible());
+ assert(!/Открыть JSON|Вернуться к v|Игра и OBS|Пакет меток/.test(await page.locator('.vmx').innerText()));
+ await page.screenshot({path:path.join(pathOut,'beta3-settings.png')});
+ await nav.locator('[data-page=profiles]').click();
+ assert.equal(await page.locator('.vmx main .vm-fold[open]').count(),0);
+ assert.equal(await page.evaluate(()=>window.calls.filter(([k])=>k==='checkpoints').length),0);
+ await page.screenshot({path:path.join(pathOut,'beta3-profiles.png')});
+ await page.locator('.vmx .vm-fold summary').click();
+ await page.locator('.vmx .vm-copies .row').waitFor();
+ await nav.locator('[data-page=host]').click();
+ await page.locator('#vm-lan-toggle').waitFor();
+ await nav.locator('[data-page=general]').click();
+ await page.locator('#set-lang-en').click();
+ assert.equal(await nav.locator('[data-page=general]').textContent(),'General');
+ await page.locator('#set-lang-ru').click();
+ await page.setViewportSize({width:390,height:740});
+ assert(await nav.locator('button').evaluateAll(bs=>bs.every(b=>b.scrollWidth<=b.clientWidth)));
+ await page.screenshot({path:path.join(pathOut,'beta3-narrow.png')});
+ await page.setViewportSize({width:1280,height:760});
+ await nav.locator('[data-page=setup]').click();
+ await page.screenshot({path:path.join(pathOut,'beta3-game.png')});
+ await page.getByText('Предпросмотр',{exact:true}).last().click();
+ await page.locator('.vmp-row').first().click();
+ assert(await page.locator('.vmp-go').isDisabled());
+ await page.keyboard.press('Escape');
+ await page.locator('#vm-beta-hub').click();
+ await nav.locator('[data-page=goals]').click();
+ assert.equal(await page.locator('.vmx main input[max="102"]').count(),1);
+ const tasks=page.locator('.vmx main input[max="102"]');
+ assert.equal(await tasks.inputValue(),'100');
+ assert.equal(await tasks.locator('..').locator('button.accent').count(),0);
+ await page.screenshot({path:path.join(pathOut,'beta3-goals.png')});
+ const gameEvent=(value,baseline=false)=>page.evaluate(([value,baseline])=>window.receivers['leonida-collections']({
+   payload:{playing:true,baseline,found:{},events:[],goals:{1:value},valuables:[['56e1500e','28c1baf5','c8134591']]}
+ }),[value,baseline]);
+ await gameEvent(102,true);
+ assert.equal(await tasks.inputValue(),'100');
+ await nav.locator('[data-page=story]').click();
+ await page.locator('.vs-tabs button').filter({hasText:'Банды'}).click();
+ const story=page.locator('.vm-story');
+ assert.match(await story.innerText(),/Ценности 0 \/ 96/);
+ await gameEvent(101);
+ assert.match(await story.innerText(),/Ценности 1 \/ 96/);
+ await gameEvent(101);
+ assert.match(await story.innerText(),/Ценности 1 \/ 96/);
+ await nav.locator('[data-page=goals]').click();
+ assert.equal(await tasks.inputValue(),'101');
+ assert.equal(await tasks.locator('..').locator('button.accent').count(),0);
+ await gameEvent(102);
+ assert.equal(await tasks.inputValue(),'102');
+ assert.equal(await tasks.locator('..').locator('button.accent').count(),1);
+ await page.locator('.vmx nav button').filter({hasText:'Альбом'}).first().click();
+ for(const height of [760,846,1080]){
+   await page.setViewportSize({width:1360,height});
+   assert(await page.locator('.vmx[open]').evaluate(el=>{
+     const r=el.getBoundingClientRect();
+     return r.top>=0&&r.bottom<=innerHeight;
+   }));
+ }
+ await page.setViewportSize({width:1280,height:760});
+ await page.locator('.vma-tabs button').filter({hasText:'Трофеи'}).first().click();
+ await page.screenshot({path:path.join(pathOut,'beta3-trophies.png')});
+ await page.locator('.vma-tabs button').filter({hasText:'Транспорт'}).first().click();
+ await page.locator('.vma-name').first().click();
+ await page.screenshot({path:path.join(pathOut,'beta3-vehicle.png')});
+ assert.deepEqual(errors,[]);
+ console.log('PASS panel, search, GPS, mark, filters, overview, selection, Escape, preview.');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

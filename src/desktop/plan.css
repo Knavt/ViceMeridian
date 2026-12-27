@@ -1,3 +1,5 @@
+/* The renderer sets display:block once a label actually projects onto the map. */
+#labels-layer .map-label {display:none}
 #labels-layer.plan .map-label {
   color: #f4f4fa;
   font-weight: 700;

@@ -6,8 +6,10 @@ const assert = require('node:assert/strict');
 
 function versionFor(run) {
   assert(Number.isSafeInteger(run) && run > 0, 'Invalid workflow run number');
-  // v2.1.0 was build 2. A rerun keeps both the release and build numbers.
-  return {release: `2.${1 + Math.floor(run / 10000)}.${run % 10000}`, version: run + 2};
+  // The last 2.1 build was run 23. Keep the update code above every 2.2 preview.
+  if (run <= 23) return {release: `2.1.${run}`, version: run + 2};
+  const offset = run - 24;
+  return {release: `2.${2 + Math.floor(offset / 10000)}.${offset % 10000}`, version: 22005 + offset};
 }
 
 function prepare({release, version}) {
@@ -40,6 +42,30 @@ function newerThan(tag, other) {
   return false;
 }
 
+function releaseNotes(repo, tag, sha, runId) {
+  const url = 'https://github.com/' + repo;
+  const download = url + '/releases/download/' + tag;
+  const prefix = download + '/ViceMeridian-' + tag.slice(1);
+  return [
+    '**Windows x64**  ·  [Setup](' + prefix + '-Setup.exe)  ·  [Portable ZIP](' + prefix + '-Portable.zip)  ·  [SHA-256](' + download + '/SHA256SUMS.txt)',
+    ...(tag === 'v2.2.0' ? [
+      '### Что нового в 2.2',
+      [
+        '- **Карта поверх игры.** Нажмите Alt + M, найдите точку и передайте её в GPS. Следующая остановка маршрута выбирается и после ручной отметки.',
+        '- **Карта и прогресс.** В каталоге 12 231 место, в прогрессе 11 174 цели. Справочные объекты и дополнительные адреса одной карточки больше не вызывают путаницы.',
+        '- **Быстрые отметки.** ПКМ по значку ставит или снимает отметку. ПКМ по категории предлагает отметить оставшиеся цели с подтверждением и резервной копией.',
+        '- **Альбом и задания.** Проверяйте 480 выпусков карточек, сравнивайте транспорт и отслеживайте 96 ценностей отдельно от 39 операций банд.'
+      ].join('\n'),
+      '![ViceMeridian · Карта и поиск](https://raw.githubusercontent.com/' + repo + '/' + sha + '/docs/screens/atlas-22.jpg)',
+      '**In 2.2** · Open the in-game map panel with Alt + M, toggle a pin with right-click or confirm a whole category. Follow the next stop after a manual pickup, browse the collection album and track gang loot separately from completed operations.'
+    ] : []),
+    '### Установка и обновление',
+    'Закройте приложение и сохраните копию профиля. Запустите Setup или распакуйте весь Portable ZIP в доступную для записи папку. Для обновления установленной карты с папкой `data` достаточно [ViceMeridian.exe](' + download + '/ViceMeridian.exe). Обновите скрипты VISE в разделе **Настройки → Игра**.',
+    'Back up your profile, then run Setup or extract the entire Portable ZIP. The standalone EXE requires an existing data folder. Update VISE scripts under **Settings → Game**. Microsoft Edge WebView2 is required. Binaries are unsigned.',
+    '[Инструкция](' + url + '/blob/' + tag + '/docs/start-ru.md) · [Commit ' + sha.slice(0,8) + '](' + url + '/commit/' + sha + ') · [Build and tests](' + url + '/actions/runs/' + runId + ')'
+  ].join('\n\n');
+}
+
 function run(command) {
   const app = versionFor(Number(process.env.GITHUB_RUN_NUMBER));
   const tag = 'v' + app.release;
@@ -55,15 +81,7 @@ function run(command) {
   if (command === 'upload') {
     const dir = path.join('.build', 'releases', tag);
     const files = names.map(name => path.join(dir, name));
-    const url = 'https://github.com/' + repo;
-    const notes = [
-      '**Windows x64** · Setup / Portable · [SHA-256](' + url + '/releases/download/' + tag + '/SHA256SUMS.txt)',
-      'Run Setup or extract the entire Portable ZIP to a writable folder. Back up your profile first. Microsoft Edge WebView2 is required. The binaries are unsigned.',
-      'ViceMeridian.exe is an update for an existing installation with the offline data folder. After replacing it, update the tracker scripts under Settings → Game connection.',
-      'Отдельный ViceMeridian.exe подходит для обновления установленной карты с папкой data. Обновите скрипты через «Настройки → Подключение к игре».',
-      'Перед обновлением закройте программу и сохраните копию профиля. Выберите Setup или распакуйте Portable в новую папку.',
-      `[Commit ${sha.slice(0,8)}](${url}/commit/${sha}) · [Build and tests](${url}/actions/runs/${process.env.GITHUB_RUN_ID}) · [Инструкция](${url}/blob/${tag}/docs/start-ru.md)`
-    ].join('\n\n');
+    const notes = releaseNotes(repo, tag, sha, process.env.GITHUB_RUN_ID);
     // Reuse only a draft belonging to this build. Never overwrite published files.
     const releases = JSON.parse(gh('release','list','--limit','100','--json','tagName'));
     if (!releases.some(r => r.tagName === tag)) {
@@ -94,4 +112,4 @@ function gitHead() {
   return execFileSync('git', ['rev-parse','HEAD'], {encoding:'utf8'}).trim();
 }
 if (require.main === module) run(process.argv[2]);
-module.exports = {versionFor, newerThan, prepare};
+module.exports = {versionFor, newerThan, prepare, releaseNotes};

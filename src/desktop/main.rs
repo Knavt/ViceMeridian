@@ -1,6 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod tracker;
+mod pause_map;
 use base64::Engine;
 use serde::{Deserialize, Serialize};
 use std::fs::{self, File};
@@ -381,12 +382,21 @@ fn system_time_ms(t: SystemTime) -> u64 {
         .unwrap_or(0)
 }
 
+mod beta;
+fn profile_dir(exe: &Path, roaming: &Path, preview_mode: bool) -> PathBuf {
+    if preview_mode || exe.with_file_name("portable.flag").is_file() {
+        exe.with_file_name("profile")
+    } else {
+        roaming.join("ViceMeridian")
+    }
+}
+
 fn resolve_app_data_dir() -> PathBuf {
-    if preview() || std::env::current_exe().unwrap().with_file_name("portable.flag").exists() { return std::env::current_exe().unwrap().parent().unwrap().join("profile"); }
-    let base = std::env::var_os("APPDATA")
+    let exe = std::env::current_exe().expect("Current executable");
+    let roaming = std::env::var_os("APPDATA")
         .map(PathBuf::from)
         .unwrap_or_else(|| std::env::current_dir().unwrap_or_else(|_| PathBuf::from(".")));
-    let dir = base.join("ViceMeridian");
+    let dir = profile_dir(&exe, &roaming, preview());
     let _ = fs::create_dir_all(&dir);
     dir
 }
@@ -885,6 +895,7 @@ fn start_vise_watcher(app_handle: tauri::AppHandle, shared: Arc<SharedApp>) {
                 let mut dirty = false;
                 if !is_backlog {
                     for line in &lines {
+                        if now.saturating_sub(mtime_ms)<3000 {if let Some((_,cmd))=line.split_once("VMBETA "){if cmd.len()<96 {let _=app_handle.emit("vm-beta",cmd.trim());}}}
                         if line.contains("VM_ACTION ") && now.saturating_sub(mtime_ms) < 3000 {
                             shared.actions.lock().unwrap().read(line);
                         }
@@ -1196,12 +1207,10 @@ fn load_progress(state: State<'_, Arc<SharedApp>>) -> Option<String> {
 #[tauri::command]
 fn save_progress(state: State<'_, Arc<SharedApp>>, json: String) -> Result<(), String> {
     let _write = state.progress_lock.lock().unwrap();
-    let res = vault::save(&state.app_data_dir, &json);
-    if res.is_ok() {
-        let scripts_dir = state.vise_dir.lock().unwrap().join("scripts");
-        write_phone_sync(&state.app_data_dir, &scripts_dir);
-    }
-    res
+    vault::save(&state.app_data_dir, &json)?;
+    let scripts_dir = state.vise_dir.lock().unwrap().join("scripts");
+    write_phone_sync(&state.app_data_dir, &scripts_dir);
+    Ok(())
 }
 
 fn sanitize_photo_id(poi_id: &str) -> String {
@@ -1676,6 +1685,7 @@ fn main() {
             tauri_plugin_global_shortcut::Builder::new()
                 .with_handler(|app, _shortcut, event| {
                     if event.state() == ShortcutState::Pressed {
+                        if pause_map::shortcut(app, _shortcut) { return; }
                         if let Some(win) = app.get_webview_window("main") {
                             let is_min = win.is_minimized().unwrap_or(false);
                             let is_vis = win.is_visible().unwrap_or(true);
@@ -1707,24 +1717,25 @@ fn main() {
             });
         })
         .setup(move |app| {
-            {
-                let scripts_dir = shared_for_setup.vise_dir.lock().unwrap().join("scripts");
-                if !preview() && scripts_dir.join("leonida_phone.luau").is_file() && !phone_script_up_to_date(&scripts_dir) {
-                    let _ = install_phone_files(&scripts_dir);
-                }
-                write_phone_sync(&shared_for_setup.app_data_dir, &scripts_dir);
-            }
+            // Sync only when the optional phone is installed. Leave script changes to the installer.
+            let scripts_dir = shared_for_setup.vise_dir.lock().unwrap().join("scripts");
+            write_phone_sync(&shared_for_setup.app_data_dir, &scripts_dir);
             start_vise_watcher(app.handle().clone(), shared_for_setup.clone());
+            if !preview() { pause_map::watch(app.handle().clone(), shared_for_setup.clone()); }
             if wifi_requested() || *shared_for_setup.host_auto_start.lock().unwrap() {
                 let p = shared_for_setup.host_port.load(Ordering::SeqCst);
                 let _ = lan::spawn_lan_host(app.handle().clone(), shared_for_setup.clone(), p);
             }
-            // Register global hotkey Ctrl+Shift+M to show/hide Mapa de Leonida from inside any game
+            // Keep the stable Ctrl+Shift+M shortcut.
             let sc = Shortcut::new(Some(Modifiers::CONTROL | Modifiers::SHIFT), Code::KeyM);
             if !preview() {let _ = app.global_shortcut().register(sc);}
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            pause_map::pause_binding,
+            pause_map::pause_layout,
+            beta::beta_widget,
+            beta::beta_feed,
             preview_status,
             is_marker_preview,
             catalog_db::check_database,
@@ -1753,7 +1764,7 @@ fn main() {
             uninstall_mod,
             install_phone_mod,
             uninstall_phone_mod,
-            vault::checkpoint,vault::checkpoints,vault::restore_checkpoint,vault::read_component,vault::write_component,vault::export_feedback,
+            vault::checkpoint,vault::checkpoints,vault::restore_checkpoint,vault::read_component,vault::write_component,vault::export_settings,vicenav::marker_report::submit_marker_report,
             marker_feed::fetch_component,capture_demo,
             load_progress,
             save_progress,

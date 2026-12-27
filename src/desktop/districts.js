@@ -116,7 +116,7 @@ function initLocalHelp(){
    credits.textContent=t('Sources and licences','Источники и лицензии','来源和许可','Fuentes y licencias');
    pane.replaceChildren();
    const bindings=[
-    [t('RMB','ПКМ','右键','Botón der.'),t('Mark pin as found','Отметить метку найденной','将标记设为已找到','Marcar como encontrado')],
+    [t('RMB','ПКМ','右键','Botón der.'),t('Toggle found · category asks first','Поставить или снять отметку · для категории с подтверждением','切换标记，类别需确认','Cambiar marca · confirmar categoría')],
     ['C',t('Centre map','Центрировать','居中','Centrar')],
     ['G',t('Follow player','Следовать за игроком','跟随玩家','Seguir al jugador')],
     [t('Space','Пробел','空格','Espacio'),'2D / 3D'],['L',t('Filters','Фильтры','筛选','Filtros')],

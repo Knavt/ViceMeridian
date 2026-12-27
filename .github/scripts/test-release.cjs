@@ -1,8 +1,16 @@
 const assert = require('node:assert/strict');
-const {versionFor, newerThan} = require('./release.cjs');
+const {versionFor, newerThan, releaseNotes} = require('./release.cjs');
 assert.deepEqual(versionFor(1), {release:'2.1.1',version:3});
 assert.deepEqual(versionFor(2), {release:'2.1.2',version:4});
-assert.deepEqual(versionFor(10000), {release:'2.2.0',version:10002});
+assert.deepEqual(versionFor(23), {release:'2.1.23',version:25});
+assert.deepEqual(versionFor(24), {release:'2.2.0',version:22005});
+assert.deepEqual(versionFor(25), {release:'2.2.1',version:22006});
+assert.deepEqual(versionFor(10024), {release:'2.3.0',version:32005});
+assert(newerThan('v2.2.0', 'v2.1.23'));
+const body = releaseNotes('Knavt/ViceMeridian','v2.2.0','abc123',24);
+assert.match(body,/ViceMeridian-2\.2\.0-Portable\.zip/);
+assert.match(body,/ViceMeridian-2\.2\.0-Setup\.exe/);
+assert.doesNotMatch(body,/vicenav|веб|web version|beta|бета/i);
 assert.throws(() => versionFor(0));
 assert(newerThan('v2.1.1', undefined));
 assert(newerThan('v2.1.10', 'v2.1.9'));

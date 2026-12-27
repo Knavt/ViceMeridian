@@ -40,7 +40,7 @@ async function startNativeSync(){
    for(const id of payload.found)if(ids.has(canonical(id)))foundSet.add(canonical(id));
    for(const [id,note] of Object.entries(payload.notes))if(ids.has(canonical(id)))userNotes[canonical(id)]=note;
    for(const pin of payload.markers)if(!customMarkers.some(p=>p.x===pin.x&&p.y===pin.y&&p.name===pin.name))customMarkers.push(pin);
-   saveFound();saveNotes();saveMarkers();rebuildMarkerDOM();updateProgressUI();markRenderDirty();writeProgress();
+   saveFound(false,false);saveNotes();saveMarkers();rebuildMarkerDOM();updateProgressUI();markRenderDirty();writeProgress();
  });
  await listen('leonida-live',e=>onLiveData(e.payload));
  await watchCollections();

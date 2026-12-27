@@ -1,0 +1,130 @@
+'use strict';
+// Offline contract test. Runs the real trip UI, journal changes and path planner.
+// Only the WebView, GPS clock, profile writes and game bridge are simulated.
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const path=require('node:path');
+const {plan}=require('./road-worker.mjs');
+const portal=require('./portal.mjs');
+const {holdFix}=require('./session.mjs');
+const read=name=>fs.readFileSync(path.join(__dirname,name),'utf8');
+const source=read('trip.js').replace(/^import .*?;\s*/,'').replace(' initWindowPin();','');
+const log=require('./beta-journal.cjs')(read('journal.js')).split('function vmStats(')[0];
+const settled=()=>new Promise(r=>setImmediate(r));
+const configs=[];
+function check(name,fn){configs.push([name,fn])}
+async function route({fromPlayer=true,auto=true,hideFound=false,points,personal=false}={}){
+ const stops=points||['A','B','C','D'].map((id,i)=>({id,x:(i+1)*100,y:0,gameZ:i+2,c:'shop'}));
+ let now=10000,pending=[],saved=Promise.resolve(),errors=[],workers=[];
+ const sent=[],elements=new Map();
+ function node(){
+   return {nextElementSibling:{},style:{},setAttribute(){},before(){},append(){},replaceChildren(){},
+     querySelector:id=>get(id.startsWith('#vm-')?id.slice(4):id)};
+ }
+ function get(id){
+   if(!elements.has(id))elements.set(id,node());
+   return elements.get(id);
+ }
+ class Worker{
+   terminate(){}
+   postMessage({start,stops,roads,ordered}){
+     workers.push({start,stops,ordered});
+     queueMicrotask(()=>this.onmessage({data:plan(start,stops,roads,ordered)}));
+   }
+ }
+ const c=vm.createContext({...portal,holdFix,Worker,Date:{now:()=>now},setTimeout(fn,ms){pending.push([now+ms,fn])},
+   console:{error:e=>errors.push(e)},window:{LEONIDA_I18N:{lang:'ru',onChange(){}}},languageIndex:{ru:1},
+   document:{createElement:node,createDocumentFragment:node,querySelector:get,body:node()},infoCard:node(),
+   player:{live:true,hasPos:true,x:0,y:0,z:0,updatedAt:now},vmGameSession:1,enabledCats:new Set(['shop']),
+   activeSubFilters:new Map(),customMarkers:[],filterAllows:p=>c.enabledCats.has(p.c)&&(!c.hideFound||!c.foundSet.has(p.id)),
+   disk:{tripFromPlayer:fromPlayer,tripAutoNext:auto,tripList:stops.map(p=>p.id)},poiItems:stops,
+   hideFound,foundSet:new Set(),wpRequest:0,placeTitle:p=>p.id,canonical:s=>s,
+   setGameWaypoint(x,y,z,label,liveOnly){sent.push({x,y,z,label,liveOnly});c.wpRequest++},
+   flushProgress:()=>saved,writeProgress(){},vmBetaFound(){},markRenderDirty(){}});
+ const ui=vm.runInContext(source+'\n'+log+'\ninitTrips();vmPrevious=new Set(foundSet);tripUi;',c);
+ const current=()=>vm.runInContext('trip',c);
+ ui.toggle();if(personal)get('mine').onclick();
+ get('plan').onclick();await settled();
+ assert.ok(current());assert.equal(sent.length,0);
+ function find(id,{automatic=false,advance=true}={}){
+   c.foundSet.add(id);c.vmLog(automatic,advance);
+   if(automatic)ui.pickup({picked:new Set([id])},saved);
+   ui.progress();
+ }
+ function live(value){c.player.live=value;if(value)c.player.updatedAt=now}
+ async function tick(ms=250){
+   now+=ms;const tasks=pending;pending=[];
+   for(const [at,fn] of tasks)if(at<=now)fn();else pending.push([at,fn]);
+   await settled();
+ }
+ function hold(){
+   let resolve,reject;saved=new Promise((ok,fail)=>{resolve=ok;reject=fail});
+   return {resolve,reject};
+ }
+ return {c,get,current,ui,find,live,hold,tick,sent,errors,workers};
+}
+for(const automatic of [false,true])for(const hideFound of [true,false])for(const personal of [false,true]){
+ check('commit + next '+JSON.stringify({automatic,hideFound,personal}),async()=>{
+   const r=await route({hideFound,personal});
+   const save=r.hold();r.find('A',{automatic});await settled();
+   assert.equal(r.sent.length,0);assert.equal(r.workers.at(-1).ordered,true);
+   assert.equal(r.current().legs[0].stop.id,'B');
+   save.resolve();await settled();
+   assert.deepEqual(r.sent,[{label:'B',x:200,y:0,z:3,liveOnly:true}]);
+   r.ui.progress();await settled();assert.equal(r.sent.length,1);
+   r.find('B',{automatic});await settled();assert.equal(r.sent[1].label,'C');
+   r.find('C',{automatic});await settled();assert.equal(r.sent[2].label,'D');
+   r.find('D',{automatic});await settled();assert.equal(r.sent.length,3);assert.equal(r.current(),null);
+ });
+}
+check('pause and resume',async()=>{
+ const r=await route();r.live(false);r.find('A');await settled();await r.tick(10000);
+ assert.equal(r.sent.length,0);r.live(true);await r.tick();assert.equal(r.sent[0].label,'B');
+});
+check('pause timeout',async()=>{
+ const r=await route();r.live(false);r.find('A');await settled();
+ for(let i=0;i<365;i++)await r.tick();
+ r.live(true);await r.tick();assert.equal(r.sent.length,0);
+});
+for(const [key,cancel] of Object.entries({
+ stop:r=>r.get('stop').onclick(),rollback:r=>{r.c.foundSet.delete('A');r.ui.progress()},
+ invalidate:r=>r.ui.invalidateGPS(),superseded:r=>r.c.wpRequest++,replan:r=>r.get('plan').onclick(),
+ off:r=>{r.get('auto-wp').checked=false;r.get('auto-wp').onchange()},
+ filters:r=>{r.c.enabledCats.clear();r.ui.progress()}
+}))check('cancel during pause / '+key,async()=>{
+ const r=await route();r.live(false);r.find('A',{automatic:true});await settled();cancel(r);
+ r.live(true);await r.tick();assert.equal(r.sent.length,0);
+});
+check('storage failure',async()=>{
+ const r=await route(),save=r.hold();r.find('A');await settled();save.reject(Error('disk'));await settled();
+ assert.ok(r.errors.length);assert.equal(r.sent.length,0);
+});
+check('ignore unrelated marker and undo',async()=>{
+ const r=await route();r.find('C');await settled();r.find('A',{advance:false});await settled();
+ assert.equal(r.sent.length,0);
+});
+check('auto switch off',async()=>{
+ const r=await route({auto:false});r.find('A');await settled();assert.equal(r.sent.length,0);
+});
+check('two rapid picks',async()=>{
+ const r=await route();r.find('A');r.find('B');await settled();assert.deepEqual(r.sent.map(p=>p.label),['C']);
+});
+check('preserve remaining itinerary after driving elsewhere',async()=>{
+ const r=await route();r.c.player.x=700;r.find('A');await settled();assert.equal(r.sent[0].label,'B');
+});
+check('no GPS start, origin found',async()=>{
+ const r=await route({fromPlayer:false});r.find('A');await settled();assert.equal(r.sent[0]?.label,'B');
+});
+check('no GPS start, next stop found',async()=>{
+ const r=await route({fromPlayer:false});assert.equal(r.current().legs[0].origin,true);
+ r.find('B');await settled();assert.equal(r.sent[0]?.label,'C');
+});
+(async()=>{
+ let passed=0;
+ for(const [name,fn] of configs){
+   try{await fn();passed++}
+   catch(e){console.error(name,e.message);process.exitCode=1}
+ }
+ console.log('Route scenarios passed',passed,'of',configs.length);
+})();

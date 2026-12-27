@@ -7,6 +7,7 @@ local object = scoop
 local returned = scoop
 local story = 100
 local phase, sweeps, reads = "normal", 0, 0
+local slotTaken, slotLabel = 1, 0xc8134591
 local values = {
     [0x2494118A] = { [0] = 102 },
     [0x66C83505] = { [0x336165A1] = 37 },
@@ -36,13 +37,19 @@ local vise = {
         handle_valid = function(h) return h ~= "" end,
         call = function(name, signature, a, b, c, d, model)
             if name == "PLAYER::PLAYER_PED_ID" then return "player"
-            elseif name == "STATS::STAT_ID_GET_INT" or name == "STATS::STAT_ID_GET_FLOAT" then
+            elseif name == "STATS::STAT_ID_GET_INT" or name == "STATS::STAT_ID_GET_FLOAT" or name == "STATS::STAT_ID_GET_BOOL" then
                 local base, item, owner = buffer.readu32(a, 0), buffer.readu32(a, 4), buffer.readu32(a, 8)
                 if base ~= 0x3A9437FC then reads += 1 end
                 assert(signature == "buf,buf->b")
                 if base == 0x3A9437FC then
                     assert(item == 0xDD245B9C and owner == 0xC71DBE0E)
                     buffer.writei32(b, 0, count)
+                elseif base == 0x0E3A164E then
+                    assert(name == "STATS::STAT_ID_GET_BOOL")
+                    if item == 0x28c1baf5 and owner == 0x56e1500e then buffer.writeu32(b, 0, slotTaken) end
+                elseif base == 0x6112A557 then
+                    assert(name == "STATS::STAT_ID_GET_INT" and item == 0x28c1baf5 and owner == 0x56e1500e)
+                    buffer.writeu32(b, 0, slotLabel)
                 elseif base == 0xD3526971 then
                     assert(name == "STATS::STAT_ID_GET_FLOAT" and item == 0xAE6E9C22 and owner == 0x5B5EEFFE)
                     buffer.writef32(b, 0, story)
@@ -120,10 +127,10 @@ advance(6)
 vehicle = ""
 advance(83)
 count = 8
-advance(150)
+advance(240)
 assert(#events == 3) -- passenger, jump, reload, expired model
 assert(storage.done_json == "[]" and string.len(storage.verified_json) > 1000)
-local all = '{"0":1,"1":100,"2":37,"3":21,"4":6,"5":32,"6":48,"7":100000,"8":17000,"9":250000,"10":8,"11":200000,"17":15,"21":30,"22":10,"23":42,"24":4,"25":5,"26":2,"28":42,"29":123,"30":70,"31":15,"32":200,"33":43,"34":91}'
+local all = '{"0":1,"1":102,"2":37,"3":21,"4":6,"5":32,"6":48,"7":100000,"8":17000,"9":250000,"10":8,"11":200000,"17":15,"21":30,"22":10,"23":42,"24":4,"25":5,"26":2,"28":42,"29":123,"30":70,"31":15,"32":200,"33":43,"34":91}'
 assert(storage.goals_json == all)
 local function sweep(dt)
     local before = sweeps
@@ -138,14 +145,25 @@ advance(1)
 assert(storage.goals_json == "{}" and storage.verified_json == "[]")
 enabled = true
 sweep()
+assert(storage.valuables_json == "[]")
 assert(storage.goals_json == "{}" and storage.verified_json == "[]")
 sweep()
+assert(storage.valuables_json == '[["56e1500e","28c1baf5","c8134591"]]')
 assert(storage.goals_json == all and storage.done_json == "[]")
 local rev = tonumber(storage.goals_rev)
 sweep()
 assert(tonumber(storage.goals_rev) == rev)
 sweep(0.21)
 assert(tonumber(storage.goals_rev) > rev)
+slotLabel = 0x15c91700
+sweep()
+assert(storage.valuables_json == "[]")
+sweep()
+assert(storage.valuables_json == '[["56e1500e","28c1baf5","15c91700"]]')
+slotTaken = 0
+sweep()
+sweep()
+assert(storage.valuables_json == "[]")
 
 -- Changing a count invalidates only the goals. No partial story percentage,
 -- failed native, non-boolean success, zero or negative counts are published.

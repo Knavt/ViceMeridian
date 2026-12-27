@@ -1,6 +1,6 @@
 // Local preview only. Never open save files, execute input or mutate the profile.
 // The caller supplies the active catalog (including aliases and personal edits).
-export function previewSaveImport(input,{items,tables,canonical=id=>id,collect,slotId,found=[],excluded=[],places,goals={}}={}){
+export function previewSaveImport(input,{items,tables,canonical=id=>id,collect,slotId,found=[],excluded=[],places,goals={},story,pendingVehicles,measurements,optionalTasks}={}){
  const fail=code=>{throw Object.assign(new Error(code),{code})};
  const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
  const read=v=>{
@@ -38,20 +38,30 @@ export function previewSaveImport(input,{items,tables,canonical=id=>id,collect,s
    if(object(col))col=col.$data;
    return col===undefined?null:limit(col);
  };
- let code=pick(data,'7a47cb05','CodeSaveBlock')??data;
- if(data.CodeSaveBlocks!==undefined){
-   code=Object.create(null);
-   for(const block of limit(data.CodeSaveBlocks,2000)){
-     const value=block?.Data??block?.data;
-     const rawName=block?.Name??block?.name;
+ // Accept both the JSAV indexer's named blocks and an unmodified JSON
+ // document with one wrapper per array entry. Keep both namespaces apart.
+ function section(list,wrapper,label,known){
+   if(list===undefined)return pick(data,wrapper,label)??data;
+   const out=Object.create(null);
+   for(const block of limit(list,2000)){
+     const entry=pick(block,wrapper,label);
+     const rawName=object(entry)&&Object.keys(entry).length===1?Object.keys(entry)[0]:block?.Name??block?.name;
+     const value=object(entry)?entry[rawName]:block?.Data??block?.data;
      const name=Number.isInteger(rawName)?(rawName>>>0).toString(16).padStart(8,'0'):
        String(rawName).replace(/^\$?0x/i,'').toLowerCase();
-     const id=({persistence:'5399d3f4',collectibles_2:'e4fcc5fa',stats:'0635cbd9'})[name]??name;
-     if(!['5399d3f4','e4fcc5fa','0635cbd9'].includes(id))continue;
-     if(!object(value)||Object.hasOwn(code,id))fail('UNSUPPORTED');
-     code[id]=value;
+     const id=Object.hasOwn(known,name)?known[name]:name;
+     if(!Object.values(known).includes(id))continue;
+     if(!object(value)||Object.hasOwn(out,id))fail('UNSUPPORTED');
+     out[id]=value;
    }
+   return out;
  }
+ const code=section(data.CodeSaveBlocks,'7a47cb05','CodeSaveBlock',{persistence:'5399d3f4',collectibles_2:'e4fcc5fa',stats:'0635cbd9',
+   enterprises:'dee848ca',contenttags:'8496351d',discoverablememorydata:'dbf71c51',inventory:'d3f59a5e'});
+ const script=section(data.ScriptSaveBlocks,'24d043f2','ScriptSaveBlock',{scriptgamecompletion:'5299e475'});
+ const missions=pick(script,'5299e475','ScriptGameCompletion');
+ const enterprises=pick(code,'dee848ca','Enterprises'),tags=pick(code,'8496351d','ContentTags');
+ const garage=pick(code,'d3f59a5e','Inventory'),compendium=pick(code,'dbf71c51','DiscoverableMemoryData');
  const persistence=pick(code,'5399d3f4','Persistence');
  const collections=pick(code,'e4fcc5fa','Collectibles_2');
  const statistics=pick(code,'0635cbd9','Stats');
@@ -60,7 +70,7 @@ export function previewSaveImport(input,{items,tables,canonical=id=>id,collect,s
  if(data.schema==='vodka-gta6-tracker-v1'){
    format='tracker';rows=limit(data.progress);
  }else if(Object.hasOwn(data,'schema'))fail('UNSUPPORTED');
- else if(object(persistence)||object(collections)||object(statistics))format='open-save';
+ else if([persistence,collections,statistics,missions,enterprises,tags,garage,compendium].some(object))format='open-save';
  else if(typeof data.done_json==='string')format='vise';
  else if(data.playing===true&&object(data.found)&&Array.isArray(data.events))format='live';
  else if(Array.isArray(records))format='containers';
@@ -100,7 +110,7 @@ export function previewSaveImport(input,{items,tables,canonical=id=>id,collect,s
  // Order and caps are shared with vmTargets in journal.js. Absolute counts
  // remain separate from pins. Never turn a global count into a local find.
  const targets=[
-   ['story',1],['optionaltasks',100],['gangs',39],['bankjobs',22],['paydayloans',7],
+   ['story',1],['optionaltasks',102],['gangs',39],['bankjobs',22],['paydayloans',7],
    ['smashngrabs',34],['stickups',50],['narcotics',100000],['jewelry',100000],
    ['markedbills',250000],['vaults',8],['vehiclesfenced',200000],['kenton',5],
    ['cardsets',15],['waink',100],['underwater',33],['magazines',30],['meditation',15],
@@ -112,6 +122,11 @@ export function previewSaveImport(input,{items,tables,canonical=id=>id,collect,s
  function goal(index,value){
    if(!targets[index]||!Number.isSafeInteger(value)||value<=0)return;
    const n=Math.min(targets[index][1],value);
+   if(index===1&&optionalTasks?.manual)return;
+   if(index===1&&goals[1]===100&&optionalTasks&&!optionalTasks.measured&&format==='open-save'&&n<100){
+     result.goals[1]=Math.max(n,result.goals[1]??0);
+     return;
+   }
    if(n>Math.max(goals?.[index]??0,result.goals[index]??0))result.goals[index]=n;
  }
  function checklist(lines,values){
@@ -129,7 +144,9 @@ export function previewSaveImport(input,{items,tables,canonical=id=>id,collect,s
      if(i===0){
        if((format==='checklist'?row.percent:row.pct)===100)goal(0,1);
      }else if(format==='checklist'){
-       if(row.of===targets[i][1]&&row.source==='counter')goal(i,row.value);
+       // The in-game denominator is 100. A complete weighted objective takes
+       // 102 tasks. Read the uncapped value, never "shown" or the percentage.
+       if((row.of===targets[i][1]||i===1&&row.of===100)&&row.source==='counter')goal(i,row.value);
      }else if(row.key!=='hoops')goal(i,row.count);
    }
  }
@@ -140,6 +157,51 @@ export function previewSaveImport(input,{items,tables,canonical=id=>id,collect,s
    if(Number.isInteger(v)&&v>=-2147483648&&v<=4294967295)return v>>>0;
  }
  const hex=n=>n.toString(16).padStart(8,'0');
+ const hash=v=>key(object(v)?v.$data:v);
+ const vehicles=new Set(),facts={missions:[],medals:[],tags:[],cleared:[],taken:[],labels:[]};
+ function vehicleVariant(v){
+   const n=hash(v);
+   if(n&&n!==0xffffffff)vehicles.add(hex(n));
+ }
+ function readStory(){
+   if(missions){
+     const state=pick(missions,'45a134ec','Data')??missions;
+     const rows=column(state,'7ed0c5af','Records');
+     if(!rows)fail('UNSUPPORTED');
+     for(const row of rows){
+       const id=hash(pick(row,'ea0ddfb4','ContentId')),type=pick(row,'56a4ee91','CompletionType');
+       if(id&&[1,2,3].includes(type))facts.missions.push([hex(id),type]);
+     }
+   }
+   for(const row of column(tags,'87fcfc4b','ActiveContentTags')||[]){
+     const id=hash(pick(row,'964561c1','TagId'));
+     if(id)facts.tags.push(hex(id));
+   }
+   for(const row of column(enterprises,'b411fa7e','Data')||[]){
+     const id=hash(pick(row,'e30a73b2','Id')),status=pick(row,'943db143','Status');
+     if(id&&Number.isInteger(status)&&status>=0&&status<=0xffffffff&&(status&0x800))facts.cleared.push(hex(id));
+   }
+ }
+ // Only album presets can survive pendingVehicles. Discovery never implies
+ // finding a particular spawn. Both characters share the first inventory.
+ function readVehicles(){
+   for(const page of column(compendium,'1b02caf4','DiscoverableMemoryData')||[]){
+     if(pick(page,'53786a88','DiscoverableType')!==3)continue;
+     const names=column(page,'872289a1','NameHashes'),flags=column(page,'4b621302','Flags');
+     if(!names||!flags||names.length!==flags.length)continue;
+     for(let i=0;i<names.length;i++)if(flags[i]===1||flags[i]===3)vehicleVariant(names[i]);
+   }
+   const inv=column(garage,'789bdd41','Inventories')?.[0];
+   if(hash(pick(inv,'3e226822','InventoryId'))!==0xc0000002)return;
+   const rows=pick(inv,'6ebbccb1','Vehicles'),presets=column(rows,'cba9e511','OriginalPresets');
+   const owned=column(rows,'e3fead7a','Quantities'),serial=column(rows,'851442d9','SerialNumbers');
+   const items=column(rows,'be8e255c','ItemIds'),links=column(inv,'abb1e011','Items');
+   if(!presets||!links||[owned,serial,items].some(c=>!c||c.length!==presets.length))return;
+   const live=new Set(links);
+   for(let i=0;i<presets.length;i++){
+     if(live.has(i*16+2)&&owned[i]===1&&hash(serial[i])&&hash(items[i]))vehicleVariant(presets[i]);
+   }
+ }
  const isWeapon=id=>/^og6_(unique-weapon|weapon-spawn)-/.test(id);
  const flags={},done=new Set();
  function flag(k){
@@ -155,7 +217,11 @@ export function previewSaveImport(input,{items,tables,canonical=id=>id,collect,s
    }
    // Reuse the same blocked groups, floors and alias rules as observations
    // of previously looted objects. Never use the looser "fresh" radius.
-   const id=tables.actions?.match({kind:'loot',model,x,y,z,fresh:false});
+   const object={kind:'loot',model,x,y,z,fresh:false};
+   // Only the game's Persistence/ClearData rows contain object coordinates.
+   // Map exports and external tracker tables can be the old approximate pin.
+   if(format==='open-save'&&measurements)measurements.push(object);
+   const id=tables.actions?.match(object);
    add(id,model===scoop?'scoop':'loot');
  }
  function readPersistence(){
@@ -194,7 +260,8 @@ export function previewSaveImport(input,{items,tables,canonical=id=>id,collect,s
    // earned without the sold-item qualifier or a percentage is not a count.
    const counters=new Map();
    function counter(i,base,q=0,scope=0x5b5eeffe){counters.set([base,q,scope].join('/'),i)}
-   counter(1,0x2494118a);
+   // sidetaskscompleted/story000 is the pooled IntData count, not the number
+   // of named missions or the cached percentage totalprogressmade.optionaltasks.
    counter(2,0x66c83505,0x336165a1);
    for(const [i,q] of [[3,0xff8e60ab],[4,0x394a10cc],[5,0x03db1ca3],[6,0x9fd5c77f]])counter(i,0x85209c63,q);
    for(const [i,q] of [[7,0x986f9d9b],[8,0x830d57d1],[9,0xf2100f6e],[11,0x45d2d4c4]])counter(i,0xd5188146,q);
@@ -211,19 +278,27 @@ export function previewSaveImport(input,{items,tables,canonical=id=>id,collect,s
    counter(30,0xa1a4b648);
    counter(31,0xa49f352b);
    for(const [i,q] of [[32,0x2b12592f],[33,0x8dc8c123],[34,0x75fa4d0c]])counter(i,0x7afe7032,q);
-   for(const [hash,name] of [['085ee24c','IntData'],['0d49085d','FloatData'],['77096582','BoolData'],['456ae73c','UInt8Data'],
+   for(const [groupId,name] of [['085ee24c','IntData'],['0d49085d','FloatData'],['77096582','BoolData'],['456ae73c','UInt8Data'],
      ['a17a2c2b','UInt16Data'],['40ee3695','UInt32Data'],['97232209','UInt64Data'],['35e4daa8','Int64Data']]){
-     const group=pick(statistics,hash,name);
+     const group=pick(statistics,groupId,name);
      if(!group)continue;
      const b=column(group,'92f37a48','baseIds'),q=column(group,'4d20ff5b','itemIds');
      const o=column(group,'46be9d78','scopes'),v=column(group,'450ce2f0','DataValues');
      if(!b&&!q&&!o&&!v)continue;
      if(!b||[q,o,v].some(a=>!a||a.length!==b.length))fail('UNSUPPORTED');
      for(let i=0;i<b.length;i++){
-       if(v[i]!==true&&!(Number.isSafeInteger(v[i])&&v[i]>0))continue;
        const base=at(bases,b[i]),item=at(qualifiers,q[i]),scope=at(scopes,o[i]);
+       if(name==='IntData'&&base===0x2494118a&&item===0&&scope===0x5b5eeffe)goal(1,v[i]);
+       if(base===0xd3526971&&scope===0x5b5eeffe&&item===0xae6e9c22&&Number.isFinite(v[i])&&v[i]>0&&v[i]<=100){
+         facts.percent=Math.max(facts.percent||0,v[i]);
+       }
+       if(scope&&item&&base===0x6112a557&&hash(v[i]))facts.labels.push([hex(scope),hex(item),hex(hash(v[i]))]);
+       if(v[i]!==true&&!(Number.isSafeInteger(v[i])&&v[i]>0))continue;
        if(base===0xd3526971&&scope===0x5b5eeffe&&item===0xae6e9c22&&v[i]===100)goal(0,1);
        if(name==='FloatData')continue;
+       if(scope&&item===0&&base===0x88b7a27f)facts.medals.push(hex(scope));
+       if(scope&&item===0&&base===0x7b9f9321)facts.cleared.push(hex(scope));
+       if(scope&&item&&base===0x0e3a164e&&(v[i]===true||v[i]===1))facts.taken.push([hex(scope),hex(item)]);
        goal(counters.get([base,item,scope].join('/')),v[i]);
        // Same stat, qualifier and story scope as mod/leonida_stats.luau.
        const id=tables.stat[item];
@@ -320,6 +395,7 @@ export function previewSaveImport(input,{items,tables,canonical=id=>id,collect,s
    };
    const extended=data.extendedProgress;
    const vehicle=v=>{
+     vehicleVariant(v);
      const id=standouts.get(key(v));
      if(id)add(id,'vehicles');
      else result.skipped++;
@@ -340,7 +416,7 @@ export function previewSaveImport(input,{items,tables,canonical=id=>id,collect,s
        weapon(id);continue;
      }
      if(row.source==='weapon_owned'){result.skipped++;continue}
-     if(row.category==='vehicles'&&row.source==='save_parser'){vehicle(id);continue}
+     if(row.category==='vehicles'&&row.source==='save_parser'){vehicle(row.item_hash??row.hash??id);continue}
      if(row.category!=='collectibles'){
        const h=key(id),stat=tables.stat[h];
        if(row.source==='save_parser'&&(
@@ -369,6 +445,8 @@ export function previewSaveImport(input,{items,tables,canonical=id=>id,collect,s
    }
  }
  if(format==='open-save'){
+   readStory();
+   readVehicles();
    if(persistence)readPersistence();
    if(collections)readCollections();
    if(statistics)readStats();
@@ -399,6 +477,15 @@ export function previewSaveImport(input,{items,tables,canonical=id=>id,collect,s
      container(model,p.x,p.y,p.z);
    }
  }else readTracker();
+ if(vehicles.size&&pendingVehicles){
+   const pending=pendingVehicles([...vehicles]);
+   if(pending.length)result.variants=pending;
+ }
+ if(format==='open-save'&&story){
+   const change=story(facts);
+   for(const id of change.markers||[])if(!seen.has(canonical(id)))add(id,'stats');
+   if(change.count)result.story=change;
+ }
  for(const k of Object.keys(flags))add(tables.lookup[k],'collectibles');
  for(const k of done){
    const id=tables.stat[parseInt(k,16)];

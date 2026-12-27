@@ -1,11 +1,11 @@
 // Marker order resolves exact distance ties. Keep it stable across grid cells.
 export function markerIndex(items,isTracked){
- const tracked=new Map(),cells=new Map(),size=256;
+ const tracked=new Map(),references=new Map(),cells=new Map(),size=256;
  function rebuild(){
-   cells.clear();tracked.clear();
+   cells.clear();tracked.clear();references.clear();
    for(let i=0;i<items.length;i++){
      const p=items[i];
-     if(!isTracked(p))continue;
+     if(!isTracked(p)){references.set(p.id,p);continue}
      tracked.set(p.id,p);
      const key=Math.floor(p.x/size)+','+Math.floor(p.y/size);
      let ids=cells.get(key);
@@ -29,9 +29,11 @@ export function markerIndex(items,isTracked){
    const catFoundCounts=Object.create(null);
    let trackFound=0;
    for(const id of found){
-     const p=tracked.get(id);
+     // Manual marks on reference locations count in their category, but
+     // never increase the overall score or enter the proximity index.
+     const goal=tracked.get(id),p=goal||references.get(id);
      if(!p)continue;
-     trackFound++;
+     if(goal)trackFound++;
      catFoundCounts[p.c]=(catFoundCounts[p.c]||0)+1;
      if(p.extraCat)catFoundCounts[p.extraCat]=(catFoundCounts[p.extraCat]||0)+1;
    }

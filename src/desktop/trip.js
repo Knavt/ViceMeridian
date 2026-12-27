@@ -73,8 +73,10 @@ function initTrips(){
  let mine=false,busy=false,running=false,message='',generation=0,paintTicket=0,prior=[],lastSource='';
  const skipped=new Set(),fromPlayer=ui('from-player');
  fromPlayer.checked=disk.tripFromPlayer!==false;
+ auto.checked=disk.tripAutoNext!==false;
+ let itinerary=[];
  const nextLeg=()=>trip?.legs[trip.legs[0].origin?1:0];
- only.checked=disk.tripUnfound!==false;withPins.checked=disk.tripCustom!==false;
+ only.checked=auto.checked||disk.tripUnfound!==false;withPins.checked=disk.tripCustom!==false;
  function entries(){
    if(!mine)return poiItems.filter(filterAllows);
    const list=[...tripPins].map(id=>byId.get(id)).filter(Boolean);
@@ -93,7 +95,7 @@ function initTrips(){
    trip=null;tripRev++;message='';markRenderDirty();
  }
  function stop(){
-   cancel();invalidateGPS();skipped.clear();running=false;auto.checked=false;prior=[];
+   cancel();invalidateGPS();skipped.clear();running=false;itinerary=[];prior=[];
  }
  function renderList(list){
    items.replaceChildren();
@@ -136,12 +138,12 @@ function initTrips(){
    ui('personal').hidden=!mine;
    withPins.nextElementSibling.textContent=t('Include personal pins','Добавить свои метки','包含个人标记','Incluir mis marcadores')+' [M] · '+customMarkers.length;
    only.nextElementSibling.textContent=t('Unfound only','Только ненайденные','仅未找到的地点','Solo pendientes');
-   only.disabled=!mine&&hideFound;
+   only.disabled=auto.checked||(!mine&&hideFound);
    only.checked=only.disabled||disk.tripUnfound!==false;
    fromPlayer.nextElementSibling.textContent=t('Start at player when GPS is available','Старт от игрока при наличии GPS','有定位时从玩家位置出发','Salir del jugador si hay GPS');
    auto.nextElementSibling.textContent=t('Next GPS pin after pickup','Следующая метка в игре после подбора','拾取后发送下个目标点','Siguiente destino al recoger');
    ui('route-tip').textContent=auto.checked?
-     t('Waits for the tracker and the hidden pin.','Только после подтверждения трекера и скрытия значка.','等待追踪器确认且图标消失。','Espera la confirmación y que se oculte el marcador.'):
+     t('Automatic and manual finds.','При ручной и автоматической отметке.','支持手动与自动标记。','Para marcas manuales y automáticas.'):
      mine?t('Add places from their cards.','Добавляйте точки из карточек.','在地点卡片中添加。','Añade lugares desde sus fichas.'):
      t('Uses active filters and subfilters.','Учитываются включённые категории и подфильтры.','使用已启用的类别和筛选条件。','Usa las categorías y los filtros activos.');
    if(pending.some(p=>portalStep(p)!==undefined)){
@@ -173,7 +175,7 @@ function initTrips(){
    renderList(trip?trip.legs.map(l=>l.stop):mine?portalOrder(entries()):[]);
  }
  function setMode(personal){
-   stop();mine=personal;only.checked=(!mine&&hideFound)||disk.tripUnfound!==false;update();
+   stop();mine=personal;only.checked=auto.checked||(!mine&&hideFound)||disk.tripUnfound!==false;update();
  }
  function show(){
    if(infoCard.style.display==='block'){hideInfoCard();panel.hidden=false}
@@ -181,6 +183,8 @@ function initTrips(){
  }
  function planTrip(stops,permit=null){
    cancel();running=true;prior=stops;lastSource=sourceKey();
+   if(permit){const left=new Set(stops);stops=itinerary.filter(p=>left.has(p))}
+   itinerary=stops;
    if(!stops.length){message=t('Route complete','Маршрут завершён','路线完成','Ruta terminada');update();return}
    const fix=fromPlayer.checked?freshStart(true):null;
    busy=true;update();
@@ -195,34 +199,49 @@ function initTrips(){
        for(const leg of data.legs)leg.stop=stops[leg.index];
        const origin=data.legs[0].stop;
        const start=fix?.gps?fix:{x:origin.x,y:origin.y,z:origin.mapZ??origin.z,gps:false};
+       itinerary=data.legs.map(l=>l.stop);
        trip={...data,start};tripRev++;update();markRenderDirty();
        if(permit)afterPickup(permit,id).catch(console.error);
      };
      worker.onerror=fail;
-     worker.postMessage({start:fix?.gps?fix:null,stops:stops.map(routePoint),roads:routeRoads});
+     worker.postMessage({start:fix?.gps?fix:null,stops:stops.map(routePoint),roads:routeRoads,ordered:!!permit});
    }catch{fail()}
  }
  async function afterPickup(proof,id){
    await proof.saved;
-   // Wait for an actual paint without the collected icon or its numbered stop.
-   const frame=tripPaint;
-   for(let i=0;i<6&&tripPaint===frame;i++){markRenderDirty();await new Promise(r=>requestAnimationFrame(r))}
-   await new Promise(r=>requestAnimationFrame(r));
-   if(id!==generation||proof.ticket!==paintTicket||!trip||!auto.checked||!hideFound||
-      !freshStart().gps||!foundSet.has(proof.id)||tripPaint===frame||wpRequest!==proof.wp||
-      visibleScreenPois.some(h=>h.poi?.id===proof.id)||trip.legs.some(l=>l.stop.id===proof.id))return;
-   const p=trip.legs[0].stop;
-   if(p.id&&foundSet.has(p.id))return;
-   await setGameWaypoint(p.x,p.y,p.gameZ??p.mapZ??p.z??10,tripName(p),true);
+   // A minimized WebView may have no paint frames. Commit and GPS freshness are independent.
+   const current=()=>id===generation&&proof.ticket===paintTicket&&trip&&auto.checked&&
+     foundSet.has(proof.id)&&wpRequest===proof.wp&&!trip.legs.some(l=>l.stop.id===proof.id);
+   for(let i=0;current()&&i<=360;i++){
+     if(freshStart().gps){
+       const p=trip.legs[0].stop;
+       if(!p.id||!foundSet.has(p.id))await setGameWaypoint(p.x,p.y,p.gameZ??p.mapZ??p.z??10,tripName(p),true);
+       return;
+     }
+     await new Promise(resolve=>setTimeout(resolve,250));
+   }
+ }
+ function found(ids,saved){
+   const id=itinerary[0]?.id;
+   const target=id&&ids.has(id)?id:trip?.legs[0]?.origin?nextLeg()?.stop?.id:null;
+   // The game can award this edition from a second location. Keep personal stops literal.
+   const edition=!mine&&itinerary[0]?.cardKey;
+   const proof=target&&ids.has(target)?target:edition&&[...ids].find(k=>byId.get(k)?.cardKey===edition);
+   if(running&&auto.checked&&proof&&foundSet.has(proof)){
+     if(target&&proof===target&&target!==id&&trip?.legs[0]?.origin)skipped.add(trip.legs[0].stop);
+     const commit=saved||Promise.resolve().then(()=>flushProgress());
+     commit.catch(console.error);
+     progress({id:proof,saved:commit,ticket:++paintTicket,wp:wpRequest});
+   }else progress();
  }
  function sourceKey(){return mine?'mine':JSON.stringify([[...enabledCats].sort(),[...activeSubFilters],hideFound])}
  function progress(permit=null){
-   if(!hideFound&&auto.checked){auto.checked=false;invalidateGPS()}
-   only.checked=(!mine&&hideFound)||disk.tripUnfound!==false;
+   only.checked=auto.checked||(!mine&&hideFound)||disk.tripUnfound!==false;
    if(running){
      const stops=eligible().filter(p=>!skipped.has(p));
      const filtersChanged=lastSource!==sourceKey();
      if(filtersChanged||prior.length!==stops.length||stops.some((p,i)=>p!==prior[i])){
+       if(permit){const order=new Set(itinerary);if(stops.some(p=>!order.has(p)))permit=null}
        if(filtersChanged)invalidateGPS();
        planTrip(stops,filtersChanged?null:permit);return;
      }
@@ -239,15 +258,7 @@ function initTrips(){
    if(running)planTrip(eligible().filter(p=>!skipped.has(p)));
    else update();
  };
- auto.onchange=()=>{
-   invalidateGPS();
-   if(auto.checked){
-     disk.tripUnfound=true;
-     if(!hideFound)setHideFound(true,false);
-     writeProgress();
-   }
-   progress();
- };
+ auto.onchange=()=>{invalidateGPS();disk.tripAutoNext=auto.checked;writeProgress();progress()};
  build.onclick=()=>{skipped.clear();planTrip(eligible())};
  reset.onclick=()=>{stop();update()};
  next.onclick=()=>visit(nextLeg()?.stop);
@@ -256,12 +267,8 @@ function initTrips(){
    if(leg){invalidateGPS();skipped.add(leg.stop);progress()}
  };
  tripUi={visit,toggle:show,invalidateGPS,
-   pickup(result,saved){
-     const id=trip?.legs[0]?.stop?.id;
-     const permit=id&&auto.checked&&hideFound&&only.checked&&freshStart().gps&&result.picked.has(id)&&filterAllows(byId.get(id))?
-       {id,saved,ticket:++paintTicket,wp:wpRequest}:null;
-     progress(permit);
-   },
+   manual(id){found(new Set([id]))},
+   pickup(result,saved){found(result.picked,saved)},
    listChanged(){if(!running&&!mine&&tripPins.size)setMode(true);else progress()},
    progress,custom(){if(mine)progress()},edited(){if(running)planTrip(eligible().filter(p=>!skipped.has(p)))}
  };

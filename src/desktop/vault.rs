@@ -143,12 +143,16 @@ pub fn write_component(kind: String, json: String) -> Result<(), String> {
     replace(&file, json.as_bytes())
 }
 #[tauri::command]
-pub async fn export_feedback(json: String) -> Result<bool, String> {
+pub async fn export_settings(json: String) -> Result<bool, String> {
     if json.len() > 1500000 {
         return Err("Size".into());
     }
+    let data:serde_json::Value=serde_json::from_str(&json).map_err(|_|"Invalid JSON")?;
+    let name=if data["type"]=="ViceMeridian.filters" {"ViceMeridian-filters.json"}
+        else if data["kind"]=="location-checks" {"ViceMeridian-checks.json"}
+        else {return Err("Unknown export".into())};
     let Some(file) = rfd::AsyncFileDialog::new()
-        .set_file_name("ViceMeridian-report.json")
+        .set_file_name(name)
         .add_filter("JSON", &["json"])
         .save_file()
         .await

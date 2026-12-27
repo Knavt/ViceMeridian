@@ -1,6 +1,6 @@
 // Shared UI primitives. User-provided strings always go through textContent.
 const vmI=window.LEONIDA_I18N, vt=s=>s.split('|')[languageIndex[vmI.lang]]??s;
-const vmTabs={filters:'Filters|Фильтры|筛选|Filtros',stats:'Progress|Прогресс|进度|Progreso',history:'History|История|历史|Historial',goals:'100%',profiles:'Profiles|Профили|档案|Perfiles',setup:'Game connection|Подключение к игре|连接游戏|Conexión al juego',packs:'Updates|Обновления|更新|Actualizaciones'};
+const vmTabs={filters:'Filters|Фильтры|筛选|Filtros',stats:'Progress|Прогресс|进度|Progreso',history:'History|История|历史|Historial',goals:'100%',profiles:'Profiles|Профили|档案|Perfiles',setup:'Game|Игра|游戏|Juego'};
 const vmNames={all:'All|Все|所有|Todos',fav:'Favorites|Избранное|收藏|Favoritos',cancel:'Cancel|Отмена|取消|Cancelar',remove:'Remove|Удалить|删除|Eliminar',apply:'Apply|Применить|应用|Aplicar',back:'Back|Назад|返回|Volver',save:'Save|Сохранить|保存|Guardar',other:'Unassigned|Без привязки|未分配|Sin asignar'};
 function vx(host,tag,text='',cls=''){
  const e=document.createElement(tag);if(cls)e.className=cls;if(text!=='')e.textContent=text;host?.append(e);return e;
@@ -20,19 +20,34 @@ const vmDlg=vx(document.body,'dialog','','vmx'),vmHeights=vx(document.body,'div'
 vmHeights.id='vmx-levels';
 let vmPage='',vmPoints=new Map(),vmSwitching=false,vmReady=false;
 vmTabs.account='Account|Аккаунт|账号|Cuenta';
-vmTabs.imports='Save import|Импорт сейва|导入存档|Importar partida';
+vmTabs.imports='Saves|Сейвы|存档|Partidas';
+Object.assign(vmTabs,{album:'Album|Альбом|图鉴|Álbum',story:'Missions|Задания|任务|Misiones',tools:'Alerts|Оповещения|提醒|Avisos'});
+const vmSettingsTabs=['general','setup','profiles','account','imports','host'];
+const vmProgressTabs=['stats','goals','story','album','history','tools'];
+let vmRestorePanel=null;
+function vmDetachPanel(){
+ if(vmRestorePanel){vmRestorePanel();vmRestorePanel=null}
+}
+vmDlg.addEventListener('close',()=>{if(!vmDlg.open)vmDetachPanel()});
 function vmOpen(page,title){
+ vmDetachPanel();
  vmPage=page;vmDlg.replaceChildren();
+ const prefs=!title&&vmSettingsTabs.includes(page);
+ const tabs=title?[]:(prefs?vmSettingsTabs:vmProgressTabs.includes(page)?vmProgressTabs:[]).filter(id=>vmTabs[id]);
  const header=vx(vmDlg,'header'),left=vx(header,'div');
- vx(left,'div','VICE  /  MERIDIAN','tag');vx(left,'h2',title||vt(vmTabs[page]));
+ vx(left,'h2',title||vt(prefs?'Settings|Настройки|设置|Ajustes':tabs.length?'Journal|Журнал|日志|Diario':vmTabs[page]));
  const close=vb(header,'×',()=>vmDlg.close());close.ariaLabel=vt('Close|Закрыть|关闭|Cerrar');
- if(!title){
+ if(tabs.length){
    const nav=vx(vmDlg,'nav');
-   for(const [id,title] of Object.entries(vmTabs))vb(nav,vt(title),()=>vmOpen(id),page===id?'accent':'');
+   for(const id of tabs){
+     const b=vb(nav,vt(vmTabs[id]),()=>{if(page!==id)vmOpen(id)},page===id?'accent':'');
+     b.dataset.page=id;
+     if(page===id)b.setAttribute('aria-current','page');
+   }
  }
  const main=vx(vmDlg,'main');
  if(!vmDlg.open)vmDlg.showModal();
- if(!title)Promise.resolve(({filters:vmFilters,stats:vmStats,history:vmHistory,goals:vmGoals,profiles:vmProfiles,setup:vmSetup,packs:vmPacks,account:vmAccount,imports:vmImports})[page](main)).catch(vmError);
+ if(!title)Promise.resolve(({filters:vmFilters,stats:vmStats,history:vmHistory,goals:vmGoals,profiles:vmProfiles,setup:vmSetup,account:vmAccount,imports:vmImports,album:vmAlbum,story:vmStory,tools:vmBetaTools,general:vmSettingsPanel,host:vmSettingsPanel})[page](main)).catch(vmError);
  return main;
 }
 window.addEventListener('keydown',e=>{if(vmDlg.open){e.stopImmediatePropagation();if(e.code==='Escape'){e.preventDefault();vmDlg.close()}}},true);
@@ -55,17 +70,20 @@ const vmCh=p=>String(p.ch||p.alt?.ch||'').match(/\d+/)?.[0]||'';
 function vmAllows(p){
  if(!vmHasFilter)return true;
  const f=vmCriteria;
+ if(!vmBetaAllows(p,f))return false;
  return (!f.fav||vmFav.has(p.id))&&(!f.miss||p.miss)&&(!f.ch||vmCh(p)===f.ch)&&(!f.mode||vmMode(p)===f.mode)&&
    (!f.county||vmArea(p)===f.county)&&(!f.r||p.r===f.r||p.alt?.r===f.r)&&(!f.quality||vmQuality(p)===f.quality);
 }
 function vmRefresh(){
+ activeKey=null;
  vmHasFilter=Object.values(vmCriteria).some(Boolean);disk.focusV1=vmCriteria;
  vmCaption();if(selectedPoi&&!filterAllows(selectedPoi))hideInfoCard();
  saveCats();updateProgressUI();markRenderDirty();writeProgress();
 }
-const vmQualities={gps:'GPS position|Измерено по GPS|GPS 实测|Medido por GPS',paired:'Multiple sources|Несколько источников|多个来源|Varias fuentes',review:'Needs review|Требует сверки|待复核|Por verificar',approx:'Approximate|Примерная позиция|大致位置|Aproximada'};
+const vmQualities={gps:'GPS position|Измерено по GPS|GPS 实测|Medido por GPS',game:'Game coordinates|Координаты из игры|游戏坐标|Coordenadas del juego',paired:'Multiple sources|Несколько источников|多个来源|Varias fuentes',review:'Needs review|Требует сверки|待复核|Por verificar',approx:'Approximate|Примерная позиция|大致位置|Aproximada'};
 function vmQuality(p){
  if(corrections.has(p.id)&&Number.isFinite(p.gameZ))return 'gps';
+ if(vmCalibration?.point(p.id))return 'game';
  if(vmReview.has(p.id)||vmReview.has(p.alt?.id))return 'review';
  return p.alt?'paired':'approx';
 }
@@ -114,6 +132,7 @@ function suiteCard(p){
  if(lockCard(p))lockFavorite(favorite,p);
  vb(box,vt('Entrance|Вход|入口|Entrada')+(disk.entrances?.[p.id]?' ✓':''),()=>vmEntrance(p),'vmx-link');
  vb(box,vt('Report|Уточнить|反馈|Informar'),()=>vmReport(p),'vmx-link');
+ vmBetaVisitCard(box,p);
 }
 function vmEntrance(p){
  const main=vmOpen('entrance',vt('Building entrance|Вход в здание|建筑入口|Entrada al edificio'));
@@ -134,8 +153,16 @@ function vmEntrance(p){
 }
 // Group only the rendered hits obscuring this pin, and only on a click.
 // The grid and the individual renderer share the same screen-space hit list.
+let vmHiddenEditions,vmEditionStamp=-1;
+function vmCardDone(p){
+ if(!p?.cardKey)return false;
+ if(vmEditionStamp!==pinVersion||!vmHiddenEditions){
+   vmHiddenEditions=selectedCardKeys(cardPoints,foundSet);vmEditionStamp=pinVersion;
+ }
+ return vmHiddenEditions.has(p.cardKey);
+}
 function pinSelectable(p){
- return filterAllows(p)&&!(hideFound&&foundSet.has(p.id));
+ return filterAllows(p)&&!(hideFound&&(foundSet.has(p.id)||vmCardDone(p)));
 }
 function openHitCard(hit,hits=visibleScreenPois){
  poiTooltip.style.display='none';
@@ -204,6 +231,7 @@ function vmFilters(main){
  const districts=[...new Set(poiItems.flatMap(p=>[p.r,p.alt?.r]).filter(Boolean))].map(s=>[s,districtName(s)]).sort((a,b)=>a[1].localeCompare(b[1]));
  add('county','County|Округ|县|Condado',[...Object.keys(countyData?.areas?.runs||{}),'?'].map(id=>[id,vmAreaLabel(id)]));
  add('r','District|Район|街区|Barrio',districts);
+ vmBetaFields(grid,fields);
  add('ch','Story chapter|Глава сюжета|章节|Capítulo',[...new Set(poiItems.map(vmCh).filter(Boolean))].sort().map(v=>[v,v]));
  add('mode','Tracking|Отслеживание|追踪|Seguimiento',[
   ['Collection flag','Collection flag|Коллекции|收藏标记|Colecciones'],['Activity stat','Activity stat|Статистика|活动统计|Estadística'],['Inventory check','Inventory|Инвентарь|库存|Inventario'],['Pickup event only','On pickup|При подборе|拾取时|Al recoger'],
@@ -221,25 +249,7 @@ function vmFilters(main){
  const bar=vr(main);
  vb(bar,vt(vmNames.apply),()=>{vmCriteria=draft();vmRefresh();vmDlg.close()},'accent');
  vb(bar,vt('Clear extra filters|Сбросить доп. фильтры|清除附加筛选|Quitar filtros extra'),()=>{vmCriteria={};vmRefresh();vmDlg.close()});
- const group=vx(main,'section');vx(group,'strong',vt('Saved views|Наборы фильтров|已保存视图|Vistas guardadas'));
- const entry=vr(group),input=vx(entry,'input','','grow');input.maxLength=42;input.placeholder=vt('Name with current categories|Название набора с категориями|包含当前分类的视图名称|Nombre con categorías actuales');
- vb(entry,vt(vmNames.save),()=>{
-   const name=input.value.trim();if(!name)return input.focus();
-   const item={name,cats:[...enabledCats],sub:[...activeSubFilters],filters:draft(),hideFound};
-   disk.views=[item,...(disk.views||[]).filter(v=>v.name!==name)].slice(0,40);
-   vmCriteria=item.filters;vmRefresh();vmOpen('filters');
- });
- for(const view of disk.views||[]){
-   const r=vr(group);
-   vb(r,view.name+' · '+view.cats.length,()=>{
-     enabledCats.clear();for(const id of view.cats)if(catById.has(id))enabledCats.add(id);
-     activeSubFilters.clear();for(const [k,v] of view.sub)activeSubFilters.set(k,v);
-     vmCriteria=view.filters;hideFound=view.hideFound;
-     const h=document.querySelector('.fd-progress input[type=checkbox]');if(h)h.checked=hideFound;
-     buildFilterDrawer();dropHiddenSelection();vmRefresh();vmDlg.close();
-   },'grow');
-   vb(r,'×',()=>{disk.views=disk.views.filter(v=>v!==view);writeProgress();vmOpen('filters')});
- }
+ vmBetaPresets(main,draft);
 }
 function vmRemember(q){
  disk.queries=[q,...(disk.queries||[]).filter(x=>x!==q)].slice(0,8);writeProgress();
@@ -305,28 +315,62 @@ function vmSearch(q,raw=q){
  }
  return matches.concat(fuzzy);
 }
-const vmShortcuts={
- setup:['Game|Игра|游戏|Juego','M8 6h8c3 0 4 3 5 8s-1 7-4 4l-2-2H9l-2 2c-3 3-5 1-4-4s2-8 5-8ZM6 11h4M8 9v4M15 12h.1M17 10h.1'],
- profiles:['Profiles|Профили|档案|Perfiles','M3 8h18v12H3zM3 8V4h7l3 4M8 13h8'],
- account:['Account|Аккаунт|账号|Cuenta','M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21a8 6 0 0 1 16 0'],
- imports:['Import|Импорт|导入|Importar','M12 3v12M7 10l5 5 5-5M4 15v5h16v-5'],
- stats:['Progress|Прогресс|进度|Progreso','M4 20h16M6 16v-5M12 16V4M18 16V8']
-};
 function vmCaption(){
  const b=document.getElementById('vmx-filter');if(!b)return;
  b.textContent=vt('More|Ещё|更多|Más')+(vmHasFilter?' •':'');b.title=vt(vmTabs.filters);b.ariaLabel=b.title;b.classList.toggle('accent',vmHasFilter);
- for(const el of document.querySelectorAll('[data-vmx]')){
-   const page=el.dataset.vmx;
-   if(page==='packs'){
-     el.textContent=vt('App, translations and photos|Приложение, переводы и фото|应用、翻译和照片|Aplicación, traducciones y fotos');
-   }else{
-     el.title=el.ariaLabel=vt(vmTabs[page]);
-     el.querySelector('span').textContent=vt(vmShortcuts[page][0]);
-   }
- }
+
 }
 // Right-button drag belongs to MapControls. A click requires the same
 // rendered pin on press and release, even if another pin moves under it.
+// A category action always covers the whole category, independently of the
+// visible region or subfilter. Use one representative per card edition.
+let vmBulkDialog=null;
+function vmCompleteCategory(e,category){
+ e.preventDefault();e.stopPropagation();
+ if(window.vmLan||vmBulkDialog||!readyToSave||vmSwitching||vmDlg.open)return;
+ const pending=()=>[...progressItems()].filter(p=>(p.c===category.id||p.extraCat===category.id)&&!foundSet.has(p.id));
+ const rows=pending(),name=vmI.catName(category);
+ if(!rows.length){showWpToast(name+' · '+vt('Already complete|Уже отмечено|已全部标记|Completado'),'ok');return}
+ const modal=vmBulkDialog=vx(document.body,'dialog','','vm-bulk');
+ modal.setAttribute('aria-labelledby','vm-bulk-title');
+ vx(modal,'h3',name).id='vm-bulk-title';
+ vx(modal,'p',vt('Mark all as found?|Отметить все точки как найденные?|标记整个类别为已找到？|¿Marcar toda la categoría?'));
+ vx(modal,'small',vt('New marks|Новых отметок|新增标记|Marcas nuevas')+' · '+rows.length);
+ const bar=vx(modal,'div');
+ const cancel=vb(bar,vt('Cancel|Отмена|取消|Cancelar'),()=>modal.close());
+ cancel.autofocus=true;
+ const apply=vb(bar,vt('Mark all|Отметить все|全部标记|Marcar todo'),async()=>{
+   if(apply.disabled||vmSwitching)return;
+   apply.disabled=true;
+   // Never replace prior progress on cancellation, profile change or failed backup.
+   if(!await vmCheckpoint()||!modal.open||vmSwitching){apply.disabled=false;return}
+   const allowed=new Set(rows.map(p=>p.id));
+   const added=pending().filter(p=>allowed.has(p.id));
+   for(const p of added)foundSet.add(p.id);
+   if(added.length){
+     saveFound(false,false);updateProgressUI();markRenderDirty();
+     hoveredPoi=null;poiTooltip.style.display='none';
+     if(selectedPoi&&allowed.has(selectedPoi.id)){if(hideFound)hideInfoCard();else openPoiCard(selectedPoi)}
+   }
+   modal.close();
+   if(added.length)await flushProgress();
+   showWpToast('✓ '+name+' · +'+added.length,'ok');
+ },'accent');
+ modal.onclose=()=>{vmBulkDialog=null;modal.remove()};
+ modal.onkeydown=event=>{event.stopPropagation();if(event.key==='Escape'&&!apply.disabled)modal.close()};
+ modal.showModal();cancel.focus();
+}
+function vmToggleFound(p){
+ if(!p||!readyToSave||vmSwitching||vmBulkDialog)return;
+ const mark=!foundSet.has(p.id);
+ if(mark)foundSet.add(p.id);else foundSet.delete(p.id);
+ saveFound();updateProgressUI();markRenderDirty();
+ hoveredPoi=null;poiTooltip.style.display='none';
+ if(selectedPoi===p){
+   if(mark&&hideFound)hideInfoCard();else openPoiCard(p);
+ }
+ showWpToast((mark?'✓ ':'')+placeTitle(p)+' · '+(mark?vt('Found|Найдено|已找到|Encontrado'):vt('Unmarked|Отметка снята|已取消|Sin marcar')),'ok');
+}
 function initQuickFound(){
  const canvas=renderer.domElement;
  let press=null;
@@ -337,7 +381,9 @@ function initQuickFound(){
  canvas.addEventListener('pointerdown',e=>{
    cancel();
    if(e.button!==2||e.buttons!==2||e.pointerType==='touch')return;
-   const p=hitTestPoi(e.clientX,e.clientY)?.poi;
+   const hit=hitTestPoi(e.clientX,e.clientY);
+   if(hit?.group)return;
+   const p=hit?.poi;
    press={id:e.pointerId,x:e.clientX,y:e.clientY,p};
  },true);
  const moved=e=>Math.hypot(e.clientX-press.x,e.clientY-press.y)>5;
@@ -352,15 +398,11 @@ function initQuickFound(){
    if(!press||press.id!==e.pointerId)return;
    const {p}=press,click=e.button===2&&!e.buttons&&!moved(e);
    cancel();
-   if(!click||!p||!readyToSave||vmSwitching||foundSet.has(p.id)||!pinSelectable(p))return;
-   if(hitTestPoi(e.clientX,e.clientY)?.poi!==p)return;
-   foundSet.add(p.id);
-   saveFound();updateProgressUI();markRenderDirty();
-   hoveredPoi=null;poiTooltip.style.display='none';
-   if(selectedPoi===p){
-     if(hideFound)hideInfoCard();else openPoiCard(p);
-   }
-   showWpToast('✓ '+placeTitle(p)+' · '+tripText('Found','Найдено','已找到','Encontrado'),'ok');
+   if(!click||!p||!readyToSave||vmSwitching)return;
+   const hit=hitTestPoi(e.clientX,e.clientY);
+   if(hit?.group||hit?.poi!==p)return;
+   if(vmPauseMap.active()){vmPauseMap.mark(p);return}
+   if(pinSelectable(p))vmToggleFound(p);
  },true);
 }
 // Rasterise integer modules with a four-module white margin, entirely offline.
@@ -524,13 +566,6 @@ function initSuite(){
  const f=vb(null,'',()=>vmOpen('filters'),'vmx-link');f.id='vmx-filter';document.getElementById('fd-close').before(f);
  const stats=document.querySelector('.fd-prog-row');stats.setAttribute('role','button');stats.tabIndex=0;
  stats.title=vt(vmTabs.stats)+' · 100%';stats.onclick=()=>vmOpen('stats');stats.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stats.click()}};
- for(const [id,pages] of [['lang',['setup','profiles','account','imports','stats']],['upd',['packs']]]){
-   const row=vx(null,'div','','vmx-row');document.getElementById('set-tab-'+id).prepend(row);
-   for(const page of pages){
-     const b=vb(row,'',()=>vmOpen(page),'vmx-link');b.dataset.vmx=page;
-     if(vmShortcuts[page])b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+vmShortcuts[page][1]+'"/></svg><span></span>';
-   }
- }
  let cursor=-1;
  searchEl.addEventListener('input',()=>{cursor=-1});
  searchEl.addEventListener('keydown',e=>{
@@ -546,7 +581,7 @@ function initSuite(){
  });
  searchEl.addEventListener('focus',vmRecent);searchEl.addEventListener('input',vmRecent);
  vmCaption();vmI.onChange(()=>{vmWords=null;vmCaption();if(vmDlg.open&&vmTabs[vmPage])vmOpen(vmPage)});
- vmReady=true;
+ vmReady=true;vmBetaInitTools();vmBetaInit();
  if(!disk.onboarded&&!disk.found&&!disk.cats){
    vmOpen('setup');
    vmDlg.addEventListener('close',()=>{disk.onboarded=true;writeProgress()},{once:true});

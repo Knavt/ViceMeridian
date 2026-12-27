@@ -82,6 +82,116 @@ export function makeActionIndex(items,scoopObjects={}){
  return {containers,blocked,deliveries,match,isContainer:id=>containers.has(id)||aliases.has(id)};
 }
 
+// Keep measurement separate from collection. Always match against the catalogue
+// at boot, never against a point that a previous observation has already moved.
+export function makeCalibration(items,actions,scoopObjects={},settings={},manual=new Map()){
+ const sites=new Map(),cells=new Map(),records=new Map();
+ const cell=(x,y)=>Math.floor(x/32)+','+Math.floor(y/32);
+ const valid=xyz=>Array.isArray(xyz)&&xyz.length===3&&xyz.every(n=>Number.isFinite(n)&&Math.abs(n)<16384)
+   &&(xyz[0]!==0||xyz[1]!==0)&&Math.abs(xyz[2])<2048;
+ const agrees=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])<=.25;
+ const time=n=>Number.isSafeInteger(n)&&n>0;
+ let enabled=settings?.enabled!==false;
+ for(const p of items){
+   if(!actions.containers.has(p.id))continue;
+   const site={id:p.id,c:p.c,x:p.x,y:p.y,z:p.mapZ??p.z,
+     fixed:actions.blocked.has(p.id)||Number.isFinite(p.gameZ)||!!scoopObjects?.[p.id]||
+       !(p.c==='og6_scoop'||p.c==='og6_loot'&&p.sf==='yellow')};
+   sites.set(p.id,site);
+   const key=cell(site.x,site.y);
+   if(!cells.has(key))cells.set(key,[]);
+   cells.get(key).push(site);
+ }
+ function candidate(model,xyz){
+   const cat=objectTypes.get(model);
+   if(!cat||!valid(xyz))return;
+   const [x,y]=xyz;
+   for(const [id,edit] of manual){
+     if(sites.get(id)?.c===cat&&Math.hypot(edit?.x-x,edit?.y-y)<=16)return;
+   }
+   let best;
+   for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){
+     const group=cells.get(cell(x+i*32,y+j*32));
+     if(!group)continue;
+     for(const p of group){
+       if(p.c!==cat)continue;
+       const d=Math.hypot(p.x-x,p.y-y);
+       if(d>16)continue;
+       // Reject the whole stack, including other floors and known bindings.
+       if(d>8||best||p.fixed||manual.has(p.id))return;
+       best=p;
+     }
+   }
+   return best;
+ }
+ // Do not reapply a local result to a different revision of the same point.
+ for(const r of Array.isArray(settings?.records)?settings.records:[]){
+   const site=sites.get(r?.id);
+   if(!site||site.fixed||site.x!==r.x||site.y!==r.y||site.z!==r.z||(!r.live&&!r.saved))continue;
+   if([r.live,r.saved,r.repeat].some(pt=>pt!=null&&candidate(r.model,pt)!==site))continue;
+   if(r.live&&r.saved&&!agrees(r.live,r.saved))continue;
+   if(r.repeat&&(!r.live||!agrees(r.live,r.repeat)||!time(r.first)||!time(r.second)||r.first===r.second||r.opened!==true))continue;
+   records.set(r.id,{id:r.id,model:r.model,x:r.x,y:r.y,z:r.z,live:r.live,saved:r.saved,repeat:r.repeat,
+     first:r.first,second:r.second,opened:r.opened===true,conflict:r.conflict===true,disabled:r.disabled===true});
+ }
+ const confirmed=r=>r?.live&&(r.saved||r.repeat)&&!r.conflict&&!manual.has(r.id);
+ function point(id){
+   const r=records.get(id);
+   if(enabled&&confirmed(r)&&!r.disabled){
+     const [x,y,gameZ]=r.live;
+     return {x,y,gameZ};
+   }
+ }
+ function observe(events,source,session,preview=false){
+   const update=new Map(),moved=[];
+   if(!enabled||!['live','save','history'].includes(source))return {count:0,moved};
+   for(const a of events){
+     if(a?.kind!=='loot'||typeof a.fresh!=='boolean')continue;
+     const xyz=[a.x,a.y,a.z],p=candidate(a.model,xyz);
+     if(!p)continue;
+     const row=update.get(p.id)||records.get(p.id);
+     if(row?.conflict||row?.disabled)continue;
+     const r=row?{...row}:{id:p.id,x:p.x,y:p.y,z:p.z,model:a.model};
+     if([r.live,r.saved,r.repeat].some(pos=>pos&&!agrees(pos,xyz))){
+       r.conflict=true;
+     }else if(source==='save'){
+       if(r.saved)continue;
+       r.saved=xyz;
+     }else if(!r.live){
+       r.live=xyz;
+       if(source==='live'&&time(session)){r.first=session;r.opened=a.fresh}
+     }else if(source==='live'&&time(session)&&!r.repeat){
+       // Repeated log lines from one session are never a second confirmation.
+       if(time(r.first)&&session!==r.first&&(a.fresh||r.opened)){
+         r.repeat=xyz;r.second=session;r.opened=true;
+       }else if(!time(r.first)||a.fresh&&!r.opened){
+         r.first=session;r.opened=a.fresh;
+       }else continue;
+     }else continue;
+     update.set(p.id,r);
+   }
+   for(const [id,r] of update){
+     if(Boolean(confirmed(records.get(id)))!==Boolean(confirmed(r)))moved.push(id);
+     if(!preview)records.set(id,r);
+   }
+   return {count:update.size,moved};
+ }
+ return {
+   point,observe,
+   active:()=>enabled,
+   toggle:on=>{enabled=on===true},
+   ids:()=>[...records.keys()],
+   reversible:id=>enabled&&!!confirmed(records.get(id)),
+   disable:(id,off)=>{
+     const r=records.get(id);
+     if(!r||r.disabled===off)return false;
+     records.set(id,{...r,disabled:off});
+     return true;
+   },
+   snapshot:()=>({enabled,records:[...records.values()]})
+ };
+}
+
 // A set needs every kit. For alternative independent sources all must be
 // disproved. Unreadable keys and one-way action observations never retract.
 export function lostEvidence(keys,s,verified,done,kits){
@@ -108,7 +218,7 @@ export function makeProgressSync(disk,found,canonical,tables,available,collect){
  for(const [h,id] of Object.entries(tables.lookup))evidence(id,'r'+h);
  for(const [h,id] of Object.entries(tables.stat))if(!/^og6_(unique-weapon|weapon-spawn)-/.test(id))evidence(id,'v'+Number(h).toString(16).padStart(8,'0'));
  for(const [id,kits] of Object.entries(tables.weapons))for(const h of kits)evidence(id,'v'+h);
- let previous=new Set(found),lastRam=null,seeded=false;
+ let previous=new Set(found),lastRam=null,seeded=false,previousStats=null;
  function store(){
    disk.trackedV2={auto:[...owned],manual:[...manual],excluded:[...excluded]};
    previous=new Set(found);
@@ -121,7 +231,7 @@ export function makeProgressSync(disk,found,canonical,tables,available,collect){
  function apply(s){
    const added=new Set(),removed=new Set(),picked=new Set();
    const finish=()=>({added,removed,picked,matched:owned.size,changed:!!(added.size+removed.size)});
-   if(!s.playing){lastRam=null;seeded=false;return finish()}
+   if(!s.playing){lastRam=null;seeded=false;previousStats=null;return finish()}
    const raw=s.ramValid?s.found:{};
    const validStats=Array.isArray(s.done);
    const verified=new Set(validStats?s.checked||[]:[]);
@@ -147,6 +257,9 @@ export function makeProgressSync(disk,found,canonical,tables,available,collect){
    }
    const decreased=lastRam&&Object.keys(lastRam).some(h=>(raw[h]||0)<lastRam[h]);
    if(s.baseline||!s.ramValid||decreased)seeded=false;
+   // Only confirmed 0 → 1 transitions in consecutive snapshots can advance a route.
+   const statRise=key=>key.startsWith('v')&&previousStats?.missing.has(key.slice(1))&&done.has(key.slice(1));
+   const statDrop=validStats&&previousStats&&[...previousStats.done].some(h=>verified.has(h)&&!done.has(h));
    for(const id of current){
      if(manual.has(id)||excluded.has(id))continue;
      const eventKey=eventIds.get(id);
@@ -155,29 +268,33 @@ export function makeProgressSync(disk,found,canonical,tables,available,collect){
      owned.set(id,keys);
      if(!found.has(id)){
        found.add(id);added.add(id);
-       if(eventKey&&lastRam&&seeded&&!decreased&&!s.baseline&&s.events.length===1&&
-          raw[eventKey.slice(1)]>(lastRam[eventKey.slice(1)]||0))picked.add(id);
+       if(!s.baseline&&!decreased&&!statDrop&&(
+          (seeded&&eventKey&&lastRam&&raw[eventKey.slice(1)]>(lastRam[eventKey.slice(1)]||0))||
+          (validStats&&keys.some(statRise))))picked.add(id);
      }
    }
    // Action observations are additive. Leaving draw distance is not a negative
    // reading, and rediscovering a looted object must never send a GPS waypoint.
-   const actions=s.actions||[];
+   const actions=s.actions||[],observations=[];
    if(!s.baseline&&!decreased)for(const a of actions){
+     if(a?.kind==='loot')observations.push(a);
      const hit=tables.actions?.match(a);
      if(!available.has(hit))continue;
      const id=canonical(hit);
      if(manual.has(id)||excluded.has(id)||found.has(id))continue;
      found.add(id);added.add(id);
      owned.set(id,['a:'+a.kind+':'+a.model]);
-     if(a.kind==='loot'&&a.fresh&&actions.length===1&&s.events.length===0&&seeded&&s.ramValid)picked.add(id);
+     if(seeded&&s.ramValid&&a.kind==='loot'&&a.fresh)picked.add(id);
    }
    if(s.ramStable&&s.ramValid&&!s.baseline)seeded=true;
    if(s.ramValid)lastRam=raw;
    else lastRam=null;
-   if(removed.size||added.size!==1)picked.clear();
+   previousStats=validStats&&!s.baseline&&!decreased?{done,missing:new Set([...verified].filter(h=>!done.has(h)))}:null;
+   // A box and its card can be reported together. The route accepts only its current stop.
+   if(removed.size||statDrop)picked.clear();
    const before=JSON.stringify(disk.trackedV2);
    store();
-   return {...finish(),metadata:before!==JSON.stringify(disk.trackedV2)};
+   return {...finish(),observations,metadata:before!==JSON.stringify(disk.trackedV2)};
  }
  // Import is a positive observation for this playthrough only. An absent
  // record cannot revoke a find; explicit manual exclusions always win.

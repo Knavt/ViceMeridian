@@ -4,6 +4,7 @@ import {merge,applyRevision,collect} from './collections.mjs';
 import {makeActionIndex} from './sync.mjs';
 import {installPack} from './packs.mjs';
 import {previewSaveImport} from './save-import.mjs';
+import bundleJournal from './beta-journal.cjs';
 
 const json=path=>JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
 const db=json('../../data/pois.json'),rev=json('../../data/revision2.json');
@@ -119,7 +120,7 @@ const stat={CodeSaveBlock:{Stats:{
 assert.deepEqual(run(stat).goals,{0:1,29:136,32:32,33:21});
 assert.deepEqual(run(stat,{goals:{0:1,29:180,32:32,33:40}}).goals,{});
 assert.equal(run(stat).ids.length,0);
-const targets=readFileSync(new URL('journal.js',import.meta.url),'utf8').split('const vmTargets=[')[1].split('];')[0];
+const targets=bundleJournal(readFileSync(new URL('journal.js',import.meta.url),'utf8')).split('const vmTargets=[')[1].split('];')[0];
 const caps=[...targets.matchAll(/\[(\d+),'/g)].map(m=>Number(m[1]));
 const labels='story optionaltasks gangs bankjobs paydayloans smashngrabs stickups narcotics jewelry markedbills vaults vehiclesfenced kenton cardsets waink underwater magazines meditation flamingos playlists styles races racechallenges shootingranges videogames pool minigolf hoops drones stunts challenges bret vehicles weapons animals'.split(' ');
 assert.equal(caps.length,35);

@@ -26,33 +26,64 @@
    test(bunker?.doorCode==='3612'&&bunker.x===-1781.5&&bunker.y===8536.1&&placeTitle(bunker).includes('клонированными телами'),'bunker door');
    test(!vmPoints.has('og6_easter-egg-068')&&!vmPoints.has('og6_easter-egg-308'),'obsolete markers');
    test(catalogSearch('Garbage Island').some(hit=>hit.poi===island),'island search');
-   test(['Обновлена 1 метка','Обновлены 2 метки','Обновлено 5 меток','Обновлено 11 меток','Обновлено 14 меток','Обновлена 21 метка','Обновлены 22 метки','Обновлено 409 меток'].every((s,i)=>ruMarkerCount([1,2,5,11,14,21,22,409][i])===s),'marker forms');
-   test(ruMarkerCount(29,true)==='Добавлено 29 меток','marker additions');
-   for(const lang of ['en','ru','zh','es']){
-     vmI.setLang(lang);window.openSettingsModal('lang');
-     const host=document.getElementById('set-tab-lang');
-     await sleep(250);
-     test(document.querySelector('#settings-modal .lm-ico img').offsetWidth===32,'settings logo');
-     test(document.querySelector('#settings-modal .lm-head').clientHeight<96,'settings header');
-     for(const width of [516,315]){
-       host.style.width=width+'px';
-       const bounds=[...host.querySelectorAll('[data-vmx]')].map(b=>{
-         test(b.clientWidth>=b.scrollWidth&&b.clientHeight>=b.scrollHeight&&b.querySelector('span').clientHeight<=17,'shortcut '+lang+' '+b.title);
-         return b.getBoundingClientRect();
-       });
-       test(bounds.length===5&&bounds.every(r=>r.height===bounds[0].height&&r.height>=50),'shortcut height '+lang);
-       if(width>400)test(bounds.every(r=>Math.abs(r.width-bounds[0].width)<1&&r.top===bounds[0].top),'shortcut row '+lang);
+   const currentPage=()=>document.querySelector('.vmx[open] nav [data-page][aria-current="page"]')?.dataset.page;
+   const openTab=page=>{
+     const button=vmDlg.querySelector('nav [data-page="'+page+'"]');
+     test(button&&button.offsetWidth>0,'navigation '+page);
+     button.click();
+     test(currentPage()===page,'active page '+page);
+     return vmDlg.querySelector('main');
+   };
+   const expectedTabs=['general','setup','profiles','account','imports','host'];
+   const probe=document.createElement('iframe');
+   probe.style.cssText='position:fixed;left:-4000px;top:0;height:500px;visibility:hidden;border:0';
+   document.body.append(probe);
+   try{
+     const doc=probe.contentDocument;
+     for(const style of document.querySelectorAll('style'))doc.head.append(style.cloneNode(true));
+     for(const lang of ['en','ru','zh','es']){
+       vmI.setLang(lang);window.openSettingsModal('lang');
+       await sleep(100);
+       const nav=vmDlg.querySelector('nav'),host=vmDlg.querySelector('#set-tab-lang.active');
+       test(currentPage()==='general'&&host&&vmDlg.querySelector('header h2').textContent===vt('Settings|Настройки|设置|Ajustes'),'settings header '+lang);
+       test([...nav.querySelectorAll('button')].map(b=>b.dataset.page).join()===expectedTabs.join(),'settings pages '+lang);
+       test(!host.querySelector('[data-vmx]')&&!vmDlg.querySelector('.vm-manual-pack,.vm-pack-row'),'one settings menu');
+       const clone=doc.createElement('div');clone.className='vmx';clone.setAttribute('open','');
+       clone.append(nav.cloneNode(true));doc.body.replaceChildren(clone);
+       for(const width of [900,516,315]){
+         probe.style.width=width+'px';
+         const buttons=[...clone.querySelectorAll('nav [data-page]')];
+         const bounds=buttons.map(b=>{
+           test(b.offsetHeight>=32&&b.clientWidth+1>=b.scrollWidth&&b.clientHeight+1>=b.scrollHeight,'tab layout '+lang+' '+width+' '+b.dataset.page);
+           return b.getBoundingClientRect();
+         });
+         const columns=width>650?6:3;
+         test(bounds.length===6&&bounds.every((r,i)=>Math.abs(r.width-bounds[0].width)<1&&
+           Math.abs(r.left-bounds[i%columns].left)<1&&Math.abs(r.top-bounds[i-i%columns].top)<1),'tab grid '+lang+' '+width);
+         if(columns===3)test(bounds[3].top>=bounds[0].bottom,'two settings rows '+lang+' '+width);
+       }
+       const panel=host.querySelector('#set-tab-upd');
+       test(panel?.querySelectorAll('.vm-database').length===2,'integrated updates '+lang);
+       for(const id of ['vm-database-check','vm-app-check']){
+         const btn=panel.querySelector('#'+id);
+         test(btn?.offsetWidth>0&&btn.textContent===vt('Check|Проверить|检查|Comprobar')&&btn.getAttribute('aria-label'),'check button '+id+' '+lang);
+       }
      }
-     host.style.width='';
-   }
+   }finally{probe.remove()}
    vmI.setLang('ru');
    await sleep(350);
    await invoke('capture_demo',{index:7}).catch(()=>{});await sleep(450);
    window.openSettingsModal('upd');
-   test(document.querySelector('.vm-pack-summary').textContent==='Добавлено 29 меток · Обновлено 409 меток','update counts');
+   const updates=vmDlg.querySelector('#set-tab-lang.active #set-tab-upd');
+   const count=vmDatabase.points;
+   const noun={one:'метка',few:'метки',many:'меток'}[new Intl.PluralRules('ru').select(count)];
+   test(currentPage()==='general'&&updates?.offsetWidth>0,'updates shortcut opens general');
+   test(updates.querySelector('strong').textContent==='База карты · '+count.toLocaleString('ru')+' '+noun,'current database size');
+   test(updates.querySelector('#vm-app-check').closest('section').querySelector('strong').textContent==='Приложение · '+vmApp.release,'app release');
    await sleep(300);
    await invoke('capture_demo',{index:8}).catch(()=>{});await sleep(450);
-   document.getElementById('set-close').click();
+   vmDlg.querySelector('header button').click();await sleep(70);
+   test(!vmDlg.open&&!document.querySelector('#settings-modal-bg.open'),'settings closed');
    openPoiCard(bunker);
    test(!icBody.querySelector('.ic-meta')&&document.getElementById('vm-gps-tools').hidden,'no coordinates');
    test(!vmDistance(bunker),'no distance from camera');
@@ -110,10 +141,11 @@
      remote=structuredClone({...body,user,revision:body.revision+1});
      return {revision:remote.revision};
    };
+   window.openSettingsModal('lang');
    for(const lang of ['en','ru','zh','es']){
      vmI.setLang(lang);
      for(const page of ['profiles','imports','account']){
-       const pane=vmOpen(page);await sleep(90);
+       const pane=openTab(page);await sleep(90);
        if(page==='imports'){
          for(let i=0;i<60&&pane.textContent.includes(cw('loading'));i++)await sleep(100);
          test(pane.textContent.includes(sv('folder'))&&pane.textContent.includes(sv('refresh')),'folder controls');
@@ -143,7 +175,7 @@
    const one=remote.revision;remote.user={...user,id:999};await vmExchange();
    test(remote.revision===one&&vmCloud.error==='account','isolation');
    vmCloud.error='';vmCloud.message='';vmCloud.api=async()=>{throw 'unauthorized'};
-   const box=vmOpen('account');await sleep(100);
+   window.openSettingsModal('lang');const box=openTab('account');await sleep(100);
    test(box.querySelector('[name=username]')&&box.querySelector('[type=password]'),'login form');
    const credential=box.querySelector('[name=username]');credential.value='tester_1';test(credential.checkValidity(),'username');
    result.test='passed';result.marks=poiItems.length;result.revision=remote.revision;

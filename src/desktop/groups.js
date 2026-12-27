@@ -12,6 +12,14 @@ function refreshCategories(){
  markRenderDirty();
 }
 function initCategoryActions(){
+ // The drawer tracks goals, whereas the map displays every individual place.
+ // Explain the difference using this session's actual (possibly edited) data.
+ const info=vx(null,'details','','fd-catalog');
+ const summary=vx(info,'summary'),caption=vx(summary,'span'),total=vx(summary,'b');
+ const note=vx(info,'p'),cards=catById.get('og6_card');
+ const references=poiItems.length-spatial.counts(new Set()).trackTotal;
+ total.textContent=poiItems.length;
+ fdDrawer.querySelector('.fd-progress').prepend(info);
  const bar=vx(null,'div','','fd-category-actions');
  const nearest=document.getElementById('btn-nearest-unfound');
  fdList.before(bar);
@@ -34,6 +42,12 @@ function initCategoryActions(){
  const clear=vb(bar,'',()=>selectAll(false),'vmx-link');
  const all=vb(bar,'',()=>selectAll(true),'vmx-link');
  function label(){
+   caption.textContent=vt('Map locations|Меток на карте|地图标记|Puntos del mapa');
+   note.textContent=tripText(
+     `Progress excludes ${references} reference points. Cards have ${cards.count} locations. Each of the ${cards.size} editions counts once.`,
+     `В прогресс не входят справочные метки (${references}). У карточек ${cards.count} мест на карте. Каждый из ${cards.size} выпусков засчитывается один раз.`,
+     `进度不含 ${references} 个参考点。卡片有 ${cards.count} 个位置，${cards.size} 种卡片每种只计一次。`,
+     `El progreso excluye ${references} puntos de referencia. Hay ${cards.count} ubicaciones de cartas. Cada una de las ${cards.size} ediciones cuenta una vez.`);
    nearest.textContent=vt(nearestCaption);
    clear.textContent=vt('Clear all|Снять все|取消全选|Desmarcar todo');
    all.textContent=vt('Show all|Показать все|全部显示|Mostrar todo');
@@ -41,6 +55,7 @@ function initCategoryActions(){
  label();vmI.onChange(label);
 }
 function selectSubcategory(c,sf){
+ enabledCats.add(c.id);
  const id=sf?.id||'all';
  if(sf)activeSubFilters.set(c.id,id);else activeSubFilters.delete(c.id);
  refreshCategories();
@@ -59,16 +74,13 @@ function selectSubcategory(c,sf){
 function appendCategory(group,c){
  const row=vx(group,'div','','fd-cat');
  row.dataset.cat=c.id;
+ row.addEventListener('contextmenu',e=>vmCompleteCategory(e,c));
  categoryRows.set(c.id,row);
  const name=vmI.catName(c),hasOptions=!!c.subfilters?.length;
  const toggle=vb(row,'',()=>{
    if(enabledCats.has(c.id))enabledCats.delete(c.id);
-   else{
-     enabledCats.add(c.id);
-     if(hasOptions)expandedCategories.add(c.id);
-   }
+   else enabledCats.add(c.id);
    refreshCategories();
-   if(hasOptions&&enabledCats.has(c.id))reveal();
  },'fd-cat-toggle');
  const img=vx(vx(toggle,'span','','fd-ico-wrap'),'img');
  img.alt='';img.dataset.ico=c.icon;img.src=symbolSources[c.icon];
@@ -84,10 +96,9 @@ function appendCategory(group,c){
    if(offset>0)fdList.scrollTop+=Math.min(offset,Math.max(0,row.getBoundingClientRect().top-panel.top));
  }
  const expand=vb(row,'',()=>{
-   if(!enabledCats.has(c.id)){toggle.click();return}
    if(expandedCategories.has(c.id))expandedCategories.delete(c.id);
    else expandedCategories.add(c.id);
-   syncCategory(row,c,true,activeSubFilters.get(c.id)||'all');
+   syncCategory(row,c,enabledCats.has(c.id),activeSubFilters.get(c.id)||'all');
    if(!list.hidden)reveal();
  },'fd-expand');
  expand.title=vt('Subcategories|Подкатегории|子分类|Subcategorías')+' · '+name;
@@ -119,12 +130,11 @@ function syncCategory(row,c,on,active){
  row.classList.toggle('on',on);
  row.firstElementChild.setAttribute('aria-pressed',on);
  if(!c.subfilters?.length)return;
- if(!on)expandedCategories.delete(c.id);
  const list=row.nextElementSibling,open=expandedCategories.has(c.id);
  row.lastElementChild.setAttribute('aria-expanded',open);
  list.hidden=!open;
  if(open)for(const option of list.querySelectorAll('[data-sf]')){
-   option.setAttribute('aria-pressed',option.dataset.sf===active);
+   option.setAttribute('aria-pressed',on&&option.dataset.sf===active);
  }
  if(c.id==='og6_card'){
    const counts=cardProgress(cardPoints,foundSet);

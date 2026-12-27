@@ -1,5 +1,5 @@
-// Optional, explicitly requested read from one fixed repository. GitHub CLI
-// handles authentication. Neither credentials nor local map data enter the request.
+// Read public metadata without requiring an installed or authenticated GitHub CLI.
+// Retain the existing CLI fallback for private builds.
 use std::os::windows::process::CommandExt;
 use std::{
     fs,
@@ -60,18 +60,47 @@ pub async fn fetch_markers() -> Result<String, String> {
         .await
         .map_err(|_| "worker")?
 }
+fn component_path(kind: &str) -> Result<&'static str, String> {
+    match kind {
+        "app" => Ok(super::catalog_db::RELEASE_MANIFEST),
+        "translations" => Ok("/Knavt/ViceMeridian/main/updates/translations.json"),
+        "photos" => Ok("/Knavt/ViceMeridian/main/updates/photos.json"),
+        _ => Err("component".into()),
+    }
+}
+
 #[tauri::command]
 pub async fn fetch_component(kind: String) -> Result<String, String> {
-    let id = match kind.as_str() {
-        "app" => "app",
-        "translations" => "translations",
-        "photos" => "photos",
-        _ => return Err("component".into()),
-    };
-    tauri::async_runtime::spawn_blocking(move || download(id, 5242880))
-        .await
-        .map_err(|_| "worker")?
+    let path = component_path(&kind)?;
+    tauri::async_runtime::spawn_blocking(move || {
+        let limit = if kind == "app" { 8192 } else { 5 * 1024 * 1024 };
+        match super::catalog_db::public_download(path, limit) {
+            Ok(bytes) => String::from_utf8(bytes).map_err(|_| "encoding".into()),
+            Err("network") => download(&kind, limit as u64),
+            Err(err) => Err(err.into()),
+        }
+    })
+    .await
+    .map_err(|_| "worker")?
 }
+
+#[test]
+fn stable_updates_only_read_known_public_files() {
+    assert_eq!(
+        component_path("app").unwrap(),
+        "/Knavt/ViceMeridian/releases/latest/download/app.json"
+    );
+    for kind in ["photos", "translations"] {
+        assert_eq!(
+            component_path(kind).unwrap(),
+            format!("/Knavt/ViceMeridian/main/updates/{kind}.json")
+        );
+    }
+    for invalid in ["", "../app", "App", "app.json", "photos?ref=other", "beta"] {
+        assert!(component_path(invalid).is_err());
+    }
+}
+
 fn download(id: &str, limit: u64) -> Result<String, String> {
     use std::process::{Command, Stdio};
     let exe =
@@ -81,7 +110,14 @@ fn download(id: &str, limit: u64) -> Result<String, String> {
     if id == "app" {
         // Read the manifest of the last published release, never a pending build.
         command.args([
-            "release", "download", "--repo", REPO, "--pattern", "app.json", "--output", "-",
+            "release",
+            "download",
+            "--repo",
+            REPO,
+            "--pattern",
+            "app.json",
+            "--output",
+            "-",
         ]);
     } else {
         command.args([

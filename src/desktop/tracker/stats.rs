@@ -27,12 +27,43 @@ pub(super) struct Stats {
     pub done: Vec<String>,
     pub checked: Option<Vec<String>>,
     pub goals: Option<Goals>,
+    pub valuables: Option<Vec<[String; 3]>>,
+}
+
+// Each tuple was observed twice in the running game. Reject the whole
+// optional field if the file is malformed. The UI owns the operation table.
+fn valuables(json: &Value) -> Option<Vec<[String; 3]>> {
+    let raw = json.get("valuables_json")?.as_str()?;
+    if raw.len() > 8192 {
+        return None;
+    }
+    let rows: Vec<[String; 3]> = serde_json::from_str(raw).ok()?;
+    if rows.is_empty() || rows.len() > 42 * 4 {
+        return None;
+    }
+    let mut seen = std::collections::BTreeSet::new();
+    for row in &rows {
+        if !row.iter().all(|x| {
+            x.len() == 8
+                && x.bytes()
+                    .all(|c| c.is_ascii_hexdigit() && !c.is_ascii_uppercase())
+                && x != "00000000"
+                && x != "ffffffff"
+        }) || !matches!(
+            row[1].as_str(),
+            "1a4b1e08" | "28c1baf5" | "76fb5767" | "8544f3fa"
+        ) || !seen.insert((&row[0], &row[1]))
+        {
+            return None;
+        }
+    }
+    Some(rows)
 }
 
 fn goals(json: &Value) -> Option<Goals> {
     // Index in journal.js. Zero means this row has no direct VISE counter.
     const CAPS: [u64; 35] = [
-        1, 100, 39, 22, 7, 34, 50, 100_000, 100_000, 250_000, 8, 200_000, 0, 0, 0, 0, 0, 15, 0, 0,
+        1, 102, 39, 22, 7, 34, 50, 100_000, 100_000, 250_000, 8, 200_000, 0, 0, 0, 0, 0, 15, 0, 0,
         0, 30, 10, 42, 4, 5, 2, 0, 42, 300, 70, 15, 200, 50, 100,
     ];
     let data: Value = serde_json::from_str(json.get("goals_json")?.as_str()?).ok()?;
@@ -118,6 +149,12 @@ impl StatsFeed {
         };
         let advanced = self.session == Some(start)
             && matches!((self.revision, rev), (Some(a), Some(b)) if b > a);
+        // Never replay a persisted slot snapshot on startup or after a load.
+        let valuables = if advanced && fresh && checked.is_some() {
+            valuables(&json)
+        } else {
+            None
+        };
         if advanced {
             self.confirmed = current.map(|values| (modified, values));
         } else if self.session != Some(start)
@@ -136,6 +173,7 @@ impl StatsFeed {
             done,
             checked,
             goals,
+            valuables,
         })
     }
 }
@@ -238,6 +276,34 @@ mod tests {
             .read(Path::new(""), Some(time(1)), true, true)
             .is_none());
         assert!(poll(&mut feed, &sample(5), 94).goals.is_none());
+    }
+
+    #[test]
+    fn gang_evidence_needs_a_fresh_verified_sweep() {
+        let mut feed = StatsFeed::default();
+        let mut data = sample(4);
+        let row = ["56e1500e", "28c1baf5", "c8134591"];
+        data["valuables_json"] = json!(json!([row]).to_string());
+        data["goals_json"] = json!(r#"{"1":102}"#);
+        assert!(poll(&mut feed, &data, 4).valuables.is_none());
+        data["goals_rev"] = json!("5");
+        let fresh = poll(&mut feed, &data, 5);
+        assert_eq!(fresh.valuables.unwrap(), [row.map(str::to_owned)]);
+        assert_eq!(fresh.goals.unwrap().get(&1), Some(&102));
+        assert!(poll(&mut feed, &data, 6).valuables.is_none());
+        data["goals_rev"] = json!("6");
+        data["verified_json"] = json!("[]");
+        assert!(poll(&mut feed, &data, 7).valuables.is_none());
+        for rows in [
+            json!([row, row]),
+            json!([["12345678", "11111111", "88888888"]]),
+            json!([["x", "1a4b1e08", "88888888"]]),
+            json!([true]),
+            json!([]),
+        ] {
+            data["valuables_json"] = json!(rows.to_string());
+            assert!(valuables(&data).is_none());
+        }
     }
 
     #[test]

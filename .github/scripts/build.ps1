@@ -25,6 +25,13 @@ foreach ($test in Get-ChildItem 'test-*.mjs') {
     if ($test.Name -eq 'test-heights.mjs') { node $test.Name $env:VM_RAW }
     else { node $test.Name }
 }
+foreach ($test in Get-ChildItem -File -Name) {
+    # The UI and VISE integration suites use local Chromium and Lua fixtures.
+    if ($test -match '^(beta-.*-test\.(mjs|cjs)|marker-report-test\.cjs)$' -and
+        $test -notin 'beta-map-ui-test.cjs', 'beta-tools-vise-test.cjs') {
+        node $test
+    }
+}
 cargo build --release --locked
 node package.cjs $env:VM_RAW $stage
 cargo test --release --locked

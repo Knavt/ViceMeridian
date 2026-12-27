@@ -37,8 +37,8 @@ export function readOpenJsav(input){
    if(names.length!==1||!/^\$0x[0-9a-f]{8}$/i.test(names[0]))fail();
    return names[0];
  };
- const allowed=new Set(['5399d3f4','e4fcc5fa','0635cbd9']);
- const CodeSaveBlocks=[],seen=new Set();
+ const allowed=new Set(['5399d3f4','e4fcc5fa','0635cbd9','dee848ca','8496351d','dbf71c51','d3f59a5e']);
+ const CodeSaveBlocks=[],ScriptSaveBlocks=[],seen=new Set();
  for(let i=0;i<count;i++){
    const at=16+20*i;
    const id=word(at).toString(16).padStart(8,'0'),offset=word(at+12),length=word(at+16);
@@ -51,16 +51,16 @@ export function readOpenJsav(input){
    const outer=oneField(block),inner=oneField(block[outer]);
    const isCode=i<codeCount;
    if(outer.toLowerCase()!==(isCode?'$0x7a47cb05':'$0x24d043f2')||inner.toLowerCase()!=='$0x'+id)fail();
-   if(!isCode||!allowed.has(id))continue;
+   if(isCode?!allowed.has(id):id!=='5299e475')continue;
    const data=block[outer][inner];
    if(!data||typeof data!=='object'||Array.isArray(data)||seen.has(id))fail();
    seen.add(id);
-   CodeSaveBlocks.push({Name:id,Data:data});
+   (isCode?CodeSaveBlocks:ScriptSaveBlocks).push({Name:id,Data:data});
  }
  let end=size;
  while(end>cursor&&bytes[end-1]===0)end--;
  if(size-end>15)fail();
  token(end,count>codeCount?[']}']: [']}','],"ScriptSaveBlocks":[]}']);
- if(!CodeSaveBlocks.length)fail('UNSUPPORTED');
- return {CodeSaveBlocks};
+ if(!CodeSaveBlocks.length&&!ScriptSaveBlocks.length)fail('UNSUPPORTED');
+ return ScriptSaveBlocks.length?{CodeSaveBlocks,ScriptSaveBlocks}:{CodeSaveBlocks};
 }

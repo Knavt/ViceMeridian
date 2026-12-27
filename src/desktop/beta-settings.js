@@ -1,0 +1,59 @@
+// Reuse the live controls and their listeners, including LAN pairing and the
+// current update operation. Only one dialog owns them at a time.
+let vmOriginalSettings;
+function vmSetupSettings(){
+ vmTabs.general='General|Основные|常规|General';
+ vmTabs.host='Wi-Fi';
+ const panel=document.getElementById('set-tab-lang'),updates=document.getElementById('set-tab-upd');
+ document.getElementById('set-tab-btn-upd')?.remove();
+ updates.classList.remove('set-panel');
+ panel.append(updates);
+ const data=panel.querySelector('.fd-mini-btns');
+ if(data){
+   const label=data.previousElementSibling;
+   const box=vx(panel,'details','','vm-fold');
+   if(label?.tagName==='STRONG')label.remove();
+   const summary=vx(box,'summary');
+   const caption=()=>summary.textContent=vt('Import, export and reset|Импорт, экспорт и сброс прогресса|导入、导出和重置|Importar, exportar y reiniciar');
+   caption();vmI.onChange(caption);
+   box.append(data);
+ }
+ vmOriginalSettings=window.openSettingsModal;
+ window.openSettingsModal=tab=>{
+   vmOpen(tab==='host'?'host':'general');
+   if(tab==='upd')updates.scrollIntoView({block:'nearest'});
+ };
+ document.getElementById('set-close').onclick=()=>vmDlg.close();
+}
+function vmSettingsPanel(main){
+ const bg=document.getElementById('settings-modal-bg'),anchor=document.createComment('settings');
+ bg.before(anchor);main.append(bg);
+ vmRestorePanel=()=>{bg.classList.remove('open');anchor.replaceWith(bg)};
+ vmOriginalSettings(vmPage==='host'?'host':'lang');
+}
+function vmProfileCopies(main){
+ const group=vx(main,'details','','vm-fold');
+ vx(group,'summary',vt('Profile backups|Резервные копии|档案备份|Copias de seguridad'));
+ const body=vx(group,'div','','vm-copies');
+ let busy=false;
+ async function render(){
+   if(!group.open||busy)return;
+   busy=true;
+   try{
+     const files=await invoke('checkpoints');
+     if(!group.isConnected)return;
+     body.replaceChildren();
+     vb(body,vt('Back up all profiles|Сохранить все профили|备份全部档案|Copiar todos los perfiles'),async e=>{
+       e.currentTarget.disabled=true;
+       try{if(await vmCheckpoint())await render()}finally{e.target.disabled=false}
+     });
+     for(const file of files){
+       const row=vr(body);vx(row,'span',new Date(Number(file.split('-')[0])).toLocaleString(vmI.lang));
+       vb(row,vt('Restore|Восстановить|恢复|Restaurar'),()=>{
+         if(confirm(vt('Restore all profiles from this backup?|Восстановить все профили из этой копии?|恢复全部档案？|¿Restaurar todos los perfiles?')))return vmSwitch(null,null,file);
+       });
+     }
+   }catch(e){if(group.isConnected)vmError(e)}finally{busy=false}
+ }
+ group.ontoggle=render;
+}

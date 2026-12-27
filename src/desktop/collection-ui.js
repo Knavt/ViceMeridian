@@ -1,4 +1,4 @@
-import {makeProgressSync,makeActionIndex,lostEvidence} from './sync.js';
+import {makeProgressSync,makeActionIndex,lostEvidence,makeCalibration} from './sync.js';
 import {holdFix,hasClock,raiseGoals} from './session.js';
 let vmGameSession=null;
 function vmTrackSession(s){
@@ -135,6 +135,7 @@ function visibleInGroup(p){
  return enabledCats.has(p.c)||(!!p.extraCat&&enabledCats.has(p.extraCat));
 }
 import {markerIndex as makeMapIndex} from './map-index.js';
+import {groupLayers,groupMarkers,isProgressPoint} from './marker-groups.js';
 function questLinks(poi){
  const group=document.getElementById('vm-steps');
  if(!group)return;
@@ -189,17 +190,21 @@ function countActive(){
  }
  return activeTotal;
 }
-const isTracked=p=>p.trackable??(catById.get(p.c)?.trackable||catById.get(p.extraCat)?.trackable);
+const isTracked=p=>isProgressPoint(p,catById);
 async function integrate(db){
- const selected=currentLayers([...enabledCats]);
- enabledCats.clear();
- for(const id of selected)enabledCats.add(id);
- for(const view of disk.views||[])currentView(view);
  const personal=new Set([...Object.keys(userNotes),...corrections.keys(),...Object.keys(disk.entrances||{}),...Object.keys(disk.placeChecks||{})]);
  for(const key of initialPhotos)personal.add(key);
  const result=merge(db,bundle.layer,tables.weapons,personal);
  applyRevision(db,result,revision,personal);
  installMarkers(db,personal,result.aliases);
+ Object.assign(db,groupMarkers(db.categories,db.items));
+ const selected=groupLayers(currentLayers([...enabledCats]),db.categories);
+ enabledCats.clear();
+ for(const id of selected)enabledCats.add(id);
+ for(const view of disk.views||[]){
+   currentView(view);
+   if(Array.isArray(view.cats))view.cats=groupLayers(view.cats,db.categories);
+ }
  cardPoints=db.items.filter(p=>p.c==='og6_card');
  for(const p of db.items){
    if(isCardReport(p)){
@@ -221,15 +226,46 @@ async function integrate(db){
  foundSet=resolveFound(foundSet,aliasMap);
 }
 let progressSync=null;
+// The beta story catalogue has operation owners missing from the shared map
+// table. Only bind a named operation to its own live, verified clear flag.
+// Keep the source tables and import semantics unchanged.
+function vmGangSync(disk,found,canonical,tables,available,collect,items,operations){
+ const points=new Map(items.filter(p=>p.c==='guaridas'&&Number.isFinite(p.x)&&Number.isFinite(p.y))
+   .map(p=>[p.id,p]));
+ const stat={...tables.stat},extra=new Map();
+ const bound=new Set(Object.values(stat).map(canonical));
+ for(const [owner,,,pin] of operations){
+   const n=parseInt(owner,16),id=canonical(pin);
+   if(!/^[0-9a-f]{8}$/.test(owner)||Object.hasOwn(stat,n)||bound.has(id)||
+      !points.has(id)||!available.has(id))continue;
+   stat[n]=id;bound.add(id);extra.set(owner,id);
+ }
+ function checkedCollect(packet,_,ids){
+   const result=collect(packet,tables,ids);
+   if(packet.playing&&!packet.baseline&&Array.isArray(packet.done)&&Array.isArray(packet.checked)){
+     for(const hash of packet.done){
+       if(extra.has(hash)&&packet.checked.includes(hash))result.add(extra.get(hash));
+     }
+   }
+   return result;
+ }
+ return makeProgressSync(disk,found,canonical,{...tables,stat},available,checkedCollect);
+}
 async function watchCollections(){
  const status=vx(fdDrawer.querySelector('.fd-prog-tools'),'span','','fd-sync');
- progressSync=makeProgressSync(disk,foundSet,canonical,tables,availableIds,collect);
+ progressSync=vmGangSync(disk,foundSet,canonical,tables,availableIds,collect,poiItems,vmStoryOperations);
  let refreshStatus=()=>{};
  window.LEONIDA_I18N.onChange(()=>refreshStatus());
  await listen('leonida-collections',async ({payload:s})=>{
    vmTrackSession(s);
    const result=progressSync.apply(s);
-   if(s.playing&&!s.baseline&&s.goals&&disk.liveGoals!==false&&raiseGoals(disk.goals??={},s.goals,vmTargets)){
+   if(s.gameRunning&&result.observations?.length)vmMeasureObjects(result.observations,'live',s.gameSession);
+   if(s.playing&&!s.baseline&&!vmPause&&!vmHold&&!vmSwitching){
+     const added=s.valuables&&vmStoryLive(s.valuables);
+     if((result.changed||added)&&vmDlg.open&&vmPage==='story')
+       vmDlg.querySelector('main')?.vmStoryRefresh?.();
+   }
+   if(s.playing&&!s.baseline&&!vmPause&&!vmHold&&!vmSwitching&&s.goals&&disk.liveGoals!==false&&raiseGoals(disk.goals??={},s.goals,vmTargets,vmOptionalTasks())){
      result.metadata=true;
      if(vmDlg.open&&vmPage==='goals')vmUpdateCounters();
    }

@@ -31,17 +31,17 @@ module.exports=function buildMobile(output){
  // Do not ship the native event loop or the optional Windows screenshot harness.
  cut('async function startNativeSync(){','import {sample,surfaceAt,place}',`async function startNativeSync(){
    if(!poiData)throw Error('Missing map');
-   for(const id of ['account','imports','profiles','setup','packs','goals'])delete vmTabs[id];
+   for(const id of ['account','imports','profiles','setup','packs','goals','game','album','story','tools'])delete vmTabs[id];
    catalogSettings();initTrips();initLocalHelp();initSuite();
    readyToSave=true;
    vmLanStart();
  }`);
- cut('async function requestPack(){','function catalogSettings(){');
+ cut('let checkDatabase;','function catalogSettings(){');
  edit(' markerPanel();','');
  edit(' initWindowPin();','');
  edit(' initDesktopSync();','');
+ edit('vmBetaInit();','');
  edit(' checkSettings();','');
- edit("[['lang',['setup','profiles','account','imports','stats']],['upd',['packs']]]","[['lang',['stats']]]");
  edit(" vb(box,vt('Report|Уточнить|反馈|Informar'),()=>vmReport(p),'vmx-link');",'');
  edit("vmOpen('setup');return}","window.openSettingsModal('host');return}");
  cut('const DEFAULT_LAN_SERVER =','const GH_UPD_BASE', 'const lanServerUrl=location.origin;');

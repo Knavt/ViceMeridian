@@ -1,5 +1,8 @@
 {
  const check=(v,label)=>{if(!v)throw Error(label)};
+ const currentPage=()=>document.querySelector('.vmx[open] nav [data-page][aria-current="page"]')?.dataset.page;
+ window.openSettingsModal('lang');
+ check(currentPage()==='general'&&vmDlg.querySelector('#set-tab-lang.active'),'general settings');
  const I=window.LEONIDA_I18N,old=I.lang,expected={ru:'Мой прогресс',zh:'我的进度',es:null,en:'My Progress'};
  const orig=JSON.stringify([...foundSet]),cats=JSON.stringify([...enabledCats]);
  for(const [code,label] of Object.entries(expected)){
@@ -10,23 +13,38 @@
   }
   check(descriptionFor(poiItems.find(i=>i.d&&i.id.startsWith('og6_'))).length>0,'translation '+code);
   check(I.lang===code&&(!label||document.querySelector('.fd-prog-lbl').textContent===label),'language '+code);
+  const catalog=fdDrawer.querySelector('.fd-catalog');
+  check(catalog.querySelector('b').textContent===String(poiItems.length),'all map locations '+code);
+  check(catalog.querySelector('p').textContent.includes(String(cardPoints.length)),'card explanation '+code);
+  check(fdProgVal.textContent.includes('/ '+collectionCounts().trackTotal+' '),'progress goals '+code);
+  check(!categoryRows.has('og6_other')&&!poiItems.some(p=>p.extraCat==='og6_other'),'no catch-all '+code);
   check(poiData.categories.every(c=>I.catName(c)&&(!['en','zh','es'].includes(code)||!/[а-яё]/i.test(I.catName(c)))),'category '+code);
  }
  check(!document.querySelector('.vm-catalog')&&disk.mapRevision!==1,'current database');
  check(poiItems.some(p=>p.id.startsWith('og6_native-card-')),'revision');
  I.setLang(old);
- const tab=document.getElementById('set-tab-btn-upd');
- tab.click();
- check(getComputedStyle(tab).display!=='none'&&document.getElementById('set-tab-upd').classList.contains('active'),'update tab');
  {
-   check(markerState.active.version===bundle.patch.version,'patch version');
-   const back=document.querySelector('.vm-pack-row button:last-child');back.click();
-   check(!document.getElementById('vm-pack-apply').hidden&&document.querySelectorAll('.vm-changes li').length>0,'rollback preview');
-   const packText=await requestPack();
-   check(JSON.stringify(JSON.parse(packText))===JSON.stringify(bundle.patch),'GitHub mismatch');
-   review.remote=true;
+   const hostButton=vmDlg.querySelector('nav [data-page="host"]');
+   check(hostButton&&hostButton.offsetWidth>0,'Wi-Fi navigation');
+   hostButton.click();
+   check(currentPage()==='host'&&vmDlg.querySelector('#set-tab-host.active'),'Wi-Fi settings');
+   vmDlg.querySelector('nav [data-page="general"]').click();
+   const panel=vmDlg.querySelector('#set-tab-lang.active #set-tab-upd');
+   check(currentPage()==='general'&&panel?.offsetWidth>0,'updates inside general settings');
+   check(!vmDlg.querySelector('nav [data-page="packs"],.vm-manual-pack,.vm-pack-row'),'no old update controls');
+   const db=panel.querySelector('#vm-database-check'),app=panel.querySelector('#vm-app-check');
+   check(db?.offsetWidth>0&&app?.offsetWidth>0&&panel.querySelectorAll('.vm-database').length===2,'database and app checks');
+   const live=vmDatabase.digest;
+   const pending=db.onclick();
+   check(pending===checkDatabase()&&db.disabled,'single in-flight check');
+   await pending;
+   const notice=panel.querySelector('#vm-database-status');
+   check(!db.disabled&&notice.textContent&&live===vmDatabase.digest,'active database preserved');
+   review.remote=!notice.classList.contains('bad');
+   vmDlg.querySelector('header button').click();
+   await new Promise(resolve=>setTimeout(resolve,50));
+   check(!vmDlg.open&&!_setModalBg.classList.contains('open'),'close settings');
  }
- document.getElementById('set-tab-btn-lang').click();
  const count=fdList.querySelectorAll('.fd-group').length;
  const group=fdList.querySelector('.fd-group');
  const title=group.querySelector('.fd-group-name');
@@ -51,7 +69,7 @@
  const sound=document.querySelector('#vm-sound'),muted=radarMuted;
  sound.click();check(radarMuted!==muted,'mute');sound.click();
  const pete=poiItems.find(p=>p.id==='miss_cap3_pete_rifle');
- check(pete.x===-763.04&&pete.mapZ===26.259,'Pete');
+ check(pete.x===-763.04&&pete.y===4377.13&&pete.mapZ===18.795,'Pete');
  enabledCats.clear();check(!filterAllows(pete),'hidden');
  for(const c of poiData.categories)enabledCats.add(c.id);
  enabledCats.delete(pete.extraCat);
@@ -65,7 +83,8 @@
  press('KeyW','ц');check(keysDown.has('w'),'ru pan');
  window.dispatchEvent(new KeyboardEvent('keyup',{code:'KeyW',key:'w'}));
  check(!keysDown.has('w'),'release');
- press('Comma','б');check(_setModalBg.classList.contains('open'),'settings shortcut');_setClose.click();
+ press('Comma','б');check(currentPage()==='general'&&vmDlg.querySelector('#set-tab-lang.active'),'settings shortcut');
+  vmDlg.querySelector('header button').click();
  camera.updateMatrixWorld();
  renderPoiCanvas(innerWidth,innerHeight,8000,0);
  const hits=visibleScreenPois;

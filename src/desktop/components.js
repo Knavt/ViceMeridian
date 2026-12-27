@@ -46,74 +46,149 @@ async function vmCheckPhotos(obj){
    if(image.naturalWidth*image.naturalHeight>16000000)throw vmInvalid();
  }
 }
-async function vmApplyPack(kind,next){
- const state=vmPacksState[kind];
- if(kind==='photos')await vmCheckPhotos(next);
- const json=JSON.stringify({active:next,previous:state.active});
- await flushProgress();await invoke('write_component',{kind,json});location.reload();
+// Send only pixels from the selected file. Neither the path nor image metadata
+// (including EXIF location) are part of the outgoing JPEG.
+async function vmReportPhoto(file){
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)||!file.size)throw Error('invalid_photo');
+ if(file.size>20*1024*1024)throw Error('too_large');
+ const image=await createImageBitmap(file);
+ try{
+   const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{alpha:false});
+   const edge=Math.max(image.width,image.height);
+   if(!edge||image.width*image.height>40000000)throw Error('too_large');
+   for(let size=Math.min(2048,edge);;size=Math.floor(size*.75)){
+     canvas.width=Math.max(1,Math.round(image.width*size/edge));
+     canvas.height=Math.max(1,Math.round(image.height*size/edge));
+     ctx.drawImage(image,0,0,canvas.width,canvas.height);
+     for(const quality of [.88,.68]){
+       const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));
+       if(!blob||blob.type!=='image/jpeg')throw Error('invalid_photo');
+       if(blob.size>512*1024)continue;
+       return await new Promise((ok,no)=>{
+         const reader=new FileReader();
+         reader.onload=()=>ok(reader.result);reader.onerror=reader.onabort=()=>no(Error('invalid_photo'));
+         reader.readAsDataURL(blob);
+       });
+     }
+     if(size<=640)throw Error('too_large');
+   }
+ }finally{image.close()}
 }
-function vmPacks(main){
- for(const [kind,label] of Object.entries(vmTypes)){
-   const state=vmPacksState[kind],version=kind==='app'?vmApp.version:state.active.version;
-   const box=vx(main,'section');vx(box,'strong',vt(label)+' · '+(kind==='app'?vmApp.release:version?'v'+version:vt('Built in|Встроенные|内置|Incluidos')));
-   if(state?.problem)vx(box,'p',vmInvalid().message,'bad');
-   const row=vr(box),file=vx(box,'input');file.type='file';file.accept='.json';file.hidden=true;
-   const detail=vx(box,'div');
-   const show=async(raw,back=false)=>{
-     detail.replaceChildren();const pack=vmValidate(raw,kind,vmPoints);
-     const newer=pack.version>version;
-     if(newer||back)vx(detail,'b',(kind==='app'?pack.release:'v'+pack.version+' · '+pack.items.length)+'  '+pack.notes);
-     if(!newer&&!back)return vx(detail,'p',vt('No newer version|Новой версии нет|已是最新|Sin novedades'));
-     if(kind==='app')return vb(detail,vt('View releases|Скачать на GitHub|查看版本|Ver versiones'),()=>invoke('open_external_url',{url:'https://github.com/Knavt/ViceMeridian/releases/latest'}),'accent');
-     if(kind==='photos')await vmCheckPhotos(pack);
-     for(const it of pack.items.slice(0,6))vx(detail,'p',placeTitle(vmPoints.get(it.id))+(it.title?' → '+(it.title[languageIndex[vmI.lang]]||'—'):''));
-     vb(detail,vt(back?'Roll back and restart|Откатить и перезапустить|回退并重启|Revertir y reiniciar':'Install and restart|Применить и перезапустить|安装并重启|Aplicar y reiniciar'),()=>vmApplyPack(kind,pack),'accent');
-   };
-   const gh=vb(row,vt('Check GitHub|Проверить на GitHub|检查 GitHub|Consultar GitHub'),async()=>{
-     gh.disabled=true;detail.textContent='…';
-     try{await show(await invoke('fetch_component',{kind}))}
-     catch{detail.textContent=vt('Check access with GitHub CLI or choose a compatible file.|Не удалось проверить обновления. Попробуй позже.|请检查 GitHub CLI 权限或选择兼容文件。|Revisa el acceso a GitHub CLI o elige un archivo compatible.')}
-     finally{gh.disabled=false}
-   });
-   vb(row,vt('Local JSON|Открыть JSON|本地 JSON|Archivo JSON'),()=>file.click());
-   file.onchange=async()=>{try{const selected=file.files[0];if(!selected)return;if(selected.size>5242880)throw vmInvalid();await show(await selected.text())}catch(e){detail.textContent=String(e)}finally{file.value=''}};
-   if(state?.previous)vb(row,vt('Roll back|Откатить|回退|Revertir')+' v'+state.previous.version,()=>show(JSON.stringify(state.previous),true));
+function vmReportError(error){
+ switch(error?.code||error?.message||error){
+ case 'limited':case 'rate_limit':return vt('Try again later|Слишком часто. Повтори позже|请求过多，请稍后再试|Demasiados envíos. Inténtalo más tarde');
+ case 'network':return vt('Check your connection and retry|Проверь интернет и повтори|请检查网络后重试|Revisa la conexión e inténtalo de nuevo');
+ case 'photo_unavailable':return vt('Remove the photo and retry|Фото недоступны. Убери фото и повтори|请移除照片后重试|Quita la foto y vuelve a intentarlo');
+ case 'invalid':return vt('Check the report|Проверь данные|请检查内容|Revisa los datos');
+ case 'unknown_marker':return vt('Update the marker database|Обнови базу меток|请更新标记库|Actualiza los marcadores');
+ case 'invalid_photo':return vt('Choose another image|Выбери другое фото|请选择其他图片|Elige otra foto');
+ case 'too_large':return vt('Choose a smaller image|Выбери фото поменьше|请选择更小的图片|Elige una foto más pequeña');
+ case 'duplicate':return vt('Already submitted|Уже отправлено|已提交|Ya se ha enviado');
+ case 'unavailable':return vt('Service unavailable. Try later|Сервис недоступен. Повтори позже|服务不可用，请稍后重试|Servicio no disponible. Inténtalo más tarde');
+ default:return vt('Could not send. Try again|Не удалось отправить. Повтори|发送失败，请重试|No se pudo enviar. Inténtalo de nuevo');
  }
 }
 function vmReport(p){
  const main=vmOpen('report',vt('Suggest a correction|Предложить исправление|提交更正|Proponer corrección'));
- vx(main,'strong',placeTitle(p)+' · '+p.id);
+ vx(main,'strong',placeTitle(p));
  const kind=vmSelect(main,vt('Issue|Проблема|问题|Problema'),[
- ['position','Wrong position|Сдвинута точка|位置错误|Posición incorrecta'],['missing','Missing object|Объекта нет|物品不存在|No existe'],['code','Safe code|Код сейфа|保险箱密码|Código'],['duplicate','Duplicate|Дубликат|重复|Duplicado'],['text','Text|Текст|文字|Texto'],['photo','Photo|Фото|照片|Foto']
- ].map(([k,v])=>[k,vt(v)])) ;kind.value=currentCheck(p)===false?'missing':'position';
- const note=vx(main,'textarea');note.placeholder=vt('Suggested correction|Что изменить|修改建议|Cambio sugerido');note.maxLength=1200;note.rows=3;
- const file=vx(main,'input');file.type='file';file.accept='image/jpeg';
- let pos=null;const at=vb(main,vt('Attach current GPS|Приложить координаты GPS|附加 GPS|Añadir GPS'),async()=>{
-   pos=sample(await invoke('get_live_state'));
-   if(!pos)throw Error(vt('Waiting for GPS|Нет GPS|等待 GPS|Sin GPS'));
-   at.textContent='✓ GPS · '+[pos.x,pos.y,pos.gameZ].map(n=>n.toFixed(1)).join(' / ');
+   ['position','Wrong location|Неверное место|位置错误|Lugar incorrecto'],['missing','Missing object|Объекта нет|物品不存在|No se encuentra'],
+   ['duplicate','Duplicate|Дубликат|重复|Duplicado'],['code','Safe code|Код сейфа|保险箱密码|Código de la caja fuerte'],
+   ['text','Text|Текст|文字|Texto'],['other','Other|Другое|其他|Otro']
+ ].map(([k,v])=>[k,vt(v)]),currentCheck(p)===false?'missing':'position');
+ const note=vx(main,'textarea');note.maxLength=1200;note.rows=3;
+ kind.onchange=()=>{
+   note.required=kind.value==='other';
+   note.ariaLabel=note.placeholder=vt(note.required?'What needs fixing?|Что исправить?|需要修改什么？|¿Qué hay que corregir?':'Comment (optional)|Комментарий по желанию|备注（可选）|Comentario opcional');
+ };
+ kind.onchange();
+ let gps,photo,previous,busy=false;
+ const attachments=vr(main);
+ const gpsLabel=vt('Attach game GPS|Добавить GPS из игры|附加游戏 GPS|Añadir GPS del juego');
+ const at=vb(attachments,gpsLabel,async()=>{
+   if(busy)return;
+   if(gps){gps=undefined;at.textContent=gpsLabel;status('');return}
+   lock(true);status(vt('Reading GPS…|Получаю GPS…|正在读取 GPS…|Leyendo GPS…'));
+   try{
+     const s=sample(await invoke('get_live_state'));
+     if(!s||![s.x,s.y,s.gameZ].every(v=>Number.isFinite(v)&&Math.abs(v)<=32768))throw Error();
+     gps={x:s.x,y:s.y,z:s.gameZ};
+     at.textContent=vt('Remove GPS|Убрать GPS|删除 GPS|Quitar GPS');
+     status('');
+   }catch{status(vt('No current game GPS|Нет свежих координат из игры|暂无游戏坐标|Sin GPS del juego'),true)}
+   finally{lock(false)}
  });
- vx(main,'p',vt('Exports ID, issue, text and optional GPS or JPEG. The file stays local. Review photos for personal details.|В файл попадут ID, проблема, текст и по выбору GPS и JPEG. Файл остаётся у тебя. Проверь фото на личные данные.|仅保存到本地，包含编号、问题、说明和可选的 GPS 或 JPEG。请检查隐私。|Exporta ID, problema, texto y GPS o JPEG opcionales. El archivo queda local. Revisa la foto.'));
- vb(main,vt('Export report|Сохранить предложение|导出反馈|Exportar informe'),async()=>{
-   let photo;const f=file.files[0];
-   if(f){
-     if(f.size>950000||f.type!=='image/jpeg')throw Error('JPEG ≤ 950 kB');
-     photo=await new Promise((ok,no)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=no;reader.readAsDataURL(f)});
-     await vmCheckPhotos({items:[{photo}]});
+ const file=vx(main,'input');file.type='file';file.accept='image/jpeg,image/png,image/webp';file.hidden=true;
+ const photoLabel=vt('Add photo|Добавить фото|添加图片|Añadir foto')+' · Ctrl+V';
+ const attach=vb(attachments,photoLabel,()=>{
+   if(busy)return;
+   if(!photo)return file.click();
+   photo=undefined;preview.removeAttribute('src');preview.hidden=true;attach.textContent=photoLabel;status('');
+ });
+ const preview=vx(main,'img');preview.alt=vt('Attached photo|Прикреплённое фото|附图|Foto adjunta');
+ preview.hidden=true;preview.style.cssText='max-height:160px;max-width:100%;object-fit:contain;align-self:flex-start';
+ async function prepare(file){
+   if(!file||busy)return;
+   lock(true);status(vt('Preparing photo…|Готовлю фото…|正在处理图片…|Preparando la foto…'));
+   try{
+     photo=await vmReportPhoto(file);
+     preview.src=photo;preview.hidden=false;attach.textContent=vt('Remove photo|Убрать фото|删除图片|Quitar foto');status('');
+   }catch(e){status(vmReportError(e.message==='too_large'?'too_large':'invalid_photo'),true)}
+   finally{lock(false)}
+ }
+ file.onchange=()=>{const selected=file.files?.[0];file.value='';return prepare(selected)};
+ // The map has a separate global paste handler for personal pin photos.
+ const paste=e=>{
+   if(!vmDlg.open||!main.isConnected)return;
+   e.stopPropagation();
+   const f=e.clipboardData?.files?.[0];
+   if(!busy&&f?.type.startsWith('image/')){e.preventDefault();prepare(f)}
+ };
+ vmDlg.addEventListener('paste',paste);
+ vmDlg.addEventListener('close',()=>vmDlg.removeEventListener('paste',paste),{once:true});
+ vx(main,'small',vt('The site admins will receive your report. Check the photo for personal details.|Отчёт получат администраторы сайта. Проверь, нет ли на фото личных данных.|网站管理员会收到反馈。请检查照片中是否有个人信息。|El informe llegará a los administradores del sitio. Revisa si la foto contiene datos personales.'));
+ const result=vx(main,'p');result.role='status';result.setAttribute('aria-live','polite');
+ function status(text,bad=false){result.textContent=text;result.classList.toggle('bad',bad);result.hidden=!text}
+ function lock(on){busy=on;for(const el of [kind,note,at,file,attach,send])el.disabled=on}
+ status('');
+ const send=vb(main,vt('Send to admins|Отправить администраторам|提交给管理员|Enviar a los administradores'),async()=>{
+   if(busy)return;
+   const comment=note.value.trim();
+   if(kind.value==='other'&&!comment){
+     status(vt('Describe the issue|Опиши проблему|请描述问题|Describe el problema'),true);note.focus();return;
    }
-   const report={schema:1,kind:'proposal',base:markerState?.active.version||0,id:p.id,issue:kind.value,lang:vmI.lang,note:note.value.trim(),position:pos,photo};
-   if(await invoke('export_feedback',{json:JSON.stringify(report,null,2)}))vmDlg.close();
+   if(comment.length>1200){status(vmReportError('invalid'),true);return}
+   // Retry the same request after a timeout. Changed content is a new submission.
+   const body={markerId:String(p.id),kind:kind.value,comment,...(gps?{gps}:{}),...(photo?{photo}:{})};
+   if(!previous||previous.kind!==body.kind||previous.comment!==comment||previous.photo!==photo||
+      ['x','y','z'].some(k=>previous.gps?.[k]!==gps?.[k]))previous={clientId:vmBetaId(16),...body};
+   const report=previous;
+   lock(true);status(vt('Sending…|Отправляю…|正在发送…|Enviando…'));
+   try{
+     const response=await invoke('submit_marker_report',{report});
+     if(response?.ok!==true||!Number.isSafeInteger(response.id)||response.id<=0)throw Error('fail');
+     const message=vt('Sent to admins|Отправлено администраторам|已提交给管理员|Enviado a los administradores')+' · №'+response.id;
+     if(!main.isConnected||!vmDlg.open)return showWpToast(message,'ok');
+     main.replaceChildren();vx(main,'strong',message);
+     vb(main,vt('Close|Закрыть|关闭|Cerrar'),()=>vmDlg.close(),'accent');
+   }catch(e){
+     lock(false);status(vmReportError(e),true);
+     if(!main.isConnected||!vmDlg.open)showWpToast(result.textContent,'err');
+   }
  },'accent');
 }
 async function vmSetup(main){
- const top=vx(main,'section');vx(top,'strong',vt('Welcome to ViceMeridian|Добро пожаловать в ViceMeridian|欢迎使用 ViceMeridian|Te damos la bienvenida a ViceMeridian'));
- const row=vr(top);
- for(const [id,title] of [['en','English'],['ru','Русский'],['zh','简体中文'],['es','Español']])vb(row,title,()=>vmI.setLang(id),vmI.lang===id?'accent':'');
- vx(top,'p',vt('The map works offline. Click progress for profiles and the checklist. GPS and stats are optional.|Карта работает офлайн. Нажми на прогресс для профилей и целей. GPS и статистику можно подключить позже.|地图支持离线使用。点击进度可打开档案和清单。GPS 和统计是可选项。|El mapa funciona sin conexión. Pulsa en progreso para ver perfiles y objetivos. GPS y estadísticas son opcionales.'));
+ const top=vx(main,'div');
+ if(!disk.onboarded){
+   const row=vr(top);
+   for(const [id,title] of [['en','English'],['ru','Русский'],['zh','简体中文'],['es','Español']])vb(row,title,()=>vmI.setLang(id),vmI.lang===id?'accent':'');
+ }
  const levels=vb(top,'',()=>{disk.levelsOff=!disk.levelsOff;writeProgress();vmOpen('setup')});
- levels.textContent=(disk.levelsOff?'○ ':'✓ ')+vt('Height hints · ≈ terrain|Высота · ≈ поверхность карты|高度提示 · ≈ 地形|Altura · ≈ terreno');
- const info=vx(main,'section'),go=vr(main);
- vb(go,vt('Open map|Открыть карту|打开地图|Abrir mapa'),()=>{disk.onboarded=true;writeProgress();vmDlg.close();document.getElementById('lm-splash')?.dispatchEvent(new PointerEvent('pointerdown'))},'accent');
+ levels.textContent=(disk.levelsOff?'○ ':'✓ ')+vt('Height hints|Подсказки о высоте|高度提示 · ≈ 地形|Altura · ≈ terreno');
+ const info=vx(main,'section');
+ vmBetaGame(main);
+ main.append(top);
+ if(!disk.onboarded)vb(vr(main),vt('Open map|Открыть карту|打开地图|Abrir mapa'),()=>{disk.onboarded=true;writeProgress();vmDlg.close();document.getElementById('lm-splash')?.dispatchEvent(new PointerEvent('pointerdown'))},'accent');
  const show=s=>{
    info.replaceChildren();vx(info,'strong','VISE   /   '+(s.viseLoader?'✓':'—'));
    vx(info,'small',s.viseDir||'—');

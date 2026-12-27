@@ -15,6 +15,7 @@ use std::{
 use windows_sys::Win32::Networking::WinHttp::*;
 
 const EMBEDDED: &str = include_str!("../../updates/map-db.json");
+pub(super) const RELEASE_MANIFEST: &str = "/Knavt/ViceMeridian/releases/latest/download/app.json";
 const MANIFEST_LIMIT: usize = 4096;
 const BLOB_LIMIT: usize = 8 * 1024 * 1024;
 const JSON_LIMIT: usize = 32 * 1024 * 1024;
@@ -252,9 +253,19 @@ fn download(blob: bool, limit: usize) -> ResultDb<Vec<u8>> {
     } else {
         "/Knavt/ViceMeridian/main/updates/map-db.json"
     };
+    public_download(path, limit)
+}
+
+// All paths are compiled into the application. Only the official release asset
+// needs GitHub's HTTPS redirects. Raw data still rejects all redirects.
+pub(super) fn public_download(path: &'static str, limit: usize) -> ResultDb<Vec<u8>> {
+    let release = path == RELEASE_MANIFEST;
+    let host = if release {
+        "github.com"
+    } else {
+        "raw.githubusercontent.com"
+    };
     let started = Instant::now();
-    // Synchronous calls run on a worker thread. Reject redirects and HTTP
-    // authentication challenges, and read the exact compressed bytes.
     unsafe {
         let session = Handle::new(WinHttpOpen(
             wide("ViceMeridian/2").as_ptr(),
@@ -266,12 +277,7 @@ fn download(blob: bool, limit: usize) -> ResultDb<Vec<u8>> {
         if WinHttpSetTimeouts(session.0, 5000, 10000, 10000, 15000) == 0 {
             return Err("network");
         }
-        let conn = Handle::new(WinHttpConnect(
-            session.0,
-            wide("raw.githubusercontent.com").as_ptr(),
-            443,
-            0,
-        ))?;
+        let conn = Handle::new(WinHttpConnect(session.0, wide(host).as_ptr(), 443, 0))?;
         let req = Handle::new(WinHttpOpenRequest(
             conn.0,
             wide("GET").as_ptr(),
@@ -281,8 +287,21 @@ fn download(blob: bool, limit: usize) -> ResultDb<Vec<u8>> {
             null(),
             WINHTTP_FLAG_SECURE,
         ))?;
-        let disable =
-            WINHTTP_DISABLE_COOKIES | WINHTTP_DISABLE_REDIRECTS | WINHTTP_DISABLE_AUTHENTICATION;
+        let mut disable = WINHTTP_DISABLE_COOKIES | WINHTTP_DISABLE_AUTHENTICATION;
+        if release {
+            let policy = WINHTTP_OPTION_REDIRECT_POLICY_DISALLOW_HTTPS_TO_HTTP;
+            if WinHttpSetOption(
+                req.0,
+                WINHTTP_OPTION_REDIRECT_POLICY,
+                (&policy as *const u32).cast(),
+                4,
+            ) == 0
+            {
+                return Err("network");
+            }
+        } else {
+            disable |= WINHTTP_DISABLE_REDIRECTS;
+        }
         let hdr = wide("Cache-Control: no-cache\r\nAccept-Encoding: identity\r\n");
         if WinHttpSetOption(
             req.0,

@@ -1,0 +1,90 @@
+// node src/desktop/beta-symbols-test.cjs
+// Offline test: use the same marker merge and icon assignment as the desktop.
+const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs');
+const {merge,applyRevision}=require('./collections.mjs'),{installPack}=require('./packs.mjs');
+const {assignSymbols}=require('./symbols.mjs');
+const {catalog,pois:db}=require('../../.github/scripts/database.cjs').build(path.resolve(__dirname,'../..'),{});
+const merged=merge(db,catalog.layer,catalog.tracker.weapons);
+applyRevision(db,merged,catalog.revision);
+installPack(db,catalog.patch,new Set());
+const native=require('./native-icons.cjs')();
+assignSymbols(db,native);
+
+const code=fs.readFileSync(path.join(__dirname,'beta-symbols.js'),'utf8');
+const {sprite,layers,details,clients,exceptions}=new Function(code+
+  ';return {sprite:vmBetaSprite,layers:vmBetaSpriteLayers,details:vmBetaSpriteDetails,clients:vmBetaSpriteClients,exceptions:vmBetaSpriteExceptions}')();
+// Reviewed names from https://sixstarmods.com/wiki/blips/ beyond the
+// project's existing stock icon filenames. These are identifiers only.
+const extra=String.raw`
+  activity_base_jump activity_basketball activity_fishing activity_golf activity_hunting
+  activity_knife_flight activity_meditation activity_pool activity_racing activity_racing_drone
+  activity_shooting_range activity_swimming_pool ambient_1010 ambient_ahol ambient_basketball_hoops
+  ambient_collectible_magazine ambient_info ambient_landmark ambient_parachute ambient_wardrobe
+  ambient_weapon attention bag_hunting car car_sports
+  cash_robbery cell_tower collectible_bottle_message collectible_magazine collectible_playlist
+  collectible_watch drugs_pack expires_soon garage health
+  hunting_quality index_activities index_vehicles index_weapons investigation
+  location_bus_stop location_car_rental location_no_flush location_synthetic_lab location_train_station
+  lock mission_moses mission_randy mission_wyman parking
+  robbery_atm store_car_showroom store_car_wash store_clothes_souvenir store_clothes_sports
+  store_loans vehicle_cargo vehicle_key
+`.trim().split(/\s+/);
+const allowed=new Set([...Object.keys(native).map(f=>f.slice(0,-4)),...extra.map(s=>'blip_'+s)]);
+for(const key of [...layers.values(),...details.values(),...clients.values(),...[...exceptions.values()].flat()]){
+  assert(allowed.has('blip_'+key),'unreviewed GTA sprite '+key);
+}
+assert.deepEqual(new Set(layers.keys()),new Set(db.categories.map(c=>c.id)));
+const names=new Set();
+for(const p of db.items){
+  const name=sprite(p);
+  assert.match(name,/^blip_[a-z0-9_]{1,58}$/,p.id);
+  assert(allowed.has(name),p.id+' → '+name);
+  assert.equal(sprite({...p,n:'unrelated translated display name'}),name);
+  names.add(name);
+}
+const rows=new Map(db.items.map(p=>[p.id,p]));
+for(const [id,client] of clients){
+  const p=rows.get(id);
+  assert.equal(p.c,'og6_request');
+  assert.match(p.n,client==='mission_moses'?/Moses|Мозес/i:/Randy|Рэнди/i);
+  assert.equal(sprite(p),'blip_'+client);
+}
+for(const [c,key] of Object.entries({
+  og6_scoop:'vehicle_cargo',og6_loot:'ambient_treasure_chest',og6_card:'collectible_card',
+  og6_stunt:'activity_stunt_jump',og6_bridge:'activity_bridge_flight',og6_knife:'activity_knife_flight',
+  og6_meteorite:'ambient_collectible_meteorite',og6_kittylab:'location_synthetic_lab',
+  og6_mural:'ambient_1010',og6_streetart:'ambient_ahol',og6_towatm:'robbery_atm'
+})){
+  const points=db.items.filter(p=>p.c===c);
+  assert(points.length);
+  assert(points.every(p=>sprite(p)==='blip_'+key),c);
+}
+assert.equal(sprite({c:'propiedades',alt:{id:'og6_garage-004'}}),'blip_garage');
+assert.equal(sprite({c:'og6_transport',id:'og6_bus-stop-211'}),'blip_location_bus_stop');
+assert.equal(sprite({c:'og6_request',id:'og6_wyman-car-001'}),'blip_mission_wyman');
+assert.equal(sprite({c:'og6_request',id:'og6_vehicle-request-999'}),'blip_vehicle_key');
+assert.equal(sprite({c:'pesca_caza',sf:'pesca'}),'blip_activity_fishing');
+assert.equal(sprite({c:'bares_comida',ic:'blip_store_food_burgershot-fff000.png'}),'blip_store_food_burgershot');
+assert.equal(sprite({c:'og6_card',id:'og6_garage-001',ic:'blip_store_bar.png'}),'blip_collectible_card');
+assert.equal(sprite({c:'og6_scoop',ic:'blip_not_in_game.png'}),'blip_vehicle_cargo');
+for(const p of [null,{}, {c:'constructor'}, {c:'__proto__'}, {c:'unknown',ic:'blip_store_bar.png'}])assert.equal(sprite(p),'');
+console.log(db.items.length+' markers · '+layers.size+' categories · '+names.size+' stock sprite names');
+
+// Run the exact desktop colour resolver, including per-item overrides and mapped icons.
+const page=fs.readFileSync(path.join(__dirname,'ui/index.html'),'utf8');
+const getSource=(a,b)=>{const start=page.indexOf(a),end=page.indexOf(b,start);assert.ok(start>=0&&end>start);return page.slice(start,end)};
+const {symbolColor,displaySymbol}=require('./symbols.mjs');
+const byCat=new Map(db.categories.map(c=>[c.id,c]));
+const readRGB=new Function('foundSet','catById','displaySymbol','symbolColor',
+ getSource('function pinIcon(item,cat','function getIconEntry(')+'\n'+getSource('function vmBetaColor(p)','function vmBetaSnapshot()')+'\nreturn vmBetaColor;')(new Set(),byCat,displaySymbol,symbolColor);
+const colors=new Map();
+for(const p of db.items){
+ const rgb=readRGB(p);const cat=byCat.get(p.c);
+ assert.equal(rgb,parseInt(symbolColor(displaySymbol(p.ic||cat.icon,false),p.fill||cat.color).slice(1),16),p.id);
+ assert(Number.isInteger(rgb)&&rgb>0&&rgb<=0xffffff);
+ colors.set(rgb,1+(colors.get(rgb)||0));
+ if(['og6_card','og6_meteorite'].includes(p.c))assert.equal(rgb,0xffd464,p.id);
+ if(['og6_stunt','og6_bridge','og6_knife'].includes(p.c))assert.equal(rgb,0xaa81de,p.id);
+}
+assert(colors.size>=10);
+console.log('Verified RGB palette on all markers:',colors.size,'colours',Object.fromEntries([...colors].map(([rgb,count])=>[rgb.toString(16),count])));

@@ -1,6 +1,14 @@
 # ViceMeridian
 
-## Map, saves and performance
+## 2.2.0 · Windows x64
+
+- Open the pause map with Alt + M, search for a location and send a single GPS waypoint. Manual finds now advance the current route as well.
+- Toggle a pin with a right-click. Right-click a category to review the number of new marks and save a backup before completing it.
+- The map now distinguishes 12,231 locations from 11,174 progress goals. The 63 entries from Other appear in named categories with their existing IDs.
+- Browse the collection album and track 39 gang operations separately from 96 loot items. Keep distinct playthroughs and preview local save imports.
+- Fixed stacked map labels and kept the album inside the window at intermediate display heights.
+
+## Earlier releases · Map, saves and performance
 
 - The map has 13,536 markers and 1,648 aliases. A second review merged 226 more pairs. All 419 SCOOP containers retain their own IDs and progress.
 - The app detects story saves in multiple launcher folders and lets you add a custom path. Protected ASAV slots still need live tracking.

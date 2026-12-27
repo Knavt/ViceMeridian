@@ -124,12 +124,23 @@ for _, id in STUNTS do table.insert(WATCH, { STAT_COMPLETION, id, STORY, id }) e
 for _, id in GANGS do table.insert(WATCH, { STAT_GANG_CLEARED, 0, id, id }) end
 for _, id in WEAPON_KITS do table.insert(WATCH, { 0, id, 0, id }) end
 
+-- One read per step. A taken flag is meaningful only with its own item
+-- label, never the completion flag or another slot at the same operation.
+local TAKEN, ITEM = 0x0E3A164E, 0x6112A557
+local VALUE_READS: { { number } } = {}
+for _, owner in GANGS do
+    for _, slot in { 0x1A4B1E08, 0x28C1BAF5, 0x76FB5767, 0x8544F3FA } do
+        table.insert(VALUE_READS, { TAKEN, slot, owner })
+        table.insert(VALUE_READS, { ITEM, slot, owner })
+    end
+end
+
 -- Same (base, qualifier, owner) as readStats in save-import.mjs. The last
 -- two fields are the zero-based checklist row and its cap, never a pin ID.
 -- The story percentage is a float. Only an exact 100 confirms the finale.
 local GOALS: { { number } } = {
     { 0xD3526971, 0xAE6E9C22, STORY, 0, 1 },
-    { 0x2494118A, 0,          STORY, 1, 100 },
+    { 0x2494118A, 0,          STORY, 1, 102 },
     { 0x66C83505, 0x336165A1, STORY, 2, 39 },
     { 0x85209C63, 0xFF8E60AB, STORY, 3, 22 },
     { 0x85209C63, 0x394A10CC, STORY, 4, 7 },
@@ -166,8 +177,13 @@ local previous_read = nil
 local checked: { [number]: boolean } = {}
 local goals: { string } = {}
 local previous_goals, last_goals = nil, nil
+local valuables: { string } = {}
+local taken = false
+local prev_values, last_values = nil, nil
 local heartbeat, revision = 0, 0
 local function restart()
+    if last_values and last_values ~= "[]" then vise.storage.set("valuables_json", "[]") end
+    valuables, taken, prev_values, last_values = {}, false, nil, nil
     if last_verified and last_verified ~= "[]" then vise.storage.set("verified_json", "[]") end
     if last_goals and last_goals ~= "{}" then vise.storage.set("goals_json", "{}") end
     cursor, sweep, checked = 1, {}, {}
@@ -212,12 +228,25 @@ local function read_stat(w: { number }, as_float: boolean?): number?
     buffer.writeu32(sid, 4, w[2])
     buffer.writeu32(sid, 8, w[3])
     buffer.writeu32(out, 0, 0)
-    local native = if as_float then "STATS::STAT_ID_GET_FLOAT" else "STATS::STAT_ID_GET_INT"
+    local native = if w[1] == TAKEN then "STATS::STAT_ID_GET_BOOL" elseif as_float then "STATS::STAT_ID_GET_FLOAT" else "STATS::STAT_ID_GET_INT"
     local ok, got = pcall(vise.native.call, native, "buf,buf->b", sid, out)
     if not ok or got ~= true then
         return nil
     end
+    if w[1] == ITEM or w[1] == TAKEN then return buffer.readu32(out, 0) end
     return if as_float then buffer.readf32(out, 0) else buffer.readi32(out, 0)
+end
+
+local function read_valuable(w: { number })
+    if w[1] == TAKEN then
+        taken = read_stat(w) == 1
+    elseif taken then
+        taken = false
+        local label = read_stat(w)
+        if label and label ~= 0 and label ~= 0xFFFFFFFF then
+            table.insert(valuables, string.format('["%08x","%08x","%08x"]', w[3], w[2], label))
+        end
+    end
 end
 
 local function read_goal(w: { number })
@@ -356,6 +385,9 @@ local function finish_sweep()
     local snapshot = "{" .. table.concat(goals, ",") .. "}"
     local stable = if verified ~= "[]" and previous_goals == snapshot then snapshot else "{}"
     previous_goals = snapshot
+    local all_values = "[" .. table.concat(valuables, ",") .. "]"
+    local matches = if verified ~= "[]" and prev_values == all_values then all_values else "[]"
+    prev_values, valuables, taken = all_values, {}, false
     -- Disable the old pair before changing the data. Publish the new pair
     -- last so even consumers reading between writes cannot mix two sweeps.
     if verified ~= last_verified and verified == "[]" then
@@ -363,6 +395,9 @@ local function finish_sweep()
     end
     if stable ~= last_goals then
         vise.storage.set("goals_json", stable)
+    end
+    if matches ~= last_values then
+        vise.storage.set("valuables_json", matches)
     end
     if json ~= last_json then
         last_json = json
@@ -372,12 +407,13 @@ local function finish_sweep()
     if verified ~= last_verified and verified ~= "[]" then
         vise.storage.set("verified_json", verified)
     end
-    if verified ~= "[]" and (verified ~= last_verified or stable ~= last_goals or heartbeat >= 12) then
+    if verified ~= "[]" and (verified ~= last_verified or stable ~= last_goals or matches ~= last_values or heartbeat >= 12) then
         heartbeat = 0
         revision += 1
         vise.storage.set("goals_rev", tostring(revision))
     end
     last_verified, last_goals = verified, stable
+    last_values = matches
     sweep, checked, goals = {}, {}, {}
 end
 local sweep_ok = true
@@ -405,8 +441,10 @@ vise.on_tick(function(dt)
     end
     for _ = 1, READS_PER_TICK do
         -- Share the existing per-frame budget. A goal costs one native read.
-        if cursor > #WATCH then
-            read_goal(GOALS[cursor - #WATCH])
+        if cursor > #WATCH + #VALUE_READS then
+            read_goal(GOALS[cursor - #WATCH - #VALUE_READS])
+        elseif cursor > #WATCH then
+            read_valuable(VALUE_READS[cursor - #WATCH])
         else
             local w = WATCH[cursor]
             local done
@@ -424,7 +462,7 @@ vise.on_tick(function(dt)
             end
         end
         cursor += 1
-        if cursor > #WATCH + #GOALS then
+        if cursor > #WATCH + #VALUE_READS + #GOALS then
             cursor = 1
             if not reported then vise.log("Leonida stats full sweep: " .. tostring(sweep_ok)) reported = true end
             if next(checked) ~= nil then finish_sweep() else restart() end

@@ -141,6 +141,17 @@ checked.delete('scoop');bridge.manual(checked);
 observe([loot]);
 assert(!checked.has('scoop'));
 console.log('PASS containers, floors, looting vs proximity, delivery, replay and manual exclusions');
+{
+ const together=makeProgressSync({},new Set(),x=>x,data,new Set([...ids,...all]),collect);
+ const sync=extra=>together.apply({playing:true,events:[],ramStable:true,found:{},ramValid:true,done:[],checked:stats,...extra});
+ sync({baseline:true});sync({});
+ const both=sync({found:{10:1},...hit(10),actions:[yellow]});
+ assert.deepEqual(both.picked,new Set(['card','box']));
+ assert.deepEqual(sync({found:{10:1},done:stats}).picked,new Set(['jump','rifle']));
+ assert.equal(sync({found:{10:1},done:stats}).picked.size,0);
+ sync({playing:false});assert.equal(sync({done:stats}).picked.size,0);
+ console.log('PASS combined card and container, stat and inventory transitions, no replay');
+}
 const pair=new Set(),pistols=makeProgressSync({},pair,x=>x,{...tables,weapons:{pair:['aa','bb']}},new Set(['pair']),collect);
 const pending=(done,checked)=>pistols.apply({playing:true,events:[],found:{},done,checked});
 pending(['aa','bb'],['aa','bb']);

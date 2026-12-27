@@ -60,7 +60,7 @@ function buildBatch(dist,reset=false){
  for(const it of poiItems){
    if(!filterAllows(it))continue;
    const isFound=foundSet.has(it.id);
-   if(hideFound&&isFound)continue;
+   if(hideFound&&(isFound||vmCardDone(it)))continue;
    const cat=catById.get(it.c),isPortal=it.c==='portal';
    const dense=it.c==='og6_loot'||it.c==='cajas_fuertes'||it.c==='lugares'||it.c==='bares_comida'||it.c==='atms';
    const sz=isPortal?(level===2?20:25):level===2?(dense?8:16):level?(dense?16:21):25;

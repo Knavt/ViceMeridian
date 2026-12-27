@@ -11,6 +11,10 @@ const saveText={
  forget:'Forget folder|Убрать из списка|忘记文件夹|Olvidar carpeta',
  pinned:'Added folders|Добавленные папки|已添加的文件夹|Carpetas añadidas',
  watch:'Sync changes automatically|Следить за изменениями|自动同步更改|Sincronizar cambios',
+ append:'Add slot|Добавить слот|添加存档位|Añadir ranura',
+ replace:'Replace linked slots|Заменить привязку|替换关联存档|Sustituir las ranuras',
+ combine:'Combine finds from these slots in this playthrough?|Объединить находки из этих слотов в одном прохождении?|将这些存档的发现合并到此档案？|¿Combinar los hallazgos de estas ranuras en esta partida?',
+ unlink:'Unlink|Отвязать|取消关联|Desvincular',
  pause:'Stop watching|Остановить автоимпорт|停止自动导入|Detener importación',
  lost:'Linked file unavailable or changed. Check the slot.|Файл недоступен или изменился. Проверь привязку слота.|文件不可用或已更改，请检查槽位。|Archivo no disponible o modificado. Revisa la ranura.',
  protected:'Protected ASAV. Launch the game for live sync.|Защищённый ASAV. Для синхронизации загрузи сейв в игре.|ASAV 受保护。请载入游戏进行同步。|ASAV protegido. Carga la partida en el juego.',
@@ -32,28 +36,54 @@ const saveText={
  scoop:'SCOOP|SCOOP|SCOOP|SCOOP'
 };
 const sv=k=>vt(saveText[k]);
-function vmPreview(input,slotId){
- return previewSaveImport(input,{items:poiItems,tables,canonical,collect,slotId,found:foundSet,excluded:disk.trackedV2?.excluded||[],goals:disk.goals||{}});
+function vmPreview(input,slotId,history=false){
+ const measurements=[];
+ const result=previewSaveImport(input,{items:poiItems,tables,canonical,collect,slotId,found:foundSet,excluded:disk.trackedV2?.excluded||[],goals:disk.goals||{},measurements,
+   optionalTasks:disk.betaV1?.optionalTasks||{},
+   story:typeof vmStoryImport==='function'?vmStoryImport:null,
+   pendingVehicles:typeof vmAlbumPendingVehicles==='function'?vmAlbumPendingVehicles:null});
+ // History is only set by the local VISE log button. Never treat an imported
+ // JSON document that looks like a live frame as a second source.
+ const rows=history?input.actions:measurements,source=history?'history':'save';
+ if(rows?.length&&typeof vmCalibration!=='undefined'&&vmCalibration){
+   const {count}=vmCalibration.observe(rows,source,null,true);
+   if(count)result.positions={source,rows,count};
+ }
+ return result;
 }
-const vmHasFinds=result=>result.ids.length||Object.keys(result.goals||{}).length;
-async function vmAcceptSave({ids,goals={}},link){
+const vmHasFinds=result=>result.ids.length||Object.keys(result.goals||{}).length||result.story?.count||result.variants?.length||result.positions?.count;
+async function vmAcceptSave({ids,goals={},story,variants,positions},link){
  if(vmSwitching||!progressSync||!readyToSave||!await vmCheckpoint()||vmSwitching)throw Error('backup');
  if(link&&(link!==disk.saveLink||vmHold||vmPause||vmDlg.open||vmCloud.busy))throw Error('source');
  const added=progressSync.importSave(ids);
- const raised=Object.keys(goals).filter(i=>vmTargets[i]&&goals[i]>(disk.goals?.[i]||0));
+ const checked=story?vmStoryApply(story):0;
+ const cars=variants?.length?vmAlbumApplyVehicles(variants):0;
+ const measured=positions?vmMeasureObjects(positions.rows,positions.source):0;
+ const raised=Object.keys(goals).filter(i=>i!=='1'&&vmTargets[i]&&goals[i]>(disk.goals?.[i]||0));
+ if(goals[1]&&!disk.betaV1?.optionalTasks?.manual&&raiseGoals(disk.goals??={},{1:goals[1]},vmTargets,vmOptionalTasks()))raised.push('1');
  if(raised.length){
    disk.goals??={};
    for(const i of raised)disk.goals[i]=Math.min(vmTargets[i][0],goals[i]);
  }
- if(added.length||raised.length){
+ if(added.length||raised.length||checked||cars||measured){
    if(added.length)saveFound(true);
    vmRefresh();
    if(selectedPoi&&foundSet.has(selectedPoi.id))openPoiCard(selectedPoi);
    await flushProgress();
  }
- return added.length+raised.length;
+ return added.length+raised.length+checked+cars;
 }
-let vmPulling=false,vmSaveNote='',vmStableStamp='';
+let vmPulling=false,vmSaveNote='';
+const vmWatchState=new WeakMap();
+function vmLocalLinks(){
+ const root=disk.saveLink;
+ return root?.fileId?[root,...(Array.isArray(root.otherSlots)?root.otherSlots:[])].filter(s=>s?.fileId):[];
+}
+function vmSetLocalLinks(slots){
+ const [first,...rest]=slots.map(({otherSlots,...flat})=>flat);
+ disk.saveLink=first?(rest.length?{...first,otherSlots:rest}:first):null;
+ vmSaveNote='';
+}
 async function vmReadSource(source){
  const {id,stamp,format}=source;
  if(!['jsav','json'].includes(format))throw Error('unsupported');
@@ -61,29 +91,43 @@ async function vmReadSource(source){
  const bytes=data instanceof ArrayBuffer?new Uint8Array(data):Uint8Array.from(data);
  return format==='jsav'?readOpenJsav(bytes):new TextDecoder('utf-8',{fatal:true}).decode(bytes);
 }
-async function vmWatchSlot(){
- const link=disk.saveLink;
- if(!link?.fileId||vmPulling||vmSwitching||vmHold||vmPause||vmDlg.open||vmCloud.busy)return;
- vmPulling=true;
+function vmCanWatch(binding){
+ return binding===disk.saveLink&&!vmSwitching&&!vmHold&&!vmPause&&!vmDlg.open&&!vmCloud.busy;
+}
+async function vmWatchOne(binding,link){
+ // Each explicit source has its own stable-stamp check. A missing file
+ // neither takes over another profile nor suppresses the other sources.
+ const status=vmWatchState.get(link)||{stamp:'',note:''};
+ vmWatchState.set(link,status);
  try{
    const source=await invoke('watched_save',{id:link.fileId});
-   if(disk.saveLink!==link||vmSwitching)return;
-   if(!source||!source.stamp||link.format!==source.format)throw Error('unavailable');
-   if(source.stamp===link.stamp){vmStableStamp='';if(saveText.lost.split('|').includes(vmSaveNote))vmSaveNote='';return}
+   if(!vmCanWatch(binding))return;
+   if(!source||source.id!==link.fileId||!source.stamp||link.format!==source.format||!['jsav','json'].includes(source.format))throw Error('unavailable');
+   if(source.stamp===link.stamp){status.stamp='';if(saveText.lost.split('|').includes(status.note))status.note='';return}
    // Wait for the same size and timestamp on two polls. Native code also
    // validates the selected slot and stamp before and after the read.
    const stamp=source.id+'|'+source.stamp;
-   if(vmStableStamp!==stamp){vmStableStamp=stamp;return}
+   if(status.stamp!==stamp){status.stamp=stamp;return}
    const result=vmPreview(await vmReadSource(source),link.slotId);
    if(result.slotId!==link.slotId||result.format!==link.kind||result.needsPlaces)throw Error('slot');
-   if(disk.saveLink!==link||vmSwitching||vmHold||vmPause||vmDlg.open||vmCloud.busy)return;
-   const count=vmHasFinds(result)?await vmAcceptSave(result,link):0;
-   if(disk.saveLink!==link||vmSwitching)return;
-   vmSaveNote=new Date().toLocaleTimeString()+' · '+sv('added')+' +'+count;
-   if(count)showWpToast(vmSaveNote);
-   link.stamp=source.stamp;link.label=source.label;vmStableStamp='';await flushProgress();
- }catch{vmStableStamp='';if(disk.saveLink===link)vmSaveNote=sv('lost')}
- finally{vmPulling=false}
+   if(!vmCanWatch(binding))return;
+   const count=vmHasFinds(result)?await vmAcceptSave(result,binding):0;
+   if(disk.saveLink!==binding||vmSwitching)return;
+   status.note=new Date().toLocaleTimeString()+' · '+sv('added')+' +'+count;
+   if(count)showWpToast(status.note);
+   link.stamp=source.stamp;link.label=source.label;status.stamp='';await flushProgress();
+ }catch{status.stamp='';status.note=sv('lost')}
+}
+async function vmWatchSlot(){
+ const root=disk.saveLink;
+ if(!root?.fileId||vmPulling||!vmCanWatch(root))return;
+ vmPulling=true;
+ try{
+   for(const slot of vmLocalLinks()){
+     if(!vmCanWatch(root))break;
+     await vmWatchOne(root,slot);
+   }
+ }finally{vmPulling=false}
 }
 async function vmAutoSave(){
  const link=disk.saveLink;
@@ -113,7 +157,7 @@ function vmImports(main){
  vx(info,'small',vt('Preview locally. Only confirmed finds are added after backup. Linked accounts sync the new marks.|Сверка на ПК. Перед добавлением подтверждённых находок создаётся копия. При привязке к аккаунту новые отметки попадут на сайт.|本机预览，备份后只添加确认项。关联账号将同步标记。|Vista previa local y copia antes de añadir. Las marcas se sincronizan si has vinculado una cuenta.'));
  const buttons=vr(info);
  vb(buttons,vt('Preview last VISE snapshot|Проверить последние данные VISE|查看最近的 VISE 快照|Ver últimos datos de VISE'),()=>load(()=>invoke('last_vise_stats')),'accent');
- vb(buttons,sv('history'),()=>load(async()=>({playing:true,found:{},events:[],actions:await invoke('vise_history')})));
+ vb(buttons,sv('history'),()=>load(async()=>({playing:true,found:{},events:[],actions:await invoke('vise_history')}),null,null,true));
  const sources=vx(main,'section');
  const head=vr(sources);vx(head,'strong',vt('Local saves|Локальные сохранения|本地存档|Partidas locales'),'grow');
  const refresh=vb(head,sv('refresh'),()=>reload());
@@ -145,7 +189,7 @@ function vmImports(main){
      message.textContent=list.length?vt('Newest first. Check the source before linking a slot.|Сначала свежие сохранения. Перед привязкой проверь источник слота.|按修改时间降序。绑定前请确认来源。|Más recientes primero. Comprueba el origen antes de vincular.'):sv('noSlots');
      for(const source of list){
        const line=vr(slots),desc=vx(line,'span');
-       vx(desc,source.id===disk.saveLink?.fileId?'b':'span',source.label);
+       vx(desc,vmLocalLinks().some(s=>s.fileId===source.id)?'b':'span',source.label);
        vx(desc,'br');
        vx(desc,'small',new Date(source.modified).toLocaleString()+'  ·  '+source.format.toUpperCase());
        if(['jsav','json'].includes(source.format))vb(line,vt('Review|Проверить|预览|Revisar'),()=>showSource(source));
@@ -157,11 +201,13 @@ function vmImports(main){
        const line=vr(pinned);vx(line,'span',folder.label);
        vb(line,sv('forget'),async()=>{
          const current=disk.saveLink;
-         const linked=current?.folder===folder.id||list.some(s=>s.id===current?.fileId&&s.folder===folder.id);
+         const slots=vmLocalLinks();
+         const keep=slots.filter(link=>link.folder!==folder.id&&!list.some(s=>s.id===link.fileId&&s.folder===folder.id));
+         const linked=keep.length<slots.length;
          if(linked&&!confirm(sv('pause')+' · '+current.label+'?'))return;
          await invoke('forget_save_folder',{id:folder.id});
          if(linked&&current===disk.saveLink){
-           disk.saveLink=null;vmSaveNote=vmStableStamp='';await flushProgress();
+           vmSetLocalLinks(keep);await flushProgress();
            if(main.isConnected)vmOpen('imports');
            return;
          }
@@ -171,10 +217,14 @@ function vmImports(main){
    }catch{if(request===scanId)message.textContent=sv('lost')}
    finally{if(request===scanId)refresh.disabled=false}
  }
- if(disk.saveLink?.fileId){
-   vx(sources,'strong','↻  '+disk.saveLink.label);
-   vx(sources,'small',vmSaveNote||vt('Checking every 5 seconds|Проверка каждые 5 секунд|每 5 秒检查|Comprobar cada 5 segundos'));
-   vb(sources,sv('pause'),async()=>{disk.saveLink=null;vmSaveNote=vmStableStamp='';await flushProgress();vmOpen('imports')});
+ for(const slot of vmLocalLinks()){
+   const line=vr(sources),desc=vx(line,'span');
+   vx(desc,'strong','↻  '+slot.label+(slot.slotId?' · '+slot.slotId:''));
+   vx(desc,'br');
+   vx(desc,'small',vmWatchState.get(slot)?.note||vt('Checking every 5 seconds|Проверка каждые 5 секунд|每 5 秒检查|Comprobar cada 5 segundos'));
+   vb(line,sv('unlink'),async()=>{
+     vmSetLocalLinks(vmLocalLinks().filter(s=>s!==slot));await flushProgress();vmOpen('imports');
+   });
  }
  const more=vx(main,'details');more.open=!!disk.saveLink?.port;vx(more,'summary',vt('Other sources|Другие источники|其他来源|Otras fuentes'));
  const live=vx(more,'section');vx(live,'strong','LootGoblin Tracker · Full');
@@ -186,12 +236,12 @@ function vmImports(main){
  const out=vx(main,'div','','vm-cloud-body');
  let ticket=0;
  reload();
- async function load(source,portNo,local=null){
+ async function load(source,portNo,local=null,history=false){
    const n=++ticket;out.replaceChildren();vx(out,'small',cw('loading'));
    try{
      const input=await source();
      if(n!==ticket||!main.isConnected)return;
-     preview(input,portNo,undefined,local);
+     preview(input,portNo,undefined,local,history);
    }catch(e){if(n!==ticket||!main.isConnected)return;out.replaceChildren();vx(out,'p',e==='missing'?vt('No VISE data yet.|Данных VISE пока нет.|暂无 VISE 数据。|Aún no hay datos VISE.'):portNo&&!e?.code?sv('offline'):sv('invalid'),'bad')}
  }
  file.onchange=()=>{
@@ -208,8 +258,8 @@ function vmImports(main){
      disk.saveLink=null;await flushProgress();vmOpen('imports');
    });
  }
- function preview(input,portNo,slotId,local){
-   const result=vmPreview(input,slotId);
+ function preview(input,portNo,slotId,local,history){
+   const result=vmPreview(input,slotId,history);
    out.replaceChildren();
    if(result.slots.length>1){
      const picker=vmSelect(out,sv('slot'),[['','—'],...result.slots.map(id=>[id,id])],result.slotId||'');
@@ -219,31 +269,46 @@ function vmImports(main){
    const box=vx(out,'section');
    if(['live','vise'].includes(result.format))vx(box,'small',vt('VISE does not identify the save slot. Check your current playthrough.|У VISE нет номера сейва. Проверь прохождение и список перед добавлением.|VISE 不含存档槽位，请确认当前档案。|VISE no indica la ranura. Comprueba la partida.'));
    if(local)vx(box,'b',local.label);
-   vx(box,'strong',result.format+(result.slotId?'  ·  '+result.slotId:'')+'   /   +'+result.ids.length);
+   vx(box,'strong',result.format+(result.slotId?'  ·  '+result.slotId:'')+'   /   +'+(result.ids.length+Object.keys(result.goals||{}).length+(result.story?.count||0)+(result.variants?.length||0)));
    const grid=vx(box,'div','','grid');
    for(const [key,n] of Object.entries(result.counts))vx(grid,'span',sv(key)+'  +'+n);
+   if(result.story)vmStoryPreview(box,result.story);
+   if(result.positions)vx(box,'span',vt('Object measurements|Замеры объектов|物体测量|Mediciones de objetos')+' · '+result.positions.count);
+   if(result.variants?.length)vx(box,'span',vt('Album variants|Варианты в альбоме|图鉴车型|Variantes del álbum')+'  +'+result.variants.length);
    vx(box,'small',['existing','excluded','skipped'].map(k=>sv(k)+' '+result[k]).join('   ·   '));
    if(result.needsPlaces)vx(box,'p',vt('For containers add map_coordinates.json.|Для контейнеров добавь map_coordinates.json.|容器需要 map_coordinates.json。|Para contenedores añade map_coordinates.json.'),'bad');
    for(const [i,n] of Object.entries(result.goals||{}))vx(box,'span',vt(vmTargets[i][1])+'  ·  '+(disk.goals?.[i]||0)+' → '+n);
    if(vmHasFinds(result)){
-     const details=vx(box,'details');vx(details,'summary',vt('Show finds|Показать находки|查看结果|Ver hallazgos'));
+     const details=vx(box,'details');details.hidden=!result.ids.length;vx(details,'summary',vt('Show finds|Показать находки|查看结果|Ver hallazgos'));
      const list=vx(details,'ol','','vm-import-list');
      for(const id of result.ids)vx(list,'li',placeTitle(vmPoints.get(id))+' · '+id);
      const apply=vb(box,sv('apply'),async()=>{
        apply.disabled=true;
        try{
          const count=await vmAcceptSave(result);
-         apply.textContent=sv('added')+' +'+count;
+         apply.textContent=count?sv('added')+' +'+count:vt('Saved|Сохранено|已保存|Guardado');
        }catch(e){apply.disabled=false;throw e}
      },'accent');
    }
-   if(local&&['open-save','containers','checklist'].includes(result.format)){
-     vb(box,sv('watch'),async()=>{
-       if(!confirm(sv('watch')+' · '+local.label+' → '+(disk.runName||'PC')+'?'))return;
+   if(local&&!result.needsPlaces&&(['open-save','containers','checklist'].includes(result.format)||
+       result.slotId&&['progress','tracker'].includes(result.format))){
+     const previous=disk.saveLink,slots=vmLocalLinks();
+     const selected=slots.find(s=>s.fileId===local.id&&s.slotId===result.slotId);
+     const entry={fileId:local.id,folder:local.folder,format:local.format,label:local.label,stamp:local.stamp,slotId:result.slotId,kind:result.format};
+     const link=async append=>{
+       const action=append?sv('combine'):previous&&!selected?sv('replace')+'?':sv('watch')+'?';
+       if(!confirm(action+'\n'+local.label+(result.slotId?' · '+result.slotId:'')+' → '+(disk.runName||'PC')))return;
+       const current=await invoke('watched_save',{id:local.id});
+       if(!main.isConnected||disk.saveLink!==previous||vmSwitching)return;
+       if(current?.id!==local.id||current.stamp!==local.stamp||current.format!==local.format){message.textContent=sv('lost');return}
        if(vmHasFinds(result))await vmAcceptSave(result);
-       disk.saveLink={fileId:local.id,folder:local.folder,format:local.format,label:local.label,stamp:local.stamp,slotId:result.slotId,kind:result.format};
-       vmSaveNote=vmStableStamp='';await flushProgress();vmOpen('imports');
-     });
+       if(!main.isConnected||disk.saveLink!==previous||vmSwitching)return;
+       vmSetLocalLinks(selected?slots.map(s=>s===selected?entry:s):append?[...slots,entry]:[entry]);
+       await flushProgress();vmOpen('imports');
+     };
+     const controls=vr(box);
+     if(slots.length&&!selected)vb(controls,sv('append'),()=>link(true),'accent');
+     vb(controls,sv(previous&&!selected?'replace':'watch'),()=>link(false));
    }
    if(portNo&&result.slotId&&result.format==='progress'){
      vb(box,vt('Sync this slot every minute|Синхронизировать этот слот раз в минуту|每分钟同步此槽位|Sincronizar esta ranura cada minuto'),async()=>{

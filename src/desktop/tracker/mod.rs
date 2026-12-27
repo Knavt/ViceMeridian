@@ -72,6 +72,7 @@ pub fn start_collections(app: tauri::AppHandle, state: State<'_, Arc<SharedApp>>
                 "gameRunning":reader.game_running, "gameSession":stats::game_session(reader.session_started_at),
                 "events":events,"done":stats.as_ref().map(|s| &s.done), "checked":stats.as_ref().and_then(|s| s.checked.as_ref()),
                 "goals":stats.as_ref().and_then(|s| s.goals.as_ref()),
+                "valuables":stats.as_ref().and_then(|s| s.valuables.as_ref()),
                 "ramValid":valid,"ramStable":stable,"baseline":reader.snapshot_baseline
             });
             if prev.as_ref() != Some(&packet) && app.emit("leonida-collections", &packet).is_ok() {

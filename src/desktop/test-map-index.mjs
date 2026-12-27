@@ -15,7 +15,7 @@ const test=markerIndex([a,b,{id:'c',c:'lugares',x:0,y:0}],tracked);
 assert.deepEqual(test.nearby(0,0,220),[a,b]);
 const result=test.counts(new Set(['a','b','c','old']));
 assert.equal(result.trackTotal,2);assert.equal(result.trackFound,2);
-assert.deepEqual({...result.catFoundCounts},{one:1,two:2});
+assert.deepEqual({...result.catFoundCounts},{one:1,two:2,lugares:1});
 b.x=1000;test.rebuild();
 assert.deepEqual(test.nearby(0,0,220),[a]);
 assert.deepEqual(test.nearby(999,0,220),[b]);

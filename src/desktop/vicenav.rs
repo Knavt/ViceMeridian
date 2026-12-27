@@ -8,6 +8,9 @@ use std::{
 };
 use windows_sys::Win32::{Networking::WinHttp::*, Security::Credentials::*};
 
+#[path="marker_report.rs"]
+pub mod marker_report;
+
 type Reply<T> = Result<T, &'static str>;
 static SESSION: Mutex<Option<(Instant, String)>> = Mutex::new(None);
 

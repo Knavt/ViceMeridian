@@ -52,7 +52,7 @@ function vmApplyCloud(next,before){
  if(!cloudSame(next.found,before.found)){
    for(const id of before.found)foundSet.delete(id);
    for(const id of next.found)foundSet.add(id);
-   saveFound();
+   saveFound(false,false);
  }
  if(!cloudSame(next.favorites,before.favorites)){
    assign(vmFav,next.favorites);disk.favorites=[...vmFav];

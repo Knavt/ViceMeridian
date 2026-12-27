@@ -226,7 +226,7 @@ function makeRoads(segs,points){
  }
  return {prev,links,graph,search,arrival};
 }
-export function plan(start,stops,segs=[]){
+export function plan(start,stops,segs=[],ordered=false){
  // A null start reserves stop 0 as the origin. Keep its number in the UI
  // without routing from the pin to its nearest street and back.
  const pinned=start===null;
@@ -243,7 +243,7 @@ export function plan(start,stops,segs=[]){
  const roads=segs.length?makeRoads(connectedRoads(segs),points):null;
  const network=n<=120&&!!roads;
  // Cache repeated comparisons in the local search, capped at 2.9 MB.
- const matrix=!fixed&&n<=600?Array.from(points,()=>new Float64Array(n+1)):null;
+ const matrix=!ordered&&!fixed&&n<=600?Array.from(points,()=>new Float64Array(n+1)):null;
  const cost=(a,b)=>matrix?matrix[a][b]:gap(points[a],points[b]);
  if(matrix)for(let i=0;i<n;i++){
    const a=network&&roads.links[i];
@@ -254,7 +254,7 @@ export function plan(start,stops,segs=[]){
      matrix[i][j]=matrix[j][i]=Number.isFinite(d)?d:gap(points[i],points[j]);
    }
  }
- const proposed=fixed?chain:orderStops(n,cost,chain);
+ const proposed=ordered?Array.from({length:n},(_,i)=>i+1):fixed?chain:orderStops(n,cost,chain);
  const order=prerequisiteOrder(proposed,i=>points[i]);
  let from=0,total=0;
  for(const i of order){
@@ -274,10 +274,10 @@ export function plan(start,stops,segs=[]){
    total+=meters;
    legs.push({index:indices[pinned?i:i-1],meters,path});from=i;
  }
- return {legs,total,exact:(fixed||n<=14)&&order.every((v,i)=>v===proposed[i]),network};
+ return {legs,total,exact:(fixed||(!ordered&&n<=14))&&order.every((v,i)=>v===proposed[i]),network};
 }
 if(typeof self!=='undefined'&&typeof document==='undefined'){
- self.onmessage=({data:{start,stops,roads}})=>{
-   try{self.postMessage(plan(start,stops,roads))}catch(e){self.postMessage({error:String(e)})}
+ self.onmessage=({data:{start,stops,roads,ordered}})=>{
+   try{self.postMessage(plan(start,stops,roads,ordered))}catch(e){self.postMessage({error:String(e)})}
  };
 }

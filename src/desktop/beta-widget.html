@@ -1,0 +1,39 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ViceMeridian · OBS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:transparent;color:#f5f7ff;font:600 18px/1.3 "Segoe UI",sans-serif;overflow:hidden}
+article{max-width:420px;background:linear-gradient(115deg,#181d35f2,#2e1938e6);border-radius:16px;border:1px solid #baa7ed44;padding:18px 22px}
+header{color:#74fbd9;font-size:12px;letter-spacing:.16em;font-weight:800}strong{display:block;font-size:25px;margin:5px 0;white-space:pre-line;word-break:break-word}
+small{display:block;color:#d8cdec;font-size:16px;white-space:pre-line}aside{background:#ffffff25;height:6px;border-radius:8px;margin-top:13px;overflow:hidden}
+i{display:block;height:100%;background:linear-gradient(90deg,#ff75ab,#ffd676);transition:width .4s}
+canvas{display:block;width:min(100vw,100vh,520px);height:auto} [hidden]{display:none}
+</style>
+<article hidden><header>VICE / MERIDIAN</header><strong></strong><small></small><aside><i></i></aside></article><canvas width="800" height="800" hidden></canvas>
+<script>
+const view=location.pathname.split('/').pop(),sel=s=>document.querySelector(s),box=sel('article'),canvas=sel('canvas'),ctx=canvas.getContext('2d');
+function radar(d){
+ const c=ctx;c.clearRect(0,0,800,800);
+ if(!d.live){canvas.hidden=true;return}
+ canvas.hidden=false;c.save();c.translate(400,400);c.fillStyle='#121830e6';c.lineWidth=3;
+ function circle(x,y,r,fill,stroke){c.beginPath();c.arc(x,y,r,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill()}c.strokeStyle=stroke;c.stroke()}
+ circle(0,0,392,'#121830e6','#98f5da');for(const r of [120,240,360])circle(0,0,r,null,'#a2acda40');
+ c.font='600 24px Segoe UI';c.fillStyle='#fff';c.textAlign='center';c.fillText('N',0,-358);
+ const range=Math.max(300,Math.ceil(Math.max(0,...d.pins.map(p=>Math.hypot(p.x-d.x,p.y-d.y)))/100)*100);
+ c.fillText(range+' m',0,354);
+ for(const p of d.pins){circle(325*(p.x-d.x)/range,325*(d.y-p.y)/range,11,'#'+p.color.toString(16).padStart(6,'0'),'#10182e')}
+ circle(0,0,12,'#fff','#ff75ab');c.restore()
+}
+async function read(){
+ try{
+  const response=await fetch('state.json',{cache:'no-store'}),d=await response.json();
+  if(!d.seq)throw Error();
+  if(view==='map')return radar(d);
+  const alerts=view==='alerts',album=view==='album';
+  box.hidden=alerts&&(!d.notice||d.until<Date.now());sel('aside').hidden=alerts;
+  sel('strong').textContent=alerts?d.notice:album?'Машины  '+d.cars+' / 280':'Найдено  '+d.found+' / '+d.total;
+  sel('small').textContent=alerts?'':album?'Карточки  '+d.cards+' / 480':((d.found/(d.total||1))*100).toFixed(1)+'%';
+  sel('i').style.width=(100*(album?(d.cards+d.cars)/760:d.found/(d.total||1)))+'%';
+ }catch{box.hidden=canvas.hidden=true}
+ finally{setTimeout(read,view==='map'?350:650)}
+}
+read()
+</script></html>

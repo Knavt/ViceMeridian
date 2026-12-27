@@ -6,11 +6,16 @@
  try{
  el('lm-splash')?.dispatchEvent(new PointerEvent('pointerdown'));vmDlg.close();await sleep(800);
  const dbCheck=el('vm-database-check'),dbApply=el('vm-database-apply');
- ok(!el('vm-pack-check').closest('details').open&&!dbCheck.closest('details'),'database and optional patch');
+ const navTab=page=>document.querySelector('.vmx[open] nav [data-page="'+page+'"]');
+ const activeTab=page=>navTab(page)?.getAttribute('aria-current')==='page';
+ const appCheck=el('vm-app-check'),updates=el('set-tab-upd');
+ ok(el('set-tab-lang').contains(updates)&&updates.contains(dbCheck)&&updates.contains(appCheck)&&
+    updates.querySelectorAll('.vm-database').length===2&&!updates.querySelector('.vm-manual-pack,input[type=file]'),'unified updates');
  const request=dbCheck.onclick();
  ok(request===checkDatabase()&&dbCheck.disabled,'one database check at a time');
  await request;
- ok(!dbCheck.disabled&&dbApply.hidden&&!el('vm-database-status').classList.contains('bad'),'bundled database');
+ ok(!dbCheck.disabled&&!el('vm-database-status').classList.contains('bad'),'database check');
+ const staged=!dbApply.hidden;
  out.database=vmDatabase.revision;
  out.labels=labelObjs.length;out.streets=streetNames.length;
  const gl=renderer.getContext();
@@ -69,11 +74,18 @@
    const bar=nearest.parentElement;
    ok(bar.scrollWidth<=bar.clientWidth&&[nearest,...actions].every(b=>b.clientWidth>=44&&b.scrollWidth<=b.clientWidth&&b.offsetHeight===nearest.offsetHeight&&b.offsetTop===nearest.offsetTop),'action sizes '+lang);
    ok(fdList.offsetTop<=150&&!document.getElementById('fd-sub-tray'),'compact heading '+lang);
+   window.openSettingsModal('lang');
+   ok(activeTab('general')&&navTab('host')?.textContent===vt(vmTabs.host)&&navTab('host').offsetWidth>0,'host label '+lang);
+   ok(vmDlg.querySelector('header h2').textContent===vt('Settings|Настройки|设置|Ajustes'),'settings heading '+lang);
+   ok([dbCheck,appCheck].every(b=>b.offsetWidth>0&&b.textContent===vt('Check|Проверить|检查|Comprobar')),'update actions '+lang);
+   vmDlg.querySelector('header button').click();await sleep(50);
    const titles=[...fdList.querySelectorAll('.fd-cat .fd-cname')].map(el=>el.textContent.trim().toLowerCase());
    ok(titles.length===poiData.categories.length&&new Set(titles).size===titles.length,'unique category labels '+lang);
    const vehicle=categoryRows.get('veh_raros'),expand=vehicle.querySelector('.fd-expand');
    const options=vehicle.nextElementSibling;
    vehicle.querySelector('.fd-cat-toggle').click();
+   ok(options.hidden&&enabledCats.has('veh_raros'),'checking does not expand '+lang);
+   expand.click();
    ok(!options.hidden&&expand.getAttribute('aria-expanded')==='true'&&options.id===expand.getAttribute('aria-controls'),'inline options '+lang);
    ok(options.offsetLeft>vehicle.offsetLeft&&options.offsetTop>=vehicle.offsetTop+vehicle.offsetHeight-1&&options.scrollWidth<=options.clientWidth,'option placement '+lang);
    ok(options.querySelectorAll('[data-sf]').length===8&&options.querySelector('.fd-sf-near'),'vehicle options '+lang);
@@ -82,7 +94,9 @@
    expand.click();
    ok(!options.hidden&&enabledCats.has('veh_raros'),'reopen via disclosure '+lang);
    vehicle.querySelector('.fd-cat-toggle').click();
-   ok(options.hidden&&!enabledCats.has('veh_raros'),'disable category '+lang);
+   ok(!options.hidden&&!enabledCats.has('veh_raros'),'disable without changing disclosure '+lang);
+   expand.click();
+   ok(options.hidden&&!enabledCats.has('veh_raros'),'fold disabled category '+lang);
    const mismatches=labelObjs.filter(l=>l.el.textContent!==districtRows.get(l.nameEn)?.[lang]);
    if(mismatches.length)out[lang]=mismatches.map(l=>l.nameEn);
    ok(streetNames.every(name=>streetName(name)===roadNames.get(name)?.[lang]),'street '+lang);
@@ -179,11 +193,9 @@
    ok(quiet()&&options&&!options.open&&!miniCode(safe)&&!icBody.querySelector('.ic-code-banner'),'variants '+lang);
    ok([...options.querySelectorAll('.ic-code-val')].map(b=>b.textContent).join(' / ')===safe.code,'variant text');
    openPoiCard(sampleLock);
-   ok(el('set-tab-btn-host').textContent.trim()===({ru:'По Wi-Fi',en:'Wi-Fi sync',zh:'无线同步',es:'Por Wi-Fi'})[lang],'host label '+lang+el('set-tab-btn-host').textContent);
    ok(el('act-waypoint').firstElementChild.textContent===markInGame(),'F label '+lang);
-   ok(el('settings-modal').querySelector('.lm-sub').textContent==='ViceMeridian','app name '+lang);
-   ok(dbCheck.textContent===({en:'Check',ru:'Проверить',zh:'检查',es:'Comprobar'})[lang],'database action '+lang);
-   ok(el('vm-database-status').textContent===({en:'Up to date',ru:'База актуальна',zh:'已是最新版本',es:'Al día'})[lang],'database status '+lang);
+   const expected=staged?'Ready for next launch|Обновится при следующем запуске|下次启动时更新|Se actualizará al iniciar':'Up to date|База актуальна|已是最新版本|Al día';
+   ok(el('vm-database-status').textContent===vt(expected),'database status '+lang);
    ok(getComputedStyle(el('ic-toggle-found')).backgroundColor==='rgb(113, 239, 208)','primary button '+lang);
    ok(el('help-modal').textContent.includes(({ru:'ПКМ',en:'RMB',zh:'右键',es:'Botón der.'})[lang]),'help '+lang);
    ok(quiet()&&icBody.querySelector('.ic-code-lbl').textContent===label&&
@@ -244,6 +256,7 @@
  hideInfoCard();enabledCats.clear();hideFound=false;
  const locksRow=categoryRows.get('cajas_fuertes');
  locksRow.querySelector('.fd-cat-toggle').click();
+ locksRow.querySelector('.fd-expand').click();
  const codeChip=locksRow.nextElementSibling.querySelector('[data-sf="claves"]');
  ok(codeChip&&codeChip.querySelector('.sf-n').textContent==='102','code chip '+codeChip?.textContent);
  codeChip.click();
@@ -334,7 +347,8 @@
  const activity=disk.activity?.[0];
  ok(activity?.id===choose.id&&activity.on&&!activity.auto,'manual history');
  right('pointerdown');right('pointerup');
- ok(foundSet.has(choose.id)&&activity===disk.activity[0],'second right click does not undo');
+ ok(!foundSet.has(choose.id)&&!disk.activity[0].on,'second right click undoes');
+ right('pointerdown');right('pointerup');
  await flushProgress();
  const saved=JSON.parse(await invoke('load_progress'));
  ok(saved.found.includes(choose.id),'saved progress');
@@ -403,9 +417,16 @@
    saveCats();updateProgressUI();markRenderDirty();
  }
  hideInfoCard();el('btn-settings').click();await sleep(450);await invoke('capture_demo',{index:6});await sleep(350);
- el('set-tab-btn-host').click();await sleep(300);await invoke('capture_demo',{index:2});await sleep(350);
- el('set-tab-btn-upd').click();await sleep(300);await invoke('capture_demo',{index:1});await sleep(350);
- el('set-close').click();el('btn-help').click();await sleep(450);await invoke('capture_demo',{index:4});await sleep(350);
+ ok(activeTab('general')&&vmDlg.contains(updates),'open general settings');
+ navTab('host').click();await sleep(300);
+ ok(activeTab('host')&&vmDlg.querySelector('#set-tab-host.active'),'open Wi-Fi page');
+ await invoke('capture_demo',{index:2});await sleep(350);
+ navTab('general').click();updates.scrollIntoView({block:'nearest'});await sleep(300);
+ ok(activeTab('general')&&updates.offsetWidth>0&&dbCheck.isConnected&&appCheck.isConnected,'return to updates');
+ await invoke('capture_demo',{index:1});await sleep(350);
+ vmDlg.querySelector('header button').click();await sleep(60);
+ ok(!vmDlg.open&&!el('settings-modal-bg').classList.contains('open'),'leave settings');
+ el('btn-help').click();await sleep(450);await invoke('capture_demo',{index:4});await sleep(350);
  el('hm-close').click();el('btn-filters').click();
  categoryRows.get('cajas_fuertes').querySelector('.fd-expand').click();
  categoryRows.get('cajas_fuertes').scrollIntoView({block:'center'});
