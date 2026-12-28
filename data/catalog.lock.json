@@ -9,10 +9,10 @@
   "digest": "4f62525c704261cf4ae91e53fbe09a4c9271dce1877b3404fbad9bfdbf679a05",
   "data": {
     "data/pois.json": "d21866aa2c8897d82f2245c9eedd907897e859bc231336cbbfcbd5ffbf532dd4",
-    "data/open-map.json": "d9a0780e513df172cee5c54c8047c8090e4f531fe727cc2a8f1b6fec8d673294",
+    "data/open-map.json": "0f83349dd070f5c08ab1a363b499c7ca17abefc3bf23ccfff0d829dd09cb9d75",
     "data/revision2.json": "b26b523010907abb9b7ed78f64cac40ac8a0cfa2b2e23b63d6bb2d52b4f925fe",
     "data/descriptions.json": "486ee0c080b28431bc81a89b39accab6c48c5a0ec7635f7fee3a11f433707d9d",
-    "data/game-names.json": "bc63fb1206a4963e90127c6c2970190a6f65e92868b297be0ef44b8921781c39",
+    "data/game-names.json": "ec5179994db78bc7e4e1de396c1fc546758334b84e7f4f881b4c05322cc8f25a",
     "data/labels_es.json": "8e0dd7040984b1f3d94e5be1477775e1ec008e06ecac5a438dd49a59bc365674",
     "data/streets.json": "1c9b3e71845f45039aa06ec53c60debe6989d3cefce41cac0fd8c163c2699e98",
     "data/county_borders.json": "ca223389afcd0070c3dbc542d7ef26a5f08ca776aa6e38f8a10381a75200c2c5",
@@ -41,7 +41,7 @@
     "src/desktop/portal.mjs": "6b5ad9fd0d8287f56869237fb2abbe4e20fefb2eb606973f3c8fe0aaf1d72f2b"
   },
   "published": {
-    "updates/map-db.json": "a53b445ebb50938b44b0b26c7ee1ce3c902b326e505999713398796951fa3c3d",
-    "updates/map-db.br": "12295d74e635e6da651c7080fba303623ffe6e08ed71ef3fba198bae51439050"
+    "updates/map-db.json": "15d86559bf31bb1ec4d8eb47b6a37a655c252adf9ed6373038b4db21679d4d68",
+    "updates/map-db.br": "d0b77448706893d9e5ccadc3cdb7f36c273ceb6fcf2c7406f0fa83eb774d967a"
   }
 }

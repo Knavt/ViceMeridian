@@ -38,11 +38,10 @@ async function startNativeSync(){
   if(p.found)foundSet.add(p.id);else foundSet.delete(p.id);
   saveFound();updateProgressUI();markRenderDirty();writeProgress();
  });
- await listen('leonida-progress-sync',({payload})=>{
-   for(const id of payload.found)if(ids.has(canonical(id)))foundSet.add(canonical(id));
-   for(const [id,note] of Object.entries(payload.notes))if(ids.has(canonical(id)))userNotes[canonical(id)]=note;
-   for(const pin of payload.markers)if(!customMarkers.some(p=>p.x===pin.x&&p.y===pin.y&&p.name===pin.name))customMarkers.push(pin);
-   saveFound(false,false);saveNotes();saveMarkers();rebuildMarkerDOM();updateProgressUI();markRenderDirty();writeProgress();
+ await listen('leonida-progress-sync',async ({payload})=>{
+   let outcome='failed';
+   try{outcome=await applyLanProgress(payload,ids)}
+   finally{await invoke('finish_lan_progress',{request:payload.request,outcome})}
  });
  await listen('leonida-live',e=>onLiveData(e.payload));
  await watchCollections();
@@ -52,4 +51,34 @@ async function startNativeSync(){
  void checkDatabase();
  if(await invoke('wifi_requested'))window.openSettingsModal('host');
 
+}
+// The disk snapshot used by the LAN host can predate unsaved UI changes.
+// Recheck the entire request synchronously before mutating any profile fields.
+async function applyLanProgress({run,delta,expires},ids){
+ if(vmSwitching||!readyToSave||run!==(disk.activeRun||'default'))return 'profile';
+ if(Date.now()>expires)return 'failed';
+ const changes=new Map();
+ for(const [raw,text] of Object.entries(delta.notes)){
+   const id=canonical(raw),before=delta.prior?.[raw]??null,now=userNotes[id]??null;
+   if(!ids.has(id)||changes.has(id)||(before!==now&&text!==now)||
+      (selectedPoi?.id===id&&document.activeElement?.id==='ic-note-input'))return 'notes';
+   changes.set(id,text);
+ }
+ let added=false;
+ for(const raw of delta.found){
+   const id=canonical(raw);
+   if(ids.has(id)&&!foundSet.has(id)){foundSet.add(id);added=true}
+ }
+ for(const [id,text] of changes){
+   if(text===null)delete userNotes[id];else userNotes[id]=text;
+ }
+ const count=customMarkers.length;
+ for(const pin of delta.markers)if(!customMarkers.some(p=>p.x===pin.x&&p.y===pin.y&&p.name===pin.name))customMarkers.push(pin);
+ if(added){saveFound(false,false);updateProgressUI()}
+ if(changes.size)saveNotes();
+ if(customMarkers.length!==count){saveMarkers();rebuildMarkerDOM()}
+ if(selectedPoi&&changes.has(selectedPoi.id))openPoiCard(selectedPoi);
+ markRenderDirty();
+ await flushProgress();
+ return 'ok';
 }

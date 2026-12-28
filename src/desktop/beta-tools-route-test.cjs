@@ -129,6 +129,33 @@ check('manual choice after echo during a pending progress write',async()=>{
  r.find('A');await settled();frame(100);frame(103);
  save.resolve();await settled();assert.equal(r.sent.length,0);assert.equal(r.c.waypoint.x,103);
 });
+for(const failure of ['rejected','throw','ERR'])check('GPS failure restores prior target / '+failure,async()=>{
+ const r=await route(),frame=connectGame(r),c=r.c,send=c.invoke;
+ // A confirmed marker has different terrain and game heights.
+ await c.setGameWaypoint(110,0,5,'Previous',false,0,'old');
+ frame(110,{wpAckSeq:'gps',wpAckMode:'SET'});
+ if(failure==='throw')c.invoke=async()=>{throw Error('io')};
+ if(failure==='rejected')c.invoke=async()=>({ok:false,error:'GPS offline'});
+ await c.setGameWaypoint(130,0,5,'Next',false,4,'new');
+ if(failure==='ERR')frame(110,{wpAckSeq:'gps',wpAckMode:'ERR'});
+ assert.equal(c.waypoint.x,110);assert.equal(c.waypoint.z,0);
+ assert.ok(c.waypointMatches({id:'old',x:110,y:0}));
+ assert.ok(!c.waypointMatches({id:'new',x:130,y:0}));
+ await c.clearGameWaypoint();
+ if(failure==='ERR')frame(110,{wpAckSeq:'gps',wpAckMode:'ERR'});
+ assert.equal(c.waypoint.x,110);assert.equal(c.waypoint.z,0);
+ c.invoke=send;await c.setGameWaypoint(130,0,5,'Next',false,4,'new');
+ assert.equal(r.sent.at(-1).clear,false);
+ assert.equal(r.sent.at(-1).x,130);
+});
+check('late GPS rejection cannot undo a newer target',async()=>{
+ const r=await route(),c=r.c;connectGame(r);
+ const send=c.invoke;let reject;
+ c.invoke=()=>new Promise((_,bad)=>{reject=bad});
+ const pending=c.setGameWaypoint(300,0);
+ c.invoke=send;await c.setGameWaypoint(400,0);reject(Error('io'));await pending;
+ assert.equal(c.waypoint.x,400);
+});
 check('pause timeout',async()=>{
  const r=await route();r.live(false);r.find('A');await settled();
  for(let i=0;i<365;i++)await r.tick();

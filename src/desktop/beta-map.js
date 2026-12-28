@@ -1,12 +1,14 @@
 // Desktop panel over a windowed game. The expanded map uses ViceMeridian's
 // own world projection, names and icons. No camera, memory or input hooks.
-function vmPauseSort(rows,q,origin,hide,done,eligible,otherCopy=()=>false){
+function vmPauseSort(rows,q,origin,hide,done,eligible,otherCopy=()=>false,allows=()=>true){
  const result=[],hasPoint=origin.gps;
  for(const row of rows){
    const p=row.p;
    if(hide&&(done.has(p.id)||otherCopy(p)))continue;
    let rank=0;
    if(q){
+     // Global lookup ignores category toggles, but respects the main map's criteria.
+     if(!allows(p))continue;
      rank=row.names.includes(q)?0:row.names.some(s=>s.startsWith(q))?1:
           row.names.some(s=>s.includes(q))?2:row.extra.some(s=>s.includes(q))?3:4;
      if(rank===4)continue;
@@ -191,10 +193,10 @@ const vmPauseMap=(()=>{
    if(!shown)return;
    clearTimeout(timer);timer=null;lastVersion=pinVersion;paintKey='';
    hide.checked=preview?demoHide:hideFound;
-   if(selection&&hide.checked&&(foundSet.has(selection.id)||vmCardDone(selection)))clearSelection();
    const rows=query?data():poiItems.map(p=>({p}));
    items=vmPauseSort(rows,query,near,hide.checked,foundSet,p=>preview?
-     visibleInGroup(p,previewCategories,previewSub):filterAllows(p),vmCardDone);
+     visibleInGroup(p,previewCategories,previewSub):filterAllows(p),vmCardDone,vmAllows);
+   if(selection&&!items.some(row=>row.p===selection))clearSelection();
    const scroll=list.scrollTop;
    list.replaceChildren();footer.replaceChildren();
    modeBtn.textContent=panel?vt('Map|Карта|地图|Mapa'):vt('Panel|Панель|面板|Panel');
@@ -277,6 +279,7 @@ const vmPauseMap=(()=>{
    setFollow(false);force2D=true;flyTo(x-shift,y,d,.002,0,325);
  }
  function choose(p,move=true){
+   if(timer){refresh();return}
    if(!p)return;
    selection=p;paintKey='';
    vmPausePin=preview?null:p;
@@ -302,9 +305,10 @@ const vmPauseMap=(()=>{
  function navigate(){
    if(!selection||preview)return;
    const p=selection;
-   return setGameWaypoint(p.x,p.y,p.gameZ??p.mapZ??p.z??10,placeTitle(p),false,p.mapZ??p.z);
+   return setGameWaypoint(p.x,p.y,p.gameZ??p.mapZ??p.z??10,placeTitle(p),false,p.mapZ??p.z,p.id);
  }
  function mark(p=selection){
+   if(timer){refresh();return}
    if(!p||preview||vmBulkDialog)return;
    vmToggleFound(p);vmBetaStamp='';
    if(hideFound&&foundSet.has(selection?.id))clearSelection();
@@ -354,6 +358,8 @@ const vmPauseMap=(()=>{
  const batchVPForPanel=new THREE.Matrix4();
 
  function move(step){
+   // Both keyboard and gamepad may move before the search debounce has run.
+   if(timer)refresh();
    if(filters){
      const buttons=[...list.querySelectorAll('.vmp-label,.vmp-expand,.vmp-sub button')];
      const i=buttons.indexOf(document.activeElement);

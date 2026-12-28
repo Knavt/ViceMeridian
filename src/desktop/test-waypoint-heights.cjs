@@ -15,7 +15,7 @@ const calls=html.match(/\bsetGameWaypoint\((?:poi\.x|best\.x|p\.x|x,y,z,p\.name)
 assert.equal(calls.length,8);
 let last,beam;
 const env=vm.createContext({
-  selectedPoi:null,wpGroup:{position:{set(x,z,y){beam=[x,z,y]}}},
+  selectedPoi:null,waypoint:null,wpGroup:{position:{set(x,z,y){beam=[x,z,y]}}},
   clearTimeout(){},tripText:t=>t,showWpToast(){},rebuildMarkerDOM(){},
   invoke:async(cmd,args)=>{last={cmd,...args};return {ok:true,live:false}},
   placeTitle:p=>p.name,tripName:p=>p.name,console
@@ -45,5 +45,20 @@ async function check(p){
  await env.clearGameWaypoint();
  assert.equal(env.waypoint,null);assert.equal(env.wpGroup.visible,false);
  assert.deepEqual(last,{cmd:'set_waypoint',clear:true});
+ const button={},click=async poi=>{
+   env.poi=poi;button.onclick();await new Promise(resolve=>setImmediate(resolve));
+ };
+ Object.assign(env,{document:{getElementById:()=>button},openPoiCard(){},console:{error(){}}});
+ vm.runInContext(section(html,"document.getElementById('ic-set-wp').onclick =","document.getElementById('ic-zoom-3d').onclick"),env);
+ const send=env.invoke;
+ env.invoke=async()=>({ok:false,error:'GPS offline'});
+ await click(pin);assert.equal(env.waypoint,null);
+ env.invoke=send;
+ await click(pin);assert.equal(last.clear,false);assert.ok(env.waypointMatches(pin));
+ const other={...pin,id:'nearby',x:pin.x+10.81};
+ assert.ok(!env.waypointMatches(other));
+ assert.ok(!env.waypointMatches({...pin,id:'other-floor'}));
+ await click(other);assert.equal(last.clear,false);assert.equal(last.x,other.x);
+ await click(other);assert.equal(last.clear,true);assert.equal(env.waypoint,null);
  console.log('PASS waypoint heights for',calls.length,'marker actions, manual, mirrored and cleared waypoints');
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -9,6 +9,18 @@ const read=name=>fs.readFileSync(new URL(name,import.meta.url));
 const loader=read('./database.js').toString('utf8');
 const manifest=JSON.parse(read('../../updates/map-db.json'));
 const db=JSON.parse(brotliDecompressSync(read('../../updates/map-db.br')));
+if(manifest.revision>=10){
+ const {titles,layer}=db.catalog;
+ const ru=id=>titles.pool[titles.ids[id]][1];
+ assert.match(ru('og6_under-the-bridge-039'),/Западный.*Сапутка/);
+ assert.notEqual(ru('og6_under-the-bridge-039'),ru('og6_under-the-bridge-044'));
+ assert.match(ru('og6_under-the-bridge-057'),/Северный.*восточной/);
+ assert.match(ru('og6_under-the-bridge-077'),/Южный.*восточной/);
+ assert.match(ru('og6_under-the-bridge-163'),/Западный.*Мариана/);
+ for(const id of ['og6_parking-garage-006','og6_stunt-jump-094'])assert.match(ru(id),/центре Вайс-Сити/);
+ for(const id of ['og6_parking-garage-009','og6_stunt-jump-075'])assert.match(ru(id),/Оушен-Бич/);
+ assert.equal(layer.items.find(p=>p.id==='og6_card-los-santos-corkers-002').r,'Hamlet');
+}
 const keys=['catalog','pois','descriptions','labels_es','county_borders','i18n_en','streets'];
 const older={...manifest,revision:manifest.revision-1,digest:'0'.repeat(64)};
 async function session(reply,embedded=older){

@@ -90,6 +90,11 @@ replace('p.n.toLowerCase().includes(q) || pN','p.alt?.n.toLowerCase().includes(q
 replace('    ${missBanner}', '    ${poi.alt ? `<div class="ic-desc">${escHtml(poi.alt.n)}</div>` : ""}\n    ${missBanner}');
 replace('for (const id of data.found) {','for (const oldId of data.found) {const id=canonical(oldId);');
 replace('Object.entries(data.notes)', 'Object.entries(markerNotes(data.notes,null,canonical))');
+replace(`const exists = customMarkers.some(q => Math.hypot(q.x - m.x, q.y - m.y) < 3 && q.name === m.name);
+            if (!exists) { customMarkers.push({ name: m.name || 'Marcador', x: m.x, y: m.y }); addedMarkers++; }`,
+  'if(vmImportPin(customMarkers,m))addedMarkers++;');
+// An old blur timer must not reapply the text after a successful LAN edit.
+replace('noteEl.onblur = commitNote;', 'noteEl.onblur = () => { clearTimeout(noteTimer); commitNote(); };');
 
 html=require("./stage3.cjs")(html);
 replace('const poiDescLoc = T_POI(poi.d);',"const poiDescLoc = lockCard(poi)||genericBox(poi) ? '' : descriptionFor(poi);");

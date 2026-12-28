@@ -38,6 +38,29 @@ const cloudWords={
 };
 const cw=k=>vt(cloudWords[k]||cloudWords.network);
 const cloudSame=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function vmImportPin(pins,m){
+ if(!m||![m.x,m.y].every(v=>Number.isFinite(v)&&Math.abs(v)<=32768))return false;
+ const name=typeof m.name==='string'&&m.name?m.name:'Marcador';
+ const cloudId=pinId(m.cloudId)?m.cloudId:null;
+ const height=Number.isFinite(m.z)&&Math.abs(m.z)<2048;
+ // An existing cloud binding always wins. Never transplant an old height
+ // onto a pin moved by another device or overwrite a local edit.
+ const same=cloudId&&pins.find(q=>q.cloudId===cloudId);
+ const prior=same||pins.find(q=>Math.hypot(q.x-m.x,q.y-m.y)<3&&q.name===name&&
+   !(cloudId&&pinId(q.cloudId)&&q.cloudId!==cloudId));
+ if(prior){
+   if(prior.x===m.x&&prior.y===m.y){
+     if(height&&!Number.isFinite(prior.z))prior.z=m.z;
+     if(cloudId&&!pinId(prior.cloudId))prior.cloudId=cloudId;
+   }
+   return false;
+ }
+ const pin={name,x:m.x,y:m.y};
+ if(height)pin.z=m.z;
+ if(cloudId)pin.cloudId=cloudId;
+ pins.push(pin);
+ return true;
+}
 function vmSnapshot(){
  // Trip planner treats any local "id" as a catalog point.
  const pins=customMarkers.map(m=>{

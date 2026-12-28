@@ -69,11 +69,19 @@ module.exports=function stage(html){
  html=html.slice(0,marker)+read('point-picker.js')+'\n'+html.slice(sidebar);
  // Keep the same split for the controller, album and map picker.
  edit('setGameWaypoint(p.x,p.y,p.gameZ??p.mapZ??p.z??10,placeTitle(p))',
-      'setGameWaypoint(p.x,p.y,p.gameZ??p.mapZ??p.z??10,placeTitle(p),false,p.mapZ??p.z)');
+      'setGameWaypoint(p.x,p.y,p.gameZ??p.mapZ??p.z??10,placeTitle(p),false,p.mapZ??p.z,p.id)');
  edit('setGameWaypoint(p.x,p.y,p.gameZ??z,row.name)',
-      'setGameWaypoint(p.x,p.y,p.gameZ??z,row.name,false,p.mapZ??p.z)');
+      'setGameWaypoint(p.x,p.y,p.gameZ??z,row.name,false,p.mapZ??p.z,p.id)');
  edit('setGameWaypoint(x,y,z,p.name||street||markInGame())',
-      'setGameWaypoint(x,y,z,p.name||street||markInGame(),false,p.id?(p.mapZ??p.z):undefined)');
+      'setGameWaypoint(x,y,z,p.name||street||markInGame(),false,p.id?(p.mapZ??p.z):undefined,p.id)');
+ edit('tripName(p),true,p.id?(p.mapZ??p.z):undefined)','tripName(p),true,p.id?(p.mapZ??p.z):undefined,p.id)');
+ html=html.replaceAll('placeTitle(poi), false, poi.mapZ ?? poi.z)','placeTitle(poi), false, poi.mapZ ?? poi.z, poi.id)');
+ // The initial label, live updates and action must agree about the active pin.
+ for(const pin of ['poi','selectedPoi']){
+   const near='waypoint && Math.hypot(waypoint.x - '+pin+'.x, waypoint.y - '+pin+'.y) < 18';
+   edit('!!('+near+')','waypointMatches('+pin+')');
+   if(pin==='poi')edit('if ('+near+')','if (waypointMatches(poi))');
+ }
  html=html.replace(/<!-- Center Crosshair -->\s*<svg id="reticle"[\s\S]*?<\/svg>/,'')
           .replace(/  #reticle \{[^}]*\}/,'');
  edit("  if (e.button !== 0 || !downPos) return;",`  if(e.button!==0)return;

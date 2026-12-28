@@ -1,6 +1,7 @@
 use super::*;
 use std::net::{Ipv4Addr, TcpListener, TcpStream};
 use std::sync::atomic::AtomicUsize;
+use std::sync::mpsc;
 use std::time::Instant;
 
 const REQUEST_LIMIT: usize = 2 * 1024 * 1024;
@@ -20,6 +21,7 @@ pub(super) struct Session {
     attempts: Mutex<Attempts>,
     active: AtomicBool,
     clients: AtomicUsize,
+    pending: Mutex<std::collections::HashMap<usize, mpsc::Sender<String>>>,
     worker: Mutex<Option<std::thread::JoinHandle<()>>>,
 }
 
@@ -44,6 +46,7 @@ impl Session {
             }),
             active: AtomicBool::new(true),
             clients: AtomicUsize::new(0),
+            pending: Mutex::new(std::collections::HashMap::new()),
             worker: Mutex::new(None),
         })
     }
@@ -78,6 +81,7 @@ impl Session {
     }
     fn stop(&self) {
         self.active.store(false, Ordering::SeqCst);
+        self.pending.lock().unwrap().clear();
         if let Some(thread) = self.worker.lock().unwrap().take() {
             let _ = thread.join();
         }
@@ -422,28 +426,53 @@ fn handle(
             }
         };
         if method == "POST" {
-            let Ok(inc) = serde_json::from_slice(&body) else {
+            let Ok(inc) = serde_json::from_slice::<serde_json::Value>(&body) else {
                 return deny(&mut stream);
             };
+            let run = active_run(&cur).to_owned();
+            if !same_run(&cur, &inc) {
+                return write_http_response(&mut stream, "409 Conflict", "text/plain", b"profile", "");
+            }
+            // Validate under the same lock as profile writes. Only the active
+            // desktop may commit this delta: it also sees pending note edits,
+            // manual exclusions and queued saves absent from the file.
+            if !notes_match(&cur, &inc) {
+                return write_http_response(&mut stream, "409 Conflict", "text/plain", b"notes", "");
+            }
             if !merge_progress(&mut cur, &inc) {
                 return deny(&mut stream);
             }
+            drop(_write);
             if !session.active.load(Ordering::SeqCst) {
                 return deny(&mut stream);
             }
-            if vault::save(&shared.app_data_dir, &cur.to_string()).is_err() {
-                return write_http_response(
-                    &mut stream,
-                    "500 Error",
-                    "text/plain",
-                    b"Save failed",
-                    "",
-                );
+            static NEXT: AtomicUsize = AtomicUsize::new(1);
+            let request = NEXT.fetch_add(1, Ordering::Relaxed);
+            let (tx, rx) = mpsc::channel();
+            session.pending.lock().unwrap().insert(request, tx);
+            let now = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_millis() as u64;
+            let event = serde_json::json!({"request":request,"run":run,"delta":inc,"expires":now+4500});
+            let reply = app.emit("leonida-progress-sync", event).ok()
+                .and_then(|_| rx.recv_timeout(Duration::from_secs(5)).ok());
+            session.pending.lock().unwrap().remove(&request);
+            match reply.as_deref() {
+                Some("ok") => (),
+                Some("profile") => return write_http_response(&mut stream, "409 Conflict", "text/plain", b"profile", ""),
+                Some("notes") => return write_http_response(&mut stream, "409 Conflict", "text/plain", b"notes", ""),
+                _ => return write_http_response(&mut stream, "503 Unavailable", "text/plain", b"Sync not confirmed", ""),
             }
-            let _ = app.emit("leonida-progress-sync", inc);
+            let _read = shared.progress_lock.lock().unwrap();
+            let Some(saved) = fs::read(shared.app_data_dir.join("progreso.json")).ok()
+                .and_then(|bytes| serde_json::from_slice::<serde_json::Value>(&bytes).ok()) else {
+                return write_http_response(&mut stream, "500 Error", "text/plain", b"Cannot read progress", "");
+            };
+            if active_run(&saved) != run || !session.active.load(Ordering::SeqCst) {
+                return write_http_response(&mut stream, "409 Conflict", "text/plain", b"profile", "");
+            }
+            cur = saved;
         }
         // Never send credentials, cloud links, other profiles, local paths or photos.
-        let view = serde_json::json!({"ok":true,"found":cur["found"],"notes":cur["notes"],"markers":cur["markers"]});
+        let view = serde_json::json!({"ok":true,"run":active_run(&cur),"found":cur["found"],"notes":cur["notes"],"markers":cur["markers"]});
         return write_http_response(
             &mut stream,
             "200 OK",
@@ -528,6 +557,37 @@ fn allowed_data(name: &str) -> bool {
         _ => false,
     }
 }
+#[tauri::command]
+pub(super) fn finish_lan_progress(state: State<'_, Arc<SharedApp>>, request: usize, outcome: String) {
+    if let Some(host) = state.lan_host.lock().unwrap().as_ref() {
+        if let Some(tx) = host.pending.lock().unwrap().remove(&request) {
+            let _ = tx.send(outcome);
+        }
+    }
+}
+fn active_run(profile: &serde_json::Value) -> &str {
+    profile["activeRun"].as_str().filter(|id| !id.is_empty()).unwrap_or("default")
+}
+fn same_run(profile: &serde_json::Value, inc: &serde_json::Value) -> bool {
+    match inc.get("run") {
+        Some(id) => id.as_str() == Some(active_run(profile)),
+        // Pre-2.2.6 clients have no run ID. They can only add to the
+        // original profile before any additional playthroughs exist.
+        None => active_run(profile) == "default"
+            && profile["otherRuns"].as_object().is_none_or(|runs| runs.is_empty()),
+    }
+}
+fn notes_match(profile: &serde_json::Value, inc: &serde_json::Value) -> bool {
+    let Some(notes) = inc["notes"].as_object() else { return false };
+    notes.iter().all(|(id, next)| {
+        let prior = &inc["prior"][id];
+        let current = &profile["notes"][id];
+        // A missing key is never a deletion. Null explicitly removes a
+        // previously observed string. Repeating a lost response is safe.
+        (next.is_string() || (next.is_null() && prior.is_string()))
+            && (current == prior || current == next)
+    })
+}
 fn merge_progress(cur: &mut serde_json::Value, inc: &serde_json::Value) -> bool {
     use serde_json::json;
     use std::collections::HashSet;
@@ -576,10 +636,14 @@ fn merge_progress(cur: &mut serde_json::Value, inc: &serde_json::Value) -> bool 
         return false;
     };
     for (id, v) in notes {
-        if !valid(id) || !v.as_str().is_some_and(|s| s.len() <= 16384) {
+        if !valid(id) || !(v.is_null() || v.as_str().is_some_and(|s| s.len() <= 16384)) {
             return false;
         }
-        map.insert(id.clone(), v.clone());
+        if v.is_null() {
+            map.remove(id);
+        } else {
+            map.insert(id.clone(), v.clone());
+        }
     }
     let Some(pins) = cur["markers"].as_array_mut() else {
         return false;
@@ -807,6 +871,31 @@ mod tests {
             assert_eq!(h.pair(b""), 401)
         }
         assert_eq!(h.pair(h.pin.as_bytes()), 429);
+    }
+    #[test]
+    fn progress_bound_to_current_run() {
+        let legacy = json!({});
+        let a = json!({"activeRun":"A","otherRuns":{"B":{}}});
+        let b = json!({"activeRun":"B","otherRuns":{"A":{}}});
+        assert!(same_run(&legacy, &json!({})));
+        assert!(same_run(&legacy, &json!({"run":"default"})));
+        assert!(!same_run(&a, &json!({})));
+        assert!(same_run(&a, &json!({"run":"A"})));
+        assert!(!same_run(&b, &json!({"run":"A"})));
+        assert!(!same_run(&json!({"otherRuns":{"A":{}}}), &json!({})));
+    }
+    #[test]
+    fn phone_note_changes_require_original_value() {
+        let mut profile = json!({"notes":{"a":"old","b":"untouched"},"trackedV2":{"excluded":["c"]}});
+        let delete = json!({"notes":{"a":null},"prior":{"a":"old"},"found":[],"markers":[]});
+        assert!(!notes_match(&profile, &json!({"notes":{"a":null}})));
+        assert!(!notes_match(&profile, &json!({"notes":{"a":"overwrite"}})));
+        assert!(!notes_match(&json!({"notes":{"a":"new"}}), &delete));
+        assert!(notes_match(&profile, &delete));
+        assert!(merge_progress(&mut profile, &delete));
+        assert_eq!(profile["notes"], json!({"b":"untouched"}));
+        assert_eq!(profile["trackedV2"]["excluded"], json!(["c"]));
+        assert!(notes_match(&profile, &delete));
     }
     #[test]
     fn additions_only() {

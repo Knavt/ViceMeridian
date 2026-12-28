@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "revision": 9,
-  "digest": "9fa8a1a2634c89cff54e2c60a0dbe64609056face46d57d42fbabfea4daa95b5",
+  "revision": 10,
+  "digest": "500827dd72d0a1648406b367c1e8d4d706a2c4965a209d205a145cf80d4783e0",
   "compat": "4482cc731ae4b8fbbf102283f23968a8f4363c127db350273d1215e00a6b9cd8",
   "points": 12217,
   "categories": 70,
-  "bytes": 2498110,
-  "sha256": "12295d74e635e6da651c7080fba303623ffe6e08ed71ef3fba198bae51439050"
+  "bytes": 2498979,
+  "sha256": "d0b77448706893d9e5ccadc3cdb7f36c273ceb6fcf2c7406f0fa83eb774d967a"
 }

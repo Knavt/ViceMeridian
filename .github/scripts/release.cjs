@@ -48,6 +48,16 @@ function releaseNotes(repo, tag, sha, runId) {
   const prefix = download + '/ViceMeridian-' + tag.slice(1);
   return [
     '**Windows x64**  ·  [Setup](' + prefix + '-Setup.exe)  ·  [Portable ZIP](' + prefix + '-Portable.zip)  ·  [SHA-256](' + download + '/SHA256SUMS.txt)',
+    ...(tag === 'v2.2.6' ? [
+      '### Что нового в 2.2.6',
+      [
+        '- Панель карты учитывает фильтры и применяет F7 и F8 к свежему результату поиска. Радар пропускает собранные выпуски карточек. Поиск двери по коду сохраняет выбранные категории.',
+        '- После отказа игры GPS можно поставить повторно. Переключение на соседнюю метку больше не снимает предыдущую по ошибке.',
+        '- Защитили прохождения от записи с телефона после смены профиля. Исправили удаление заметок и перенос личных меток через резервную копию.',
+        '- В базе 10 исправлены русские названия четырёх пролётов, парковки и прыжка, а также район карточки Хесуса де Фуэнте.'
+      ].join('\n'),
+      '**In 2.2.6** · Fixed panel selection, GPS retries, nearby targets, filters and card radar. Protected profile switching and note updates over LAN. Preserved personal pins on import. Includes database 10 with seven marker corrections.'
+    ] : []),
     ...(tag === 'v2.2.5' ? [
       '### Что нового в 2.2.5',
       [

@@ -136,6 +136,11 @@ function unpack(b){
  assert.equal(await page.locator('#filters-badge').textContent(),'102');
  // This reviewed door belongs to a cottage. Locating it must not enable
  // every building. Exercise both the category and the global actions.
+ await page.locator('#search').fill('7304');
+ await page.locator('#search-results .sr-item').filter({hasText:'Неувядающие листья'}).first().click();
+ assert.equal(await page.locator('#filters-badge').textContent(),'102');
+ assert.equal(await page.locator('.fd-cat[data-cat=lugares] .fd-cat-toggle').getAttribute('aria-pressed'),'false');
+ await page.locator('#search').fill('');
  await page.evaluate(()=>window.receivers['leonida-live']({payload:{hasPos:true,updatedAt:Date.now(),x:-1880.7,y:7020.8,z:63.5}}));
  // The global search skips reference locations, so the nearest tracked
  // candidate here is a bunker door, another cross-layer code.
@@ -325,6 +330,21 @@ function unpack(b){
  await page.locator('.vma-tabs button').filter({hasText:'Транспорт'}).first().click();
  await page.locator('.vma-name').first().click();
  await page.screenshot({path:path.join(pathOut,'beta3-vehicle.png')});
+ // These two records are alternative locations of the same edition.
+ for(const done of [false,true]){
+   await page.evaluate(done=>sessionStorage.setItem('testProfile',JSON.stringify({
+     lang:'ru',onboarded:true,cats:['og6_card'],hideFound:true,
+     betaV1:{subFilters:[['og6_card','allLocations']]},
+     found:done?['og6_card-right-wing-004']:[]
+   })),done);
+   await page.reload();
+   await page.waitForFunction(()=>!!window.receivers['leonida-live']);
+   await page.evaluate(()=>window.receivers['leonida-live']({payload:{
+     hasPos:true,live:true,updatedAt:Date.now(),x:-468.424,y:1236.2,z:3.7
+   }}));
+   const radar=page.locator('#prox-radar.show .pr-name').filter({hasText:'Правое Крыло'});
+   assert.equal(await radar.count(),done?0:1);
+ }
  assert.deepEqual(errors,[]);
  console.log('PASS panel, search, GPS, mark, filters, overview, selection, Escape, preview.');
  }finally{await browser.close()}

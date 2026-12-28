@@ -1,5 +1,12 @@
 # ViceMeridian
 
+## 2.2.6 · Windows x64
+
+- Keep panel actions aligned with the latest filtered search. Preserve cross-category code filters and skip completed card editions in the radar.
+- Retry failed GPS commands and distinguish adjacent targets.
+- Guard phone sync against profile changes, preserve deliberate note deletions, and retain personal marker heights and identities on import.
+- Database 10 corrects six Russian titles and one card district without changing marker IDs.
+
 ## 2.2.5 · Windows x64
 
 - Keep progress on one marker when a current pin has a note, photo, entrance or location check. Respect explicit unmarks and preserve edits on retired pins.

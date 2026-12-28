@@ -1779,6 +1779,7 @@ fn main() {
             lan::get_host_status,
             lan::start_lan_host,
             lan::stop_lan_host,
+            lan::finish_lan_progress,
             lan::set_host_auto_start,
             lan::open_firewall_port,
             win_get_bounds,

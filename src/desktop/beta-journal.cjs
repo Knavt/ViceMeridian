@@ -31,5 +31,8 @@ module.exports=source=>{
  source=source.replace("saveFound();updateProgressUI();","saveFound(false,false);updateProgressUI();");
  if(!source.includes("vmBlank=()=>({found"))throw Error('Journal hook');
  source=source.replace("vmBlank=()=>({found","vmBlank=()=>({betaV1:{},cats:null,tripAutoNext:true,found");
+ // A LAN save may have joined the write queue while the checkpoint was pending.
+ if(!source.includes("if(backup)await invoke('restore_checkpoint'"))throw Error('Profile write barrier');
+ source=source.replace("if(backup)await invoke('restore_checkpoint'", "await writeChain;\n   if(backup)await invoke('restore_checkpoint'");
  return source;
 };

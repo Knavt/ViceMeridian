@@ -8,12 +8,14 @@ async function lanSnapshot(path,body){
    const options={credentials:'same-origin',mode:'same-origin',cache:'no-store',redirect:'error',signal:ctrl.signal};
    if(body)Object.assign(options,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
    const r=await fetch(path,options);
+   if(r.status===409)throw Error(await r.text());
    if(!r.ok)throw Error('HTTP '+r.status);
    return await r.json();
  }finally{clearTimeout(timer)}
 }
 function lanValues(p){
  return {
+   run:p.run,
    found:Array.isArray(p.found)?p.found:[],
    markers:Array.isArray(p.markers)?p.markers:[],
    notes:p.notes&&typeof p.notes==='object'&&!Array.isArray(p.notes)?p.notes:{}
@@ -56,8 +58,16 @@ function vmLanStart(){
    explain.textContent=vt('Sync new finds, notes and pins before closing. Remove finds on the PC.|Перед закрытием отправьте находки, заметки и метки на ПК. Снимать отметки нужно на ПК.|关闭前同步发现、笔记和标记。请在电脑上取消标记。|Sincroniza hallazgos, notas y marcadores antes de cerrar. Desmárcalos en el PC.');
  };
  vmI.onChange(words);words();
- function message(fail){
+ function message(fail,reason){
    status.classList.toggle('err',fail);
+   if(reason==='profile'){
+     status.textContent=vt('Different PC profile. Switch back before syncing.|На ПК другое прохождение. Вернитесь на прежнее перед синхронизацией.|电脑已切换存档。请切回原存档再同步。|El PC cambió de partida. Vuelve a la anterior antes de sincronizar.');
+     return;
+   }
+   if(reason==='notes'){
+     status.textContent=vt('Note conflict. Copy your text before reloading.|Заметка изменилась на ПК. Скопируйте свой текст перед обновлением страницы.|笔记冲突。请在刷新前复制文字。|La nota cambió en el PC. Copia tu texto antes de recargar.');
+     return;
+   }
    status.textContent=fail?vt('No connection to PC|Нет связи с ПК|电脑未连接|Sin conexión al PC'):
     vt('Progress synced|Прогресс синхронизирован|进度已同步|Progreso sincronizado');
  }
@@ -86,21 +96,31 @@ function vmLanStart(){
    try{
      let remote;
      if(manual&&started!==previous){
+       if(!lanBaseline?.run)throw Error('profile');
        // Only additions and edited notes go to the merge endpoint. Reposting
        // unchanged legacy pins without IDs would duplicate the PC markers.
        const [initial,notes,pins]=JSON.parse(previous);
        const prior=new Set(initial),known=new Set(pins.map(p=>JSON.stringify(p)));
+       const keys=[...new Set([...Object.keys(notes),...Object.keys(userNotes)])].filter(id=>userNotes[id]!==notes[id]);
        const payload={
+         run:lanBaseline.run,
          found:[...foundSet].filter(id=>!prior.has(id)),
-         notes:Object.fromEntries(Object.entries(userNotes).filter(([id,note])=>note!==notes[id])),
+         prior:Object.fromEntries(keys.map(id=>[id,notes[id]??null])),
+         notes:Object.fromEntries(keys.map(id=>[id,userNotes[id]??null])),
          markers:customMarkers.filter(p=>!known.has(JSON.stringify(p)))
        };
        remote=await lanSnapshot('/api/progress',payload);
        if(!remote.ok)throw Error('Sync failed');
      }else remote=await lanSnapshot('/api/progress');
+     if(lanBaseline&&remote.run!==lanBaseline.run)throw Error('profile');
      if(current()===started&&document.activeElement?.id!=='ic-note-input')apply(remote);
+     else if(manual&&started!==previous){
+       // Retain edits made while awaiting the response and compare them to
+       // the submitted text on the next sync, not to the older baseline.
+       previous=started;lanBaseline=lanValues(remote);
+     }
      if(manual||status.classList.contains('err'))message(false);
-   }catch{message(true)}
+   }catch(e){message(true,e?.message)}
    finally{busy=false;button.disabled=false}
  }
  button.onclick=()=>refresh(true);
