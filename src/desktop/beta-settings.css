@@ -30,12 +30,17 @@
 .vmx .vmb-game .row>label{flex:1;min-width:160px}
 .vmx .vmb-game .vmp-options>label{flex:initial;min-width:auto}
 .vmx #settings-modal .vm-support{
- display:flex;align-items:center;gap:9px;width:100%;min-height:44px;margin:10px 0 14px;
- padding:9px 12px;color:var(--vm-text);background:#ff86ab0d;border:1px solid #ff86ab47;text-align:left;overflow-wrap:anywhere
+ display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0 14px;
+ padding:10px 12px;color:var(--vm-text);background:#ff86ab0d;border:1px solid #ff86ab47;border-radius:10px
 }
-.vmx .vm-support span:first-child{color:#ff94b6;font-size:18px;line-height:1}
-.vmx .vm-support small{margin-left:auto;white-space:nowrap;color:var(--vm-quiet);font-size:12px}
-.vmx #settings-modal .vm-support:is(:hover,:focus-visible){background:#ff86ab1a;border-color:#ff94b6}
+.vmx .vm-support strong{margin-right:auto;font-size:14px;overflow-wrap:anywhere}
+.vmx .vm-support strong::before{content:"♥";color:#ff94b6;font-size:17px;margin-right:8px}
+.vmx #settings-modal .vm-support button{min-height:36px;padding:7px 10px;white-space:nowrap}
+.vmx #settings-modal .vm-support button:is(:hover,:focus-visible){background:#ff86ab1a;border-color:#ff94b6}
+@media(max-width:520px){
+ .vmx .vm-support strong{width:100%}
+ .vmx .vm-support button{flex:1 0 auto}
+}
 .vmx .vm-fold{border-top:1px solid #ffffff24;padding:10px 0 0}
 .vmx .vm-fold summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--vm-quiet)}
 .vmx .vm-fold summary:hover{color:var(--mint)}

@@ -1,5 +1,9 @@
 # ViceMeridian
 
+## 2.2.8 · Windows x64
+
+- Choose between [Lava.top](https://app.lava.top/vicemeridian) and [Hipolink](https://hipolink.net/vicemeridian) under Settings → General → Support me.
+
 ## 2.2.7 · Windows x64
 
 - Added a [Support me](https://app.lava.top/vicemeridian) button to Settings → General in English, Russian, Simplified Chinese and Spanish. It opens Lava.top in your browser.

@@ -8,7 +8,8 @@
  for(const [code,label] of Object.entries(expected)){
   document.getElementById('set-lang-'+code).click();
   const support=vmDlg.querySelector('#set-tab-lang .vm-support');
-  check(support?.offsetWidth>0&&support.textContent.includes(({en:'Support me',ru:'Поддержите меня',zh:'支持我',es:'Apóyame'})[code]),'support button '+code);
+  check(support?.offsetWidth>0&&support.textContent.includes(({en:'Support me',ru:'Поддержите меня',zh:'支持我',es:'Apóyame'})[code]),'support title '+code);
+  check([...support.querySelectorAll('button')].map(b=>b.textContent).join('|')==='Lava.top ↗|Hipolink ↗','support providers '+code);
   if(code==='ru'){
     check(document.querySelector('#act-center span').textContent==='Центрировать','center');
     check(document.getElementById('btn-layers').dataset.tip==='Слои карты','layers');

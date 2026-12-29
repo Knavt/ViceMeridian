@@ -5,7 +5,8 @@
   Plan a route through Leonida, send the next stop to GPS and see exactly what’s left in each playthrough.</p>
   <p><a href="https://github.com/Knavt/ViceMeridian/releases/latest"><strong>Download for Windows x64</strong></a> · <a href="#first-run">First run</a> · <a href="#controls">Controls</a> · <a href="docs/start-ru.md"><strong>Инструкция на русском</strong></a></p>
   <p>English &nbsp; / &nbsp; Русский &nbsp; / &nbsp; 简体中文 &nbsp; / &nbsp; Español</p>
-  <p>💗 <a href="https://app.lava.top/vicemeridian"><strong>Support me · Поддержите меня · 支持我 · Apóyame</strong></a> · Lava.top</p>
+  <p>💗 <strong>Support me · Поддержите меня · 支持我 · Apóyame</strong><br>
+  <a href="https://app.lava.top/vicemeridian">Lava.top ↗</a> &nbsp; · &nbsp; <a href="https://hipolink.net/vicemeridian">Hipolink ↗</a></p>
 </div>
 
 [![A nine-stop trading card route through Vice City. The next leg is highlighted in mint and the full itinerary is on the right.](docs/screens/route-22.jpg)](docs/screens/route-22.jpg)

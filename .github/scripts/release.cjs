@@ -48,6 +48,12 @@ function releaseNotes(repo, tag, sha, runId) {
   const prefix = download + '/ViceMeridian-' + tag.slice(1);
   return [
     '**Windows x64**  ·  [Setup](' + prefix + '-Setup.exe)  ·  [Portable ZIP](' + prefix + '-Portable.zip)  ·  [SHA-256](' + download + '/SHA256SUMS.txt)',
+    ...(tag === 'v2.2.8' ? [
+      '### Что нового в 2.2.8',
+      'В разделе «Настройки → Основные → Поддержите меня» теперь можно выбрать Lava.top или Hipolink.',
+      '**In 2.2.8** · Choose Lava.top or Hipolink in Settings → General → Support me.',
+      '♥ **Support me · Поддержите меня · 支持我 · Apóyame**  \n[Lava.top](https://app.lava.top/vicemeridian) · [Hipolink](https://hipolink.net/vicemeridian)'
+    ] : []),
     ...(tag === 'v2.2.7' ? [
       '### Что нового в 2.2.7',
       'В разделе «Настройки → Основные» появилась кнопка «Поддержите меня». Она открывает Lava.top в браузере.',
