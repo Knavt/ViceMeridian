@@ -1,5 +1,9 @@
 # ViceMeridian
 
+## 2.2.7 · Windows x64
+
+- Added a [Support me](https://app.lava.top/vicemeridian) button to Settings → General in English, Russian, Simplified Chinese and Spanish. It opens Lava.top in your browser.
+
 ## 2.2.6 · Windows x64
 
 - Keep panel actions aligned with the latest filtered search. Preserve cross-category code filters and skip completed card editions in the radar.

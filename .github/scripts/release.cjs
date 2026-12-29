@@ -48,6 +48,12 @@ function releaseNotes(repo, tag, sha, runId) {
   const prefix = download + '/ViceMeridian-' + tag.slice(1);
   return [
     '**Windows x64**  ·  [Setup](' + prefix + '-Setup.exe)  ·  [Portable ZIP](' + prefix + '-Portable.zip)  ·  [SHA-256](' + download + '/SHA256SUMS.txt)',
+    ...(tag === 'v2.2.7' ? [
+      '### Что нового в 2.2.7',
+      'В разделе «Настройки → Основные» появилась кнопка «Поддержите меня». Она открывает Lava.top в браузере.',
+      '**In 2.2.7** · Open Settings → General to support the project in your browser.',
+      '♥ [Support me · Поддержите меня · 支持我 · Apóyame](https://app.lava.top/vicemeridian)'
+    ] : []),
     ...(tag === 'v2.2.6' ? [
       '### Что нового в 2.2.6',
       [

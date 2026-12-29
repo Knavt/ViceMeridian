@@ -8,6 +8,13 @@ function vmSetupSettings(){
  document.getElementById('set-tab-btn-upd')?.remove();
  updates.classList.remove('set-panel');
  panel.append(updates);
+ const support=vb(panel,'',()=>invoke('open_external_url',{url:'https://app.lava.top/vicemeridian'}),'vm-support');
+ const heart=vx(support,'span','♥');
+ heart.setAttribute('aria-hidden','true');
+ const label=vx(support,'span');
+ vx(support,'small','Lava.top ↗');
+ const translateSupport=()=>label.textContent=vt('Support me|Поддержите меня|支持我|Apóyame');
+ translateSupport();vmI.onChange(translateSupport);
  const data=panel.querySelector('.fd-mini-btns');
  if(data){
    const label=data.previousElementSibling;

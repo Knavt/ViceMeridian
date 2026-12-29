@@ -10,6 +10,8 @@ assert.deepEqual(versionFor(27), {release:'2.2.3',version:22008});
 assert.deepEqual(versionFor(28), {release:'2.2.4',version:22009});
 assert.deepEqual(versionFor(29), {release:'2.2.5',version:22010});
 assert.deepEqual(versionFor(30), {release:'2.2.6',version:22011});
+assert.deepEqual(versionFor(31), {release:'2.2.7',version:22012});
+assert(releaseNotes('Knavt/ViceMeridian','v2.2.7','abc123',31).includes('https://app.lava.top/vicemeridian'));
 assert(newerThan('v2.2.6','v2.2.5'));
 assert.match(releaseNotes('Knavt/ViceMeridian','v2.2.6','abc123',30),/базе 10/);
 assert(newerThan('v2.2.5','v2.2.4'));
