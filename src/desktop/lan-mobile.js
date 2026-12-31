@@ -37,6 +37,14 @@ async function invoke(command,args){
      return;
    }
    case 'list_poi_photos':return [];
+   case 'export_settings':{
+     const download=document.createElement('a');
+     download.href=URL.createObjectURL(new Blob([args.json],{type:'application/json'}));
+     download.download='ViceMeridian-filters.json';
+     document.body.append(download);download.click();download.remove();
+     setTimeout(()=>URL.revokeObjectURL(download.href),30000);
+     return true;
+   }
    case 'marker_state':case 'read_component':case 'preview_status':return null;
    case 'get_live_state':return lanSnapshot('/api/pos');
    case 'set_waypoint':return {live:player.live,...await lanSnapshot('/api/waypoint',args)};

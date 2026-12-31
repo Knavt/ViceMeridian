@@ -15,10 +15,16 @@ const old=load(1),now=load(2);
 const duplicates=Object.entries(rev.duplicates);
 assert.equal(duplicates.length,1071);
 const sites=Object.entries(rev.sites);
-assert.equal(sites.length,658);
+assert.equal(sites.length,660);
+const documentedSites=readFileSync(new URL('../../docs/reviewed-sites.tsv',import.meta.url),'utf8').trim()
+ .split(/\r?\n/).slice(1).map(line=>line.split('\t'));
+assert.equal(documentedSites.length,sites.length);
+assert.deepEqual(new Map(documentedSites),new Map(sites));
 assert.equal(now.byId.get('og6_public-transport-012').r,'Condado de Kelly');
 assert.equal(now.byId.get('og6_public-transport-014').r,'Condado de Lummox');
 for(const [id,primary] of [
+ ['og6_vehicle-spawn-029','og6_standout-vehicle-290'],
+ ['og6_cocaine-flamingo-022','og6_cocaine-flamingo-020'],
  ['miss_cap2_dwnply_car','uveh_schutzen_mis_club_viral_video_pr_-464_1741'],
  ['miss_cap2_sfb1000','uveh_sfb1000_mis_club_heli_preset1_-1117_1211'],
  ['miss_cap4_tempesta_raul','uveh_tempesta_mis_robber_gtvhcl_after_-1825_442']

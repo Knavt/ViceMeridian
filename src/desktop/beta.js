@@ -143,7 +143,7 @@ function vmBetaGame(main){
    b.setAttribute('aria-pressed',!!cfg[key]);
  }
  const actions=vr(game);
- toggle(actions,'enabled',cfg.enabled?'Disconnect|Отключить|断开|Desconectar':'Connect|Подключить|连接|Conectar');
+ toggle(actions,'enabled','VISE connection|Связь с VISE|连接 VISE|Conexión con VISE');
  toggle(actions,'blips','Pins|Метки|标记|Puntos');
  toggle(actions,'controls','Controls|Управление|控制|Controles');
  toggle(actions,'alerts','Alerts|Оповещения|提醒|Avisos');

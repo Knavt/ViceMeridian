@@ -68,6 +68,8 @@ const db=get('vm-database-check'),reload=get('vm-database-apply');
 assert.deepEqual(calls,[]);
 assert.equal(check['aria-label'],'Проверить приложение');
 assert.equal(db['aria-label'],'Проверить базу');
+assert.equal(check.textContent,check['aria-label']);
+assert.equal(db.textContent,db['aria-label']);
 assert(getApp.hidden&&apply.hidden&&reload.hidden);
 await Promise.all([db.onclick(),db.onclick()]);
 assert.deepEqual(calls.map(c=>c[0]),['check_database']);

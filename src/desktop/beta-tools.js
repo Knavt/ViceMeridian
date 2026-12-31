@@ -285,7 +285,6 @@ function vmBetaPresets(main,draft=()=>vmCriteria){
  });
  const picker=vx(group,'input');picker.type='file';picker.accept='.json,application/json';picker.hidden=true;
  vb(transfer,vt('Import JSON|Импорт JSON|导入 JSON|Importar JSON'),()=>picker.click());
- vb(transfer,vt('Visits and alerts|Посещения и уведомления|访问和通知|Visitas y avisos'),()=>vmOpen('tools'));
  picker.onchange=async()=>{
    const file=picker.files?.[0];if(!file)return;picker.value='';
    try{
@@ -324,7 +323,7 @@ function vmBetaPresets(main,draft=()=>vmCriteria){
      action('✎','Rename|Переименовать|重命名|Renombrar',()=>{
        apply.hidden=true;const edit=vx(null,'input');apply.after(edit);edit.value=item.name;edit.maxLength=42;edit.focus();edit.select();
        edit.onkeydown=e=>{
-         if(e.key==='Escape'){e.preventDefault();e.stopPropagation();render()}
+         if(e.key==='Escape'){e.preventDefault();e.stopPropagation();edit.onblur=null;render()}
          if(e.key==='Enter'&&!e.isComposing){e.preventDefault();edit.blur()}
        };
        edit.onblur=()=>{

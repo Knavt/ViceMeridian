@@ -28,7 +28,11 @@ let vmRestorePanel=null;
 function vmDetachPanel(){
  if(vmRestorePanel){vmRestorePanel();vmRestorePanel=null}
 }
-vmDlg.addEventListener('close',()=>{if(!vmDlg.open)vmDetachPanel()});
+vmDlg.addEventListener('close',()=>{
+ if(vmDlg.open)return;
+ vmDetachPanel();
+ if(selectedPoi)showMissionHint(selectedPoi);
+});
 function vmOpen(page,title){
  vmDetachPanel();
  vmPage=page;vmDlg.replaceChildren();
@@ -50,7 +54,13 @@ function vmOpen(page,title){
  if(!title)Promise.resolve(({filters:vmFilters,stats:vmStats,history:vmHistory,goals:vmGoals,profiles:vmProfiles,setup:vmSetup,account:vmAccount,imports:vmImports,album:vmAlbum,story:vmStory,tools:vmBetaTools,general:vmSettingsPanel,host:vmSettingsPanel})[page](main)).catch(vmError);
  return main;
 }
-window.addEventListener('keydown',e=>{if(vmDlg.open){e.stopImmediatePropagation();if(e.code==='Escape'){e.preventDefault();vmDlg.close()}}},true);
+// Give inputs first refusal on Enter and Escape, then stop map shortcuts.
+function vmDialogKey(e){
+ e.stopImmediatePropagation();
+ if(e.key==='Escape'&&!e.defaultPrevented&&!e.isComposing){e.preventDefault();vmDlg.close()}
+}
+vmDlg.addEventListener('keydown',vmDialogKey);
+window.addEventListener('keydown',e=>{if(vmDlg.open&&!e.composedPath().includes(vmDlg))vmDialogKey(e)},true);
 vmDlg.addEventListener('click',e=>{if(e.target===vmDlg){const r=vmDlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)vmDlg.close()}});
 const vmFav=new Set(),vmModes=new WeakMap(),vmAreas=new WeakMap();
 let vmCriteria=disk.focusV1||{},vmHasFilter=Object.values(vmCriteria).some(Boolean);
@@ -563,10 +573,17 @@ function initSuite(){
  initQuickFound();
  initCategoryActions();
  checkSettings();
+ missionKeys=missionJournalKeys(poiItems,vmStoryChapters,vmStoryExtras);
  vmPoints=new Map(poiItems.map(p=>[p.id,p]));for(const id of disk.favorites||[])vmFav.add(canonical(id));if(vmHasFilter){pinVersion++;markRenderDirty()}vmPrevious=new Set(foundSet);
  const f=vb(null,'',()=>vmOpen('filters'),'vmx-link');f.id='vmx-filter';document.getElementById('fd-close').before(f);
  const stats=document.querySelector('.fd-prog-row');stats.setAttribute('role','button');stats.tabIndex=0;
- stats.title=vt(vmTabs.stats)+' · 100%';stats.onclick=()=>vmOpen('stats');stats.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stats.click()}};
+ function captions(){
+   stats.title=vt(vmTabs.stats)+' · 100%';
+   document.getElementById('clock').title=vt('Switch lighting · Auto / Day / Night|Освещение · Авто / День / Ночь|切换光照 · 自动 / 白天 / 夜晚|Iluminación · Automática / Día / Noche');
+   document.getElementById('live-pill').title=vt('Show player or connect GPS|Показать игрока или подключить GPS|显示玩家或连接 GPS|Mostrar jugador o conectar GPS');
+ }
+ captions();vmI.onChange(captions);
+ stats.onclick=()=>vmOpen('stats');stats.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stats.click()}};
  let cursor=-1;
  searchEl.addEventListener('input',()=>{cursor=-1});
  searchEl.addEventListener('keydown',e=>{

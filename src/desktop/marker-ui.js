@@ -1,5 +1,6 @@
 import nativeIcons from './native-icons.js';
 import {assignSymbols,symbolCanvas,symbolColor,displaySymbol} from './symbols.js';
+import {assignFilterIcons,golfIcons} from './filter-groups.js';
 const REF_BASE=DATA_BASE+'refs/';
 
 let symbolSources;
@@ -18,13 +19,8 @@ function vmDesktopSymbols(categories,items){
   // separate atlas entries. Request both from the shared HUD palette.
   const tow={id:'og6_towatm'};
   const sources=assignSymbols({categories:[...categories,tow],items},nativeIcons);
-  const atm=categories.find(c=>c.id==='atms');
-  for(const option of atm?.subfilters||[])option.icon=option.id==='atm_towable'?tow.icon:atm.icon;
-  for(const p of items)if(p.c==='atms'&&p.sf==='atm_towable'){
-    p.ic=tow.icon;
-    p.fill=tow.color;
-  }
-  return sources;
+  assignFilterIcons(categories,items,tow);
+  return Object.assign(sources,golfIcons);
 }
 function vmOrderAtmPins(rows,selected,hovered){
   // Stable partition in ATM slots only. Leave other layers, clusters and

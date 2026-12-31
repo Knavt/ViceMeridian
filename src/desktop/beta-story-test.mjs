@@ -6,6 +6,7 @@ import {merge,applyRevision} from './collections.mjs';
 import {installPack} from './packs.mjs';
 import {readOpenJsav} from './open-jsav.mjs';
 import {previewSaveImport} from './save-import.mjs';
+import {missionHint,missionJournalKeys} from './mission-hints.mjs';
 
 const read=path=>readFileSync(new URL(path,import.meta.url));
 const {pois,catalog}=JSON.parse(brotliDecompressSync(read('../../updates/map-db.br')));
@@ -23,6 +24,37 @@ const {vmStoryChapters:chapters,vmStoryExtras:extras,vmStoryOperations:ops,vmSto
 assert.equal(chapters.length,5);
 assert.equal(new Set(chapters.flat().map(([id])=>id)).size,101);
 assert.equal(extras.length,32);
+const keys=missionJournalKeys(pois.items,chapters,extras);
+assert.equal(keys.size,105);
+assert.equal(keys.get('v_0x62131f35_-1783_-1913'),'m62131f35');
+for(const [id,key] of keys){
+  const rows=key.startsWith('m')?chapters.flat():extras;
+  assert.equal(byId.get(id).n,rows.find(r=>r[0]===key.slice(1))[1].split('|')[0]);
+}
+const flags=new Set();
+const message=(id,done=false)=>missionHint(byId.get(id),flags,done).split('|')[1];
+assert.match(message('og6_easter-egg-123'),/блокнот/);
+flags.add('og6_easter-egg-127');
+assert.match(message('og6_easter-egg-123'),/Гараж уже отмечен/);
+assert.doesNotMatch(message('og6_random-event-922'),/Гараж|Шахта/);
+flags.add('og6_random-event-687');
+assert.match(message('og6_random-event-922'),/Шахта уже отмечена/);
+assert.match(message('og6_random-event-1133'),/Зак пропал/);
+assert.match(message('og6_clothing-pickups-094'),/гардероб/);
+assert.equal(missionHint(byId.get('og6_random-event-1118'),flags),'');
+assert.equal(missionHint(byId.get('miss_cap2_gil_pistol'),flags),'');
+assert.equal(missionHint({id:'og6_easter-egg-123',c:'pin'},flags),'');
+assert.match(message('v_0x62131f35_-1783_-1913',true),/журнале/);
+assert.doesNotMatch(message('v_0x62131f35_-1783_-1913'),/журнале/);
+for(const p of pois.items){
+  if(/^v_0x(8b35b6cc|5c00d590)_/.test(p.id))assert(!keys.has(p.id));
+  for(const text of [missionHint(p,flags),missionHint(p,new Set(),keys.has(p.id))]){
+    if(!text)continue;
+    assert.equal(text.split('|').filter(s=>s.trim()).length,4,p.id);
+  }
+}
+assert.deepEqual([...flags],['og6_easter-egg-127','og6_random-event-687']);
+console.log('Mission hints:',pois.items.filter(p=>missionHint(p,flags)).length,'markers,',keys.size,'journal links');
 for(const [id,name] of [...chapters.flat(),...extras]){
   assert.match(id,/^[a-f0-9]{8}$/);
   assert.equal(name.split('|').filter(s=>s.trim()).length,4);

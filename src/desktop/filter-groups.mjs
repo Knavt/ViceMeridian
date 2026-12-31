@@ -101,3 +101,27 @@ export function addFilterGroups(categories,items){
  atm.subfilters=[standard,towable];
  categories.splice(categories.indexOf(tow),1);
 }
+
+// Two of the three courses also belong to a landmark layer. Use one flag
+// for the mini-golf filter and its pins without changing either membership.
+const golfColor='#9eb6f4',golfFile='mini-golf-'+golfColor.slice(1)+'.svg';
+export const golfIcons={
+ [golfFile]:'data:image/svg+xml;base64,'+btoa(
+   '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 32 32" stroke="#101626" stroke-width="2.3" stroke-linejoin="round" fill="'+golfColor+'">'+
+   '<ellipse cx="15" cy="25" rx="13" ry="5"/><path d="M11 25V2L29 8 15 14V25Z"/><circle cx="22" cy="21" r="3.5" fill="white"/></svg>')
+};
+export function assignFilterIcons(categories,items,tow){
+ const atm=categories.find(c=>c.id==='atms');
+ if(tow)for(const s of atm?.subfilters||[])s.icon=s.id==='atm_towable'?tow.icon:atm.icon;
+ const golf=categories.find(c=>c.id==='arcades')?.subfilters?.find(s=>s.id==='mini_golf');
+ if(golf)golf.icon=golfFile;
+ for(const p of items){
+   if(tow&&p.c==='atms'&&p.sf==='atm_towable'){
+     p.ic=tow.icon;
+     p.fill=tow.color;
+   }else if(golf&&(p.c==='arcades'&&p.sf===golf.id||p.extraCat==='arcades'&&p.alsoSf===golf.id)){
+     p.ic=golfFile;
+     p.fill=golfColor;
+   }
+ }
+}

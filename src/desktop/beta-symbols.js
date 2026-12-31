@@ -79,6 +79,7 @@ function vmBetaSprite(p){
   const category=p?.c;
   const base=vmBetaSpriteLayers.get(category);
   if(!base)return '';
+  if(p.extraCat==='arcades'&&p.alsoSf==='mini_golf')return 'blip_activity_golf';
   const id=typeof p.id==='string'?p.id:'';
   const source=id.startsWith('og6_')?id:p.alt?.id;
   const type=typeof source==='string'&&source.startsWith('og6_')?source.slice(4).replace(/-\d+$/,''):id;

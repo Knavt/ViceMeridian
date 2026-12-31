@@ -1,5 +1,14 @@
 # ViceMeridian
 
+## Unreleased
+
+- The three mini-golf courses use the same flag in the filter and on the map.
+- Mission cards explain when to skip an earlier clue, a finished mission or a missed pickup. Journal entries and map progress stay separate.
+- Database 11 adds 39 GPS heights, corrects the 3D pin at Frontier Adventure Golf and merges duplicate Grotti RSX and flamingo locations. Existing links still work.
+- A stale GPS reading after a pause no longer replaces a newly set destination or restores a cleared one.
+- The account form has a single submit button. Closing settings during sign-in keeps the window closed.
+- Enter saves a filter preset. Escape cancels a rename. Preset export also works in the paired phone browser.
+
 ## 2.2.8 · Windows x64
 
 - Choose between [Lava.top](https://app.lava.top/vicemeridian) and [Hipolink](https://hipolink.net/vicemeridian) under Settings → General → Support me.

@@ -12,6 +12,21 @@ const section=(text,start,end)=>{
 };
 const noop=()=>{},id='miss_cap2_candy_bat',ids=new Set([id]);
 const desktop=read('progress.js'),mobile=read('lan-mobile.js');
+{
+ const blobUrl='blob:presets',json='{"type":"ViceMeridian.filters","version":1,"views":[]}';
+ let saved,downloaded,removed,cleanup,revoked;
+ const ctx=createContext({
+   Blob,URL:{createObjectURL:b=>{saved=b;return blobUrl},revokeObjectURL:u=>revoked=u},
+   document:{createElement:tag=>({tag,click(){downloaded=this},remove(){removed=true}}),body:{append(){}}},
+   setTimeout:fn=>{cleanup=fn}
+ });
+ runInContext(section(mobile,'async function invoke(','function vmLanStart()'),ctx);
+ assert.equal(await ctx.invoke('export_settings',{json}),true);
+ assert.equal(downloaded.download,'ViceMeridian-filters.json');
+ assert.equal(downloaded.href,blobUrl);
+ assert.equal(await saved.text(),json);
+ assert(removed);cleanup();assert.equal(revoked,blobUrl);
+}
 const desktopCtx=createContext({
  disk:{activeRun:'A'},vmSwitching:false,readyToSave:true,selectedPoi:null,
  customMarkers:[],foundSet:new Set(),userNotes:{[id]:'original'},canonical:x=>x,

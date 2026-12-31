@@ -42,7 +42,7 @@ module.exports=function stage(html){
  edit('</head>','<style>'+read('trip.css')+'</style></head>');
  edit('function initStreets(data) {',read('trip.js')+'\nfunction initStreets(data) { routeRoads=data.segs;');
  edit(' catalogSettings();',' catalogSettings();initTrips();');
- edit('function updateProgressUI() { pinVersion++;', 'function updateProgressUI() { pinVersion++;tripUi?.progress();');
+ edit('function updateProgressUI() { pinVersion++;', 'function updateProgressUI() { pinVersion++;tripUi?.progress();if(vmReady&&selectedPoi)showMissionHint(selectedPoi);');
  edit('function saveMarkers() {','function saveMarkers() { tripUi?.custom();');
  edit('place(p,sourcePoints.get(p.id),edit);','place(p,sourcePoints.get(p.id),edit);tripUi?.edited();');
  edit('<button class="ic-btn" id="lm-capture">','<button class="ic-btn" id="vm-add-trip"></button><div id="vm-gps-tools" hidden><button class="ic-btn" id="lm-capture">');

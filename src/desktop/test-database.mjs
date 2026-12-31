@@ -85,4 +85,46 @@ if(manifest.revision>=8){
    }
  }
 }
+if(manifest.revision>=11){
+ const changes=read('../../docs/heights-11.tsv').toString().trimEnd().split(/\r?\n/).slice(1).map(row=>row.split('\t'));
+ const heights=new Set(changes.map(([id])=>id));
+ assert.equal(changes.length,39);
+ assert.equal(heights.size,changes.length);
+ const golf='v_0xa89e2559_-279_3736';
+ assert.deepEqual(changes.filter(row=>row[4]!==row[5]).map(row=>row[0]),[golf]);
+ const pairs=[
+   ['og6_vehicle-spawn-029','og6_standout-vehicle-290'],
+   ['og6_cocaine-flamingo-022','og6_cocaine-flamingo-020']
+ ];
+ for(const personal of [new Set(),new Set([...heights,...pairs.flat()])]){
+   const {pois,catalog:b}=structuredClone(db);
+   const result=merge(pois,b.layer,b.tracker.weapons,personal);
+   applyRevision(pois,result,b.revision,personal);
+   installPack(pois,b.patch,personal);
+   const pins=new Map(pois.items.map(p=>[p.id,p]));
+   for(const [id,x,y,gameZ,prev,mapZ,sources,surface,,gx,gy,lx,ly,lz] of changes){
+     const p=pins.get(id);
+     assert(p&&sources.includes('GTAVIMap/')&&sources.includes('Leonida Map 3.1.1/'),id);
+     assert([x,y,gameZ,prev,mapZ,gx,gy,lx,ly,lz].every(v=>v.trim()&&Number.isFinite(+v)),id);
+     assert(Math.hypot(gx-x,gy-y)<=.25&&Math.hypot(lx-gx,ly-gy)<=.075&&Math.abs(gameZ-lz)<=.050001,id);
+     if(personal.has(id))assert.equal(p.gameZ,undefined,id);
+     else assert.deepEqual([p.x,p.y,p.gameZ,p.mapZ??p.z],[+x,+y,+gameZ,+mapZ],id);
+     if(id===golf){
+       assert.deepEqual([+prev,+mapZ,+gameZ],[19.2,7.639,8.729999542236328]);
+       assert(surface.includes('bld/c_-1_-2.bin'));
+       if(personal.has(id))assert.equal(p.mapZ??p.z,+prev);
+     }
+   }
+   for(const [from,to] of pairs){
+     assert(pins.has(to));
+     assert.equal(pins.has(from),personal.has(from));
+     assert.equal(result.aliases.get(from),personal.has(from)?undefined:to);
+   }
+   // Possible card locations are not confirmed editions, even after a source withdraws them.
+   for(const id of ['og6_card-legends-of-ratface-011','og6_card-liberty-city-wrath-008']){
+     assert.equal(pins.get(id).sf,'unassigned');
+     assert(!pins.get(id).cardKey&&!result.aliases.has(id));
+   }
+ }
+}
 console.log('Verified one source per session, offline fallback and all seven embedded tables.');

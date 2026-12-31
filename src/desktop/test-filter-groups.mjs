@@ -33,13 +33,13 @@ addFilterGroups(categories,items);
 const cats=byId(categories),points=byId(items);
 assert.equal(cats.size,68);
 assert(!cats.has('og6_towatm'));
-assert.equal(points.size,12217);
-assert.equal(aliases.size,2809);
+assert.equal(points.size,12215);
+assert.equal(aliases.size,2811);
 assert.deepEqual(items.map(p=>[p.id,p.x,p.y,p.mapZ??p.z]),original);
 assert.deepEqual(items.map(p=>isProgressPoint(p,cats)),[...tracked.values()]);
 const progress=markerIndex(items,p=>isProgressPoint(p,cats)).counts(new Set());
 const cards=items.filter(p=>p.c==='og6_card');
-assert.equal(progress.trackTotal-cards.length+cats.get('og6_card').size,11161);
+assert.equal(progress.trackTotal-cards.length+cats.get('og6_card').size,11159);
 assert.equal(items.length-progress.trackTotal,943);
 
 const sizes=id=>Object.fromEntries(cats.get(id).subfilters.map(s=>[s.id,s.count]));
@@ -128,4 +128,4 @@ const fixtures=[
 addFilterGroups([{id:'guaridas'},{id:'atms',trackable:false},{id:'og6_towatm',trackable:true}],fixtures);
 assert.deepEqual(fixtures.map(p=>p.sf),['atm_standard','atm_towable','atm_towable','gang_other']);
 assert.deepEqual(fixtures.slice(0,3).map(p=>p.trackable),[false,true,false]);
-console.log('PASS 43 gang locations, 39 operations, 340 regular and 133 towable ATM pins, 11161 goals');
+console.log('PASS 43 gang locations, 39 operations, 340 regular and 133 towable ATM pins, 11159 goals');

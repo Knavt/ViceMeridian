@@ -23,6 +23,13 @@ assert.deepEqual(noted,clean,'personal data on visible pins cannot split a catal
 const bat='miss_cap2_candy_bat',old='og6_unique-weapon-082';
 assert.equal(clean.aliases.get(old),bat);
 const links=[...clean.aliases.keys()];
+for(const [retired,active] of [['og6_vehicle-spawn-029','og6_standout-vehicle-290'],['og6_cocaine-flamingo-022','og6_cocaine-flamingo-020']]){
+ assert.equal(noted.aliases.get(retired),active);
+ const protectedId=run(new Set([retired]));
+ assert(protectedId.ids.has(active)&&protectedId.ids.has(retired)&&!protectedId.aliases.has(retired));
+ assert.deepEqual(profileFinds(new Set([retired]),clean.aliases),new Set([active]));
+ assert.equal(profileFinds(new Set([retired]),clean.aliases,{excluded:[active]}).size,0);
+}
 const compatibility=new Set([...targets,...links]);
 assert.deepEqual(profileFinds(compatibility,noted.aliases),targets);
 assert.deepEqual(profileFinds(new Set(links),clean.aliases),targets,'old-only progress must migrate');

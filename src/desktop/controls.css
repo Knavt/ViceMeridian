@@ -83,6 +83,7 @@
 #filter-drawer [data-sf="atm_towable"] .sf-n{color:#79df89}
 #filter-drawer :is(.fd-expand,.fd-sub-option,.fd-sf-near):hover{background:var(--vm-hover);color:white}
 #vm-steps{display:grid;gap:4px;margin:6px 0}
+.vm-mission-hint{border-inline-start:3px solid var(--vm-go);padding-inline-start:9px;overflow-wrap:anywhere}
 #vm-steps summary{cursor:pointer;color:var(--vm-go);padding:4px 0}
 #vm-steps .ic-btn{width:100%;white-space:normal;text-align:left;justify-content:flex-start;overflow-wrap:anywhere;color:var(--vm-go)}
 #search-results .sr-item.focused{color:var(--vm-go);background:#214a47}

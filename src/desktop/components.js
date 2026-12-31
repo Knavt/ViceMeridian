@@ -190,10 +190,12 @@ async function vmSetup(main){
  main.append(top);
  if(!disk.onboarded)vb(vr(main),vt('Open map|Открыть карту|打开地图|Abrir mapa'),()=>{disk.onboarded=true;writeProgress();vmDlg.close();document.getElementById('lm-splash')?.dispatchEvent(new PointerEvent('pointerdown'))},'accent');
  const show=s=>{
-   info.replaceChildren();vx(info,'strong','VISE   /   '+(s.viseLoader?'✓':'—'));
-   vx(info,'small',s.viseDir||'—');
+   info.replaceChildren();vx(info,'strong',s.viseLoader?'VISE ✓':vt('VISE not found|VISE не найден|未找到 VISE|No se encontró VISE'));
+   if(s.viseDir)vx(info,'small',s.viseDir);
    const status=vr(info);
-   for(const [name,ok] of [['GPS',s.gpsCurrent],[vt('Statistics|Статистика|统计|Estadísticas'),s.statsCurrent],['Luau watch',s.watchEnabled],['Live',s.live]])vx(status,'b',(ok?'✓ ':'○ ')+name,ok?'':'bad');
+   for(const [name,ok] of [['GPS',s.gpsCurrent],[vt('Statistics|Статистика|统计|Estadísticas'),s.statsCurrent],
+     [vt('Script reload|Автообновление скриптов|脚本重载|Recarga de scripts'),s.watchEnabled],
+     [vt('Live data|Данные из игры|实时数据|Datos en directo'),s.live]])vx(status,'b',(ok?'✓ ':'○ ')+name,ok?'':'bad');
    const actions=vr(info);
    vb(actions,vt('Choose VISE folder|Указать папку VISE|选择 VISE 文件夹|Carpeta de VISE'),async()=>show(await invoke('pick_vise_folder')));
    vb(actions,vt('Check again|Проверить|重新检查|Comprobar'),async()=>show(await invoke('get_mod_status')));

@@ -66,7 +66,8 @@
        test(panel?.querySelectorAll('.vm-database').length===2,'integrated updates '+lang);
        for(const id of ['vm-database-check','vm-app-check']){
          const btn=panel.querySelector('#'+id);
-         test(btn?.offsetWidth>0&&btn.textContent===vt('Check|Проверить|检查|Comprobar')&&btn.getAttribute('aria-label'),'check button '+id+' '+lang);
+         const caption=id==='vm-app-check'?'Check application|Проверить приложение|检查应用|Comprobar aplicación':'Check database|Проверить базу|检查数据库|Comprobar base de datos';
+         test(btn?.offsetWidth>0&&btn.textContent===vt(caption)&&btn.getAttribute('aria-label')===btn.textContent,'check button '+id+' '+lang);
        }
      }
    }finally{probe.remove()}

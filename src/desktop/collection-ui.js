@@ -65,7 +65,8 @@ function catalogSettings(){
  const buttons=document.querySelector('.fd-mini-btns');
  buttons.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:8px 0';
  const progressTitle=document.createElement('strong');
- host.append(sound,progressTitle,buttons);
+ host.append(sound);
+ if(!window.vmLan)host.append(progressTitle,buttons);
  const tip=document.createElement('div');
  tip.style.cssText='position:fixed;z-index:99999;background:#171728;color:white;border:1px solid #525267;border-radius:6px;padding:8px 12px;pointer-events:none;font-size:13px';
  tip.hidden=true;document.body.append(tip);
@@ -136,7 +137,20 @@ function visibleInGroup(p,enabled=enabledCats,subsets=activeSubFilters){
 }
 import {markerIndex as makeMapIndex} from './map-index.js';
 import {groupLayers,groupMarkers,isProgressPoint} from './marker-groups.js';
+import {missionHint,missionJournalKeys} from './mission-hints.js';
+let missionKeys;
+function showMissionHint(poi){
+ const key=missionKeys?.get(poi.id);
+ const text=missionHint(poi,foundSet,key&&vmStoryRead().flags[key]);
+ const old=icBody.querySelector('.vm-mission-hint');
+ if(!text){old?.remove();return}
+ const hint=old||document.createElement('p');
+ hint.className='ic-desc vm-mission-hint';
+ hint.textContent=vt(text);
+ if(!old)icBody.querySelector('.ic-cat-row')?.after(hint);
+}
 function questLinks(poi){
+ showMissionHint(poi);
  const group=document.getElementById('vm-steps');
  if(!group)return;
  if(poi.rewardFor){

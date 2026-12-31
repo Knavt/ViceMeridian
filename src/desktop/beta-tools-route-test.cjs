@@ -114,6 +114,57 @@ for(const personal of [false,true])for(const x of [760,null,103,100]){
    assert.equal(r.c.waypoint?.x??null,x===100?200:x);
  });
 }
+for(const clear of [false,true])for(const ackFirst of [false,true]){
+ check('delayed ack preserves queued GPS '+JSON.stringify({clear,ackFirst}),async()=>{
+   const r=await route(),frame=connectGame(r),c=r.c;
+   r.live(false);
+   if(clear)await c.clearGameWaypoint();else await c.setGameWaypoint(300,0,21,'new',false,0,'new');
+   await r.tick(10000);
+   if(!ackFirst){
+     frame(100);
+     assert.equal(c.waypoint?.x??null,clear?null:300);
+     assert.equal(c.pendingWpAck?.seq,'gps');
+   }
+   frame(100,{wpAckSeq:'gps',wpAckMode:clear?'CLEAR':'SET'});
+   assert.equal(c.waypoint?.x??null,clear?null:300);
+   assert.equal(c.pendingWpAck,null);
+   frame(clear?null:300);
+   if(!clear)assert.equal(c.waypoint.z,0);
+   frame(510);assert.equal(c.waypoint.x,510);
+ });
+}
+check('delayed first GPS echo cannot cancel a second destination',async()=>{
+ const r=await route(),frame=connectGame(r),c=r.c;
+ const send=c.invoke;
+ let seq=0;
+ c.invoke=async(...args)=>({...await send(...args),seq:String(++seq)});
+ await c.setGameWaypoint(210,0,21,'one');
+ await c.setGameWaypoint(300,0,23,'two');
+ frame(100);
+ frame(210,{wpAckSeq:'1',wpAckMode:'SET'});
+ assert.equal(c.waypoint.x,300);
+ assert.equal(c.pendingWpAck?.seq,'2');
+ frame(300,{wpAckSeq:'2',wpAckMode:'SET'});assert.equal(c.pendingWpAck,null);
+});
+check('manual destination on resume supersedes a queued GPS command',async()=>{
+ const r=await route(),frame=connectGame(r),c=r.c;
+ r.live(false);await c.setGameWaypoint(300,0,21,'new');
+ await r.tick(10000);
+ frame(100);
+ frame(510);
+ assert.equal(c.waypoint.x,510);
+ assert.equal(c.pendingWpAck,null);
+ frame(510,{wpAckSeq:'gps',wpAckMode:'ERR'});
+ assert.equal(c.waypoint.x,510);
+});
+check('resumed GPS guard expires without an ACK',async()=>{
+ const r=await route(),frame=connectGame(r),c=r.c;
+ r.live(false);await c.clearGameWaypoint();
+ await r.tick(10000);
+ frame(100);assert.equal(c.waypoint,null);
+ await r.tick(2000);
+ frame(100);assert.equal(c.waypoint.x,100);assert.equal(c.pendingWpAck,null);
+});
 check('stale game samples and echoes preserve the local target',async()=>{
  const r=await route(),frame=connectGame(r);
  frame(750);assert.equal(r.c.waypoint.x,100);

@@ -41,6 +41,8 @@
 .vmx .vm-cloud-body,.vmx .vm-cloud-form{display:flex;flex-direction:column;gap:12px}
 .vmx .vm-cloud-form{padding:12px 0}.vmx .vm-cloud-body summary{cursor:pointer;color:#a4cafa}
 .vmx .vm-cloud-form label{min-width:min(190px,100%);flex:1}
+.vmx .vm-cloud-form button[type=button]{background:none;border:none;align-self:center;color:var(--mint);padding:4px 10px}
+.vmx .vm-cloud-form button[type=button]:hover{text-decoration:underline}
 .vmx .vm-import-list{max-height:146px;overflow:auto;margin:0;padding:0 0 0 24px;color:#d2d7e7}
 #set-tab-host{container-type:inline-size}
 .vm-lan{display:grid;gap:10px;color:var(--vm-text);font:500 13px/1.4 "Segoe UI",sans-serif}

@@ -1,16 +1,16 @@
 {
   "version": "2.5",
-  "points": 12217,
+  "points": 12215,
   "categories": 70,
-  "aliases": 2809,
+  "aliases": 2811,
   "symbols": 108,
   "codes": 131,
   "codeFilter": 102,
-  "digest": "4f62525c704261cf4ae91e53fbe09a4c9271dce1877b3404fbad9bfdbf679a05",
+  "digest": "6c78f3d18da6df5a868987bc6cba6151c27320ca2c6ceac64427b3036e942ae6",
   "data": {
     "data/pois.json": "d21866aa2c8897d82f2245c9eedd907897e859bc231336cbbfcbd5ffbf532dd4",
     "data/open-map.json": "0f83349dd070f5c08ab1a363b499c7ca17abefc3bf23ccfff0d829dd09cb9d75",
-    "data/revision2.json": "b26b523010907abb9b7ed78f64cac40ac8a0cfa2b2e23b63d6bb2d52b4f925fe",
+    "data/revision2.json": "afc144f38a8571b8a4af515dfd28c61101a838691bbeac28e1bd5df7cd58eeaf",
     "data/descriptions.json": "486ee0c080b28431bc81a89b39accab6c48c5a0ec7635f7fee3a11f433707d9d",
     "data/game-names.json": "ec5179994db78bc7e4e1de396c1fc546758334b84e7f4f881b4c05322cc8f25a",
     "data/labels_es.json": "8e0dd7040984b1f3d94e5be1477775e1ec008e06ecac5a438dd49a59bc365674",
@@ -41,7 +41,7 @@
     "src/desktop/portal.mjs": "6b5ad9fd0d8287f56869237fb2abbe4e20fefb2eb606973f3c8fe0aaf1d72f2b"
   },
   "published": {
-    "updates/map-db.json": "15d86559bf31bb1ec4d8eb47b6a37a655c252adf9ed6373038b4db21679d4d68",
-    "updates/map-db.br": "d0b77448706893d9e5ccadc3cdb7f36c273ceb6fcf2c7406f0fa83eb774d967a"
+    "updates/map-db.json": "9ee1223ad1afa89877ad05105d4c751383c32c9d62479e5e580ae7b70d236623",
+    "updates/map-db.br": "c80133654954eb09aaf7283f6b9a7e92d279bf90b03bba11f8a79178e370431e"
   }
 }

@@ -90,8 +90,8 @@ function markerPanel(){
      '地图数据 · '+number+' 个标记','Mapa · '+number+' marcadores');
    notice.textContent=databaseText();
    notice.classList.toggle('bad',['incompatible','failed','saveFailed'].includes(phase));
-   refresh.textContent=t('Check','Проверить','检查','Comprobar');
-   refresh.setAttribute('aria-label',t('Check database','Проверить базу','检查数据库','Comprobar base de datos'));
+   refresh.textContent=t('Check database','Проверить базу','检查数据库','Comprobar base de datos');
+   refresh.setAttribute('aria-label',refresh.textContent);
    activate.textContent=phase==='incompatible'?t('Download','Скачать','下载','Descargar'):t('Apply','Применить','应用','Aplicar');
    activate.hidden=!ready&&phase!=='incompatible';
    refresh.disabled=activate.disabled=phase==='checking'||busy();
@@ -122,8 +122,8 @@ function markerPanel(){
  function draw(){
    drawDatabase();
    appHeading.textContent=vt(vmTypes.app)+' · '+vmApp.release;
-   appCheck.textContent=t('Check','Проверить','检查','Comprobar');
-   appCheck.setAttribute('aria-label',t('Check application','Проверить приложение','检查应用','Comprobar aplicación'));
+   appCheck.textContent=t('Check application','Проверить приложение','检查应用','Comprobar aplicación');
+   appCheck.setAttribute('aria-label',appCheck.textContent);
    appGet.textContent=t('Download','Скачать','下载','Descargar');
    appApply.textContent=t('Apply','Применить','应用','Aplicar');
    appGet.hidden=!available;appApply.hidden=!extras.length;

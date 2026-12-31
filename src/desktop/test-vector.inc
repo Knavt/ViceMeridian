@@ -80,7 +80,7 @@
    window.openSettingsModal('lang');
    ok(activeTab('general')&&navTab('host')?.textContent===vt(vmTabs.host)&&navTab('host').offsetWidth>0,'host label '+lang);
    ok(vmDlg.querySelector('header h2').textContent===vt('Settings|Настройки|设置|Ajustes'),'settings heading '+lang);
-   ok([dbCheck,appCheck].every(b=>b.offsetWidth>0&&b.textContent===vt('Check|Проверить|检查|Comprobar')),'update actions '+lang);
+   ok(dbCheck.textContent!==appCheck.textContent&&[dbCheck,appCheck].every(b=>b.offsetWidth>0&&b.textContent===b.getAttribute('aria-label')),'update actions '+lang);
    vmDlg.querySelector('header button').click();await sleep(50);
    const titles=[...fdList.querySelectorAll('.fd-cat .fd-cname')].map(el=>el.textContent.trim().toLowerCase());
    ok(titles.length===poiData.categories.length&&new Set(titles).size===titles.length,'unique category labels '+lang);

@@ -153,8 +153,7 @@ function vmStartSaveImport(){
 function vmImports(main){
  const info=vx(main,'section','','vm-cloud');
  vx(info,'strong',(disk.runName||vt('Default|Основной|默认|Principal'))+'  ·  '+foundSet.size);
- vx(info,'small',vt('Live progress is read while you play. Open JSAV v3 and JSON can also sync directly from disk.|Прогресс поступает из запущенной игры. Открытые JSAV v3 и JSON можно синхронизировать прямо с диска.|游玩时读取实时进度。也可直接同步本地开放的 JSAV v3 和 JSON。|Durante la partida se lee el progreso. También se sincronizan JSAV v3 abiertos y JSON desde el disco.'));
- vx(info,'small',vt('Preview locally. Only confirmed finds are added after backup. Linked accounts sync the new marks.|Сверка на ПК. Перед добавлением подтверждённых находок создаётся копия. При привязке к аккаунту новые отметки попадут на сайт.|本机预览，备份后只添加确认项。关联账号将同步标记。|Vista previa local y copia antes de añadir. Las marcas se sincronizan si has vinculado una cuenta.'));
+ vx(info,'small',vt('Import creates a backup first. New finds sync to linked profiles.|Перед импортом создаётся резервная копия. Новые находки появятся и в привязанном профиле на сайте.|导入前自动备份。新发现会同步到已关联的云端档案。|Se crea una copia antes de importar. Los hallazgos nuevos se sincronizan con el perfil vinculado.'));
  const buttons=vr(info);
  vb(buttons,vt('Preview last VISE snapshot|Проверить последние данные VISE|查看最近的 VISE 快照|Ver últimos datos de VISE'),()=>load(()=>invoke('last_vise_stats')),'accent');
  vb(buttons,sv('history'),()=>load(async()=>({playing:true,found:{},events:[],actions:await invoke('vise_history')}),null,null,true));

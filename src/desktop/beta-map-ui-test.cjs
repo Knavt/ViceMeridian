@@ -44,6 +44,14 @@ function unpack(b){
      if(cmd==='is_marker_preview'||cmd==='wifi_requested')return false;
      if(cmd==='check_database')return {digest:window.testDatabase};
      if(cmd==='list_poi_photos')return [];
+     if(cmd==='save_sources'||cmd==='save_folders')return [];
+     if(cmd==='cloud_request'){
+       if(param.mode==='state')return window.mockSession||{};
+       window.calls.push([cmd,param.mode]);
+       if(window.waitForAuth)await new Promise(resolve=>window.finishAuth=resolve);
+       else throw Error('credentials');
+       return {};
+     }
      if(cmd==='checkpoints'){window.calls.push([cmd]);return ['1714758000000-progress.json']}
      if(cmd==='get_host_status')return {running:false,addresses:[],port:8787};
      if(cmd==='get_mod_status')return {viseLoader:true,gpsCurrent:true,statsCurrent:true,watchEnabled:true,modUpToDate:true,live:true};
@@ -60,9 +68,22 @@ function unpack(b){
  const category=page.locator('.fd-cat[data-cat=og6_card]');
  await category.waitFor({state:'attached'});
  assert.equal(await page.locator('.fd-cat[data-cat=og6_other]').count(),0);
- assert.equal(await page.locator('.fd-catalog b').textContent(),'12217');
+ assert.equal(await page.locator('.fd-catalog b').textContent(),'12215');
  assert.match(await page.locator('.fd-catalog p').textContent(),/943.*593.*480/);
- assert.match(await page.locator('.fd-progress').innerText(),/11\s?161/);
+ assert.match(await page.locator('.fd-progress').innerText(),/11\s?159/);
+ const hint=page.locator('#info-card .vm-mission-hint');
+ await page.locator('#search').fill('Жертва серийного убийцы 1');
+ await page.locator('#search-results .sr-item').filter({hasText:'Уэйнинг'}).first().click();
+ assert.match(await hint.textContent(),/блокнот в гараже/);
+ await page.locator('[data-step="og6_easter-egg-127"]').click();
+ await page.locator('#ic-toggle-found').click();
+ await page.locator('#search').fill('Жертва серийного убийцы 2');
+ await page.locator('#search-results .sr-item').filter({hasText:'Уэйнинг'}).first().click();
+ assert.match(await hint.textContent(),/Гараж уже отмечен/);
+ await page.locator('[data-step="og6_easter-egg-127"]').click();
+ await page.locator('#ic-toggle-found').click();
+ await page.locator('#search').fill('');
+ await page.keyboard.press('Escape');
  const expand=category.locator('.fd-expand'),box=category.locator('.fd-cat-toggle');
  await box.evaluate(b=>{if(b.getAttribute('aria-pressed')==='true')b.click();b.click()});
  assert.equal(await expand.getAttribute('aria-expanded'),'false');
@@ -268,6 +289,7 @@ function unpack(b){
  assert(await page.locator('#vm-database-check').isVisible()&&await page.locator('#vm-app-check').isVisible());
  assert(!/Открыть JSON|Вернуться к v|Игра и OBS|Пакет меток/.test(await page.locator('.vmx').innerText()));
  await page.screenshot({path:path.join(pathOut,'beta3-settings.png')});
+ await checkMenus(page);
  await nav.locator('[data-page=profiles]').click();
  assert.equal(await page.locator('.vmx main .vm-fold[open]').count(),0);
  assert.equal(await page.evaluate(()=>window.calls.filter(([k])=>k==='checkpoints').length),0);
@@ -345,7 +367,122 @@ function unpack(b){
    const radar=page.locator('#prox-radar.show .pr-name').filter({hasText:'Правое Крыло'});
    assert.equal(await radar.count(),done?0:1);
  }
+ // Journal completion is scoped to the active save and never grants a map tick.
+ for(const value of [1,0]){
+   await page.evaluate(value=>sessionStorage.setItem('testProfile',JSON.stringify({
+     lang:'ru',onboarded:true,cats:['misiones'],betaV1:{story:{flags:{m62131f35:value}}},found:[]
+   })),value);
+   await page.reload();
+   await page.waitForFunction(()=>!!window.receivers['vm-pause-map']);
+   await page.locator('#search').fill('Пролог');
+   await page.locator('#search-results .sr-item').filter({hasText:'Пролог'}).first().click();
+   assert.equal((await hint.textContent()).includes('В журнале'),!!value);
+   assert.equal(await page.locator('#ic-toggle-found.found-on').count(),0);
+ }
  assert.deepEqual(errors,[]);
  console.log('PASS panel, search, GPS, mark, filters, overview, selection, Escape, preview.');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+async function checkMenus(page){
+ const dialog=page.locator('dialog.vmx[open]'),main=dialog.locator('main'),nav=dialog.locator('nav button');
+ const press=selector=>page.locator(selector).evaluate(b=>b.click());
+ const settings=['general','setup','profiles','account','imports','host'];
+ const journal=['stats','goals','story','album','history','tools'];
+ const forms=main.locator('.vm-cloud-form');
+ const labels=buttons=>buttons.evaluateAll(bs=>bs.map(b=>b.innerText.trim()));
+ const pages=async(tabs,lang)=>{
+   assert.deepEqual(await nav.evaluateAll(bs=>bs.map(b=>b.dataset.page)),tabs);
+   for(const id of tabs){
+     await press('.vmx nav button[data-page="'+id+'"]');
+     assert.equal(await dialog.locator('[aria-current=page]').getAttribute('data-page'),id);
+     assert.ok(await main.evaluate(m=>m.childElementCount>0&&m.scrollWidth<=m.clientWidth+2),'Layout '+lang+' '+id);
+     assert.equal(await main.locator('.bad:visible').count(),0,lang+' '+id);
+     if(id==='general'){
+       const names=await labels(main.locator('.vm-database button:visible'));
+       assert.equal(names.length,2);assert.equal(new Set(names).size,2);
+     }else if(id==='account'){
+       const username=forms.locator('[name=username]'),password=forms.locator('[name=password]');
+       await username.fill('test_user');
+       const first=await labels(forms.locator('button'));
+       assert.equal(first.length,2);assert.equal(new Set(first).size,2);
+       for(const create of [true,false]){
+         await password.fill('test_only');
+         await forms.locator('[type=button]').click();
+         assert.equal(await username.inputValue(),'test_user');
+         assert.equal(await password.inputValue(),'');
+         assert.equal(await forms.locator('[name=confirm]').count(),+create);
+         assert.deepEqual(await labels(forms.locator('button')),create?[...first].reverse():first);
+       }
+     }else if(id==='story'||id==='album'){
+       const buttons=main.locator(id==='album'?'.vma-tabs button':'.vs-tabs button');
+       const count=id==='album'?7:3;
+       assert.equal(await buttons.count(),count);
+       for(let i=0;i<count;i++)await buttons.nth(i).evaluate(b=>b.click());
+     }
+   }
+ };
+ for(const lang of ['en','es','zh','ru']){
+   await page.setViewportSize({width:390,height:740});
+   await press('#set-lang-'+lang);
+   await pages(settings,lang);
+   await page.keyboard.press('Escape');
+   await press('.fd-prog-row');
+   await pages(journal,lang);
+   await page.keyboard.press('Escape');
+   await press('#vmx-filter');
+   assert.equal(await main.locator('.vmt-presets').count(),1);
+   if(lang==='ru'){
+     const input=main.locator('.vmt-presets input:not([type=file])');
+     await input.fill('Test');
+     await input.press('Enter');
+     await main.locator('.vmt-use').waitFor();
+     await main.locator('.vmt-view button').filter({hasText:'✎'}).click();
+     await main.locator('.vmt-view input').fill('Discard');
+     await main.locator('.vmt-view input').press('Escape');
+     assert.ok(await dialog.isVisible());
+     assert.match(await main.locator('.vmt-use').textContent(),/^Test/);
+   }
+   await page.keyboard.press('Escape');
+   await page.setViewportSize({width:1280,height:760});
+   await press('#btn-layers');
+   assert.ok(await page.locator('#lm-layers .lm-lay:visible').count()>=4);
+   await press('#btn-layers');
+   await press('#vm-route');
+   for(const tab of ['mine','map']){
+     await press('#vm-'+tab);
+     assert.equal(await page.locator('#vm-'+tab).getAttribute('aria-pressed'),'true');
+   }
+   await press('#vm-close-trip');
+   await press('#btn-help');
+   for(const tab of ['credits','keys']){
+     await press('#lm-help-seg button[data-hp="'+tab+'"]');
+     assert.ok((await page.locator('#help-modal .lm-pane.on').innerText()).trim());
+   }
+   await press('#hm-close');
+   await press('#btn-settings');
+ }
+ await press('.vmx nav [data-page=account]');
+ await forms.locator('[name=username]').fill('test_user');
+ await forms.locator('[name=password]').fill('test_only');
+ await forms.locator('[name=password]').press('Enter');
+ await main.locator('#vm-cloud-status.bad').waitFor();
+ await forms.locator('[type=button]').click();
+ assert.equal(await main.locator('.bad').count(),0);
+ await forms.locator('[name=password]').fill('test_only');
+ await forms.locator('[name=confirm]').fill('test_only');
+ await page.evaluate(()=>window.waitForAuth=true);
+ await forms.locator('[type=submit]').click();
+ await page.waitForFunction(()=>!!window.finishAuth);
+ await page.keyboard.press('Escape');
+ await page.evaluate(()=>window.finishAuth());
+ assert.equal(await dialog.count(),0,'A completed request must not reopen closed settings');
+ assert.deepEqual(await page.evaluate(()=>window.calls.filter(([k])=>k==='cloud_request').map(([,mode])=>mode)),['login','register']);
+ await page.evaluate(()=>{window.mockSession={user:{id:1,username:'test_user'},revision:0,state:null}});
+ await press('#btn-settings');await press('.vmx nav [data-page=account]');
+ await main.locator('details summary').click();
+ assert.notEqual(await main.locator('details summary').textContent(),await forms.locator('[type=submit]').textContent());
+ await page.evaluate(()=>{window.mockSession=null;window.waitForAuth=false});
+ await press('.vmx nav [data-page=general]');
+ console.log('PASS 12 main tabs, 10 album/mission tabs, filters, layers, route and help in four languages, sign-in and account switching');
+}

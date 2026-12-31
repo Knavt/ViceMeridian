@@ -94,10 +94,22 @@ console.log('Verified RGB palette on all markers:',colors.size,'colours',Object.
 
 // Check the Windows view after the two ATM layers have become subfilters.
 const markerUI=fs.readFileSync(path.join(__dirname,'marker-ui.js'),'utf8');
-const {icons,order}=new Function('assignSymbols','nativeIcons',
+const {assignFilterIcons,golfIcons}=require('./filter-groups.mjs');
+const {icons,order}=new Function('assignSymbols','nativeIcons','assignFilterIcons','golfIcons',
  markerUI.slice(markerUI.indexOf('function vmDesktopSymbols('),markerUI.indexOf('async function preloadIcons('))+
- 'return {icons:vmDesktopSymbols,order:vmOrderAtmPins}')(assignSymbols,native);
+ 'return {icons:vmDesktopSymbols,order:vmOrderAtmPins}')(assignSymbols,native,assignFilterIcons,golfIcons);
 const sources=icons(desktop.categories,desktop.items);
+const golf=desktop.categories.find(c=>c.id==='arcades').subfilters.find(s=>s.id==='mini_golf');
+const courses=desktop.items.filter(p=>p.sf===golf.id||p.alsoSf===golf.id);
+assert.equal(courses.length,3);
+assert.equal(desktop.items.filter(p=>p.ic===golf.icon).length,courses.length);
+assert.match(sources[golf.icon],/^data:image\/svg\+xml;base64,/);
+for(const p of courses){
+ assert.equal(p.ic,golf.icon,p.id);
+ assert.equal(displaySymbol(p.ic,true),golf.icon,p.id);
+ assert.equal(sprite(p),'blip_activity_golf',p.id);
+ assert.equal(readRGB(p),0x9eb6f4,p.id);
+}
 const atm=desktop.categories.find(c=>c.id==='atms');
 assert(!desktop.categories.some(c=>c.id==='og6_towatm'));
 const standard=desktop.items.filter(p=>p.c==='atms'&&p.sf==='atm_standard');

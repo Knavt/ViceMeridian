@@ -9,6 +9,7 @@ const cloudWords={
  username:'Username|Логин|用户名|Usuario',
  password:'Password|Пароль|密码|Contraseña',
  change:'Change password|Сменить пароль|更改密码|Cambiar contraseña',
+ savePassword:'Save password|Сохранить пароль|保存密码|Guardar contraseña',
  current:'Current password|Текущий пароль|当前密码|Contraseña actual',
  next:'New password|Новый пароль|新密码|Nueva contraseña',
  confirm:'Repeat password|Повтори пароль|确认密码|Repite la contraseña',
@@ -182,14 +183,14 @@ function vmAccountField(host,key,type='password'){
 }
 async function vmAccount(main){
  const head=vx(main,'section','','vm-cloud');
- const top=vr(head);vx(top,'strong','ViceNav · vicenav.ru','grow');
- const status=vx(head,'small',cw('loading'));status.id='vm-cloud-status';
+ const top=vr(head);vx(top,'strong','ViceNav','grow');
+ const status=vx(head,'small',cw('loading'));status.id='vm-cloud-status';status.setAttribute('role','status');
  const panel=vx(main,'div','','vm-cloud-body');
  let pending=false;
  async function run(action){
    if(pending||vmCloud.busy)return;
    pending=true;panel.inert=true;status.classList.remove('bad');status.textContent=cw('loading');
-   try{await action();if(main.isConnected)vmOpen('account')}
+   try{await action();if(main.isConnected&&vmDlg.open)vmOpen('account')}
    catch(e){
      const code=e?.message||String(e);status.textContent=cw(code);status.classList.add('bad');
      if(code==='collision')conflict();
@@ -211,38 +212,41 @@ async function vmAccount(main){
    if(!confirm(cw('disconnect')+'?'))return;
    await invoke('checkpoint');disk.cloudLink=null;vmCloud.online=false;vmCloud.message='';await flushProgress();
  }));
- function auth(create){
+ function auth(create,username=''){
+   status.classList.remove('bad');
+   status.textContent=vt('Progress stays on this PC until you link a profile.|До привязки профиля прогресс хранится на ПК.|关联档案前，进度仅保存在本机。|El progreso se guarda en el PC hasta que vincules un perfil.');
    panel.replaceChildren();
    const form=vx(panel,'form','','vm-cloud-form');
-   const tabs=vr(form);
-   for(const [k,v] of [['login',false],['register',true]])vb(tabs,cw(k),()=>auth(v),v===create?'accent':'');
    const fields=vr(form),name=vmAccountField(fields,'username','text'),pass=vmAccountField(fields,'password');
+   name.value=username;
    name.pattern='[A-Za-z0-9_.\\-]{3,32}';pass.minLength=8;
    const again=create?vmAccountField(form,'confirm'):null;
    if(create)pass.autocomplete='new-password';
-   vx(form,'small',vt('Username 3–32 · A–Z, 0–9, . _ - · Password 8–72 bytes|Логин 3–32 · латиница, цифры, . _ - · Пароль 8–72 байта|账号 3–32 · 英文、数字、. _ - · 密码 8–72 字节|Usuario 3–32 · A–Z, 0–9, . _ - · Contraseña 8–72 bytes'));
+   if(create)vx(form,'small',vt('Username 3–32 · A–Z, 0–9, . _ - · Password 8–72 bytes|Логин 3–32 · латиница, цифры, . _ - · Пароль 8–72 байта|账号 3–32 · 英文、数字、. _ - · 密码 8–72 字节|Usuario 3–32 · A–Z, 0–9, . _ - · Contraseña 8–72 bytes'));
    submit(form,create?'register':'login',async()=>{
      if(again&&pass.value!==again.value)throw Error('mismatch');
      await vmCloud.api(create?'register':'login',{username:name.value.trim(),password:pass.value});
      pass.value='';if(again)again.value='';
      vmCloud.online=true;vmCloud.message='';
    });
+   vb(form,cw(create?'login':'register'),()=>auth(!create,name.value));
    if(disk.cloudLink)unlink();
  }
- vb(top,cw('retry'),()=>vmOpen('account'));
+ const refresh=()=>vb(top,cw('retry'),()=>vmOpen('account'));
  let session;
  try{session=await vmCloud.api('state');if(!session.user)throw Error('unauthorized')}
  catch(e){
    if(!main.isConnected)return;
    const code=e?.message||String(e);
-   status.textContent=code==='unauthorized'?vt('Your map stays local until linked.|Данные остаются на ПК до привязки профиля.|关联前数据仅保存在电脑上。|Los datos permanecen en el PC hasta vincular.'):cw(code);
-   if(code==='unauthorized')auth(false);
-   else vb(panel,vt('Sign out on this PC|Выйти на этом ПК|在本机退出|Cerrar sesión en este PC'),()=>run(()=>vmCloud.api('forget')));
+   if(code==='unauthorized')return auth(false);
+   status.textContent=cw(code);refresh();
+   vb(panel,vt('Sign out on this PC|Выйти на этом ПК|在本机退出|Cerrar sesión en este PC'),()=>run(()=>vmCloud.api('forget')));
    return;
  }
  if(!main.isConnected)return;
  const {user,state,revision}=session;
  vx(top,'b',user.username);
+ refresh();
  status.textContent=vmCloud.message||vt('Signed in|Вход выполнен|已登录|Sesión iniciada');
  const link=disk.cloudLink,box=vx(panel,'section');
  vx(box,'strong','PC  ·  '+(disk.runName||vt('Default|Основной|默认|Principal'))+'  ·  '+foundSet.size);
@@ -269,7 +273,7 @@ async function vmAccount(main){
  const more=vx(panel,'details');vx(more,'summary',cw('change'));
  const form=vx(more,'form','','vm-cloud-form'),current=vmAccountField(form,'current'),next=vmAccountField(form,'next'),again=vmAccountField(form,'confirm');
  next.minLength=8;
- submit(form,'change',async()=>{
+ submit(form,'savePassword',async()=>{
    if(next.value!==again.value)throw Error('mismatch');
    await vmCloud.api('password',{currentPassword:current.value,newPassword:next.value,userId:user.id});
  });

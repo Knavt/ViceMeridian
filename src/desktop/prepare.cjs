@@ -67,7 +67,7 @@ const loadJSON=file=>JSON.parse(fs.readFileSync(file,'utf8'));
 
 fs.copyFileSync(path.join(__dirname,'packs.mjs'),path.join(output,'packs.js'));
 fs.copyFileSync(path.join(__dirname,'sync.mjs'),path.join(output,'sync.js'));
-for(const file of ['cloud','save-import','open-jsav','session','map-index','marker-groups','filter-selection','filter-groups']){
+for(const file of ['cloud','save-import','open-jsav','session','map-index','marker-groups','filter-selection','filter-groups','mission-hints']){
   fs.copyFileSync(path.join(__dirname,file+'.mjs'),path.join(output,file+'.js'));
 }
 fs.copyFileSync(path.join(__dirname,'collections.mjs'),path.join(output,'collections.js'));
