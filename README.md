@@ -2,14 +2,16 @@
   <img src="src/desktop/icons/meridian.svg" width="84" alt="ViceMeridian">
   <h1>ViceMeridian</h1>
   <p><strong>Offline GTA VI map and progress tracker for Windows.</strong><br>
-  Search Leonida in 2D or 3D, plan routes and keep a separate checklist for each save.</p>
+  Find collectibles in Leonida, plan a route and keep a checklist for each save.</p>
   <p><a href="https://github.com/Knavt/ViceMeridian/releases/latest"><strong>Download for Windows x64</strong></a> · <a href="#first-run">First run</a> · <a href="#controls">Controls</a> · <a href="docs/start-ru.md"><strong>Инструкция на русском</strong></a></p>
   <p>English &nbsp; / &nbsp; Русский &nbsp; / &nbsp; 简体中文 &nbsp; / &nbsp; Español</p>
   <p>💗 <strong>Support me · Поддержите меня · 支持我 · Apóyame</strong><br>
   <a href="https://app.lava.top/vicemeridian">Lava.top ↗</a> &nbsp; · &nbsp; <a href="https://hipolink.net/vicemeridian">Hipolink ↗</a></p>
 </div>
 
-[![A nine-stop trading card route through Vice City. The next leg is highlighted in mint and the full itinerary is on the right.](docs/screens/route-22.jpg)](docs/screens/route-22.jpg)
+[![A nine-stop trading card route through Vice City. The next leg is highlighted in mint and the full itinerary is on the right.](docs/gallery/route.jpg)](docs/gallery/route.jpg)
+
+[Browse all 54 screenshots](docs/gallery/README.md) · Demo profiles and simulated GPS.
 
 | 12,215 map locations | 11,159 progress goals | 480 card editions | 68 map categories |
 | --- | --- | --- | --- |
@@ -27,22 +29,24 @@ Add stops to **My route** to plan a trip on the road network. With VISE connecte
 
 | **3D terrain** | **Night mode** |
 | --- | --- |
-| [![Downtown buildings, bridges and collectibles along the river](docs/screens/city-22.jpg)](docs/screens/city-22.jpg) | [![Vice City streets and selected layers at night](docs/screens/night-22.jpg)](docs/screens/night-22.jpg) |
+| [![Downtown buildings, bridges and collectibles along the river](docs/gallery/city.jpg)](docs/gallery/city.jpg) | [![Vice City streets and selected layers at night](docs/gallery/night.jpg)](docs/gallery/night.jpg) |
 | Tilt the map to check the approach. If the entrance is around the corner, save it as a separate GPS destination. | Click the clock to switch between automatic, day and night lighting. |
 
 ### In-game panel and phone
 
 Press **Alt + M** with game controls enabled to open a compact panel over a windowed or borderless game. Search across categories, switch to the full map and select a destination. **Esc** returns the app to its previous position. On a second monitor, the regular window can follow your GPS instead.
 
-[![The Alt + M panel with results for Vice City, grouped map pins and independent zoom controls](docs/screens/atlas-22.jpg)](docs/screens/atlas-22.jpg)
+[![The Alt + M panel with results for Vice City, grouped map pins and independent zoom controls](docs/gallery/overlay.jpg)](docs/gallery/overlay.jpg)
 
 For phone access, open **Settings → Wi-Fi**, start sharing and scan the QR code. Keep the app running on the PC. Use a trusted network because the connection uses local HTTP. Stopping the session resets pairing.
+
+[Phone map](docs/gallery/phone-map.jpg) · [Wi-Fi sync](docs/gallery/phone-sync.jpg) · [ViceNav in your browser](https://vicenav.ru/)
 
 ## Collections and progress
 
 | **Collection album** | **Gang operations and valuables** |
 | --- | --- |
-| [![A vehicle variant with a photo, ratings, map shortcut and GPS button](docs/screens/album-22.jpg)](docs/screens/album-22.jpg) | [![The journal tracks operations and their individual rewards separately](docs/screens/tasks-22.jpg)](docs/screens/tasks-22.jpg) |
+| [![A vehicle variant with a photo, ratings, map shortcut and GPS button](docs/gallery/vehicle.jpg)](docs/gallery/vehicle.jpg) | [![The journal tracks operations and their individual rewards separately](docs/gallery/gang-loot.jpg)](docs/gallery/gang-loot.jpg) |
 | Browse 280 vehicle variants, 140 weapon entries, 244 animals and 55 trophies. Filter by what’s missing, then jump to the map where a location is known. | Review 39 operations and 96 individual valuables. Completing an operation leaves any unconfirmed loot on your list. |
 
 **Map locations** shows the [catalog breakdown](docs/marker-updates.md). The 943 reference locations are for navigation. Cards can appear at 593 locations, but each edition counts once. The **100%** checklist tracks game objectives separately.
@@ -79,4 +83,4 @@ These are the defaults. Check **Settings → Game → Game map** to view or chan
 
 [Route planning](docs/routes.md) · [Build and test](src/desktop/README.md) · [Changes](CHANGELOG.md) · [Credits and licensing](docs/NOTICE.md)
 
-ViceMeridian is an independent fan project. Screenshots use a demonstration profile.
+ViceMeridian is an independent fan project.
