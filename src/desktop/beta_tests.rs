@@ -86,6 +86,105 @@ fn script_is_data_and_only_managed_files_are_replaced() {
 }
 
 #[test]
+fn failed_manifest_change_preserves_the_verified_pair() {
+    let path = std::env::temp_dir().join(format!(
+        "vm-feed-rollback-{}-{}",
+        std::process::id(),
+        super::super::now_ms()
+    ));
+    fs::create_dir(&path).unwrap();
+    let feed = path.join("vicemeridian_beta_feed.luau");
+    let manifest = path.join("vicemeridian_beta.sha256");
+    let first = frame().script();
+    let second = first.replace("cafebabe00112233", "cafebabe00112234");
+    let fail = |_: &Path, _: Option<&[u8]>| Err("locked".to_string());
+
+    assert_eq!(
+        install_with_manifest(&path, Some(&first), fail),
+        Err("locked".into())
+    );
+    assert!(!feed.exists() && !manifest.exists());
+    install(&path, Some(&first)).unwrap();
+    let hash = fs::read(&manifest).unwrap();
+    for packet in [Some(second.as_str()), None] {
+        assert_eq!(
+            install_with_manifest(&path, packet, fail),
+            Err("locked".into())
+        );
+        assert_eq!(fs::read_to_string(&feed).unwrap(), first);
+        assert_eq!(fs::read(&manifest).unwrap(), hash);
+    }
+    install(&path, Some(&second)).unwrap();
+    assert_eq!(fs::read_to_string(&feed).unwrap(), second);
+    install(&path, None).unwrap();
+    fs::remove_dir(&path).unwrap();
+}
+
+#[test]
+fn rollback_never_replaces_an_intervening_edit() {
+    let path = std::env::temp_dir().join(format!(
+        "vm-feed-edit-{}-{}",
+        std::process::id(),
+        super::super::now_ms()
+    ));
+    fs::create_dir(&path).unwrap();
+    let feed = path.join("vicemeridian_beta_feed.luau");
+    let manifest = path.join("vicemeridian_beta.sha256");
+    let packet = frame().script();
+    install(&path, Some(&packet)).unwrap();
+    let hash = fs::read(&manifest).unwrap();
+    let next = packet.replace("cafebabe00112233", "cafebabe00112234");
+    for change in [Some(next.as_str()), None] {
+        for edited in [&feed, &manifest] {
+            let result = install_with_manifest(&path, change, |_, _| {
+                fs::write(edited, b"-- custom").unwrap();
+                Err("locked".to_string())
+            });
+            assert_eq!(result, Err("ViceMeridian · file conflict".into()));
+            assert_eq!(fs::read(edited).unwrap(), b"-- custom");
+            assert!(install(&path, Some(&packet)).is_err());
+            assert!(install(&path, None).is_err());
+            assert_eq!(fs::read(edited).unwrap(), b"-- custom");
+            fs::write(&feed, &packet).unwrap();
+            fs::write(&manifest, &hash).unwrap();
+        }
+    }
+    install(&path, None).unwrap();
+    fs::remove_dir(&path).unwrap();
+}
+
+#[cfg(windows)]
+#[test]
+fn sharing_violation_preserves_the_windows_error_for_retry() {
+    use std::os::windows::fs::OpenOptionsExt;
+    let path = std::env::temp_dir().join(format!(
+        "vm-feed-locked-{}-{}",
+        std::process::id(),
+        super::super::now_ms()
+    ));
+    fs::create_dir(&path).unwrap();
+    let packet = frame().script();
+    install(&path, Some(&packet)).unwrap();
+    for file in [
+        "vicemeridian_beta.luau",
+        "vicemeridian_beta_feed.luau",
+        "vicemeridian_beta.sha256",
+    ] {
+        let lock = fs::OpenOptions::new()
+            .read(true)
+            .share_mode(0)
+            .open(path.join(file))
+            .unwrap();
+        let error = install(&path, Some(&packet)).unwrap_err();
+        assert!(error.contains("os error 32"), "{error}");
+        drop(lock);
+        install(&path, Some(&packet)).unwrap();
+    }
+    install(&path, None).unwrap();
+    fs::remove_dir(&path).unwrap();
+}
+
+#[test]
 fn obs_only_serves_known_routes_and_local_host() {
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
     let addr = listener.local_addr().unwrap();

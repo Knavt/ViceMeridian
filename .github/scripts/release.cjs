@@ -48,6 +48,15 @@ function releaseNotes(repo, tag, sha, runId) {
   const prefix = download + '/ViceMeridian-' + tag.slice(1);
   return [
     '**Windows x64**  ·  [Setup](' + prefix + '-Setup.exe)  ·  [Portable ZIP](' + prefix + '-Portable.zip)  ·  [SHA-256](' + download + '/SHA256SUMS.txt)',
+    ...(tag === 'v2.2.9' ? [
+      '### Что нового в 2.2.9',
+      'В карточках 213 меток появились подсказки о пройденных заданиях и пропускаемых предметах. Завершение миссии не отмечает находки автоматически.',
+      'В базе 11 теперь 12 215 мест и 11 159 целей. Добавлены 39 игровых высот. Объединены дубли Grotti RSX и фламинго, старые отметки сохранены.',
+      'Исправлены значки 368 мест, включая мини-гольф. Совпадающие игровые значки рисуются один раз. Каждое задание по-прежнему можно выбрать отдельно.',
+      'Исправлены возврат старой цели GPS после паузы, повторные кнопки входа и ошибки наборов фильтров. При временной блокировке файлов VISE приложение повторяет запись.',
+      '**In 2.2.9** · Mission hints at 213 locations, 39 new GPS heights and corrected icons at 368 locations. Duplicate pins share a single in-game icon while objectives remain separate. Includes fixes for GPS after a pause, VISE file updates, sign-in and filter presets.',
+      '[Скриншоты · Screenshots](' + url + '/blob/' + tag + '/docs/gallery/README.md) · [Lava.top](https://app.lava.top/vicemeridian) · [Hipolink](https://hipolink.net/vicemeridian)'
+    ] : []),
     ...(tag === 'v2.2.8' ? [
       '### Что нового в 2.2.8',
       'В разделе «Настройки → Основные → Поддержите меня» теперь можно выбрать Lava.top или Hipolink.',

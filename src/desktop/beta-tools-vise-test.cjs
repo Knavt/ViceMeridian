@@ -549,6 +549,25 @@ async function desktop(){
  assert.deepEqual(pins(),['A','D'],'explicit selection takes priority over the route');
  vm.runInContext('vmBetaSettings.routeOnly=true',c);
  assert.deepEqual(pins(),['B']);
+ let writes=0;
+ c.setTimeout=fn=>fn();
+ c.invoke=async(_,arg)=>{if(++writes===1)throw Error('locked (os error 32)');frame=arg.frame};
+ vm.runInContext('vmBetaSettings.controls=false;vmBetaSettings.blips=false;vmBetaSettings.alerts=false',c);
+ await c.vmBetaPulse(true);
+ assert.equal(writes,2,'recover from a single sharing violation');
+ assert.equal(frame.pins.length,0,'turning off sends an empty frame');
+ for(let i=0;i<277;i++){now+=650;await c.vmBetaPulse()}
+ assert.equal(writes,2,'no background rewrites with all features off');
+ vm.runInContext('vmBetaSettings.alerts=true',c);
+ c.vmBetaNotify({title:'test'});
+ await c.vmBetaPulse();
+ assert.equal(frame.pins.length,0);assert.equal(frame.notice,'test');
+ writes=0;
+ c.invoke=async()=>{writes++;throw Error('locked (os error 33)')};
+ await assert.rejects(c.vmBetaWrite(null),/os error 33/);assert.equal(writes,3,'bounded attempts');
+ writes=0;
+ c.invoke=async()=>{writes++;throw Error('file conflict')};
+ await assert.rejects(c.vmBetaWrite(frame),/file conflict/);assert.equal(writes,1,'preserve edited files');
  console.log('Passed desktop VISE event and frame checks.');
 }
 desktop().catch(e=>{console.error(e);process.exitCode=1});

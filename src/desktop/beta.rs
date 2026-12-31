@@ -105,7 +105,27 @@ vise.on_tick(function()
 end)
 "#;
 static GAME: Mutex<()> = Mutex::new(());
+fn read_optional_file(path: &Path) -> Result<Option<Vec<u8>>, String> {
+    match fs::read(path) {
+        Ok(bytes) => Ok(Some(bytes)),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
+        Err(e) => Err(e.to_string()),
+    }
+}
+fn set_feed_file(path: &Path, bytes: Option<&[u8]>) -> Result<(), String> {
+    match bytes {
+        Some(data) => vault::replace(path, data),
+        None => fs::remove_file(path).map_err(|e| e.to_string()),
+    }
+}
 fn install(scripts: &Path, packet: Option<&str>) -> Result<(), String> {
+    install_with_manifest(scripts, packet, set_feed_file)
+}
+fn install_with_manifest(
+    scripts: &Path,
+    packet: Option<&str>,
+    set_manifest: impl FnOnce(&Path, Option<&[u8]>) -> Result<(), String>,
+) -> Result<(), String> {
     let ui = scripts.join("vicemeridian_beta.luau");
     let feed = scripts.join("vicemeridian_beta_feed.luau");
     let manifest = scripts.join("vicemeridian_beta.sha256");
@@ -118,16 +138,15 @@ fn install(scripts: &Path, packet: Option<&str>) -> Result<(), String> {
     };
     // Only touch our unmodified files, including the dynamically written data script.
     // Accept only our shipped beta 1 and 2.2.0–2.2.8 bridges after normalizing Git line endings.
-    let old = if ui.exists() {
-        Some(
-            fs::read_to_string(&ui)
-                .map_err(|_| "ViceMeridian · file conflict")?
-                .replace("\r\n", "\n"),
-        )
-    } else {
-        None
-    };
+    let old = read_optional_file(&ui)?
+        .map(String::from_utf8)
+        .transpose()
+        .map_err(|_| "ViceMeridian · file conflict")?
+        .map(|s| s.replace("\r\n", "\n"));
     let current = old.as_deref() == Some(BRIDGE.replace("\r\n", "\n").as_str());
+    let previous = read_optional_file(&feed)?;
+    let previous_hash = previous.as_deref().map(digest);
+    let manifest_bytes = read_optional_file(&manifest)?;
     if (!current
         && old.as_ref().is_some_and(|s| {
             !matches!(
@@ -136,27 +155,34 @@ fn install(scripts: &Path, packet: Option<&str>) -> Result<(), String> {
                     | "3b9f34a3b08ba469419a05c6925cdac5a6a21b791e697892ce7475609d40f6d5"
             )
         }))
-        || (feed.exists()
-            && (!fs::read(&feed).is_ok_and(|b| {
-                b.starts_with(HEADER.as_bytes())
-                    && fs::read_to_string(&manifest).is_ok_and(|h| h == digest(&b))
-            })))
-        || (manifest.exists() && !feed.exists())
+        || previous
+            .as_ref()
+            .is_some_and(|b| !b.starts_with(HEADER.as_bytes()))
+        || manifest_bytes.as_deref() != previous_hash.as_deref().map(str::as_bytes)
     {
         return Err("ViceMeridian · file conflict".into());
     }
-    if let Some(data) = packet {
-        if !current {
-            vault::replace(&ui, BRIDGE.as_bytes())?
-        }
-        vault::replace(&feed, data.as_bytes())?;
-        vault::replace(&manifest, digest(data.as_bytes()).as_bytes())?;
-    } else {
-        for file in [feed, manifest, ui] {
-            if file.exists() {
-                fs::remove_file(file).map_err(|e| e.to_string())?
+    if packet.is_some() && !current {
+        vault::replace(&ui, BRIDGE.as_bytes())?;
+    }
+    if previous.is_some() || packet.is_some() {
+        let next = packet.map(str::as_bytes);
+        let next_hash = next.map(digest);
+        set_feed_file(&feed, next)?;
+        if let Err(error) = set_manifest(&manifest, next_hash.as_deref().map(str::as_bytes)) {
+            // The watcher may have the manifest locked. Restore the verified
+            // feed only if nobody changed either file during this update.
+            if read_optional_file(&manifest)? != manifest_bytes
+                || read_optional_file(&feed)?.as_deref() != next
+            {
+                return Err("ViceMeridian · file conflict".into());
             }
+            set_feed_file(&feed, previous.as_deref())?;
+            return Err(error);
         }
+    }
+    if packet.is_none() && old.is_some() {
+        fs::remove_file(ui).map_err(|e| e.to_string())?;
     }
     Ok(())
 }

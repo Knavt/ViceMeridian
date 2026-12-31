@@ -20,6 +20,7 @@ function vmBetaColor(p){
 function vmBetaSnapshot(){
  const pos=freshStart(true),x=pos.x??0,y=pos.y??0,live=!!pos.gps;
  const cfg=vmBetaSettings;
+ const needPins=cfg.controls||cfg.blips;
  const ownedCards=selectedCardKeys(cardPoints,foundSet),sentCards=new Set();
  const entries=[],limit=Math.min(48,Math.max(1,Number(cfg.count)||16)),seen=new Set();
  function append(p){
@@ -28,8 +29,8 @@ function vmBetaSnapshot(){
    seen.add(p.id);entries.push({id:String(p.id),title:String(placeTitle(p)||'•').replace(/[~\x00-\x1f]/g,' ').slice(0,96),x:p.x,y:p.y,z:p.gameZ??p.mapZ??p.z??10,color:vmBetaColor(p),sprite:vmBetaSprite(p)});
  }
  if(vmPausePin&&!cfg.routeOnly&&cfg.blips&&cfg.enabled)append(vmPausePin);
- if(trip)for(const leg of trip.legs){append(leg.stop);if(entries.length===limit)break}
- if(!cfg.routeOnly&&live&&entries.length<limit){
+ if(needPins&&trip)for(const leg of trip.legs){append(leg.stop);if(entries.length===limit)break}
+ if(needPins&&!cfg.routeOnly&&live&&entries.length<limit){
    // Bounded nearest list. No full-catalogue sort on each GPS fix.
    const picks=[],capacity=limit-entries.length;
    let max=Infinity;
@@ -67,6 +68,7 @@ function vmBetaSnapshot(){
 function vmBetaUpdateStatus(){
  const el=document.getElementById('vmb-status');
  if(el)el.textContent=vmBetaStatus||(!vmBetaSettings.enabled?vt('Off|Выключено|关闭|Desactivado'):
+   !vmBetaSettings.controls&&!vmBetaSettings.blips&&!vmBetaSettings.alerts?vt('Idle|Пауза|空闲|En pausa'):
    Date.now()-vmBetaReady<22000?vt('Connected · pins|В игре · меток|已连接 · 标记|Conectado · puntos')+' '+vmBetaCount:
     vt('Waiting for VISE|Ожидание VISE|等待 VISE|Esperando a VISE'));
  if(el&&vmBetaSettings.enabled&&vmBetaSettings.blips&&Date.now()-vmBetaReady<22000&&vmBetaCount){
@@ -79,23 +81,33 @@ function vmBetaUpdateStatus(){
    }
  }
 }
+async function vmBetaWrite(frame){
+ for(let attempt=0;;attempt++){
+   try{return await invoke('beta_feed',{frame})}
+   catch(err){
+     // VISE may briefly hold a file for reload. Never retry a content conflict.
+     if(attempt>=2||!/\(os error 3[23]\)/.test(String(err)))throw err;
+     await new Promise(resolve=>setTimeout(resolve,100*(attempt+1)));
+   }
+ }
+}
 async function vmBetaPulse(force=false){
  const cfg=vmBetaSettings,now=Date.now();
  if(vmBetaBusy||vmSwitching||!cfg.enabled)return;
+ // A toggle still sends the final empty frame to clear any active game markers.
+ if(!force&&((!cfg.blips&&!cfg.controls&&!cfg.alerts)||now-vmBetaLastTry<1200))return;
  vmBetaBusy=true;
  try{
    const frame=vmBetaSnapshot();
-   if(cfg.enabled&&(force||now-vmBetaLastTry>=1200)){
-     if(!cfg.alerts)frame.notice='';
-     const stamp=JSON.stringify([frame.controls,frame.blips,frame.palette,frame.pins,frame.notice,frame.notice&&frame.until]);
-     if(force||stamp!==vmBetaStamp||now-vmBetaSent>=9500){
-       vmBetaLastTry=now;
-       vmBetaFrames.set(frame.seq,{frame,at:now});
-       while(vmBetaFrames.size>4)vmBetaFrames.delete(vmBetaFrames.keys().next().value);
-       try{
-         await invoke('beta_feed',{frame});vmBetaStamp=stamp;vmBetaSent=now;vmBetaSeq=frame.seq;vmBetaStatus='';
-       }catch(err){vmBetaFrames.delete(frame.seq);vmBetaStatus=String(err);cfg.enabled=false;vmPauseMap.binding()}
-     }
+   if(!cfg.alerts)frame.notice='';
+   const stamp=JSON.stringify([frame.controls,frame.blips,frame.palette,frame.pins,frame.notice,frame.notice&&frame.until]);
+   if(force||stamp!==vmBetaStamp||now-vmBetaSent>=9500){
+     vmBetaLastTry=now;
+     vmBetaFrames.set(frame.seq,{frame,at:now});
+     while(vmBetaFrames.size>4)vmBetaFrames.delete(vmBetaFrames.keys().next().value);
+     try{
+       await vmBetaWrite(frame);vmBetaStamp=stamp;vmBetaSent=now;vmBetaSeq=frame.seq;vmBetaStatus='';
+     }catch(err){vmBetaFrames.delete(frame.seq);vmBetaStatus=String(err);cfg.enabled=false;vmPauseMap.binding()}
    }
  }finally{vmBetaBusy=false;vmBetaUpdateStatus()}
 }
@@ -137,7 +149,9 @@ async function vmBetaToggle(key,on){
  while(vmBetaBusy)await new Promise(resolve=>setTimeout(resolve,50));
  const cfg=vmBetaSettings;
  if(!on&&key==='enabled'){
-   await invoke('beta_feed',{frame:null});vmBetaFrames.clear();vmBetaStatus='';vmBetaReady=0;vmBetaPaint=null;vmBetaStamp='';
+   vmBetaBusy=true;
+   try{await vmBetaWrite(null)}finally{vmBetaBusy=false}
+   vmBetaFrames.clear();vmBetaStatus='';vmBetaReady=0;vmBetaPaint=null;vmBetaStamp='';
  }
  cfg[key]=on;disk.betaGameV1=cfg;writeProgress();
  if(key==='enabled'||key==='controls')vmPauseMap.binding();
@@ -151,7 +165,7 @@ function vmBetaGame(main){
  vx(row,'small').id='vmb-status';vmBetaUpdateStatus();
  if(!cfg.enabled)vx(game,'small',vt('Connecting adds two VISE scripts.|При подключении установятся два скрипта VISE.|连接时添加两个 VISE 脚本。|Al conectar se añaden dos scripts de VISE.'));
  function toggle(parent,key,label){
-   const b=vb(parent,(cfg[key]?'✓ ':'')+vt(label),async()=>{b.disabled=true;try{await vmBetaToggle(key,!cfg[key])}finally{b.disabled=false}},cfg[key]?'accent':'');
+   const b=vb(parent,(cfg[key]?'✓ ':'')+vt(label),async()=>{b.disabled=true;try{await vmBetaToggle(key,!cfg[key])}catch(err){vmError(err)}finally{b.disabled=false}},cfg[key]?'accent':'');
    b.setAttribute('aria-pressed',!!cfg[key]);
  }
  const actions=vr(game);

@@ -714,6 +714,33 @@ mod drive_tests {
         assert!(build_waypoint_luau("21", false, 9., 2., 0., "gps").contains("local TARGET_Z = 0.00"));
     }
     #[test]
+    fn log_cursor_survives_short_reads_and_failed_seek() {
+        use std::io::Cursor;
+        let mut partial = String::new();
+        let mut offset = 0;
+        let mut file = Cursor::new(b"VMBETA ab".to_vec());
+        assert!(read_vise_chunk(&mut file, &mut offset, 64, &mut partial).unwrap().is_none());
+        assert_eq!(offset, 9);
+        assert_eq!(partial, "VMBETA ab");
+        assert!(read_vise_chunk(&mut file, &mut offset, 64, &mut partial).unwrap().is_none());
+        struct Locked;
+        impl Seek for Locked {
+            fn seek(&mut self, _: SeekFrom) -> std::io::Result<u64> {
+                Err(std::io::Error::from_raw_os_error(32))
+            }
+        }
+        impl Read for Locked {
+            fn read(&mut self, _: &mut [u8]) -> std::io::Result<usize> { unreachable!() }
+        }
+        assert!(read_vise_chunk(&mut Locked, &mut offset, 64, &mut partial).is_err());
+        assert_eq!(offset, 9);
+        file.get_mut().extend_from_slice(b" ready 0\nLEONIDA_WP OFF\n");
+        let lines = read_vise_chunk(&mut file, &mut offset, 128, &mut partial).unwrap().unwrap();
+        assert_eq!(lines, ["VMBETA ab ready 0", "LEONIDA_WP OFF"]);
+        assert_eq!(offset, file.get_ref().len() as u64);
+        assert!(partial.is_empty());
+    }
+    #[test]
     fn restart_during_pause() {
         let mut log = String::from("LEONIDA_WP 11 20 3\nLEONIDA_TIME 02 10\nleonida_tracker: bidirectional sync active\n");
         assert!(gps_backlog(log.as_bytes(), false).is_empty());
@@ -759,6 +786,22 @@ fn gps_backlog(bytes: &[u8], partial_first: bool) -> Vec<String> {
         if found.len() == 3 { break; }
     }
     found
+}
+
+// The writer may truncate the file or briefly hold it between metadata and read.
+// Commit only the bytes we received. Retrying must preserve a split command.
+fn read_vise_chunk(
+    file: &mut (impl Read + Seek), offset: &mut u64, limit: usize, partial: &mut String,
+) -> std::io::Result<Option<Vec<String>>> {
+    file.seek(SeekFrom::Start(*offset))?;
+    let mut buf = vec![0u8; limit];
+    let n = file.read(&mut buf)?;
+    *offset += n as u64;
+    partial.push_str(&String::from_utf8_lossy(&buf[..n]));
+    let Some(last_nl) = partial.rfind('\n') else { return Ok(None) };
+    let lines = partial[..last_nl].lines().map(str::to_owned).collect();
+    partial.drain(..=last_nl);
+    Ok(Some(lines))
 }
 
 fn start_vise_watcher(app_handle: tauri::AppHandle, shared: Arc<SharedApp>) {
@@ -813,6 +856,7 @@ fn start_vise_watcher(app_handle: tauri::AppHandle, shared: Arc<SharedApp>) {
                         let _ = app_handle.emit("leonida-live", snap);
                     }
                     log_offset = None;
+                    partial_line.clear();
                     continue;
                 }
             };
@@ -862,31 +906,11 @@ fn start_vise_watcher(app_handle: tauri::AppHandle, shared: Arc<SharedApp>) {
                     }
 
                     let to_read = (file_len - off).min(262_144) as usize;
-                    let read_from = off;
-                    log_offset = Some(off + to_read as u64);
-
-                    if let Ok(mut f) = File::open(&vise_log) {
-                        if f.seek(SeekFrom::Start(read_from)).is_ok() {
-                            let mut buf = vec![0u8; to_read];
-                            if let Ok(n) = f.read(&mut buf) {
-                                partial_line.push_str(&String::from_utf8_lossy(&buf[..n]));
-                                if let Some(last_nl) = partial_line.rfind('\n') {
-                                    let chunk = partial_line[..last_nl].to_string();
-                                    partial_line = partial_line[last_nl + 1..].to_string();
-                                    let lines: Vec<String> = chunk.lines().map(|s| s.to_string()).collect();
-                                    (Some(lines), true)
-                                } else {
-                                    (None, true)
-                                }
-                            } else {
-                                (None, true)
-                            }
-                        } else {
-                            (None, true)
-                        }
-                    } else {
-                        (None, true)
-                    }
+                    let lines = File::open(&vise_log)
+                        .and_then(|mut file| read_vise_chunk(&mut file, &mut off, to_read, &mut partial_line))
+                        .ok().flatten();
+                    log_offset = Some(off);
+                    (lines, true)
                 }
             };
 

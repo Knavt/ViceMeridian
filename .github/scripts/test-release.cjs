@@ -11,6 +11,15 @@ assert.deepEqual(versionFor(28), {release:'2.2.4',version:22009});
 assert.deepEqual(versionFor(29), {release:'2.2.5',version:22010});
 assert.deepEqual(versionFor(30), {release:'2.2.6',version:22011});
 assert.deepEqual(versionFor(32), {release:'2.2.8',version:22013});
+assert.deepEqual(versionFor(33), {release:'2.2.9',version:22014});
+const markerNotes=releaseNotes('Knavt/ViceMeridian','v2.2.9','abc123',33);
+assert(newerThan('v2.2.9','v2.2.8'));
+assert.match(markerNotes,/базе 11.*12 215 мест.*11 159 целей.*39 игровых высот/);
+assert.match(markerNotes,/368 мест.*мини-гольф/);
+for(const name of ['ViceMeridian-2.2.9-Setup.exe','ViceMeridian-2.2.9-Portable.zip','ViceMeridian.exe','SHA256SUMS.txt']){
+  assert(markerNotes.includes('/releases/download/v2.2.9/'+name+')'));
+}
+assert(markerNotes.includes('/blob/v2.2.9/docs/gallery/README.md'));
 const supportNotes=releaseNotes('Knavt/ViceMeridian','v2.2.8','abc123',32);
 for(const url of ['https://app.lava.top/vicemeridian','https://hipolink.net/vicemeridian'])assert(supportNotes.includes(url));
 assert.deepEqual(versionFor(31), {release:'2.2.7',version:22012});
