@@ -102,26 +102,90 @@ export function addFilterGroups(categories,items){
  categories.splice(categories.indexOf(tow),1);
 }
 
-// Two of the three courses also belong to a landmark layer. Use one flag
-// for the mini-golf filter and its pins without changing either membership.
-const golfColor='#9eb6f4',golfFile='mini-golf-'+golfColor.slice(1)+'.svg';
-export const golfIcons={
- [golfFile]:'data:image/svg+xml;base64,'+btoa(
-   '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 32 32" stroke="#101626" stroke-width="2.3" stroke-linejoin="round" fill="'+golfColor+'">'+
-   '<ellipse cx="15" cy="25" rx="13" ry="5"/><path d="M11 25V2L29 8 15 14V25Z"/><circle cx="22" cy="21" r="3.5" fill="white"/></svg>')
-};
+// Keep display-only artwork outside the published data. Both clients load
+// these drawings alongside the native blips and the shared symbol palette.
+export const filterIcons={};
+function drawing(name,color,body){
+ const icon=name+'-'+color.slice(1)+'.svg';
+ filterIcons[icon]='data:image/svg+xml;base64,'+btoa(
+   '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 32 32" stroke="#101626" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" fill="'+color+'">'+body+'</svg>');
+ return {icon,color};
+}
+const blue='#9eb6f4',white='#f9f9f9',orange='#ffad79';
+const golf=drawing('mini-golf',blue,
+ '<ellipse cx="15" cy="25" rx="13" ry="5"/><path d="M11 25V2L29 8 15 14V25Z"/><circle cx="22" cy="21" r="3.5" fill="white"/>');
+const pool=drawing('billiards',blue,
+ '<circle cx="16" cy="16" r="14"/><circle cx="16" cy="16" r="10" fill="white"/><circle cx="16" cy="13" r="2.8"/><circle cx="16" cy="19" r="3.3"/>');
+const wildlife=drawing('paw','#aa81de',
+ '<path d="M16 13C12 13 4 22 6 26Q8 30 16 27Q24 30 26 26C28 22 20 13 16 13Z"/><ellipse cx="5" cy="13" rx="3" ry="4"/><ellipse cx="12" cy="7" rx="3" ry="4"/><ellipse cx="20" cy="7" rx="3" ry="4"/><ellipse cx="27" cy="13" rx="3" ry="4"/>');
+const leisure=new Map([
+ ['golf',drawing('golf-club',blue,'<path d="M22 2h5L15 25Q14 29 10 29H4V21H13Z"/><circle cx="24" cy="24" r="5" fill="white"/>')],
+ ['cinema',drawing('cinema',blue,'<path d="M3 12V28H29V12ZM3 12 2 6 27 2 28 8ZM9 5l5 5M18 4l5 5M12 16l8 4-8 4Z"/>')]
+]);
+const swim=drawing('swimming',blue,'<circle cx="24" cy="10" r="5"/><path d="M3 19 13 13 7 10 2 12 4 6 10 4 25 19ZM2 23q4 4 7 0 4 4 7 0 4 4 7 0 4 4 7 0v5H2Z"/>');
+const civic=new Map([
+ ['hospital',drawing('hospital',orange,'<path d="M11 2H21V11H30V21H21V30H11V21H2V11H11Z"/>')],
+ ['fire-station',drawing('fire',orange,'<path d="M13 2Q22 6 23 16L27 11C36 33 3 36 4 20L7 11 10 16Q16 10 13 2Z"/><path d="M16 16Q26 27 16 29Q7 27 16 16Z" fill="white"/>')]
+]);
+const train=drawing('train',white,'<path d="M9 22 4 30M23 22 28 30M7 27H25M6 5Q16 0 26 5V23H6ZM10 8H22V15H10ZM11 19H12M20 19H21"/>');
+const ferry=drawing('ferry',white,'<path d="M8 15V7H24V15ZM16 7V2M2 17 16 12 30 17 25 26H7ZM16 13V22M3 29H29"/>');
+const aircraft=drawing('aircraft',white,'<path d="M2 15 13 11 14 4 16 2 18 4 19 11 30 15V19L19 17 18 24 23 27V30L16 28 9 30V27L14 24 13 17 2 19Z"/>');
+const transit=new Map([
+ ['parking-garage',drawing('parking',white,'<rect x="3" y="3" width="26" height="26" rx="5"/><path d="M12 23V9H18A4 4 0 1 1 18 17H12" stroke-width="4" fill="none"/>')],
+ ['vehicle-rental',drawing('rental',white,'<path d="M16 17a8 8 0 1 1 3 3L11 28H4V22H8V18H12Z"/><circle cx="22" cy="10" r="2"/>')],
+ ['car-dealership',drawing('showroom',white,'<path d="M3 14 7 6H25L29 14V26H23V23H9V26H3ZM7 14H25M8 18H10M22 18H24"/>')]
+]);
+for(const n of [1,2,3,4,6,7,8,9,10,20,21,22,23,24,25,26,27,28,29,30,31,32,33,35,36,37,38,39,40,41,44]){
+ transit.set('public-transport-'+String(n).padStart(3,'0'),train);
+}
+for(const n of ['005','011','012','013','014','015','016','017','018','019','047','048'])transit.set('public-transport-'+n,aircraft);
+for(const n of ['034','045'])transit.set('public-transport-'+n,ferry);
+
+// The race-site filter also contains the Top Fun drone starts. IDs stay
+// identical in all languages, including the entry from Open GTA6 Map.
+const droneSites=new Set([
+ 'v_0xe5a6d40c_-2677_3249','v_0xd8bb47df_-2864_781','v_0xc6b06619_-4225_923',
+ 'v_0x0112749f_-6477_490','v_0xaf48437d_1772_-887','v_0xcb58092b_36_135',
+ 'v_0xaa003741_-7413_5068','v_0xa412baa1_-2238_-3329','v_0x7363d940_-735_6164',
+ 'v_0x00ad684e_-3520_7559','v_0x5d0888ef_-5613_5045','v_0x99cb7e2c_1353_2246','og6_race-056'
+]);
 export function assignFilterIcons(categories,items,tow){
- const atm=categories.find(c=>c.id==='atms');
- if(tow)for(const s of atm?.subfilters||[])s.icon=s.id==='atm_towable'?tow.icon:atm.icon;
- const golf=categories.find(c=>c.id==='arcades')?.subfilters?.find(s=>s.id==='mini_golf');
- if(golf)golf.icon=golfFile;
+ const byId=new Map(categories.map(c=>[c.id,c]));
+ // Reuse the exact registered drawings, including the tint, for records
+ // imported without a hunting or legendary-animal symbol.
+ function existing(sf,prefix){
+   const p=items.find(p=>p.c==='pesca_caza'&&p.sf===sf&&p.ic?.startsWith(prefix));
+   return p&&{icon:p.ic,color:p.fill||byId.get(p.c).color};
+ }
+ const sections=new Map([
+   ['atms',{atm_standard:byId.get('atms'),atm_towable:tow}],
+   ['arcades',{machines:byId.get('arcades'),pool,mini_golf:golf}],
+   ['pesca_caza',{pesca:byId.get('pesca_caza'),caza:existing('caza','hunt-'),legendario:existing('legendario','star-'),animals:wildlife}],
+   ['zonas_poi',{site_race:byId.get('og6_race'),site_range:byId.get('og6_range'),site_court:byId.get('og6_hoop')}]
+ ]);
+ for(const [key,group] of sections){
+   for(const s of byId.get(key)?.subfilters||[])if(group[s.id]?.icon)s.icon=group[s.id].icon;
+ }
+ function artwork(p){
+   // The Dino Golf venue and its challenge have separate progress. Two
+   // other courses also belong to the landmark and activity filters.
+   if(p.id==='v_0x5b2f2226_-4510_3830'||p.extraCat==='arcades'&&p.alsoSf==='mini_golf')return golf;
+   if(p.c==='zonas_poi'&&p.sf==='site_race'&&droneSites.has(p.id))return byId.get('og6_drone');
+   if(p.c==='bares_comida'&&p.id==='v_0x8f0fd7f0_1463_1754')return {icon:'blip_store_bar.png',color:byId.get(p.c).color};
+   if(p.c==='og6_transport'){
+     const code=p.id.slice(4);
+     return transit.get(code)||transit.get(code.replace(/-\d+$/,''));
+   }
+   if(p.c==='og6_civic')return civic.get(p.id.slice(4).replace(/-\d+$/,''));
+   if(p.c==='og6_leisure')return p.id==='v_0xb7c4c9dc_2015_1596'?swim:leisure.get(p.id.slice(4).replace(/-\d+$/,''));
+   return sections.get(p.c)?.[p.sf];
+ }
  for(const p of items){
-   if(tow&&p.c==='atms'&&p.sf==='atm_towable'){
-     p.ic=tow.icon;
-     p.fill=tow.color;
-   }else if(golf&&(p.c==='arcades'&&p.sf===golf.id||p.extraCat==='arcades'&&p.alsoSf===golf.id)){
-     p.ic=golfFile;
-     p.fill=golfColor;
+   const style=artwork(p);
+   if(style?.icon&&style!==byId.get(p.c)){
+     p.ic=style.icon;
+     p.fill=style.color;
    }
  }
+ return filterIcons;
 }

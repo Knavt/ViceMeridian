@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- The three mini-golf courses use the same flag in the filter and on the map.
+- Three mini-golf challenges and the separate Dino Golf venue now share one flag. Activity, wildlife, public service and transport icons were corrected across 368 locations.
+- Game markers with the same position, height, sprite and colour share a single drawing. Each task keeps its own menu entry. Alternate locations of a trading card no longer crowd out other nearby stops.
 - Mission cards explain when to skip an earlier clue, a finished mission or a missed pickup. Journal entries and map progress stay separate.
 - Database 11 adds 39 GPS heights, corrects the 3D pin at Frontier Adventure Golf and merges duplicate Grotti RSX and flamingo locations. Existing links still work.
 - A stale GPS reading after a pause no longer replaces a newly set destination or restores a cleared one.

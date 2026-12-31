@@ -4,7 +4,9 @@ import {brotliDecompressSync} from 'node:zlib';
 import {merge,applyRevision} from './collections.mjs';
 import {installPack} from './packs.mjs';
 import {groupMarkers,isProgressPoint} from './marker-groups.mjs';
-import {addFilterGroups} from './filter-groups.mjs';
+import {addFilterGroups,assignFilterIcons} from './filter-groups.mjs';
+import {assignSymbols,displaySymbol,symbolColor} from './symbols.mjs';
+import nativeIcons from './native-icons.cjs';
 import {toggleChoice,migrateAtms,restoreChoices} from './filter-selection.mjs';
 import {markerIndex} from './map-index.mjs';
 
@@ -119,6 +121,54 @@ for(const p of separate)assert.equal(p.sf,points.get(p.primary).sf,p.id);
 const before=JSON.stringify([categories,items]);
 addFilterGroups(categories,items);
 assert.equal(JSON.stringify([categories,items]),before);
+// Check the displayed symbols after grouping, including every found variant.
+const tow={id:'og6_towatm'};
+const images=assignSymbols({categories:[...categories,tow],items},nativeIcons());
+Object.assign(images,assignFilterIcons(categories,items,tow));
+const icon=p=>p.ic||cats.get(p.c).icon;
+for(const cat of categories){
+ assert(images[cat.icon],cat.id);
+ for(const section of cat.subfilters||[])if(section.icon)assert(images[section.icon],section.id);
+}
+for(const p of items){
+ const file=icon(p);
+ assert(images[file]&&images[displaySymbol(file,true)],p.id);
+ assert.equal(symbolColor(file),p.fill||cats.get(p.c).color,p.id);
+}
+for(const [id,sf,count,prefix] of [
+ ['arcades','pool',17,'billiards-'],['arcades','mini_golf',3,'mini-golf-'],
+ ['pesca_caza','pesca',71,'fish-'],['pesca_caza','caza',14,'hunt-'],
+ ['pesca_caza','legendario',111,'star-'],['pesca_caza','animals',9,'paw-'],
+ ['zonas_poi','site_court',23,'ball-'],['zonas_poi','site_range',42,'blip_store_gun_range.']
+]){
+ const rows=items.filter(p=>p.c===id&&p.sf===sf||p.extraCat===id&&p.alsoSf===sf);
+ const file=cats.get(id).subfilters.find(s=>s.id===sf).icon;
+ assert.equal(rows.length,count,sf);
+ assert(file.startsWith(prefix),sf);
+ for(const row of rows)assert.equal(icon(row),file,row.id);
+}
+const raceSites=items.filter(p=>p.c==='zonas_poi'&&p.sf==='site_race');
+assert.equal(raceSites.filter(p=>icon(p)===cats.get('og6_drone').icon).length,13);
+for(const p of raceSites){
+ const title=catalog.titles.pool[catalog.titles.ids[p.id]][0];
+ assert.equal(icon(p),cats.get(/^Top Fun drones/i.test(title)?'og6_drone':'og6_race').icon,p.id);
+}
+for(const [id,totals] of [
+ ['og6_civic',{blip_location_police_station:25,hospital:9,fire:18}],
+ ['og6_transport',{bus:307,train:31,aircraft:12,ferry:2,blip_location_dock:19,rental:8,parking:42,showroom:8}],
+ ['og6_leisure',{'golf-club':3,swimming:1,cinema:1}]
+]){
+ const counts={};
+ for(const row of items.filter(p=>p.c===id)){
+   const name=icon(row).replace(/(-[a-f0-9]{6})?\.(svg|png)$/,'');
+   counts[name]=(counts[name]||0)+1;
+ }
+ assert.deepEqual(counts,totals,id);
+}
+assert.equal(icon(points.get('og6_public-transport-005')),'aircraft-f9f9f9.svg');
+assert.equal(icon(points.get('og6_public-transport-009')),'train-f9f9f9.svg');
+assert.equal(icon(points.get('v_0x8f0fd7f0_1463_1754')),'blip_store_bar.png');
+assert.deepEqual(items.map(p=>[p.id,p.x,p.y,p.mapZ??p.z]),original);
 const fixtures=[
  {id:'standard',c:'atms',x:1,y:2},
  {id:'tow',c:'og6_towatm',x:1,y:2},

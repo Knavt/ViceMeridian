@@ -23,7 +23,7 @@ function vmBetaSnapshot(){
  const ownedCards=selectedCardKeys(cardPoints,foundSet),sentCards=new Set();
  const entries=[],limit=Math.min(48,Math.max(1,Number(cfg.count)||16)),seen=new Set();
  function append(p){
-   if(!p?.id||foundSet.has(p.id)||ownedCards.has(p.cardKey)||seen.has(p.id)||entries.length>=limit||!Number.isFinite(p.x)||!Number.isFinite(p.y))return;
+   if(!p?.id||foundSet.has(p.id)||ownedCards.has(p.cardKey)||sentCards.has(p.cardKey)||seen.has(p.id)||entries.length>=limit||!Number.isFinite(p.x)||!Number.isFinite(p.y))return;
    if(p.cardKey)sentCards.add(p.cardKey);
    seen.add(p.id);entries.push({id:String(p.id),title:String(placeTitle(p)||'•').replace(/[~\x00-\x1f]/g,' ').slice(0,96),x:p.x,y:p.y,z:p.gameZ??p.mapZ??p.z??10,color:vmBetaColor(p),sprite:vmBetaSprite(p)});
  }
@@ -31,18 +31,27 @@ function vmBetaSnapshot(){
  if(trip)for(const leg of trip.legs){append(leg.stop);if(entries.length===limit)break}
  if(!cfg.routeOnly&&live&&entries.length<limit){
    // Bounded nearest list. No full-catalogue sort on each GPS fix.
-   const picks=[];
+   const picks=[],capacity=limit-entries.length;
    let max=Infinity;
    for(const p of poiItems){
      const d=(p.x-x)**2+(p.y-y)**2;
-     if(d>=max||foundSet.has(p.id)||seen.has(p.id)||ownedCards.has(p.cardKey)||sentCards.has(p.cardKey)||!filterAllows(p))continue;
+     if(!Number.isFinite(d)||d>=max||foundSet.has(p.id)||seen.has(p.id)||ownedCards.has(p.cardKey)||sentCards.has(p.cardKey)||!filterAllows(p))continue;
      if(isCardReport(p)&&!hasChoice(activeSubFilters.get('og6_card'),'unassigned'))continue;
+     // Keep only the nearest location of each edition in the bounded list.
+     // Deduplicating after truncation can leave slots empty.
+     if(p.cardKey){
+       const i=picks.findIndex(row=>row.p.cardKey===p.cardKey);
+       if(i>=0){
+         if(picks[i].d<=d)continue;
+         picks.splice(i,1);
+       }
+     }
      let j=picks.length;
      while(j>0&&picks[j-1].d>d)j--;
      picks.splice(j,0,{p,d});
-     if(picks.length>=limit){picks.length=limit;max=picks[limit-1].d}
+     if(picks.length>=capacity){picks.length=capacity;max=picks[capacity-1].d}
    }
-   for(const {p} of picks)if(!sentCards.has(p.cardKey))append(p);
+   for(const {p} of picks)append(p);
  }
  if(vmBetaRevision!==pinVersion||!vmBetaStats){
    let total=0,found=0;const cards=new Set();
@@ -96,7 +105,10 @@ function vmBetaEvent(message){
  if(!packet||Date.now()-packet.at>21000)return;
  const {frame}=packet;
  if(op==='hello'){vmBetaStamp='';return}
- if(op==='ready'){vmBetaReady=Date.now();vmBetaCount=Number(idx)||0;vmBetaPaint=report.length===4&&report.every(n=>/^\d{1,2}$/.test(n))?report.map(Number):null;vmBetaUpdateStatus();return}
+ if(op==='ready'){
+   if(seq!==vmBetaSeq&&packet.at<vmBetaSent)return;
+   vmBetaReady=Date.now();vmBetaCount=Number(idx)||0;vmBetaPaint=report.length===4&&report.every(n=>/^\d{1,2}$/.test(n))?report.map(Number):null;vmBetaUpdateStatus();return
+ }
  if(!vmBetaSettings.controls||!frame.controls||seq!==vmBetaSeq||vmDlg.open||typeof vmBulkDialog!=='undefined'&&vmBulkDialog)return;
  const p=vmPoints.get(frame.pins[Number(idx)-1]?.id);
  if(op==='next'||op==='prev'){

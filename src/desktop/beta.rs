@@ -43,12 +43,16 @@ pub struct Frame {
 }
 impl Frame {
     fn check(&self) -> Result<(), String> {
+        let mut ids = std::collections::BTreeSet::new();
         if self.seq.len() != 16
             || !self.seq.bytes().all(|c| c.is_ascii_hexdigit())
             || self.pins.len() > 48
             || self.notice.len() > 1600
             || self.pins.iter().any(|p| {
-                p.id.len() > 200
+                p.id.trim().is_empty()
+                    || p.id.len() > 200
+                    || p.id.chars().any(char::is_control)
+                    || !ids.insert(p.id.as_str())
                     || p.title.len() > 500
                     || p.color > 0xFFFFFF
                     || p.sprite.len() > 100
@@ -113,7 +117,7 @@ fn install(scripts: &Path, packet: Option<&str>) -> Result<(), String> {
             .collect::<String>()
     };
     // Only touch our unmodified files, including the dynamically written data script.
-    // Accept the exact shipped beta 1, accounting for Git line endings. Never overwrite edits.
+    // Accept only our shipped beta 1 and 2.2.0–2.2.8 bridges after normalizing Git line endings.
     let old = if ui.exists() {
         Some(
             fs::read_to_string(&ui)
@@ -126,8 +130,11 @@ fn install(scripts: &Path, packet: Option<&str>) -> Result<(), String> {
     let current = old.as_deref() == Some(BRIDGE.replace("\r\n", "\n").as_str());
     if (!current
         && old.as_ref().is_some_and(|s| {
-            digest(s.as_bytes())
-                != "3aae4d4cb4c594bbdb155ddf787c12f5f04a0163109f29dfc584cbfe43ddc7f0"
+            !matches!(
+                digest(s.as_bytes()).as_str(),
+                "3aae4d4cb4c594bbdb155ddf787c12f5f04a0163109f29dfc584cbfe43ddc7f0"
+                    | "3b9f34a3b08ba469419a05c6925cdac5a6a21b791e697892ce7475609d40f6d5"
+            )
         }))
         || (feed.exists()
             && (!fs::read(&feed).is_ok_and(|b| {

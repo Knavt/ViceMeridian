@@ -30,7 +30,7 @@ const extra=String.raw`
   location_bus_stop location_car_rental location_no_flush location_synthetic_lab location_train_station
   lock mission_moses mission_randy mission_wyman parking
   robbery_atm store_car_showroom store_car_wash store_clothes_souvenir store_clothes_sports
-  store_loans vehicle_cargo vehicle_key
+  store_loans vehicle_cargo vehicle_key plane location_ferry emoji_fire ambient_tv emoji_paw_prints
 `.trim().split(/\s+/);
 const allowed=new Set([...Object.keys(native).map(f=>f.slice(0,-4)),...extra.map(s=>'blip_'+s)]);
 for(const key of [...layers.values(),...details.values(),...clients.values(),...[...exceptions.values()].flat()]){
@@ -94,15 +94,28 @@ console.log('Verified RGB palette on all markers:',colors.size,'colours',Object.
 
 // Check the Windows view after the two ATM layers have become subfilters.
 const markerUI=fs.readFileSync(path.join(__dirname,'marker-ui.js'),'utf8');
-const {assignFilterIcons,golfIcons}=require('./filter-groups.mjs');
-const {icons,order}=new Function('assignSymbols','nativeIcons','assignFilterIcons','golfIcons',
+const {assignFilterIcons}=require('./filter-groups.mjs');
+const {icons,order}=new Function('assignSymbols','nativeIcons','assignFilterIcons',
  markerUI.slice(markerUI.indexOf('function vmDesktopSymbols('),markerUI.indexOf('async function preloadIcons('))+
- 'return {icons:vmDesktopSymbols,order:vmOrderAtmPins}')(assignSymbols,native,assignFilterIcons,golfIcons);
+ 'return {icons:vmDesktopSymbols,order:vmOrderAtmPins}')(assignSymbols,native,assignFilterIcons);
 const sources=icons(desktop.categories,desktop.items);
+for(const p of desktop.items)assert(allowed.has(sprite(p)),p.id+' → '+sprite(p));
+for(const [icon,expected] of Object.entries({
+  'mini-golf':'activity_golf',drone:'activity_racing_drone',aircraft:'plane',ferry:'location_ferry',
+  hospital:'health',fire:'emoji_fire',train:'location_train_station',paw:'emoji_paw_prints',
+  cinema:'ambient_tv',swimming:'activity_swimming_pool',billiards:'activity_pool'
+})){
+  const pins=desktop.items.filter(p=>p.ic?.startsWith(icon+'-'));
+  assert(pins.length,icon);
+  for(const p of pins)assert.equal(sprite(p),'blip_'+expected,p.id);
+}
 const golf=desktop.categories.find(c=>c.id==='arcades').subfilters.find(s=>s.id==='mini_golf');
 const courses=desktop.items.filter(p=>p.sf===golf.id||p.alsoSf===golf.id);
 assert.equal(courses.length,3);
-assert.equal(desktop.items.filter(p=>p.ic===golf.icon).length,courses.length);
+const dinoVenue=desktop.items.find(p=>p.id==='v_0x5b2f2226_-4510_3830');
+assert.equal(dinoVenue.ic,golf.icon);
+assert.equal(dinoVenue.sf,'site_other');
+assert.equal(desktop.items.filter(p=>p.ic===golf.icon).length,courses.length+1);
 assert.match(sources[golf.icon],/^data:image\/svg\+xml;base64,/);
 for(const p of courses){
  assert.equal(p.ic,golf.icon,p.id);

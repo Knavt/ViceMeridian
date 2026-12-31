@@ -3,6 +3,8 @@ local ui = require("game_ui")
 local input = vise.input
 local current, pending, first = nil, nil, nil
 local blips = {}
+local recent = {}
+local retryBlips, retryDelay = false, 0
 local elapsed, choice, menu, lastNotice, retry = 0, 1, false, 0, 0
 local function toast(s)
     local ok,id=pcall(ui.hud.show, "toast", "ViceMeridian", s)
@@ -37,18 +39,18 @@ local function nearest(rgb)
     end
     return best
 end
-local function freeStyles()
-    if ui.map and ui.map.remove_style then
-        for name in pairs(styles) do pcall(ui.map.remove_style,name) end
+local function releaseUnusedStyles()
+    if not ui.map or not ui.map.remove_style then return end
+    local used={}
+    for _,held in pairs(blips) do
+        if held.style then used[held.style]=true end
     end
-    styles={}
-end
-local function clear()
-    for id,held in pairs(blips) do
-        pcall(ui.remove_blip,held.handle)
-        blips[id]=nil
+    for name,style in pairs(styles) do
+        if not used[style] then
+            local ok,removed=pcall(ui.map.remove_style,name)
+            if ok and removed then styles[name]=nil else retryBlips=true end
+        end
     end
-    freeStyles()
 end
 local function register(rgb,sprite)
     if not ui.map or not ui.map.style then return nil end
@@ -82,7 +84,7 @@ local function create(p,stock)
     local opts={coords={p.x,p.y,p.z},scale=0.78,text=p.name,style=style}
     if style then
         local h=make(opts)
-        if h then return h,1,p.color end
+        if h then return h,1,p.color,style end
     end
     -- The sprite setter can reset tint. Apply a modifier only after creation.
     opts.style=safehouse
@@ -97,29 +99,73 @@ local function create(p,stock)
     end
     return h,3,nil
 end
+-- Match the VISE GameUI existence check. DOES_BLIP_EXIST alone can return
+-- false from a different game script. An unavailable native is inconclusive.
+local function present(handle)
+    local native=vise.native
+    if not native or not native.call or not native.available() then return nil end
+    local ok,x,y,z=pcall(native.call,"MAP::GET_BLIP_COORDS","i32->v3",handle)
+    if not ok or type(x)~="number" or type(y)~="number" or type(z)~="number" then return nil end
+    if x~=0 or y~=0 or z~=0 then return true end
+    local valid,exists=pcall(native.call,"MAP::DOES_BLIP_EXIST","i32->b",handle)
+    if valid and type(exists)=="boolean" then return exists end
+end
+local function visualKey(p,stock)
+    local sprite=p.sprite~="" and p.sprite or "blip_discoverables"
+    local rgb=stock and nearest(p.color)[1] or p.color
+    return string.format("%.17g/%.17g/%.17g/%s/%06x",p.x+0,p.y+0,p.z+0,sprite,rgb)
+end
 local function updateBlips(frame)
-    local keep = {}
-    if frame.blips then
+    retryBlips,retryDelay=false,0
+    local keep,blocked,available={},{},0
+    local stock=frame and frame.palette==true
+    if frame and frame.blips then
+        -- A shooting range can have several challenges at exactly one spot.
+        -- Share the drawing only. The menu and its indices use frame.pins.
         for _,p in ipairs(frame.pins) do
-            if type(p.sprite)=="string" and type(p.color)=="number" then keep[p.id]=p end
+            local key=visualKey(p,stock)
+            if not keep[key] then available=available+1 end
+            if not keep[key] or (blips[key] and blips[key].p.id==p.id) then keep[key]=p end
         end
     end
-    local stock=frame.palette==true
-    for id,held in pairs(blips) do
-        local p = keep[id]
-        if not p or held.p.x ~= p.x or held.p.y ~= p.y or held.p.z ~= p.z or held.p.name ~= p.name
-          or held.p.color~=p.color or held.p.sprite~=p.sprite or held.stock~=stock then
+    for key,held in pairs(blips) do
+        local p=keep[key]
+        if held.retiring and present(held.handle)==false then
+            -- GameUI.update finished a queued removal between frames.
+            blips[key]=nil
+        elseif held.retiring or not p or p.name~=held.p.name or held.stock~=stock then
+            -- VISE may queue removal until the owning game script ticks.
+            -- Keep the handle and its style until removal really completes.
+            local ok,removed=pcall(ui.remove_blip,held.handle)
+            local alive=present(held.handle)
+            if alive==false or (alive==nil and ok and removed) then
+                blips[key]=nil
+            else
+                held.retiring=true
+                blocked[held.p.id]=true
+                retryBlips=true
+            end
+        elseif present(held.handle)==false then
+            -- A save reload may have dropped the handle. Let GameUI release
+            -- its text key before restoring the drawing on this fresh frame.
             pcall(ui.remove_blip,held.handle)
-            blips[id] = nil
+            blips[key]=nil
+        else
+            held.p=p
         end
     end
-    if stock or not frame.blips then freeStyles() end
-    for id,p in pairs(keep) do
-        if not blips[id] then
-            local handle,mode,rgb=create(p,stock)
-            if handle then blips[id]={handle=handle,p=p,mode=mode,rgb=rgb,stock=stock} end
+    -- Retiring blips still count against the user's selected limit.
+    for _ in pairs(blips) do available=available-1 end
+    for key,p in pairs(keep) do
+        if available>0 and not blips[key] and not blocked[p.id] then
+            local handle,mode,rgb,style=create(p,stock)
+            if handle then
+                available=available-1
+                blips[key]={handle=handle,p=p,mode=mode,rgb=rgb,stock=stock,style=style}
+            end
         end
     end
+    releaseUnusedStyles()
 end
 local function report(frame)
     local modes,colors,n,c={0,0,0},{},0,0
@@ -163,8 +209,24 @@ local function controls()
         end
     end
 end
+local function coordinate(n)
+    return type(n)=="number" and math.abs(n)<=100000
+end
 vise.events.on("vm_beta:frame",function(data)
-    if type(data)~="table" or type(data.seq)~="string" or type(data.pins)~="table" or #data.pins>48 then return end
+    if type(data)~="table" or type(data.seq)~="string" or #data.seq~=16 or not data.seq:match("^%x+$")
+       or type(data.blips)~="boolean" or type(data.controls)~="boolean"
+       or type(data.pins)~="table" or #data.pins>48 then return end
+    for _,seq in ipairs(recent) do if seq==data.seq then return end end
+    local ids={}
+    for _,p in ipairs(data.pins) do
+        if type(p)~="table" or type(p.id)~="string" or p.id=="" or ids[p.id]
+           or type(p.name)~="string" or type(p.sprite)~="string" or type(p.color)~="number"
+           or p.color%1~=0 or p.color<0 or p.color>0xFFFFFF
+           or not coordinate(p.x) or not coordinate(p.y) or not coordinate(p.z) then return end
+        ids[p.id]=true
+    end
+    table.insert(recent,data.seq)
+    if #recent>32 then table.remove(recent,1) end
     -- An old feed may still exist on disk after an exit. Wait for a new sequence.
     if not current and not first then first=data.seq vise.log("VMBETA "..first.." hello 0") return end
     if data.seq==first or (current and current.seq==data.seq) then return end
@@ -196,16 +258,22 @@ vise.on_tick(function(dt)
         end
         report(current)
     end
-    if not current then return end
-    if elapsed>25 then
-        clear()
+    if current and elapsed>25 then
+        updateBlips(nil)
         current=nil
         first=nil
         menu=false
         return
     end
-    pcall(ui.update)
-    controls()
+    if current or retryBlips then pcall(ui.update) end
+    if retryBlips then
+        retryDelay=retryDelay+dt
+        if retryDelay>=1 then
+            updateBlips(current)
+            if current then report(current) end
+        end
+    end
+    if current then controls() end
 end)
-vise.on_unload(clear)
+vise.on_unload(function() updateBlips(nil) end)
 vise.events.emit("vm_beta:request",true)

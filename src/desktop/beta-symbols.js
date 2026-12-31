@@ -80,6 +80,19 @@ function vmBetaSprite(p){
   const base=vmBetaSpriteLayers.get(category);
   if(!base)return '';
   if(p.extraCat==='arcades'&&p.alsoSf==='mini_golf')return 'blip_activity_golf';
+  // The desktop has already split the mixed race and transit groups by ID.
+  // Forward only reviewed stock symbols, never the downloaded artwork name.
+  if(category==='zonas_poi'){
+    if(p.id==='v_0x5b2f2226_-4510_3830')return 'blip_activity_golf';
+    if(p.sf==='site_race'&&p.ic==='drone-9eb6f4.svg')return 'blip_activity_racing_drone';
+  }
+  if(category==='og6_transport'){
+    if(p.ic==='aircraft-f9f9f9.svg')return 'blip_plane';
+    if(p.ic==='ferry-f9f9f9.svg')return 'blip_location_ferry';
+  }
+  if(category==='og6_civic'&&p.ic==='fire-ffad79.svg')return 'blip_emoji_fire';
+  if(category==='og6_leisure'&&p.ic==='cinema-9eb6f4.svg')return 'blip_ambient_tv';
+  if(category==='pesca_caza'&&p.sf==='animals')return 'blip_emoji_paw_prints';
   const id=typeof p.id==='string'?p.id:'';
   const source=id.startsWith('og6_')?id:p.alt?.id;
   const type=typeof source==='string'&&source.startsWith('og6_')?source.slice(4).replace(/-\d+$/,''):id;

@@ -13,7 +13,9 @@ if(!sender)throw Error('Missing VISE feed');
 const test=String.raw`
 local actions, notices, slots, ticks, unload, pressed = {}, {}, {}, {}, nil, {}
 local handles, created, removed, fallback, requests = {}, 0, 0, 0, 0
-local bad_handle, missing_hud = false, false
+local bad_handle, missing_hud, remove_failure, native_ready = false, false, false, true
+local expired
+local queued={}
 local style_ids, active_styles, modifiers, next_style = {}, {}, {}, 0xA1010000
 local style_failure, modifier_failure, invalid_call, reject_custom = false, false, nil, false
 local style_attempts, modifier_attempts = 0, 0
@@ -48,6 +50,16 @@ local function remove_style(name)
     return true
 end
 local function apply_modifier(name,sig,id,modifier)
+    if name=="MAP::GET_BLIP_COORDS" then
+        assert(sig=="i32->v3")
+        if not handles[id] then return 0,0,0 end
+        local xyz=handles[id].coords
+        return xyz[1],xyz[2],xyz[3]
+    end
+    if name=="MAP::DOES_BLIP_EXIST" then
+        assert(sig=="i32->b")
+        return handles[id]~=nil
+    end
     modifier_attempts=modifier_attempts+1
     if name~="MAP::BLIP_ADD_MODIFIER" or sig~="i32,u32->b" or not handles[id]
        or handles[id].style~=SAFEHOUSE or type(modifier)~="number" then
@@ -72,6 +84,11 @@ local function add_blip(opts)
     return created
 end
 local function remove_blip(id)
+    if not native_ready then return false end
+    if remove_failure=="throw" then error("busy") end
+    if remove_failure=="queued" then queued[id]=true return true end
+    if remove_failure then return false end
+    if id==expired then expired=nil return false end
     if not handles[id] then bad_handle=true return false end
     handles[id]=nil
     modifiers[id]=nil
@@ -81,7 +98,11 @@ end
 local ui = {
     capabilities={map_styles="native"},
     map={style=add_style,remove_style=remove_style},
-    update=function() end,
+    update=function()
+        if not remove_failure then
+            for id in pairs(queued) do remove_blip(id) queued[id]=nil end
+        end
+    end,
     hud={show=function(kind,title,body,opts)
         if missing_hud and kind~="hint" then return false,"native HUD message types not installed" end
         notices[#notices+1]={kind,title,body,opts}
@@ -92,7 +113,7 @@ local ui = {
 local vise={
     input={just_pressed=button,pad_just_pressed=button,is_down=button,pad_is_down=button},
     joaat=hash,
-    native={available=function() return true end,call=apply_modifier},
+    native={available=function() return native_ready end,call=apply_modifier},
     events={
         on=function(name,cb) slots[name]=cb end,
         emit=function(name,value)
@@ -320,6 +341,101 @@ for _ in pairs(modifiers) do stock=stock+1 end
 assert(names==48 and live==48 and stock>0,"custom style budget or stock fallback")
 frame(packet(27,{a,b}))
 expect(27,"ready 2 2 0 0 2")
+-- Several missions may share a map icon, while every target keeps its menu index.
+local twin=point("Twin",a.x,"Different mission")
+local upstairs=point("Up",a.x,"Another floor")
+local car=point("Car",a.x,"Another sprite",a.color,"blip_car")
+local violet=point("Violet",a.x,"Another colour",b.color)
+upstairs.z=a.z+5
+local start=created
+frame(packet(28,{a,twin,upstairs,car,violet}))
+expect(28,"ready 4 4 0 0 2")
+assert(created==start+3,"overlapping missions spawned duplicate blips")
+press("ALT","N")
+press("RIGHT")
+press("ENTER")
+expect(28,"gps 2")
+start=created
+frame(packet(29,{twin,a,upstairs,violet,car}))
+assert(created==start,"reordering coincident pins replaced a stable blip")
+press("ALT","N")
+press("F8")
+expect(29,"mark 1")
+-- An old sender may repeat a previous frame after the new feed was loaded.
+count=#actions
+frame(packet(28,{b}))
+frame(packet(30,{a,point("A",600)}))
+frame(packet(31,{{}}))
+assert(#actions==count and created==start,"replay or malformed point changed the map")
+frame(packet(32,{a}))
+expect(32,"ready 1 1 0 0 1")
+local function liveCount()
+    local n=0
+    for _ in pairs(handles) do n=n+1 end
+    return n
+end
+assert(liveCount()==1)
+-- If a game reload removed the icon, the next fresh frame must restore it once.
+local lost=next(handles)
+expired=lost
+handles[lost]=nil
+removed=removed+1
+start=created
+frame(packet(33,{a}))
+assert(not expired and created==start+1 and liveCount()==1,"lost blip not restored")
+frame(packet(34,{a}))
+assert(created==start+1,"restored blip duplicated")
+for i,failure in ipairs({"throw","queued",true}) do
+    remove_failure=failure
+    start=created
+    frame(packet(34+i,{point("A",100+i)}))
+    assert(created==start and liveCount()==1,"replacement spawned before previous blip was removed")
+    remove_failure=false
+    for _=1,3 do tick(.5) end
+    assert(created==start+1 and liveCount()==1,"failed removal not retried")
+    assert(not bad_handle,"deferred removal was performed twice")
+end
+frame(packet(38,{}))
+assert(liveCount()==0 and not next(active_styles),"empty enabled feed retained blips or styles")
+frame(packet(39,{a}))
+native_ready=false
+clear_sender()
+for i=1,51 do tick(.5) end
+assert(liveCount()==1 and next(active_styles),"style freed while game temporarily unavailable")
+native_ready=true
+for i=1,3 do tick(.5) end
+assert(liveCount()==0 and not next(active_styles),"stale blips did not clear after a pause")
+frame(packet(40,{a}))
+expect(40,"hello 0")
+frame(packet(41,{a}))
+expect(41,"ready 1 1 0 0 1")
+unload()
+assert(liveCount()==0 and not next(active_styles))
+ticks,slots={},{}
+attach()
+frame(packet(41,{a}))
+expect(41,"hello 0")
+assert(liveCount()==0,"reloaded bridge rendered the old feed")
+frame(packet(42,{a}))
+expect(42,"ready 1 1 0 0 1")
+frame(packet(43,{a,point("Tone",a.x,"Another tint",0xFFD465)},nil,nil,true))
+expect(43,"ready 1 0 1 0 1")
+remove_failure=true
+frame(packet(430,{b}))
+assert(liveCount()==1,"a retiring icon exceeded the selected limit")
+remove_failure=false
+for i=1,3 do tick(.5) end
+check_pin(b)
+local previous={}
+for i=1,48 do previous[i]=point("old"..i,700+i) end
+frame(packet(44,previous))
+remove_failure=true
+frame(packet(45,many))
+assert(liveCount()==48,"retiring icons exceeded the budget")
+remove_failure=false
+for i=1,3 do tick(.5) end
+assert(liveCount()==48)
+for _,opts in pairs(handles) do assert(opts.coords[1]>1000,"retired blip survived") end
 unload()
 assert(not invalid_call,invalid_call or "")
 assert(not bad_handle and created==removed and next(handles)==nil and not next(active_styles),"leak or invalid handle")
@@ -401,6 +517,8 @@ async function desktop(){
  now+=1500;await c.vmBetaPulse();assert.notEqual(old,frame.seq);
  const msg=body=>c.vmBetaEvent(frame.seq+' '+body);
  msg('ready 2');assert.equal(vm.runInContext('vmBetaCount',c),2);
+ c.vmBetaEvent(old+' ready 8 8 0 0 1');
+ assert.equal(vm.runInContext('vmBetaCount',c),2,'late acknowledgement must not replace a newer count');
  assert.equal(vm.runInContext('vmBetaPaint',c),null,'legacy script reported only a count');
  msg('ready 2 2 0 0 2');
  assert.deepEqual(Array.from(vm.runInContext('vmBetaPaint',c)),[2,0,0,2]);
@@ -420,6 +538,17 @@ async function desktop(){
  msg('mark 1');msg('mark 1');assert.equal(finds,1);
  assert.deepEqual([...c.foundSet],['C']);
  now+=22000;msg('mark 2');assert.equal(finds,1,'expired frame');
+ c.foundSet.clear();
+ const near={...stops[0],cardKey:'edition'},far={...stops[1],cardKey:'edition'};
+ c.poiItems=[far,near,stops[3]];c.trip=null;
+ const pins=()=>Array.from(c.vmBetaSnapshot().pins,p=>p.id);
+ assert.deepEqual(pins(),['A','D'],'an alternate location must not displace the next distinct stop');
+ c.trip={legs:[{stop:far},{stop:near},{stop:far}]};
+ assert.deepEqual(pins(),['B','D'],'the route location wins over other locations');
+ c.focusPin=near;vm.runInContext('vmBetaSettings.blips=true;vmPausePin=focusPin',c);
+ assert.deepEqual(pins(),['A','D'],'explicit selection takes priority over the route');
+ vm.runInContext('vmBetaSettings.routeOnly=true',c);
+ assert.deepEqual(pins(),['B']);
  console.log('Passed desktop VISE event and frame checks.');
 }
 desktop().catch(e=>{console.error(e);process.exitCode=1});

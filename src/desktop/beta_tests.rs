@@ -28,6 +28,23 @@ fn frame() -> Frame {
 }
 
 #[test]
+fn coincident_pins_keep_distinct_menu_indices_and_valid_ids() {
+    let mut f = frame();
+    let mut other = f.pins[0].clone();
+    other.id = "b".into();
+    other.title = "Different challenge".into();
+    f.pins.push(other);
+    assert!(f.check().is_ok());
+    let script = f.script();
+    assert_eq!(script.matches("sprite=\"blip_cash\"").count(), 2);
+    assert!(script.find("id=\"a\"").unwrap() < script.find("id=\"b\"").unwrap());
+    for invalid in ["a", "", "  ", "b\nc", "b\0c"] {
+        f.pins[1].id = invalid.into();
+        assert!(f.check().is_err());
+    }
+}
+
+#[test]
 fn script_is_data_and_only_managed_files_are_replaced() {
     let mut f = frame();
     assert!(f.check().is_ok());
@@ -51,6 +68,13 @@ fn script_is_data_and_only_managed_files_are_replaced() {
     fs::create_dir(&path).unwrap();
     install(&path, Some(&s)).unwrap();
     install(&path, Some(&s)).unwrap();
+    let bridge = path.join("vicemeridian_beta.luau");
+    let edited = format!("{BRIDGE}\n-- custom");
+    fs::write(&bridge, &edited).unwrap();
+    assert!(install(&path, Some(&s)).is_err());
+    assert!(install(&path, None).is_err());
+    assert_eq!(fs::read_to_string(&bridge).unwrap(), edited);
+    fs::write(&bridge, BRIDGE).unwrap();
     let feed = path.join("vicemeridian_beta_feed.luau");
     fs::write(&feed, b"-- user").unwrap();
     assert!(install(&path, None).is_err());
