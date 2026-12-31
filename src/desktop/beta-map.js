@@ -68,6 +68,7 @@ const vmPauseMap=(()=>{
  let field,side,tabPoints,tabFilters,list,meta,actions,details,hide,footer,modeBtn,scaleBtn,groupLabel;
  let demoHide,previewCategories,previewSub;
  let index,language,query='',filters=false,page=0,items=[],selection=null,expanded='',near,lastVersion=-1,group=null;
+ const openMissions=new Set();
  let timer,padTimer,paintKey='',lastPad=[];
  let lastFrame=-Infinity,lastCamera='',movingUntil=0;
  // The narrow panel contains only controls. Do not render a hidden 3D
@@ -219,6 +220,7 @@ const vmPauseMap=(()=>{
    }
    const changed=()=>{clearSearch();if(!preview)refreshCategories();refresh(true)};
    for(const cat of poiData.categories){
+     if(!vmLayerAvailable(cat.id))continue;
      const id=cat.id,has=checked.has(id),open=expanded===id;
      const line=vx(list,'div','','vmp-cat');
      const set=vb(line,has?'✓':'',()=>{if(has)checked.delete(id);else checked.add(id);changed()},'vmp-check');
@@ -233,9 +235,13 @@ const vmPauseMap=(()=>{
      if(open){
        const wrapper=vx(list,'div','','vmp-sub');
        const options=categoryOptions(cat);
+       let branches;
        for(const sf of options){
+         if(sf?.branch&&!branches)branches=missionOptions(wrapper,cat,openMissions,key=>{
+           toggleBranch(checked,subsets,cat,key);changed();
+         },has&&subsets.get(id));
          const text=sf?vmI.sfLabel(sf):id==='og6_card'?tripText(...cardLabels.collections):vt('All in category|Вся категория|全部|Toda la categoría');
-         const sub=vb(wrapper,text,()=>{
+         const sub=vb(branches?.get(sf?.branch)||wrapper,text,()=>{
            toggleChoice(checked,subsets,id,sf?.id||'all');
            changed();
          });
@@ -249,7 +255,7 @@ const vmPauseMap=(()=>{
    }
    for(const all of [false,true])vb(footer,all?vt('Show all|Показать все|全部显示|Mostrar todo'):vt('Clear all|Снять все|全部取消|Quitar todo'),()=>{
      checked.clear();subsets.clear();
-     if(all){for(const c of poiData.categories)checked.add(c.id);subsets.set('og6_card','allLocations')}
+     if(all){for(const c of poiData.categories)if(vmLayerAvailable(c.id))checked.add(c.id);subsets.set('og6_card','allLocations')}
      changed();
    });
  }
@@ -298,12 +304,12 @@ const vmPauseMap=(()=>{
    const hint=descriptionFor(p,'h')||descriptionFor(p);
    if(hint&&!codes)vx(details,'p',hint.replace(/<[^>]*>/g,'').slice(0,300));
    const gps=vb(actions,'GPS · '+gpsKey(),navigate,'vmp-go');
-   gps.disabled=preview;
+   gps.disabled=preview||p.c==='jump_reference';
    const title=has?vt('Undo|Отменить|撤销|Deshacer'):vt('Found|Найдено|已找到|Encontrado');
    const found=vb(actions,title+' · '+foundKey(),()=>mark());found.disabled=preview;
  }
  function navigate(){
-   if(!selection||preview)return;
+   if(!selection||preview||selection.c==='jump_reference')return;
    const p=selection;
    return setGameWaypoint(p.x,p.y,p.gameZ??p.mapZ??p.z??10,placeTitle(p),false,p.mapZ??p.z,p.id);
  }
@@ -361,7 +367,7 @@ const vmPauseMap=(()=>{
    // Both keyboard and gamepad may move before the search debounce has run.
    if(timer)refresh();
    if(filters){
-     const buttons=[...list.querySelectorAll('.vmp-label,.vmp-expand,.vmp-sub button')];
+     const buttons=[...list.querySelectorAll('.vmp-label,.vmp-expand,.vmp-sub button')].filter(b=>!b.closest('[hidden]'));
      const i=buttons.indexOf(document.activeElement);
      buttons[Math.max(0,Math.min(i+step,buttons.length-1))]?.focus();return;
    }

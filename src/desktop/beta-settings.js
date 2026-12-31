@@ -8,6 +8,20 @@ function vmSetupSettings(){
  document.getElementById('set-tab-btn-upd')?.remove();
  updates.classList.remove('set-panel');
  panel.append(updates);
+ const referenceLabel=vx(panel,'label','','vm-reference-option');
+ const referenceToggle=vx(referenceLabel,'input'),referenceText=vx(referenceLabel,'span');
+ referenceToggle.type='checkbox';referenceToggle.id='vm-jump-references';
+ referenceToggle.checked=vmShowReferences;
+ const describeReferences=()=>referenceText.textContent=vt('Show unverified locations on the map only|Показывать неподтверждённые места только на карте|仅在地图上显示未确认的地点|Mostrar lugares sin confirmar solo en el mapa')+' ('+catById.get('jump_reference').count+')';
+ describeReferences();vmI.onChange(describeReferences);
+ referenceToggle.onchange=()=>{
+   vmShowReferences=referenceToggle.checked;
+   try{localStorage.setItem('vm-show-jump-references',vmShowReferences?'1':'0')}catch{}
+   if(vmShowReferences)enabledCats.add('jump_reference');else enabledCats.delete('jump_reference');
+   if(!vmShowReferences&&selectedPoi?.c==='jump_reference')hideInfoCard();
+   buildFilterDrawer();refreshCategories();
+   if(searchEl.value)searchEl.dispatchEvent(new Event('input'));
+ };
  const support=vx(panel,'div','','vm-support');
  support.setAttribute('role','group');
  support.setAttribute('aria-labelledby','vm-support-title');

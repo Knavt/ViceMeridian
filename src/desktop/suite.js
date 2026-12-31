@@ -78,6 +78,7 @@ function vmArea(p){
 function vmAreaLabel(id){const c=countyData?.counties?.find(c=>c.id===id);return c?districtName(c.name):id==='?'?vt(vmNames.other):id}
 const vmCh=p=>String(p.ch||p.alt?.ch||'').match(/\d+/)?.[0]||'';
 function vmAllows(p){
+ if(p.c==='jump_reference'&&!vmShowReferences)return false;
  if(!vmHasFilter)return true;
  const f=vmCriteria;
  if(!vmBetaAllows(p,f))return false;
@@ -153,7 +154,7 @@ function vmEntrance(p){
    vx(main,'strong',[at.x,at.y,at.gameZ].map(n=>n.toFixed(1)).join(' / '));
    const row=vr(main);
    vb(row,vt('Show|Показать|显示|Mostrar'),()=>{vmDlg.close();tripUi.visit(at)});
-   vb(row,markInGame(),()=>{vmDlg.close();return setGameWaypoint(at.x,at.y,at.gameZ,placeTitle(p))});
+   if(p.c!=='jump_reference')vb(row,markInGame(),()=>{vmDlg.close();return setGameWaypoint(at.x,at.y,at.gameZ,placeTitle(p),false,undefined,p.id)});
    vb(row,vt(vmNames.remove),()=>save(null));
  }
  vb(main,vt('Save current GPS position|Записать позицию GPS|保存当前 GPS|Guardar GPS actual'),async()=>{
@@ -597,7 +598,7 @@ function initSuite(){
    rows.forEach((row,i)=>row.classList.toggle('focused',i===cursor));
    rows[cursor].scrollIntoView({block:'nearest'});
  });
- searchEl.addEventListener('focus',vmRecent);searchEl.addEventListener('input',vmRecent);
+ searchEl.addEventListener('focus',vmRecent);
  vmCaption();vmI.onChange(()=>{vmWords=null;vmCaption();if(vmDlg.open&&vmTabs[vmPage])vmOpen(vmPage)});
  vmReady=true;vmBetaInitTools();vmBetaInit();
  if(!disk.onboarded&&!disk.found&&!disk.cats){

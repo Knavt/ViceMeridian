@@ -12,7 +12,8 @@ function vmTrackSession(s){
  updateLiveUI();updateClock();checkProximityRadar(true);markRenderDirty();
 }
 import {merge,applyRevision,collect,resolveFound,inSubfilter as matchesOne,cardProgress,cardLabels,isCardReport,cardStops,selectedCardKeys,searchTerms} from './collections.js';
-import {hasChoice,normalChoice,toggleChoice,migrateAtms,restoreChoices} from './filter-selection.js';
+import {hasChoice,normalChoice,toggleChoice,toggleBranch,branchState,migrateAtms,restoreChoices} from './filter-selection.js';
+import {sideStoryGroup,sideStoryRank} from './mission-groups.js';
 import {addFilterGroups} from './filter-groups.js';
 const [bundle,translations,savedMarkers,initialPhotos]=await Promise.all([
  vmData('catalog'),
@@ -41,6 +42,7 @@ function descriptionFor(p,field='d'){
  return cache[field]??=resolveText(p,field);
 }
 function resolveText(p,field){
+ if(p?.forestEstimate&&field==='d')return vt('Unconfirmed location. The item could not be found by the log.|Место не подтверждено. У бревна предмет не нашли.|位置未确认。在原木附近未找到物品。|Ubicación sin confirmar. No se encontró el objeto junto al tronco.');
  const s=p?.[field];
  if(!s)return '';
  const id=p.safeLabel?.id??(p.alt&&s===p.alt[field]?p.alt.id:p.id);
@@ -130,7 +132,13 @@ function* progressItems(){
 function codeViewActive(enabled,subsets){
  return enabled.has('cajas_fuertes')&&hasChoice(subsets.get('cajas_fuertes'),'claves');
 }
+// This legacy layer is a local display preference, independent of progress,
+// cloud presets and the list of standard categories selected by "Show all".
+let vmShowReferences=false;
+try{vmShowReferences=localStorage.getItem('vm-show-jump-references')==='1'}catch{}
+function vmLayerAvailable(id){return id!=='jump_reference'||vmShowReferences}
 function visibleInGroup(p,enabled=enabledCats,subsets=activeSubFilters){
+ if(!vmLayerAvailable(p.c))return false;
  return enabled.has(p.c)&&inSubfilter(p,subsets.get(p.c))||
    !!p.extraCat&&enabled.has(p.extraCat)&&inSubfilter(p,subsets.get(p.extraCat))||
    !!p.doorCode&&codeViewActive(enabled,subsets);
@@ -195,7 +203,7 @@ function questLinks(poi){
 const categoryRows=new Map();
 let spatial,activeKey,activeTotal,cardPoints=[];
 function countActive(){
- const key=JSON.stringify([[...enabledCats],[...activeSubFilters]]);
+ const key=JSON.stringify([[...enabledCats],[...activeSubFilters],vmShowReferences]);
  if(key!==activeKey){
    activeKey=key;activeTotal=0;
    for(const p of poiItems){
@@ -255,6 +263,10 @@ async function integrate(db){
  }
  cardPoints=db.items.filter(p=>p.c==='og6_card');
  for(const p of db.items){
+   if(p.forestEstimate){
+     p.n=forestTitle(p).split('|')[1];
+     p.d=descriptionFor(p);
+   }
    if(isCardReport(p)){
      // The old description can name an edition seen only once. Keep the
      // photo, location and personal notes, with a neutral translated caption.

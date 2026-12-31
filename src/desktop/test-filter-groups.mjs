@@ -38,11 +38,32 @@ assert(!cats.has('og6_towatm'));
 assert.equal(points.size,12215);
 assert.equal(aliases.size,2811);
 assert.deepEqual(items.map(p=>[p.id,p.x,p.y,p.mapZ??p.z]),original);
+for(const id of ['og6_hidden-package-139','og6_meteorite-156']){
+ const p=points.get(id);
+ assert.equal(p.c,'jump_reference');
+ assert(p.forestEstimate&&!p.img&&!isProgressPoint(p,cats));
+ assert(tracked.get(id));
+ tracked.set(id,false);
+}
+assert.equal(cats.get('jump_reference').count,152);
+for(const id of ['jump_reference','og6_package','og6_meteorite'])assert.equal(cats.get(id).count,items.filter(p=>p.c===id||p.extraCat===id).length);
+assert.equal(points.get('og6_meteorite-072').c,'og6_meteorite');
+assert.equal(points.get('og6_hidden-package-345').c,'og6_package');
+const missions=cats.get('misiones');
+for(const [branch,groups,count] of [['main',5,99],['side',25,97]]){
+ const rows=missions.subfilters.filter(sf=>sf.branch===branch);
+ assert.equal(rows.length,groups);
+ assert.equal(rows.reduce((n,s)=>n+s.count,0),count);
+ for(const sf of rows){
+   assert(sf.names.length===4&&sf.names.every(name=>name.trim()));
+   assert.equal(items.filter(p=>p.c===missions.id&&p.sf===sf.id).length,sf.count);
+ }
+}
 assert.deepEqual(items.map(p=>isProgressPoint(p,cats)),[...tracked.values()]);
 const progress=markerIndex(items,p=>isProgressPoint(p,cats)).counts(new Set());
 const cards=items.filter(p=>p.c==='og6_card');
-assert.equal(progress.trackTotal-cards.length+cats.get('og6_card').size,11159);
-assert.equal(items.length-progress.trackTotal,943);
+assert.equal(progress.trackTotal-cards.length+cats.get('og6_card').size,11157);
+assert.equal(items.length-progress.trackTotal,945);
 
 const sizes=id=>Object.fromEntries(cats.get(id).subfilters.map(s=>[s.id,s.count]));
 const old={cats:['og6_towatm']};
@@ -178,4 +199,4 @@ const fixtures=[
 addFilterGroups([{id:'guaridas'},{id:'atms',trackable:false},{id:'og6_towatm',trackable:true}],fixtures);
 assert.deepEqual(fixtures.map(p=>p.sf),['atm_standard','atm_towable','atm_towable','gang_other']);
 assert.deepEqual(fixtures.slice(0,3).map(p=>p.trackable),[false,true,false]);
-console.log('PASS 43 gang locations, 39 operations, 340 regular and 133 towable ATM pins, 11159 goals');
+console.log('PASS 196 mission pins, 152 optional locations, 43 gang locations, 39 operations, 340 regular and 133 towable ATM pins, 11157 goals');

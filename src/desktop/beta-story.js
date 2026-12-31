@@ -374,9 +374,10 @@ function vmStoryApply(change,source=1){
  vmBetaSave('story',state);
  return n||1;
 }
+const vmStorySideTitle='Side missions|Побочные задания|支线任务|Misiones secundarias';
 function vmStoryPreview(host,change){
  const summary=[];
- for(const [code,title] of [['m','Missions|Миссии|任务|Misiones'],['o','Side tasks|Доп. задания|支线|Tareas'],
+ for(const [code,title] of [['m','Missions|Миссии|任务|Misiones'],['o',vmStorySideTitle],
    ['g','Operations|Операции|行动|Operaciones'],['v','Valuables|Ценности|贵重物品|Objetos de valor']]){
    const count=change.keys.filter(key=>key.startsWith(code)).length;
    if(count)summary.push(vt(title)+' +'+count);
@@ -389,30 +390,57 @@ function vmStoryPercent(n){
  // Do not round a percentage below 100 up to the ending.
  return Math.floor(n*100)/100+'%';
 }
+// The journal records completion by hash. A task can have several map
+// locations, or none at all, and still has exactly one checkbox here.
+function vmStorySideGroups(){
+ const groups=new Map();
+ for(const row of vmStoryExtras){
+   const {id,names,order}=sideStoryGroup(row[0]);
+   if(!groups.has(id))groups.set(id,{id,title:vt(names.join('|')),order,rows:[]});
+   groups.get(id).rows.push(row);
+ }
+ for(const g of groups.values())g.rows.sort(([a],[b])=>sideStoryRank(a)-sideStoryRank(b));
+ return [...groups.values()].sort((a,b)=>a.order-b.order);
+}
 function vmStory(main){
  const state=vmStoryRead(),mapPin=id=>id?vmPoints.get(canonical(id)):null;
- const flags=state.flags,open=new Set();
+ const flags=state.flags,open=new Map();
  const isDone=key=>Object.hasOwn(flags,key)?Boolean(flags[key]):key.startsWith('g')&&foundSet.has(canonical(vmStorySiteById.get(key.slice(1))?.[3]));
  const chapterLabel=vt('Chapter|Глава|章节|Capítulo'),episodeLabel=vt('Mission|Миссия|任务|Misión');
- const modes=[['m',vt('Story|Сюжет|剧情|Historia')],['o',vt('Side tasks|Доп. задания|支线任务|Tareas')],['g',vt('Gangs|Банды|帮派|Bandas')]];
+ const modes=[['m',vt('Story|Сюжет|剧情|Historia')],['o',vt(vmStorySideTitle)],['g',vt('Gangs|Банды|帮派|Bandas')]];
  const root=vx(main,'div','','vm-story'),tabs=vx(root,'div','','vs-tabs');
- let mode='m',unmasked=false,remaining=false;
+ let mode='m',unmasked=false,remaining=false,selected='';
  const chapters=vmStoryChapters.map((rows,i)=>({title:chapterLabel+' '+(i+1),id:'chapter'+i,rows,chapter:i+1}));
- const extras=[{title:vt('Tracked tasks|Задания в списке|跟踪任务|Tareas en la lista'),id:'extras',rows:vmStoryExtras}];
+ const extras=vmStorySideGroups();
  const groups=Object.entries(vmStoryGroups).map(([key,name])=>({title:vt(name),id:key,rows:vmStoryOperations.filter(r=>r[1]===key)}));
  const body={m:chapters,o:extras,g:groups};
  const currentChapter=()=>state.chapter||chapters.find(g=>g.rows.some(([id])=>!vmStoryMixed.has(id)&&!isDone('m'+id)))?.chapter||5;
  const count=(rows,prefix)=>rows.filter(([id])=>isDone(prefix+id)).length;
  const valueCount=([id,,,pin,values])=>Object.keys(values).filter(type=>isDone('v'+id+type)).length;
  const buttons=modes.map(([id,title])=>vb(tabs,title,()=>{
-   mode=id;search.value='';open.clear();main.scrollTop=0;render();
+   mode=id;search.value='';selected='';list.scrollTop=0;render();
  }));
+ const total=vx(root,'div','','vs-total');
  const bar=vx(root,'div','','vs-bar'),search=vx(bar,'input');
- search.type='search';search.maxLength=96;search.placeholder=vt('Search|Поиск|搜索|Buscar');search.ariaLabel=search.placeholder;
+ search.type='search';search.maxLength=96;search.placeholder=vt('Search this section|Поиск по разделу|在此分类搜索|Buscar en esta sección');search.ariaLabel=search.placeholder;
  const undone=vb(bar,vt('Remaining|Осталось|未完成|Pendientes'),()=>{remaining=!remaining;render()});
  const spoilers=vb(bar,'',()=>{unmasked=!unmasked;render()});
- const total=vx(root,'div','','vs-total'),list=vx(root,'div','','vs-list');
- search.oninput=()=>render();
+ const list=vx(root,'div','','vs-list');
+ search.oninput=()=>render(true);
+ search.onkeydown=e=>{
+   if(e.key==='Escape'&&search.value&&!e.isComposing){e.preventDefault();search.value='';search.oninput()}
+ };
+ function select(row){
+   list.querySelector('[aria-current]')?.removeAttribute('aria-current');
+   row?.setAttribute('aria-current','true');
+   selected=row?.querySelector('[data-story-key]').dataset.storyKey||'';
+ }
+ const selectEntry=e=>{
+   const row=e.target.closest('.vs-entry');
+   if(row&&(selected||search.value.trim()))select(row);
+ };
+ list.addEventListener('focusin',selectEntry);
+ list.addEventListener('pointerdown',selectEntry);
  function link(host,pin){
    const p=mapPin(pin);
    if(!p)return;
@@ -430,23 +458,24 @@ function vmStory(main){
    if(flags[key]===1)label.title=vt('From save|Из сохранения|来自存档|De la partida');
    if(flags[key]===3)label.title=vt('In game|Из игры|来自游戏|En el juego');
    input.onchange=()=>{
-     const value=input.checked,top=main.scrollTop;
+     const value=input.checked,top=list.scrollTop;
      // A manual veto survives subsequent imports into this profile.
      flags[key]=value?2:0;
      vmBetaSave('story',state);
      render();
      list.querySelector('[data-story-key="'+key+'"]')?.focus({preventScroll:true});
-     main.scrollTop=top;
+     list.scrollTop=top;
      if(value&&typeof vmBetaToast==='function')vmBetaToast({title:modes.find(([id])=>id===mode)[1],text:name,kind:'story'});
    };
    return row;
  }
  function fold(host,key,title,stat,initial){
    const details=vx(host,'details');
-   details.open=open.has(key)||initial;
+   details.dataset.storyGroup=key;
+   details.open=!!search.value.trim()||(open.get(key)??initial);
    const summary=vx(details,'summary');
    vx(summary,'span',title);vx(summary,'b',stat);
-   details.ontoggle=()=>{if(details.isConnected){if(details.open)open.add(key);else open.delete(key)}};
+   details.ontoggle=()=>{if(details.isConnected&&!search.value.trim())open.set(key,details.open)};
    return details;
  }
  function valueText(owner,key,pin){
@@ -455,13 +484,17 @@ function vmStory(main){
    if(p&&(key==='w'||key==='c'||key==='t'))return placeTitle(p);
    return vt(vmStoryValueNames[key]);
  }
- function render(){
+ function render(restore=false){
    for(const [i,[id]] of modes.entries())buttons[i].setAttribute('aria-pressed',String(id===mode));
    undone.setAttribute('aria-pressed',String(remaining));
    spoilers.hidden=mode==='g';
    spoilers.textContent=vt(unmasked?'Hide spoilers|Скрыть спойлеры|隐藏剧透|Ocultar spoilers':'Show titles|Показать названия|显示标题|Mostrar títulos');
    list.replaceChildren();total.replaceChildren();
-   const q=search.value.trim().toLowerCase(),current=currentChapter(),all=body[mode].flatMap(g=>g.rows);
+   const normalize=s=>s.toLowerCase().replaceAll('ё','е');
+   const terms=normalize(search.value.trim()).split(/\s+/).filter(Boolean);
+   const matches=(...parts)=>terms.every(term=>parts.some(s=>normalize(s).includes(term)));
+   const current=currentChapter(),all=body[mode].flatMap(g=>g.rows);
+   const active=mode==='o'&&extras.find(g=>g.rows.some(([id])=>!isDone('o'+id)));
    let headline=modes.find(([id])=>id===mode)[1]+'  '+count(all,mode)+' / '+all.length;
    if(mode==='m')headline=chapterLabel+' '+current+(state.percent?' · '+vmStoryPercent(state.percent):'')+'  ·  '+vt('Missions|Миссии|任务|Misiones')+' '+count(all,'m')+' / '+all.length;
    if(mode==='g')headline+='  ·  '+vt('Valuables|Ценности|贵重物品|Objetos de valor')+' '+all.reduce((n,row)=>n+valueCount(row),0)+' / '+all.reduce((n,row)=>n+Object.keys(row[4]).length,0);
@@ -478,40 +511,52 @@ function vmStory(main){
          const taken=valueCount(entry),loot=Object.entries(values).map(([type,id])=>[type,id,valueText(owner,type,id)]);
          const label=vt(native);
          if(remaining&&checked&&taken===loot.length)return;
-         const full=!q||[label,title].some(x=>x.toLowerCase().includes(q));
-         if(!full&&!loot.some(([,,s])=>s.toLowerCase().includes(q)))return;
+         const full=matches(label,title);
+         const items=loot.filter(([type,,s])=>(!remaining||!isDone('v'+owner+type))&&matches(label,title,s));
+         if(!full&&!items.length)return;
          rowsToShow.push(host=>{
-           const sub=fold(host,key,label,(checked?'✓  ':'')+taken+' / '+loot.length,Boolean(q));
-           const row=check(sub,key,vt('Operation cleared|Операция завершена|行动完成|Operación completada'));
-           link(row,pin);
-           for(const [type,item,text] of loot){
-             if(remaining&&isDone('v'+owner+type))continue;
+           const sub=fold(host,key,label,(checked?'✓  ':'')+taken+' / '+loot.length,false);
+           if(full)link(check(sub,key,vt('Operation cleared|Операция завершена|行动完成|Operación completada')),pin);
+           for(const [type,item,text] of items){
              link(check(sub,'v'+owner+type,text),item||pin);
            }
          });
        }else{
          if(remaining&&checked)return;
          const visible=unmasked||checked||(mode==='m'&&(chapter<current||chapter===current&&i<=next));
-         const label=visible?vt(name):(mode==='o'?vt('Task|Задание|任务|Tarea'):episodeLabel)+' '+(i+1);
+         const text=visible?vt(name):(mode==='o'?vt('Task|Задание|任务|Tarea'):episodeLabel)+' '+(i+1);
          // Future titles never enter the DOM or search results while hidden.
-         if(q&&![label,title].some(x=>x.toLowerCase().includes(q)))return;
+         if(!matches(text,title))return;
+         // The Last Mile is already the group heading. Keep the full name searchable.
+         const suffix=mode==='o'&&text.startsWith(title)&&text.slice(title.length).match(/^[:：]\s*(.+)/)?.[1];
+         const label=suffix?suffix[0].toUpperCase()+suffix.slice(1):text;
          const partial=owner==='5c00d590'&&!checked?['5c00d590','f17f1279','ae78970f'].filter(id=>flags['p'+id]).length:0;
          rowsToShow.push(host=>check(host,key,label,partial?partial+' / 3':i===next?vt('Next|Дальше|下一步|Siguiente'):
            vmStoryMixed.has(owner)?vt('Side|Доп.|支线|Extra'):visible?'':'•••'));
        }
      });
      if(!rowsToShow.length)continue;
-     const details=fold(list,id,title,done+' / '+rows.length,Boolean(q)||mode==='o'||chapter===current);
+     const details=fold(list,id,title,done+' / '+rows.length,group===active||chapter===current);
      for(const row of rowsToShow)row(details);
    }
    if(!list.childElementCount)vx(list,'small',vt('No matches|Нет совпадений|没有匹配|Sin resultados'));
+   const input=(selected&&list.querySelector('[data-story-key="'+selected+'"]'))||
+     (terms.length?list.querySelector('[data-story-key]'):null);
+   const row=input?.closest('.vs-entry');
+   select(row);
+   if(restore&&row&&!terms.length){
+     for(let group=row.closest('details');group;group=group.parentElement.closest('details')){
+       group.open=true;open.set(group.dataset.storyGroup,true);
+     }
+   }
+   if(restore)row?.scrollIntoView({block:terms.length?'nearest':'center'});
  }
  main.vmStoryRefresh=()=>{
-   const top=main.scrollTop;
+   const top=list.scrollTop;
    // Manual toggles reuse this same object. Keep any live pickups received
    // while the story panel is open when the next checkbox writes to disk.
    Object.assign(flags,vmStoryRead().flags);
-   if(mode==='g'){render();main.scrollTop=top}
+   if(mode==='g'){render();list.scrollTop=top}
  };
  render();
 }

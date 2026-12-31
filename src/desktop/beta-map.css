@@ -61,6 +61,15 @@ body.vmp-side :is(#canvas-wrap,#poi-canvas,#labels-layer,#trip-layer,#poi-toolti
 .vmp .vmp-sub{padding:2px 6px 8px 31px;display:flex;flex-wrap:wrap;gap:5px}
 .vmp .vmp-sub button{padding:5px 7px;font-size:12px}
 .vmp .vmp-sub button[data-sf][aria-pressed=true]::before{content:"✓ "}
+.vmp .fd-mission{flex:1 0 100%;min-width:0}
+.vmp .fd-mission-head{gap:4px}
+.vmp .fd-mission button{text-align:left;overflow-wrap:anywhere;white-space:normal}
+.vmp .fd-mission-head .sf-n{float:right;padding-left:4px}
+.vmp .fd-mission button[aria-pressed=true]{background:#214a47;color:#92ffe0}
+.vmp .fd-mission button[aria-pressed=mixed]::before{content:"− "}
+.vmp .fd-mission-head .fd-expand{width:30px;text-align:center}
+.vmp .fd-expand::before{content:"›";display:block}
+.vmp .fd-expand[aria-expanded=true]::before{transform:rotate(90deg)}
 .vmp footer{justify-content:space-between;border-top:1px solid #2d3950;padding-top:7px}
 .vmp footer button{padding:4px 12px;min-width:50px}
 .vmp .vmp-buttons button,.vmp footer button:only-child{flex:1}

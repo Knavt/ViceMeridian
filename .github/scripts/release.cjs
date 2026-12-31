@@ -48,6 +48,15 @@ function releaseNotes(repo, tag, sha, runId) {
   const prefix = download + '/ViceMeridian-' + tag.slice(1);
   return [
     '**Windows x64**  ·  [Setup](' + prefix + '-Setup.exe)  ·  [Portable ZIP](' + prefix + '-Portable.zip)  ·  [SHA-256](' + download + '/SHA256SUMS.txt)',
+    ...(tag === 'v2.2.10' ? [
+      '### Что нового в 2.2.10',
+      'В «Сюжете и заданиях» теперь две ветки. Основной сюжет разбит на 5 глав, побочные задания сгруппированы по 25 историям и сериям на карте.',
+      'Поиск над списком сокращает его по мере ввода. После очистки остаются видны и подсвечены последний выбранный раздел или строка.',
+      '150 старых ориентиров и две спорные точки в лесу скрыты. Их можно посмотреть в «Настройки → Основные». Они исключены из прогресса и передачи в GTA. Прежние отметки сохранены.',
+      'На карте 12 215 мест, в прогрессе 11 157 целей. Для этой версии подходит база 11.',
+      '**In 2.2.10** · Choose a story chapter or a side mission series. Search above the list and clear the query to return to the highlighted row. Unverified locations are optional and stay out of game GPS and progress.',
+      '[Скриншоты · Screenshots](' + url + '/blob/' + tag + '/docs/gallery/README.md) · [Lava.top](https://app.lava.top/vicemeridian) · [Hipolink](https://hipolink.net/vicemeridian)'
+    ] : []),
     ...(tag === 'v2.2.9' ? [
       '### Что нового в 2.2.9',
       'В карточках 213 меток появились подсказки о пройденных заданиях и пропускаемых предметах. Завершение миссии не отмечает находки автоматически.',

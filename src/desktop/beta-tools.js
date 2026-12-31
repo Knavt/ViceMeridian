@@ -537,7 +537,7 @@ function vmBetaInitTools(){
  for(const id of Array.isArray(data?.excluded)?data.excluded:[]){
    const p=vmPoints.get(canonical(id));if(vmToolsRules.venues.has(p?.c)&&!vmToolsVisits.has(p.id))vmToolsSkipped.add(p.id);
  }
- vmToolsQuick=vx(null,'div','','vmt-quick');fdList.before(vmToolsQuick);
+ vmToolsQuick=vx(null,'div','','vmt-quick');searchEl.closest('.search-wrap').before(vmToolsQuick);
  vmToolsDrawer();vmToolsWatch();
  if(vmCriteria.visit||vmCriteria.region){activeKey=null;updateProgressUI();markRenderDirty()}
 }

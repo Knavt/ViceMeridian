@@ -36,9 +36,16 @@ function unpack(b){
    return route.fulfill({path:f,headers});
  });
  await page.addInitScript(()=>{
+   // A debounced save from the old document can race reload(). Only the
+   // incoming document should install the next independent profile.
+   const fixture=sessionStorage.getItem('nextProfile');
+   if(fixture){
+     sessionStorage.setItem('testProfile',fixture);
+     sessionStorage.removeItem('nextProfile');
+   }
    window.calls=[];window.receivers={};
    window.__TAURI__={core:{invoke:async(cmd,param)=>{
-     if(cmd==='load_progress')return sessionStorage.getItem('testProfile')||JSON.stringify({lang:'ru',onboarded:true,goals:{1:100},betaGameV1:{enabled:true,blips:true,controls:true}});
+     if(cmd==='load_progress')return window.loadedProfile=sessionStorage.getItem('testProfile')||JSON.stringify({lang:'ru',onboarded:true,goals:{1:100},betaGameV1:{enabled:true,blips:true,controls:true}});
      if(cmd==='save_progress'){sessionStorage.setItem('testProfile',param.json);return}
      if(cmd==='get_live_state')return {hasPos:false,updatedAt:0};
      if(cmd==='is_marker_preview'||cmd==='wifi_requested')return false;
@@ -69,8 +76,10 @@ function unpack(b){
  await category.waitFor({state:'attached'});
  assert.equal(await page.locator('.fd-cat[data-cat=og6_other]').count(),0);
  assert.equal(await page.locator('.fd-catalog b').textContent(),'12215');
- assert.match(await page.locator('.fd-catalog p').textContent(),/943.*593.*480/);
- assert.match(await page.locator('.fd-progress').innerText(),/11\s?159/);
+ assert.match(await page.locator('.fd-catalog p').textContent(),/945.*593.*480/);
+ assert.match(await page.locator('.fd-progress').innerText(),/11\s?157/);
+ assert.equal(await page.locator('.fd-cat[data-cat=jump_reference]').count(),0);
+ assert.equal(await page.locator('#filter-drawer .search-wrap + #fd-list').count(),1);
  const hint=page.locator('#info-card .vm-mission-hint');
  await page.locator('#search').fill('Жертва серийного убийцы 1');
  await page.locator('#search-results .sr-item').filter({hasText:'Уэйнинг'}).first().click();
@@ -111,6 +120,40 @@ function unpack(b){
  const choice=(id,sf)=>press('#fd-sub-'+id+' [data-sf="'+sf+'"]');
  const picked=id=>page.locator('#fd-sub-'+id+' [data-sf][aria-pressed=true]').evaluateAll(rows=>rows.map(b=>b.dataset.sf));
  const total=id=>page.locator('.fd-cat[data-cat="'+id+'"] .fd-cnt').textContent();
+ await press('#vm-jump-references');
+ assert.equal(await total('jump_reference'),'152');
+ for(const [id,term] of [['og6_hidden-package-139','Грибы'],['og6_meteorite-156','Фрагмент метеорита']]){
+   await page.locator('#search').fill('у бревна предмет');
+   const hit=page.locator('#search-results .sr-item').filter({hasText:term});
+   assert.equal(await hit.count(),1,id);
+   await hit.click();
+   assert.match(await page.locator('#info-card').innerText(),/Место не подтверждено/);
+   assert.doesNotMatch(await page.locator('#info-card').innerText(),/грузовик/i);
+   assert.equal(await page.locator('#ic-set-wp').isDisabled(),true);
+   await page.keyboard.press('Escape');
+ }
+ await press('#vm-jump-references');
+ assert.equal(await page.locator('.fd-cat[data-cat=jump_reference]').count(),0);
+ await page.locator('#search').fill('у бревна предмет');
+ assert.equal(await page.locator('#search-results .sr-item:visible').count(),0);
+ await page.locator('#search').fill('');
+ await press('.fd-category-actions button:nth-child(2)');
+ await page.locator('#search').fill('Последняя миля');
+ const missionList=page.locator('#fd-sub-misiones');
+ assert.equal(await missionList.locator('[data-sf]:visible').count(),1);
+ await choice('misiones','side_pete');
+ await press('.fd-search-clear');
+ assert.deepEqual(await picked('misiones'),['side_pete']);
+ assert.equal(await missionList.locator('[data-sf=side_pete].fd-highlight:visible').count(),1);
+ await page.locator('#search').fill('Глава 1');
+ await page.locator('#search').fill('');
+ assert.equal(await missionList.locator('[data-sf=main_1].fd-highlight:visible').count(),1);
+ await press('#fd-sub-misiones [data-branch=main]');
+ assert.equal((await picked('misiones')).length,6);
+ await press('#fd-sub-misiones [data-branch=side]');
+ assert.equal((await picked('misiones')).length,30);
+ await press('#fd-sub-misiones [data-branch=main]');
+ assert.equal((await picked('misiones')).length,25);
  await press('.fd-category-actions button:nth-child(2)');
  await toggle('guaridas');
  await choice('guaridas','gang_king');await choice('guaridas','gang_kolt');
@@ -236,7 +279,7 @@ function unpack(b){
  await rows.first().click({button:'right'});
  assert.match(await page.locator('.vmp-buttons').innerText(),/Найдено/);
  await page.locator('.vmp-tabs button').nth(1).click();
- assert.equal(await page.locator('.vmp-cat').count(),68);
+ assert.equal(await page.locator('.vmp-cat').count(),67);
  await page.locator('.vmp-label').filter({hasText:'Базы банд'}).locator('..').locator('.vmp-expand').click();
  await page.locator('.vmp-sub [data-sf=gang_king]').click();
  await page.locator('.vmp-sub [data-sf=gang_m7]').click();
@@ -354,7 +397,7 @@ function unpack(b){
  await page.screenshot({path:path.join(pathOut,'beta3-vehicle.png')});
  // These two records are alternative locations of the same edition.
  for(const done of [false,true]){
-   await page.evaluate(done=>sessionStorage.setItem('testProfile',JSON.stringify({
+   await page.evaluate(done=>sessionStorage.setItem('nextProfile',JSON.stringify({
      lang:'ru',onboarded:true,cats:['og6_card'],hideFound:true,
      betaV1:{subFilters:[['og6_card','allLocations']]},
      found:done?['og6_card-right-wing-004']:[]
@@ -369,11 +412,12 @@ function unpack(b){
  }
  // Journal completion is scoped to the active save and never grants a map tick.
  for(const value of [1,0]){
-   await page.evaluate(value=>sessionStorage.setItem('testProfile',JSON.stringify({
+   await page.evaluate(value=>sessionStorage.setItem('nextProfile',JSON.stringify({
      lang:'ru',onboarded:true,cats:['misiones'],betaV1:{story:{flags:{m62131f35:value}}},found:[]
    })),value);
    await page.reload();
    await page.waitForFunction(()=>!!window.receivers['vm-pause-map']);
+   assert.equal(await page.evaluate(()=>JSON.parse(window.loadedProfile).betaV1.story.flags.m62131f35),value);
    await page.locator('#search').fill('Пролог');
    await page.locator('#search-results .sr-item').filter({hasText:'Пролог'}).first().click();
    assert.equal((await hint.textContent()).includes('В журнале'),!!value);

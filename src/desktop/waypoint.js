@@ -15,6 +15,7 @@ function restoreDestination(){
  }
 }
 async function submitDestination(wp,label='',liveOnly=false,mapZ,pin){
+ if(pin&&typeof vmPoints!=='undefined'&&vmPoints.get(pin)?.c==='jump_reference')return false;
  const index=++wpRequest,t=tripText;
  // Consecutive clicks must not turn another unconfirmed preview into the rollback target.
  wpRollback??={wp:waypoint,id:wpPin,mapZ:wpPin?waypoint?.z:undefined};

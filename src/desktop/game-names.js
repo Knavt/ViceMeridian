@@ -1,6 +1,10 @@
 // Item names are independent of marker placement, tracking and visibility.
 // Keep both sides of a merge searchable. Store references, not copies of POIs.
+function forestTitle(p){
+ return p.id==='og6_meteorite-156'?'Meteorite fragment|Фрагмент метеорита|陨石碎片|Fragmento de meteorito':'Mushrooms|Грибы|蘑菇|Setas';
+}
 function catalogEntry(p){
+ if(p?.forestEstimate)return [...forestTitle(p).split('|'),[]];
  const ref=p&&bundle.titles.ids[p.id];
  return Number.isInteger(ref)?bundle.titles.pool[ref]:null;
 }

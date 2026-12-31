@@ -1,5 +1,42 @@
 const foldedGroups=new Set(disk.hiddenGroupsV1||[]);
 const expandedCategories=new Set();
+const expandedMissionBranches=new Set();
+const missionBranches=[
+ ['main','Main story|Основной сюжет|主线剧情|Historia principal'],
+ ['side','Side missions|Побочные задания|支线任务|Misiones secundarias']
+];
+function missionBranch(list,c,key,title,expanded,change,active){
+ const rows=c.subfilters.filter(s=>s.branch===key);
+ if(!rows.length)return;
+ const node=vx(list,'div','','fd-mission');
+ node.dataset.stream=key;
+ const head=vx(node,'div','','fd-mission-head');
+ const select=vb(head,vt(title),()=>change(key),'fd-sub-option');
+ select.dataset.branch=key;
+ select.setAttribute('aria-pressed',branchState(c,key,active));
+ vx(select,'span',rows.reduce((n,s)=>n+s.count,0),'sf-n');
+ const content=vx(node,'div','','fd-mission-items');
+ content.id=(list.id||'vmp-missions')+'-'+key;
+ content.setAttribute('role','group');content.setAttribute('aria-label',vt(title));
+ const arrow=vb(head,'',()=>{
+   if(content.hidden)expanded.add(key);else expanded.delete(key);
+   fold(!content.hidden);
+ },'fd-expand');
+ arrow.setAttribute('aria-label',vt(title));arrow.setAttribute('aria-controls',content.id);
+ function fold(hidden){
+   content.hidden=hidden;
+   arrow.setAttribute('aria-expanded',String(!hidden));
+ }
+ fold(!expanded.has(key));
+ content.addEventListener('keydown',e=>{
+   if(e.key!=='Escape')return;
+   e.preventDefault();e.stopPropagation();arrow.click();arrow.focus();
+ });
+ return content;
+}
+function missionOptions(list,c,expanded,change,active){
+ return new Map(missionBranches.map(([key,title])=>[key,missionBranch(list,c,key,title,expanded,change,active)]));
+}
 const nearestCaption='Nearest|Ближайшая|最近|Más cerca';
 function refreshCategories(){
  if(hoveredPoi&&!filterAllows(hoveredPoi)){
@@ -12,6 +49,7 @@ function refreshCategories(){
  markRenderDirty();
 }
 function showWholeCategory(id){
+ if(!vmLayerAvailable(id))return;
  enabledCats.add(id);
  // The default card view only includes confirmed editions, not all locations.
  if(id==='og6_card')activeSubFilters.set(id,'allLocations');
@@ -29,6 +67,7 @@ function initCategoryActions(){
  const bar=vx(null,'div','','fd-category-actions');
  const nearest=document.getElementById('btn-nearest-unfound');
  fdList.before(bar);
+ initDrawerSearch();
  bar.append(nearest);
  btnFilters.setAttribute('aria-controls',fdDrawer.id);
  btnFilters.setAttribute('aria-expanded',!fdDrawer.classList.contains('collapsed'));
@@ -61,6 +100,147 @@ function categoryOptions(c){
  if(c.id==='og6_card')options.push({id:'allLocations',names:cardLabels.locations,count:c.count,size:0});
  return options;
 }
+// Filtering the drawer must never change the saved category selection.
+let drawerPick=()=>{};
+function initDrawerSearch(){
+ const wrap=searchEl.closest('.search-wrap');
+ fdList.before(wrap);
+ const clear=vb(wrap,'×',()=>{searchEl.focus();reset()},'fd-search-clear');
+ const empty=vx(wrap,'div','','fd-search-empty');
+ clear.hidden=empty.hidden=true;
+ empty.setAttribute('role','status');
+ const strings=()=>{
+   searchEl.placeholder=vt('Search places and filters|Поиск мест и фильтров|搜索地点和筛选项|Buscar lugares y filtros');
+   searchEl.setAttribute('aria-label',searchEl.placeholder);
+   clear.title=vt('Clear search|Очистить поиск|清空搜索|Borrar búsqueda');
+   clear.setAttribute('aria-label',clear.title);
+   empty.textContent=vt('No matches|Ничего не найдено|未找到结果|Sin resultados');
+ };
+ strings();
+ let last=null,searching=false,scroll=0;
+ const childList=row=>row?.nextElementSibling?.classList.contains('fd-sub-list')?row.nextElementSibling:null;
+ function mark(button){
+   last?.classList.remove('fd-highlight');
+   last=button||null;
+   last?.classList.add('fd-highlight');
+ }
+ function showBranch(node,open){
+   node.querySelector('.fd-mission-items').hidden=!open;
+   node.querySelector('.fd-expand').setAttribute('aria-expanded',String(open));
+ }
+ function rowFor(p){
+   const row=categoryRows.get(p?.c);
+   if(!row)return null;
+   const section=childList(row);
+   if(p.sf&&section)for(const leaf of section.querySelectorAll('[data-sf]'))if(leaf.dataset.sf===p.sf)return leaf;
+   return row.firstElementChild;
+ }
+ function reveal(){
+   if(!last?.isConnected)return;
+   const group=last.closest('.fd-group');
+   group.classList.remove('folded');
+   group.querySelector('.fd-group-name').setAttribute('aria-expanded','true');
+   const list=last.closest('.fd-sub-list');
+   if(list){
+     const row=list.previousElementSibling;
+     expandedCategories.add(row.dataset.cat);
+     list.hidden=false;row.lastElementChild.setAttribute('aria-expanded','true');
+   }
+   const branch=last.closest('.fd-mission-items')?.parentElement;
+   if(branch){expandedMissionBranches.add(branch.dataset.stream);showBranch(branch,true)}
+   last.scrollIntoView({block:'nearest',inline:'nearest'});
+ }
+ function reset(){
+   searchEl.value='';searchRes.style.display='none';searchRes.replaceChildren();
+   clear.hidden=empty.hidden=true;
+   if(!searching)return;
+   searching=false;
+   fdList.classList.remove('fd-searching');
+   for(const el of fdList.querySelectorAll('.fd-query-hide,.fd-search-open'))el.classList.remove('fd-query-hide','fd-search-open');
+   for(const g of fdList.querySelectorAll('.fd-group')){
+     const collapsed=foldedGroups.has(g.dataset.group);
+     g.classList.toggle('folded',collapsed);
+     g.querySelector('.fd-group-name').setAttribute('aria-expanded',String(!collapsed));
+   }
+   for(const node of fdList.querySelectorAll('[data-stream]'))showBranch(node,expandedMissionBranches.has(node.dataset.stream));
+   updateProgressUI();
+   fdList.scrollTop=scroll;
+   reveal();
+ }
+ function apply(){
+   const q=normPlace(searchEl.value.trim());
+   if(!q){reset();return}
+   if(!searching)scroll=fdList.scrollTop;
+   searching=true;clear.hidden=false;fdList.classList.add('fd-searching');
+   const hits=new Map();
+   for(const result of searchRes.querySelectorAll('[data-i]')){
+     if(searchRes.style.display==='none')break;
+     const p=result.vmPoint;
+     if(!p)continue;
+     if(!hits.has(p.c))hits.set(p.c,new Set());
+     hits.get(p.c).add(p.sf);
+   }
+   const match=text=>normPlace(text).includes(q);
+   let best=null,rank=Infinity;
+   function consider(button,priority){
+     if(priority<rank){rank=priority;best=button}
+   }
+   for(const g of fdList.querySelectorAll('.fd-group')){
+     const groupMatch=match(g.querySelector('.fd-group-name').textContent);
+     let count=0;
+     for(const row of g.querySelectorAll('.fd-cat')){
+       const id=row.dataset.cat,c=catById.get(id),list=childList(row);
+       const title=vmI.catName(c),direct=match(title),whole=groupMatch||direct;
+       const points=hits.get(id);
+       let any=false;
+       if(list){
+         for(const option of list.querySelectorAll('[data-sf]')){
+           const key=option.dataset.sf;
+           const node=option.closest('[data-stream]');
+           const branch=node?.querySelector('[data-branch]');
+           const branchHit=branch&&match(branch.firstChild.textContent);
+         const label=key!=='all'&&match([...option.childNodes].find(n=>n.nodeType===3)?.textContent||'');
+           const point=points?.has(key);
+           const show=whole||branchHit||label||point;
+           option.classList.toggle('fd-query-hide',!show);
+           if(label)consider(option,2);
+           else if(branchHit)consider(branch,1);
+           else if(point)consider(option,4);
+           if(label||point||branchHit)any=true;
+         }
+         for(const node of list.querySelectorAll('[data-stream]')){
+           const visible=!!node.querySelector('[data-sf]:not(.fd-query-hide)');
+           node.classList.toggle('fd-query-hide',!visible);
+           showBranch(node,expandedMissionBranches.has(node.dataset.stream)||visible&&!whole);
+         }
+         row.classList.toggle('fd-search-open',!!any&&!whole);
+         syncCategory(row,c,enabledCats.has(id),activeSubFilters.get(id)||'all');
+       }
+       const show=whole||any||!!points;
+       row.classList.toggle('fd-query-hide',!show);
+       if(list)list.classList.toggle('fd-query-hide',!show);
+       if(show){count++;consider(row.firstElementChild,direct?0:groupMatch?3:5)}
+     }
+     g.classList.toggle('fd-query-hide',!count);
+     g.classList.remove('folded');
+     g.querySelector('.fd-group-name').setAttribute('aria-expanded','true');
+   }
+   mark(best);
+   empty.hidden=!!best||searchRes.style.display==='block';
+   fdList.scrollTop=0;
+ }
+ drawerPick=p=>{if(p)mark(rowFor(p));reset()};
+ fdList.addEventListener('click',e=>{
+   const button=e.target.closest('.fd-cat-toggle,[data-sf],[data-branch]');
+   if(button)mark(searching?button:null);
+ },true);
+ searchEl.addEventListener('input',apply);
+ searchEl.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&searchEl.value){e.stopImmediatePropagation();e.preventDefault();reset()}
+   if(e.key==='Enter'&&searching&&last&&searchRes.style.display!=='block'){e.preventDefault();last.click()}
+ });
+ vmI.onChange(()=>{strings();if(searching)apply()});
+}
 // Count a large safe with a code just once when both filters are active.
 const unionCounts=new WeakMap();
 function selectedCount(c,active){
@@ -88,6 +268,7 @@ function selectSubcategory(c,sf){
  flyTo(first.x,first.y,2600,null,0,720);
 }
 function appendCategory(group,c){
+ if(!vmLayerAvailable(c.id))return;
  const row=vx(group,'div','','fd-cat');
  row.dataset.cat=c.id;
  row.addEventListener('contextmenu',e=>vmCompleteCategory(e,c));
@@ -112,7 +293,7 @@ function appendCategory(group,c){
    if(offset>0)fdList.scrollTop+=Math.min(offset,Math.max(0,row.getBoundingClientRect().top-panel.top));
  }
  const expand=vb(row,'',()=>{
-   if(expandedCategories.has(c.id))expandedCategories.delete(c.id);
+   if(!list.hidden){expandedCategories.delete(c.id);row.classList.remove('fd-search-open')}
    else expandedCategories.add(c.id);
    syncCategory(row,c,enabledCats.has(c.id),activeSubFilters.get(c.id)||'all');
    if(!list.hidden)reveal();
@@ -121,9 +302,13 @@ function appendCategory(group,c){
  expand.setAttribute('aria-label',expand.title);
  expand.setAttribute('aria-controls',list.id);
  const cards=c.id==='og6_card',options=categoryOptions(c);
+ let branches;
  for(const sf of options){
+   if(sf?.branch&&!branches)branches=missionOptions(list,c,expandedMissionBranches,key=>{
+     toggleBranch(enabledCats,activeSubFilters,c,key);refreshCategories();
+   },enabledCats.has(c.id)&&activeSubFilters.get(c.id));
    const label=sf?vmI.sfLabel(sf):cards?tripText(...cardLabels.collections):vt(vmNames.all);
-   const option=vb(list,label,()=>selectSubcategory(c,sf),'fd-sub-option');
+   const option=vb(branches?.get(sf?.branch)||list,label,()=>selectSubcategory(c,sf),'fd-sub-option');
    option.dataset.sf=sf?.id||'all';
    if(sf?.icon&&symbolSources[sf.icon]){
      const icon=document.createElement('img');
@@ -149,11 +334,14 @@ function syncCategory(row,c,on,active){
  row.classList.toggle('on',on);
  row.firstElementChild.setAttribute('aria-pressed',on);
  if(!c.subfilters?.length)return;
- const list=row.nextElementSibling,open=expandedCategories.has(c.id);
+ const list=row.nextElementSibling,open=expandedCategories.has(c.id)||row.classList.contains('fd-search-open');
  row.lastElementChild.setAttribute('aria-expanded',open);
  list.hidden=!open;
  if(open)for(const option of list.querySelectorAll('[data-sf]')){
    option.setAttribute('aria-pressed',on&&hasChoice(active,option.dataset.sf));
+ }
+ if(open&&c.id==='misiones')for(const option of list.querySelectorAll('[data-branch]')){
+   option.setAttribute('aria-pressed',branchState(c,option.dataset.branch,on&&active));
  }
  if(c.id==='og6_card'){
    const counts=cardProgress(cardPoints,foundSet);
@@ -173,6 +361,7 @@ function syncCategory(row,c,on,active){
  if(Array.isArray(active))return selectedCount(c,active)+'/'+c.count;
 }
 function groupButtons(el,g){
+ el.dataset.group=g.id;
  const head=el.querySelector('.fd-group-head');
  const title=head.querySelector('.fd-group-name');
  title.setAttribute('role','button');
@@ -183,7 +372,7 @@ function groupButtons(el,g){
    title.setAttribute('aria-expanded',String(!folded));
  }
  function toggle(){
-   if(foldedGroups.has(g.id))foldedGroups.delete(g.id);
+   if(el.classList.contains('folded'))foldedGroups.delete(g.id);
    else foldedGroups.add(g.id);
    renderFold();
    disk.hiddenGroupsV1=[...foldedGroups];

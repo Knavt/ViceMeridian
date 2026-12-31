@@ -5,6 +5,7 @@ import {merge,applyRevision,cardProgress,resolveFound} from './collections.mjs';
 import {installPack} from './packs.mjs';
 import {groupMarkers,groupLayers,isProgressPoint} from './marker-groups.mjs';
 import {markerIndex} from './map-index.mjs';
+import {addFilterGroups} from './filter-groups.mjs';
 
 const read=path=>readFileSync(new URL(path,import.meta.url));
 const {pois,catalog}=JSON.parse(brotliDecompressSync(read('../../updates/map-db.br')));
@@ -58,7 +59,11 @@ assert.equal(cards.length,593);
 assert.equal(after.get('og6_card').size,480);
 assert.equal(collectionCounts().trackTotal,11159);
 const readme=read('../../README.md').toString();
-for(const [count,label] of [[points.size,'map locations'],[collectionCounts().trackTotal,'progress goals'],[after.get('og6_card').size,'card editions']]){
+const view=structuredClone({categories,items});
+addFilterGroups(view.categories,view.items);
+const viewCats=byId(view.categories);
+const shownGoals=markerIndex(view.items,p=>isProgressPoint(p,viewCats)).counts(new Set()).trackTotal-cards.length+after.get('og6_card').size;
+for(const [count,label] of [[points.size,'map locations'],[shownGoals,'progress goals'],[after.get('og6_card').size,'card editions']]){
  assert.ok(readme.includes(count.toLocaleString('en-US')+' '+label),'Check README totals: '+label);
 }
 assert.equal(collectionCounts().trackFound,0);

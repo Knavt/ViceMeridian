@@ -13,13 +13,17 @@
 
 [Browse all 54 screenshots](docs/gallery/README.md) · Demo profiles and simulated GPS.
 
-| 12,215 map locations | 11,159 progress goals | 480 card editions | 68 map categories |
+| 12,215 map locations | 11,157 progress goals | 480 card editions | 67 standard categories |
 | --- | --- | --- | --- |
 | Search names, addresses and safe codes | Track each playthrough separately | Collect all 18 sets | Save combinations of layers and filters |
 
 ## Routes and filters
 
 Expand a category with the arrow. Select one or more filters and turn on **Hide found**. The app remembers your selection.
+
+Search above the list to narrow it as you type. Clear the search to return to the last highlighted row. Under **Story and missions**, choose one of five main chapters or one of 25 side stories and mission series.
+
+**Settings → General** can show 152 unverified locations on the map. These include 150 old jump references and two unconfirmed pickups in the woods. They stay out of game GPS, in-game icons and progress. Saved marks remain in your profile.
 
 Already finished a mission? Open its map card to check which stops you can skip. Completing a mission in the journal leaves pickups on your checklist until you collect them.
 
@@ -49,7 +53,7 @@ For phone access, open **Settings → Wi-Fi**, start sharing and scan the QR cod
 | [![A vehicle variant with a photo, ratings, map shortcut and GPS button](docs/gallery/vehicle.jpg)](docs/gallery/vehicle.jpg) | [![The journal tracks operations and their individual rewards separately](docs/gallery/gang-loot.jpg)](docs/gallery/gang-loot.jpg) |
 | Browse 280 vehicle variants, 140 weapon entries, 244 animals and 55 trophies. Filter by what’s missing, then jump to the map where a location is known. | Review 39 operations and 96 individual valuables. Completing an operation leaves any unconfirmed loot on your list. |
 
-**Map locations** shows the [catalog breakdown](docs/marker-updates.md). The 943 reference locations are for navigation. Cards can appear at 593 locations, but each edition counts once. The **100%** checklist tracks game objectives separately.
+**Map locations** shows the [catalog breakdown](docs/marker-updates.md). Progress excludes 945 reference locations. Cards can appear at 593 locations, but each edition counts once. The **100%** checklist tracks game objectives separately.
 
 VISE scripts can update supported pickups, deliveries and counters as you play. Driving past a pin doesn’t collect it. Manual corrections survive a repeated sync. **Settings → Saves** previews JSAV v3 and supported JSON files. Protected ASAV saves require live tracking.
 

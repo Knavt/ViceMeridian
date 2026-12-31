@@ -1,17 +1,19 @@
-.vm-story{display:grid;gap:9px;min-width:0}
-.vm-story .vs-tabs,.vm-story .vs-bar{display:flex;gap:5px;align-items:stretch;flex-wrap:wrap}
-.vm-story .vs-tabs button{flex:1 0 auto}
+.vm-story{display:grid;grid-template-rows:auto auto auto minmax(0,1fr);gap:9px;min-width:0;min-height:0}
+.vm-story .vs-tabs{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:5px}
+.vm-story .vs-tabs button{overflow-wrap:anywhere}
+.vm-story .vs-bar{display:flex;gap:5px;flex-wrap:wrap}
 .vm-story button[aria-pressed=true],.vm-story button[aria-pressed=true]:hover{background:#72ead1;color:#0e232b}
-.vm-story .vs-bar input{flex:1 1 120px;width:0;min-width:86px}
+.vm-story .vs-bar input{flex:1 1 190px;min-width:0}
 .vm-story .vs-total{display:grid;gap:6px;padding:5px 0;font-variant-numeric:tabular-nums}
 .vm-story progress{appearance:none;background:#344256;width:100%;height:5px;border:none;border-radius:6px;overflow:hidden}
 .vm-story progress::-webkit-progress-bar{background:transparent}
 .vm-story progress::-webkit-progress-value{background:#64e2c4}
-.vm-story .vs-list{display:grid;gap:6px;min-width:0}
+.vm-story .vs-list{display:grid;gap:6px;min-width:0;align-content:start;overflow:auto;scrollbar-color:#55546b transparent;overscroll-behavior:contain}
 .vm-story details{border:1px solid var(--line);background:#ffffff04;border-radius:9px;min-width:0}
 .vm-story summary{padding:9px 11px;cursor:pointer;font-weight:650;display:flex;gap:8px;align-items:center;list-style:none}
 .vm-story summary:before{content:"";width:6px;height:6px;border-right:2px solid #b4c1d4;border-bottom:2px solid #b4c1d4;transform:rotate(-45deg);flex-shrink:0}
 .vm-story details[open]>summary:before{transform:rotate(45deg) translateY(-1px)}
+.vm-story summary span{overflow-wrap:anywhere}
 .vm-story summary b{margin-left:auto;color:#76ecd2;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:12px}
 .vm-story details details{margin:0 7px 6px}
 .vm-story details details summary{font-size:13px;font-weight:550;padding:8px}
@@ -19,5 +21,12 @@
 .vm-story .vs-entry label{flex:1;display:flex;flex-direction:row;align-items:center;gap:8px;cursor:pointer;font-size:13px;padding:3px 0;overflow-wrap:anywhere}
 .vm-story .vs-entry input[type=checkbox]{margin:0;padding:0;flex-shrink:0;accent-color:#65e7c7;width:15px;height:15px;cursor:pointer}
 .vm-story .vs-done label{color:#9de4d3}
+.vm-story .vs-entry[aria-current=true]{background:#68efcf21;box-shadow:inset 3px 0 #68efcf}
+.vm-story .vs-entry[aria-current=true] label{color:#fff}
 .vm-story .vs-map{padding:4px 9px;font-size:12px}
 .vm-story [hidden]{display:none!important}
+@media(max-width:560px){
+ .vm-story .vs-bar input{flex-basis:100%}
+ .vm-story .vs-bar button{flex:auto}
+ .vm-story .vs-tabs button{padding:6px 4px}
+}

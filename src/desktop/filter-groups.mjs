@@ -1,3 +1,4 @@
+import {missionGroup} from './mission-groups.mjs';
 // Desktop filters are applied after groupMarkers. The journal groups are checked
 // against beta-story.js by test-filter-groups.mjs, without loading the journal
 // into the phone client. Bind by stable IDs, never by a translated title.
@@ -68,9 +69,36 @@ function indexSharedPlaces(byId,items){
  }
 }
 
+// These two map estimates have no matching game position. Keep saved IDs
+// and coordinates intact, separate from the confirmed pickups at the truck.
+const forestEstimates=new Map([
+ ['og6_hidden-package-139','og6_package'],['og6_meteorite-156','og6_meteorite']
+]);
 export function addFilterGroups(categories,items){
  const byId=new Map(categories.map(c=>[c.id,c]));
+ const references=byId.get('jump_reference');
+ if(references)for(const p of items){
+   if(!forestEstimates.has(p.id)||forestEstimates.get(p.id)!==p.c||!byId.has(p.c))continue;
+   byId.get(p.c).count--;
+   references.count++;
+   p.c=references.id;
+   p.trackable=false;
+   p.forestEstimate=true;
+   delete p.img;
+ }
  indexSharedPlaces(byId,items);
+ const missions=byId.get('misiones');
+ if(missions){
+   const groups=new Map();
+   for(const p of items)if(p.c===missions.id){
+     const row=missionGroup(p.id)||missionGroup(p.alt?.id);
+     if(!row)continue;
+     if(!groups.has(row.id))groups.set(row.id,{...row,count:0});
+     p.sf=row.id;
+     groups.get(row.id).count++;
+   }
+   missions.subfilters=[...groups.values()].sort((a,b)=>a.order-b.order||a.id.localeCompare(b.id));
+ }
  const gangs=byId.get('guaridas'),atm=byId.get('atms'),tow=byId.get('og6_towatm');
  if(gangs){
    const sections=new Map(gangSections.map(([key,label])=>{

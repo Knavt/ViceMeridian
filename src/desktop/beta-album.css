@@ -36,6 +36,7 @@
 .vma-body{flex:1;min-height:0;display:grid;align-content:start;grid-auto-rows:max-content;grid-template-columns:repeat(auto-fill,minmax(min(215px,100%),1fr));gap:12px;overflow:auto;scrollbar-color:#465170 transparent;scrollbar-width:thin;padding:1px 5px 1px 0;overscroll-behavior:contain}
 .vma-tile{display:flex;flex-direction:column;background:#20283a;border-radius:13px;overflow:hidden;border:1px solid var(--album-line);min-width:0}
 .vma-tile:hover{border-color:#ffffff50}
+.vma-tile[aria-current=true]{outline:2px solid var(--book);outline-offset:-2px}
 .vmx button.vma-cover,.vma-picture,.vmx button.vma-thumb{position:relative;display:grid;place-items:center;padding:0;background:linear-gradient(143deg,#202e46,#101a2a);isolation:isolate;overflow:hidden}
 .vmx button.vma-cover{width:100%;flex:none;aspect-ratio:1.92;border:0;border-radius:0}
 .vma-art{display:grid;place-items:center;position:absolute;inset:0;color:var(--book);opacity:.6;background:radial-gradient(ellipse at 50% 58%,#8ed4ff12,transparent 70%)}
@@ -105,7 +106,7 @@
  .vma-body{gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr))}
 }
 @media(max-width:730px){
- .vma-controls{grid-template-columns:1fr 1fr}
+ .vma-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  .vma-flags{grid-column:1/-1}
  .vma-tabs{display:flex;overflow:auto;padding-bottom:2px}
  .vmx .vma-tabs button{min-width:86px;flex:1}
@@ -116,6 +117,9 @@
  .vma-entry .vma-art svg{width:45px;height:45px}
  .vma-foot{flex-wrap:wrap;gap:5px}
  .vma-foot:has(.vma-spoilers:not([hidden]))>small{display:none}
+}
+@media(max-width:460px) and (min-height:561px){
+ .vma-controls{grid-template-columns:minmax(0,1fr);gap:5px}
 }
 @media(max-height:560px){
  .vmx:has(main.vma)>nav{flex-wrap:nowrap;overflow:auto}

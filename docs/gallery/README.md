@@ -16,13 +16,13 @@ The screenshots use demo profiles and simulated GPS. Select an image to open it 
 | --- | --- |
 | [![Night mode · Ночной режим](night.jpg)](night.jpg) | [![Layers · Слои](layers.jpg)](layers.jpg) |
 
-| Categories · Категории | Saved filters · Наборы фильтров |
+| Story chapters and side missions · Главы и побочные задания | Saved filters · Наборы фильтров |
 | --- | --- |
-| [![Categories · Категории](filters.jpg)](filters.jpg) | [![Saved filters · Наборы фильтров](panel-filters.jpg)](panel-filters.jpg) |
+| [![Story chapters and side missions · Главы и побочные задания](filters.jpg)](filters.jpg) | [![Saved filters · Наборы фильтров](panel-filters.jpg)](panel-filters.jpg) |
 
-| Search · Поиск | Nine stops · Маршрут на девять точек |
+| Search locations and filters · Поиск мест и фильтров | Nine stops · Маршрут на девять точек |
 | --- | --- |
-| [![Search · Поиск](search.jpg)](search.jpg) | [![Nine stops · Маршрут на девять точек](route.jpg)](route.jpg) |
+| [![Search locations and filters · Поиск мест и фильтров](search.jpg)](search.jpg) | [![Nine stops · Маршрут на девять точек](route.jpg)](route.jpg) |
 
 ## Locations · Метки
 
@@ -48,9 +48,9 @@ The screenshots use demo profiles and simulated GPS. Select an image to open it 
 | --- | --- |
 | [![VISE connection · Связь с игрой](panel-setup.jpg)](panel-setup.jpg) | [![GPS and nearby items · GPS и находки рядом](gps.jpg)](gps.jpg) |
 
-| Alt + M · Панель карты | Panel filters · Фильтры панели |
+| Alt + M · Панель карты | Mission filters · Группы заданий на панели |
 | --- | --- |
-| [![Alt + M · Панель карты](overlay.jpg)](overlay.jpg) | [![Panel filters · Фильтры панели](overlay-layers.jpg)](overlay-layers.jpg) |
+| [![Alt + M · Панель карты](overlay.jpg)](overlay.jpg) | [![Mission filters · Группы заданий на панели](overlay-layers.jpg)](overlay-layers.jpg) |
 
 | Wi-Fi sharing · Локальная сеть | Phone map · Карта на телефоне |
 | --- | --- |
@@ -70,9 +70,9 @@ The screenshots use demo profiles and simulated GPS. Select an image to open it 
 | --- | --- |
 | [![100% checklist · Цели на 100%](panel-goals.jpg)](panel-goals.jpg) | [![Recent finds · История находок](panel-history.jpg)](panel-history.jpg) |
 
-| Chapters · Сюжет | Side tasks · Дополнительные задания |
+| Chapters · Сюжет | Side stories · Побочные истории |
 | --- | --- |
-| [![Chapters · Сюжет](story0.jpg)](story0.jpg) | [![Side tasks · Дополнительные задания](story1.jpg)](story1.jpg) |
+| [![Chapters · Сюжет](story0.jpg)](story0.jpg) | [![Side stories · Побочные истории](story1.jpg)](story1.jpg) |
 
 | Gang operations · Операции банд | Valuables · Добыча в операции |
 | --- | --- |

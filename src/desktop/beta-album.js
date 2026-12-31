@@ -219,6 +219,7 @@ function vmAlbum(main){
  const title=p=>p.id?placeTitle(p):p.name;
  const tabs=new Map(),counters=new Map(),groups=new Map(),pageSize=24;
  let current='vehicles',page=0,filter='all',entries=[],focus=null,scroll=0,owned,stamp,records,showHidden=false,mappedOnly=false;
+ let selected=null;
  main.classList.add('vma');
  const bar=vx(main,'div','','vma-tabs');
  for(const [id,rows] of Object.entries(books)){
@@ -253,7 +254,11 @@ function vmAlbum(main){
  const pager=vx(footer,'div','','vma-pager');
  const prev=btn(pager,'‹',()=>move(-1)),pageText=vx(pager,'span'),next=btn(pager,'›',()=>move(1));
  prev.ariaLabel=tr('previous');next.ariaLabel=tr('next');
- query.oninput=group.onchange=()=>change();
+ query.oninput=()=>change(!query.value.trim());
+ query.onkeydown=e=>{
+   if(e.key==='Escape'&&query.value&&!e.isComposing){e.preventDefault();query.value='';query.oninput()}
+ };
+ group.onchange=()=>change();
  const has=row=>vmAlbumComplete(row,owned,foundSet,records);
  const masked=row=>row.record==='trophies'&&row.facts.hidden&&!showHidden&&!has(row);
  const label=row=>masked(row)?tr('hidden'):row.name;
@@ -279,7 +284,7 @@ function vmAlbum(main){
    }
  }
  function switchTab(id){
-   current=id;filter='all';mappedOnly=false;query.value='';main.dataset.album=id;
+   current=id;filter='all';mappedOnly=false;selected=null;query.value='';main.dataset.album=id;
    for(const [k,t] of tabs)t.setAttribute('aria-pressed',String(k===id));
    group.replaceChildren();
    group.add(new Option(id==='vehicles'||id==='cards'?tr('groups'):tr('all'),''));
@@ -296,22 +301,31 @@ function vmAlbum(main){
    groupsBar.hidden=!groupsBar.childElementCount;
    measure();change();
  }
- function change(){
-   page=scroll=0;focus=null;rebuild();
+ function change(restore=false){
+   page=scroll=0;focus=null;rebuild(restore);
  }
- function rebuild(){
+ function rebuild(restore=false){
    const q=query.value.trim().split(/\s+/).filter(Boolean).map(vmAlbumSearch);
    for(const b of flags.children)b.setAttribute('aria-pressed',String(filter===b.dataset.filter));
    for(const b of groupsBar.children)b.setAttribute('aria-pressed',String(b.dataset.group===group.value));
    entries=(groups.get(current).get(group.value)||books[current]).filter(row=>
      (!mappedOnly||row.points.length)&&(filter==='all'||(filter==='owned')===has(row))&&q.every(term=>
        (masked(row)?vmAlbumSearch(tr('hidden')+row.label):row.search).includes(term)));
+   // A cleared search may put the selected record several pages away.
+   const index=entries.indexOf(selected);
+   if(index<0)selected=q.length?entries[0]||null:null;
+   else if(restore||q.length)page=Math.floor(index/pageSize);
    page=Math.max(0,Math.min(page,Math.ceil(entries.length/pageSize)-1));
    display();
+   if(restore&&selected){
+     panel.querySelector('.vma-tile[aria-current]')?.scrollIntoView({block:'center'});
+     scroll=panel.scrollTop;
+   }
  }
  function move(delta){
    if(focus){focus=entries[entries.indexOf(focus)+delta];if(!focus)return;page=Math.floor(entries.indexOf(focus)/pageSize)}
    else page+=delta;
+   if(query.value.trim()||selected)selected=focus||entries[page*pageSize];
    scroll=0;display();
  }
  function action(row){
@@ -429,7 +443,7 @@ function vmAlbum(main){
    status(row,vx(card,'div','','vma-actions'));
  }
  function tile(row){
-   const open=()=>{scroll=panel.scrollTop;focus=row;display()};
+   const open=()=>{scroll=panel.scrollTop;selected=focus=row;display()};
    if(row.record){recordTile(row,open);return}
    const card=vx(panel,'article','','vma-tile');
    card.classList.toggle('vma-collected',has(row));
@@ -512,7 +526,19 @@ function vmAlbum(main){
    else if(!entries.length){
      const empty=vx(panel,'div','','vma-empty');vx(empty,'b',tr('empty'));
      btn(empty,vt('Reset filters|Сбросить фильтры|清除筛选|Restablecer filtros'),()=>switchTab(current));
-   }else for(const row of entries.slice(page*pageSize,(page+1)*pageSize))tile(row);
+   }else for(const row of entries.slice(page*pageSize,(page+1)*pageSize)){
+     tile(row);
+     const card=panel.lastElementChild;
+     if(selected===row)card.setAttribute('aria-current','true');
+     const selectTile=()=>{
+       if(!query.value.trim()&&!selected)return;
+       panel.querySelector('.vma-tile[aria-current]')?.removeAttribute('aria-current');
+       selected=row;
+       card.setAttribute('aria-current','true');
+     };
+     card.addEventListener('focusin',selectTile);
+     card.addEventListener('pointerdown',selectTile);
+   }
    panel.scrollTop=focus?0:scroll;
  }
  function refresh(){

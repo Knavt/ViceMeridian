@@ -7,6 +7,7 @@ import {installPack} from './packs.mjs';
 import {readOpenJsav} from './open-jsav.mjs';
 import {previewSaveImport} from './save-import.mjs';
 import {missionHint,missionJournalKeys} from './mission-hints.mjs';
+import {sideStoryGroup,sideStoryRank} from './mission-groups.mjs';
 
 const read=path=>readFileSync(new URL(path,import.meta.url));
 const {pois,catalog}=JSON.parse(brotliDecompressSync(read('../../updates/map-db.br')));
@@ -16,14 +17,44 @@ installPack(pois,catalog.patch,new Set());
 const canonical=id=>merged.aliases.get(id)||id;
 const byId=new Map(pois.items.map(p=>[p.id,p]));
 let stored={},writes=0;
-const api=new Function('vmBetaRead','vmBetaSave',read('beta-story.js')+
-  '\nreturn {vmStoryChapters,vmStoryExtras,vmStoryOperations,vmStoryRewards,vmStoryImport,vmStoryApply,vmStoryPercent,vmStoryLive};')(
+let language=0;
+const api=new Function('sideStoryGroup','sideStoryRank','vt','vmBetaRead','vmBetaSave',read('beta-story.js')+
+  '\nreturn {vmStoryChapters,vmStoryExtras,vmStorySideGroups,vmStoryOperations,vmStoryRewards,vmStoryImport,vmStoryApply,vmStoryPercent,vmStoryLive};')(
+  sideStoryGroup,sideStoryRank,s=>s.split('|')[language],
   (name,fallback)=>{assert.equal(name,'story');return stored??fallback},
   (name,value)=>{assert.equal(name,'story');writes++;stored=structuredClone(value)});
 const {vmStoryChapters:chapters,vmStoryExtras:extras,vmStoryOperations:ops,vmStoryApply:apply}=api;
 assert.equal(chapters.length,5);
 assert.equal(new Set(chapters.flat().map(([id])=>id)).size,101);
 assert.equal(extras.length,32);
+const ids=rows=>rows.map(([id])=>id);
+const original=ids(extras);
+assert.equal(new Set([...ids(chapters.flat()),...original]).size,133);
+for(language=0;language<4;language++){
+ const groups=api.vmStorySideGroups();
+ assert.equal(groups.length,13);
+ assert.equal(new Set(groups.map(g=>g.title)).size,groups.length);
+ assert.deepEqual(groups.flatMap(g=>ids(g.rows)).sort(),[...original].sort());
+ assert.deepEqual(ids(extras),original,'grouping must not reorder import records');
+ for(const [index,g] of groups.entries()){
+   assert(g.title&&(!index||g.order>=groups[index-1].order));
+   for(const [i,[id,name]] of g.rows.entries()){
+     assert.equal(sideStoryGroup(id).id,g.id);
+     assert.equal(sideStoryRank(id),i+1);
+     assert.notEqual(g.title,name.split('|')[language],id);
+   }
+ }
+ const pete=ids(groups.find(g=>g.id==='side_pete').rows);
+ assert.equal(pete[0],'4ac3eb03');
+ assert.equal(pete.at(-1),'74ed2fe5');
+ assert.deepEqual(new Set(pete.slice(1,3)),new Set(['ee5fe964','8d14cfe4']));
+}
+const everySide={missions:original.map(id=>[id,2]),medals:[],cleared:[],tags:[],labels:[],taken:[]};
+assert.deepEqual(api.vmStoryImport(everySide).keys,original.map(id=>'o'+id));
+const veto=api.vmStoryImport(everySide,{flags:{o4ac3eb03:0,o74ed2fe5:2}});
+assert.equal(veto.count,30);
+assert(!veto.keys.includes('o4ac3eb03')&&!veto.keys.includes('o74ed2fe5'));
+assert.equal(writes,0);
 const keys=missionJournalKeys(pois.items,chapters,extras);
 assert.equal(keys.size,105);
 assert.equal(keys.get('v_0x62131f35_-1783_-1913'),'m62131f35');

@@ -67,9 +67,10 @@ const loadJSON=file=>JSON.parse(fs.readFileSync(file,'utf8'));
 
 fs.copyFileSync(path.join(__dirname,'packs.mjs'),path.join(output,'packs.js'));
 fs.copyFileSync(path.join(__dirname,'sync.mjs'),path.join(output,'sync.js'));
-for(const file of ['cloud','save-import','open-jsav','session','map-index','marker-groups','filter-selection','filter-groups','mission-hints']){
+for(const file of ['cloud','save-import','open-jsav','session','map-index','marker-groups','filter-selection','mission-groups','mission-hints']){
   fs.copyFileSync(path.join(__dirname,file+'.mjs'),path.join(output,file+'.js'));
 }
+fs.writeFileSync(path.join(output,'filter-groups.js'),fs.readFileSync(path.join(__dirname,'filter-groups.mjs'),'utf8').replace("'./mission-groups.mjs'","'./mission-groups.js'"));
 fs.copyFileSync(path.join(__dirname,'collections.mjs'),path.join(output,'collections.js'));
 replace('const IS_ANDROID =',fs.readFileSync(path.join(__dirname,'collection-ui.js'),'utf8')+'\nconst IS_ANDROID =');
 replace('function catalogSettings(){',fs.readFileSync(path.join(__dirname,'updates.js'),'utf8')+'\nfunction catalogSettings(){');
@@ -143,8 +144,11 @@ replace('width:16px;height:16px;border-radius:4px;border:1px solid #161822;backg
 replace('width:11px;height:11px;object-fit:contain;${inkT}', 'width:20px;height:20px;object-fit:contain;');
 html=require("./refinements.cjs")(html.replaceAll("\r\n","\n"));
 html=require("./stage8.cjs")(html);
-replace('const matches=vmSearch(term,q),shown=', 'const matches=vmSearch(term,q,vmHasFilter?vmAllows:null).filter(vmBetaHit),shown=');
+replace('const matches=vmSearch(term,q),shown=', 'const matches=vmSearch(term,q,vmAllows).filter(vmBetaHit),shown=');
+replace("document.getElementById('ic-set-wp').onclick = () => {", "document.getElementById('ic-set-wp').disabled=poi.c==='jump_reference'&&!waypointMatches(poi);\n  document.getElementById('ic-set-wp').onclick = () => {");
 replace('if(shown.has(p))continue;', 'if(shown.has(p)||!vmAllows(p))continue;');
+replace("searchRes.querySelectorAll('.sr-item').forEach(el => {","searchRes.querySelectorAll('.sr-item').forEach(el => {\n    el.vmPoint=matches[+el.dataset.i]?.poi;");
+replace('searchEl.value = m.name;vmRemember(q);','vmRemember(q);drawerPick(m.poi);');
 html=html.replaceAll('\n        saveFound();','\n        saveFound(false,false);');
 // Validate the assembled scripts too. Build-time fragments may be valid individually.
 for(const [,type,body] of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)){

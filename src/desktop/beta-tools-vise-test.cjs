@@ -549,6 +549,10 @@ async function desktop(){
  assert.deepEqual(pins(),['A','D'],'explicit selection takes priority over the route');
  vm.runInContext('vmBetaSettings.routeOnly=true',c);
  assert.deepEqual(pins(),['B']);
+ const ref={...near,c:'jump_reference',id:'sj_reference'};
+ c.focusPin=ref;c.poiItems=[ref,stops[3]];c.trip={legs:[{stop:ref}]};
+ vm.runInContext('vmBetaSettings.routeOnly=false;vmPausePin=focusPin',c);
+ assert.deepEqual(pins(),['D'],'reference markers never reach VISE via route, focus or proximity');
  let writes=0;
  c.setTimeout=fn=>fn();
  c.invoke=async(_,arg)=>{if(++writes===1)throw Error('locked (os error 32)');frame=arg.frame};

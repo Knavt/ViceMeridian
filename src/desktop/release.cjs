@@ -37,7 +37,7 @@ module.exports=(html,read)=>{
  edit('if (foundSet.has(it.id)) continue;',
    'if(foundSet.has(it.id)||foundCards.has(it.cardKey)||(!reports&&isCardReport(it)))continue;');
  edit('if(!mine)return poiItems.filter(filterAllows);',`if(!mine){
-     const available=poiItems.filter(filterAllows),fix=fromPlayer.checked&&freshStart(true);
+     const available=poiItems.filter(p=>p.c!=='jump_reference'&&filterAllows(p)),fix=fromPlayer.checked&&freshStart(true);
      const collected=only.checked||hideFound?selectedCardKeys(cardPoints,foundSet):new Set();
      const mode=hasChoice(activeSubFilters.get('og6_card'),'unassigned')?'unassigned':'all';
      return cardStops(available,collected,mode,fix?.gps?fix:available[0]);

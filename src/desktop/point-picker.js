@@ -58,6 +58,7 @@ function placePickedPoint(p){
  setPickMode(null);
  const street=nearestStreet(x,y,70);
  if(mode==='game'){
+   if(p.c==='jump_reference')return;
    if(!showMarkers)btnMarkers.click();
    setGameWaypoint(x,y,z,p.name||street||markInGame());
    return;

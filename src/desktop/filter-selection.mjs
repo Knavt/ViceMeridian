@@ -3,6 +3,20 @@
 export function hasChoice(value,id){
  return Array.isArray(value)?value.includes(id):(value||'all')===id;
 }
+// Keep saved filters flat. A branch is a shortcut to its existing leaf IDs.
+export function branchState(category,branch,active){
+ const rows=category.subfilters.filter(s=>s.branch===branch);
+ const n=rows.filter(s=>hasChoice(active,s.id)).length;
+ return !n?'false':n===rows.length?'true':'mixed';
+}
+export function toggleBranch(enabled,choices,category,branch){
+ const active=enabled.has(category.id)&&choices.get(category.id);
+ const remove=branchState(category,branch,active)==='true';
+ const next=category.subfilters.filter(s=>s.branch===branch?!remove:hasChoice(active,s.id)).map(s=>s.id).sort();
+ if(!next.length){enabled.delete(category.id);choices.delete(category.id);return}
+ enabled.add(category.id);
+ choices.set(category.id,next.length===1?next[0]:next);
+}
 export function normalChoice(category,raw){
  if(!category)return null;
  if(raw==='all'||category.id==='og6_card'&&raw==='allLocations')return raw;

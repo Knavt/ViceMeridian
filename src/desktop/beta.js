@@ -24,6 +24,7 @@ function vmBetaSnapshot(){
  const ownedCards=selectedCardKeys(cardPoints,foundSet),sentCards=new Set();
  const entries=[],limit=Math.min(48,Math.max(1,Number(cfg.count)||16)),seen=new Set();
  function append(p){
+   if(p?.c==='jump_reference')return;
    if(!p?.id||foundSet.has(p.id)||ownedCards.has(p.cardKey)||sentCards.has(p.cardKey)||seen.has(p.id)||entries.length>=limit||!Number.isFinite(p.x)||!Number.isFinite(p.y))return;
    if(p.cardKey)sentCards.add(p.cardKey);
    seen.add(p.id);entries.push({id:String(p.id),title:String(placeTitle(p)||'•').replace(/[~\x00-\x1f]/g,' ').slice(0,96),x:p.x,y:p.y,z:p.gameZ??p.mapZ??p.z??10,color:vmBetaColor(p),sprite:vmBetaSprite(p)});
@@ -35,6 +36,7 @@ function vmBetaSnapshot(){
    const picks=[],capacity=limit-entries.length;
    let max=Infinity;
    for(const p of poiItems){
+     if(p.c==='jump_reference')continue;
      const d=(p.x-x)**2+(p.y-y)**2;
      if(!Number.isFinite(d)||d>=max||foundSet.has(p.id)||seen.has(p.id)||ownedCards.has(p.cardKey)||sentCards.has(p.cardKey)||!filterAllows(p))continue;
      if(isCardReport(p)&&!hasChoice(activeSubFilters.get('og6_card'),'unassigned'))continue;
@@ -126,7 +128,7 @@ function vmBetaEvent(message){
  if(op==='next'||op==='prev'){
    const name=vmBetaCyclePreset(op==='next'?1:-1);
    vmBetaNotify({title:name||vt('Save a filter preset|Сохраните набор фильтров|保存筛选|Guarda un filtro')});
- }else if(p&&!foundSet.has(p.id)){
+ }else if(p&&p.c!=='jump_reference'&&!foundSet.has(p.id)){
    if(op==='gps')return setGameWaypoint(p.x,p.y,p.gameZ??p.mapZ??p.z??10,placeTitle(p));
    if(op!=='mark')return;
    foundSet.add(p.id);saveFound();updateProgressUI();markRenderDirty();
