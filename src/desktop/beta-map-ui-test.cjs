@@ -305,7 +305,7 @@ function unpack(b){
  await page.waitForTimeout(1000);
  assert.equal(await page.locator('#labels-layer .map-label').evaluateAll(labels=>
    labels.filter(el=>!el.style.transform&&getComputedStyle(el).display!=='none').length),0);
- const pathOut=path.resolve(__dirname,'../../.build');
+ const pathOut=process.env.VM_UI_SHOTS||path.resolve(__dirname,'../../.build');
  await page.screenshot({path:path.join(pathOut,'beta3-overview.png')});
  await search.fill('метеорит');await page.waitForFunction(()=>document.querySelector('.vmp-row')?.innerText.toLowerCase().includes('метеорит'));
  await rows.first().click();await page.waitForTimeout(950);
@@ -423,10 +423,137 @@ function unpack(b){
    assert.equal((await hint.textContent()).includes('В журнале'),!!value);
    assert.equal(await page.locator('#ic-toggle-found.found-on').count(),0);
  }
+ await checkLinkedCards(page,pathOut);
  assert.deepEqual(errors,[]);
  console.log('PASS panel, search, GPS, mark, filters, overview, selection, Escape, preview.');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+async function checkLinkedCards(page,pathOut){
+ const store='v_0x0eb9c7e8_-2479_-5973',home='og6_random-event-075';
+ const rum='Забрать ром для Ширли',scooter='Угнать скутер';
+ const logbooks=[
+   ['og6_magazine-124','Каменные холмы','Журнал наблюдательного поста'],
+   ['og6_magazine-127','Калага','Журнал караульного'],
+   ['og6_magazine-136','Свитчбек','Журнал пожарного наблюдения (Switchback)']
+ ];
+ // Notes are keyed by the actual map ID. They distinguish the locations
+ // even if a search alias or a translated title is assigned incorrectly.
+ const notes={[store]:'Магазин «Пьяные паруса»',[home]:'Дом Ширли'};
+ for(const [id,place] of logbooks)notes[id]='Башня · '+place;
+ await page.evaluate(profile=>sessionStorage.setItem('nextProfile',JSON.stringify(profile)),{
+   lang:'ru',onboarded:true,hideFound:false,cats:['misiones','og6_magazine'],notes,found:[]
+ });
+ await page.reload();
+ await page.waitForFunction(()=>!!window.receivers['leonida-live']);
+ const card=async(id,done=false)=>{
+   assert.equal(await page.locator('#ic-note-input').inputValue(),notes[id],id);
+   assert.equal(await page.locator('#ic-title').textContent(),id===home?scooter+' · дом Ширли':rum);
+   const hint=await page.locator('#info-card .vm-mission-hint').textContent();
+   assert.match(hint,done?/В журнале это поручение/:/Экстремального туризма/);
+   assert.equal(await page.locator('#ic-toggle-found.found-on').count(),0);
+ };
+ const step=async(id,done=false)=>{
+   const button=page.locator('#vm-steps button[data-step="'+id+'"]');
+   assert.equal(await button.count(),1,'Link to '+id);
+   await button.click();
+   await card(id,done);
+ };
+ for(const [query,id] of [[scooter,home],[rum,store],['Услуга для Ширли',store]]){
+   await page.locator('#search').fill(query);
+   const result=page.locator('#search-results .sr-item:visible');
+   assert.equal(await result.count(),1,query);
+   await result.click();
+   await card(id);
+ }
+ await step(home);
+ await step(store);
+ const group=page.locator('.vm-story [data-story-group=side_shirley]');
+ const checks=group.locator('input[type=checkbox]'),links=group.locator('.vs-map');
+ const journal=async()=>{
+   await page.locator('.fd-prog-row').click();
+   await page.locator('.vmx nav [data-page=story]').click();
+   await page.locator('.vs-tabs').getByRole('button',{name:'Побочные задания',exact:true}).click();
+   await page.locator('.vs-bar').getByRole('button',{name:'Показать названия',exact:true}).click();
+   if(!await group.evaluate(g=>g.open))await group.locator('summary').click();
+   assert.equal(await group.locator('summary span').textContent(),'Поручения Ширли');
+   assert.deepEqual(await checks.evaluateAll(rows=>rows.map(e=>e.dataset.storyKey)),['o906b8d31','oed7417da']);
+   assert.deepEqual(await group.locator('label span').allTextContents(),[rum,scooter]);
+   assert.deepEqual(await links.allTextContents(),['Магазин','Место старта']);
+ };
+ const verify=async(first,second)=>{
+   assert.deepEqual(await checks.evaluateAll(rows=>rows.map(e=>e.checked)),[first,second]);
+   assert.equal(await group.locator('summary b').textContent(),(Number(first)+Number(second))+' / 2');
+ };
+ await journal();
+ await verify(false,false);
+ await checks.first().click();
+ await verify(true,false);
+ await page.screenshot({path:path.join(pathOut,'shirley-journal.png')});
+ await links.first().click();
+ await card(store,true);
+ await step(home);
+ await journal();
+ await verify(true,false);
+ await checks.last().click();
+ await verify(true,true);
+ await checks.first().click();
+ await verify(false,true);
+ await links.last().click();
+ await card(home,true);
+ await page.waitForFunction(()=>{
+   const flags=JSON.parse(sessionStorage.getItem('testProfile')).betaV1?.story?.flags;
+   return flags?.o906b8d31===0&&flags.oed7417da===2;
+ });
+ await page.screenshot({path:path.join(pathOut,'shirley-house.png')});
+ await step(store);
+ assert.deepEqual(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('testProfile')).found),[]);
+ console.log('PASS Shirley: 3 search terms, house and store links, two independent manual tasks and location-specific hints.');
+
+ const logTitle=place=>'Журнал поста наблюдения · '+place;
+ const logCard=async([id,place])=>{
+   assert.equal(await page.locator('#ic-note-input').inputValue(),notes[id],id);
+   assert.equal(await page.locator('#ic-title').textContent(),logTitle(place));
+   const links=page.locator('#vm-steps button[data-step]:visible');
+   const actual=await links.evaluateAll(buttons=>buttons.map(b=>b.dataset.step));
+   assert.deepEqual(actual.sort(),logbooks.map(([key])=>key).filter(key=>key!==id).sort(),id);
+   if(id==='og6_magazine-124'){
+     assert.match(await page.locator('#info-card').innerText(),/ждать тумана не (?:нужно|надо|обязательно)|не (?:нужно|надо|обязательно) ждать тумана/iu);
+   }
+ };
+ for(const [index,book] of logbooks.entries()){
+   const [id,place,oldTitle]=book;
+   for(const query of [oldTitle,logTitle(place)]){
+     await page.locator('#search').fill(query);
+     const result=page.locator('#search-results .sr-item:visible').filter({hasText:logTitle(place)});
+     assert.equal(await result.count(),1,query);
+     await result.click();
+     await logCard(book);
+   }
+   // Follow both directions of every pair, without depending on photos.
+   const next=logbooks[(index+1)%logbooks.length];
+   await page.locator('#vm-steps button[data-step="'+next[0]+'"]').click();
+   await logCard(next);
+   await page.locator('#vm-steps button[data-step="'+id+'"]').click();
+   await logCard(book);
+ }
+ console.log('PASS watchtower logbooks: 3 current and 3 old Russian names, all 6 links and the fog hint.');
+ await page.locator('#search').fill('Блок Марио');
+ await page.locator('#search-results .sr-item:visible').filter({hasText:'кирпичная опора'}).waitFor();
+ await page.locator('#search').fill('Стол Марио');
+ await page.locator('#search-results .sr-item:visible').filter({hasText:'начало у стола'}).waitFor();
+ await page.locator('#search').fill('Блок из Super Mario');
+ await page.locator('#search-results .sr-item:visible').filter({hasText:'кирпичная опора'}).click();
+ const info=page.locator('#info-card');
+ assert.match(await info.innerText(),/подпрыгните/);
+ await info.locator('[data-step="og6_clothing-pickups-096"]').click();
+ assert.match(await info.innerText(),/фиолетовой тканью/);
+ await info.locator('[data-step="og6_easter-egg-044"]').click();
+ assert.match(await page.locator('#ic-title').textContent(),/кирпичная опора/);
+ assert.deepEqual(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('testProfile')).found),[]);
+ await page.screenshot({path:path.join(pathOut,'mill-block.png')});
+ console.log('PASS waterwheel: table, pillar and return, progress unchanged.');
+}
 
 async function checkMenus(page){
  const dialog=page.locator('dialog.vmx[open]'),main=dialog.locator('main'),nav=dialog.locator('nav button');

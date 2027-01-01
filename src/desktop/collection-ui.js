@@ -1,4 +1,4 @@
-import {makeProgressSync,makeActionIndex,lostEvidence,makeCalibration} from './sync.js';
+import {makeProgressSync,makeActionIndex,lostEvidence,makeCalibration,reconcileAhol} from './sync.js';
 import {holdFix,hasClock,raiseGoals} from './session.js';
 let vmGameSession=null;
 function vmTrackSession(s){
@@ -13,8 +13,9 @@ function vmTrackSession(s){
 }
 import {merge,applyRevision,collect,resolveFound,inSubfilter as matchesOne,cardProgress,cardLabels,isCardReport,cardStops,selectedCardKeys,searchTerms} from './collections.js';
 import {hasChoice,normalChoice,toggleChoice,toggleBranch,branchState,migrateAtms,restoreChoices} from './filter-selection.js';
-import {sideStoryGroup,sideStoryRank} from './mission-groups.js';
-import {addFilterGroups} from './filter-groups.js';
+import {sideStoryGroup,sideStoryRank,shirleyDetails} from './mission-groups.js';
+import {addFilterGroups,lookoutDetails,reviewMapPositions} from './filter-groups.js';
+import {reviewedText} from './marker-notes.js';
 const [bundle,translations,savedMarkers,initialPhotos]=await Promise.all([
  vmData('catalog'),
  vmData('descriptions'),
@@ -42,6 +43,10 @@ function descriptionFor(p,field='d'){
  return cache[field]??=resolveText(p,field);
 }
 function resolveText(p,field){
+ const textRow=field==='d'?p.reviewed?.notes:p.reviewed?.hints;
+ if(textRow)return textRow[languageIndex[window.LEONIDA_I18N.lang]];
+ if(p?.lookout&&field==='d')return p.lookout.notes[languageIndex[window.LEONIDA_I18N.lang]];
+ if(p?.shirley&&field==='d')return shirleyDetails(p.shirley).notes[languageIndex[window.LEONIDA_I18N.lang]];
  if(p?.forestEstimate&&field==='d')return vt('Unconfirmed location. The item could not be found by the log.|Место не подтверждено. У бревна предмет не нашли.|位置未确认。在原木附近未找到物品。|Ubicación sin confirmar. No se encontró el objeto junto al tronco.');
  const s=p?.[field];
  if(!s)return '';
@@ -173,7 +178,7 @@ function questLinks(poi){
    };
    group.append(b);
  }
- const add=(ids,heading)=>{
+ const add=(ids,heading,destinationOnly=false)=>{
    let host=group;
    if(ids?.length>2){
      host=document.createElement('details');
@@ -187,7 +192,7 @@ function questLinks(poi){
      const button=document.createElement('button');
      button.className='ic-btn';
      button.dataset.step=id;
-     button.textContent=(foundSet.has(id)?'✓ ':'')+(host===group?vt(heading)+' · ':'')+placeTitle(target);
+     button.textContent=(foundSet.has(id)?'✓ ':'')+(destinationOnly?vt(heading):(host===group?vt(heading)+' · ':'')+placeTitle(target));
      button.onclick=()=>{
        enabledCats.add(target.c);
        if(!inSubfilter(target,activeSubFilters.get(target.c)))revealCategory(target);
@@ -199,6 +204,10 @@ function questLinks(poi){
  };
  if(!poi.rewardFor)add(poi.requires,'First|Сначала|先完成|Antes');
  add(poi.unlocks,'Next|Дальше|下一步|Después');
+ if(poi.shirley==='rum'||poi.shirley==='warning')add(['og6_random-event-075'],'Show Shirley’s house|Показать дом Ширли|查看雪莉家|Ver la casa de Shirley',true);
+ if(poi.shirley==='home')add(['v_0x0eb9c7e8_-2479_-5973'],'Show liquor store|Показать магазин с ромом|查看酒行|Ver la licorería',true);
+ for(const id of poi.lookout?.links||[])add([id],lookoutDetails(id).towers.join('|'),true);
+ if(poi.millLink)add([poi.millLink],poi.id==='og6_easter-egg-044'?'Show the table|Показать стол|查看桌子|Ver la mesa':'Show the pillar|Показать опору|查看砖柱|Ver el pilar',true);
 }
 const categoryRows=new Map();
 let spatial,activeKey,activeTotal,cardPoints=[];
@@ -246,6 +255,7 @@ async function integrate(db){
  for(const key of initialPhotos)personal.add(key);
  const result=profileCatalog(db,bundle.layer,tables.weapons,revision,personal);
  installMarkers(db,personal,result.aliases);
+ reviewMapPositions(db.items,tables.known);
  Object.assign(db,groupMarkers(db.categories,db.items));
  addFilterGroups(db.categories,db.items);
  const saved={cats:groupLayers(currentLayers([...enabledCats]),db.categories),
@@ -263,6 +273,18 @@ async function integrate(db){
  }
  cardPoints=db.items.filter(p=>p.c==='og6_card');
  for(const p of db.items){
+   const log=lookoutDetails(p.id);
+   if(log){
+     p.lookout=log;
+     p.d=descriptionFor(p);
+   }
+   if(p.shirley){
+     const details=shirleyDetails(p.shirley);
+     p.n=details.names[0];p.d=details.notes[0];
+     // The old hint repeats the deadline and the source describes the
+     // store as the quest giver's house. Player notes remain separate.
+     delete p.h;
+   }
    if(p.forestEstimate){
      p.n=forestTitle(p).split('|')[1];
      p.d=descriptionFor(p);
@@ -275,6 +297,13 @@ async function integrate(db){
      // Keep the original marker's collection hint alongside the new description.
      p.d=p.alt.d;
    }
+   const copy=reviewedText(p.id);
+   if(copy){
+     p.reviewed=copy;
+     if(copy.hidePhoto)delete p.img;
+     if(copy.notes)p.d=copy.notes[languageIndex[window.LEONIDA_I18N.lang]];
+     if(copy.hints)p.h=copy.hints[languageIndex[window.LEONIDA_I18N.lang]];
+   }
  }
  aliasMap=result.aliases;
  // These kit IDs confirm ownership only, not identity across catalogues.
@@ -284,7 +313,9 @@ async function integrate(db){
  review.merged=result.merged.length;
  review.pending=result.ambiguous.length;
  foundSet=profileFinds(foundSet,aliasMap,disk.trackedV2);
+ vmAholChanged=reconcileAhol(disk,foundSet,tables.lookup,availableIds);
 }
+let vmAholChanged=false;
 let progressSync=null;
 // The beta story catalogue has operation owners missing from the shared map
 // table. Only bind a named operation to its own live, verified clear flag.
@@ -312,6 +343,7 @@ function vmGangSync(disk,found,canonical,tables,available,collect,items,operatio
  return makeProgressSync(disk,found,canonical,{...tables,stat},available,checkedCollect);
 }
 async function watchCollections(){
+ if(vmAholChanged)writeProgress();
  const status=vx(fdDrawer.querySelector('.fd-prog-tools'),'span','','fd-sync');
  progressSync=vmGangSync(disk,foundSet,canonical,tables,availableIds,collect,poiItems,vmStoryOperations);
  let refreshStatus=()=>{};

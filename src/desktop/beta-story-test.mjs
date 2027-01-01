@@ -19,7 +19,7 @@ const byId=new Map(pois.items.map(p=>[p.id,p]));
 let stored={},writes=0;
 let language=0;
 const api=new Function('sideStoryGroup','sideStoryRank','vt','vmBetaRead','vmBetaSave',read('beta-story.js')+
-  '\nreturn {vmStoryChapters,vmStoryExtras,vmStorySideGroups,vmStoryOperations,vmStoryRewards,vmStoryImport,vmStoryApply,vmStoryPercent,vmStoryLive};')(
+  '\nreturn {vmStoryChapters,vmStoryExtras,vmStoryManualExtras,vmStorySideGroups,vmStoryOperations,vmStoryRewards,vmStoryImport,vmStoryApply,vmStoryPercent,vmStoryLive};')(
   sideStoryGroup,sideStoryRank,s=>s.split('|')[language],
   (name,fallback)=>{assert.equal(name,'story');return stored??fallback},
   (name,value)=>{assert.equal(name,'story');writes++;stored=structuredClone(value)});
@@ -29,13 +29,29 @@ assert.equal(new Set(chapters.flat().map(([id])=>id)).size,101);
 assert.equal(extras.length,32);
 const ids=rows=>rows.map(([id])=>id);
 const original=ids(extras);
-assert.equal(new Set([...ids(chapters.flat()),...original]).size,133);
+const shirley=['906b8d31','ed7417da'],manualKeys=shirley.map(id=>'o'+id);
+assert.deepEqual(ids(api.vmStoryManualExtras),shirley);
+assert.equal(new Set([...ids(chapters.flat()),...original,...shirley]).size,135);
+const errands=[
+ ["Get Shirley's Rum","Забрать ром для Ширли","拿到雪莉的朗姆酒","Consigue el ron de Shirley"],
+ ["Steal the Scooter","Угнать скутер","偷走代步车","Roba la scooter"]
+];
 for(language=0;language<4;language++){
  const groups=api.vmStorySideGroups();
- assert.equal(groups.length,13);
+ assert.equal(groups.length,14);
  assert.equal(new Set(groups.map(g=>g.title)).size,groups.length);
- assert.deepEqual(groups.flatMap(g=>ids(g.rows)).sort(),[...original].sort());
+ assert.deepEqual(groups.flatMap(g=>ids(g.rows)).sort(),[...original,...shirley].sort());
  assert.deepEqual(ids(extras),original,'grouping must not reorder import records');
+ const tasks=groups.find(g=>g.id==='side_shirley').rows;
+ assert.deepEqual(ids(tasks),shirley);
+ for(const [i,[,name,link]] of tasks.entries()){
+   assert.equal(name.split('|')[language],errands[i][language]);
+   assert.equal(link.pin,['v_0x0eb9c7e8_-2479_-5973','og6_random-event-075'][i]);
+   assert(byId.has(canonical(link.pin)));
+   assert(link.hint.split('|')[language]?.trim());
+   assert(link.label.split('|')[language]?.trim());
+ }
+ assert.equal(tasks[1][2].label.split('|')[language],['Start point','Место старта','起点','Punto de inicio'][language]);
  for(const [index,g] of groups.entries()){
    assert(g.title&&(!index||g.order>=groups[index-1].order));
    for(const [i,[id,name]] of g.rows.entries()){
@@ -51,6 +67,22 @@ for(language=0;language<4;language++){
 }
 const everySide={missions:original.map(id=>[id,2]),medals:[],cleared:[],tags:[],labels:[],taken:[]};
 assert.deepEqual(api.vmStoryImport(everySide).keys,original.map(id=>'o'+id));
+// A matching UI text ID is insufficient evidence, even if the document
+// labels these as missions, optional tasks, medals or operation rewards.
+for(const id of shirley){
+ const facts={...everySide,missions:[1,2,3].map(type=>[id,type]),medals:[id],cleared:[id]};
+ assert.deepEqual(api.vmStoryImport(facts).keys,[]);
+ assert.equal(api.vmStoryLive([[id,'28c1baf5','c8134591']]),0);
+}
+for(const source of [1,3]){
+ assert.equal(apply({keys:manualKeys},source),0);
+ for(const key of manualKeys){
+   stored={flags:{[key]:2}};
+   assert.equal(apply({keys:manualKeys},source),0);
+   assert.deepEqual(stored,{flags:{[key]:2}});
+ }
+ stored={};
+}
 const veto=api.vmStoryImport(everySide,{flags:{o4ac3eb03:0,o74ed2fe5:2}});
 assert.equal(veto.count,30);
 assert(!veto.keys.includes('o4ac3eb03')&&!veto.keys.includes('o74ed2fe5'));
@@ -101,6 +133,10 @@ for(const [owner,,title,pin,values] of ops){
 const allowed=new Set(['ef1d450a','aaaabbbb']);
 const preview=(doc,opts={})=>previewSaveImport(doc,{items:pois.items,canonical,tables:catalog.tracker,
   pendingVehicles:ids=>ids.filter(id=>allowed.has(id)),story:api.vmStoryImport,...opts});
+assert.deepEqual(preview({ScriptGameCompletion:{Records:[
+  {ContentId:0x906b8d31,CompletionType:2},{ContentId:0xed7417da,CompletionType:3},
+  {ContentId:0x028f9e1c,CompletionType:2}
+]}}).story.keys,['o028f9e1c']);
 const story={'$0x45a134ec':{'$0x7ed0c5af':[
   {'$0xea0ddfb4':{$data:'0x98c85f2a'},'$0x56a4ee91':1},
   {ContentId:0x5cb7db5c,CompletionType:1},{ContentId:0xab5b5242|0,CompletionType:1},
@@ -272,4 +308,4 @@ for(const [owner,label] of [['2c2805fa','a0cc8099'],['4058221e','c0e4c7ba']]){
   assert.equal(live([packet,packet]),0);
   assert.equal(live([packet,[owner,slots[2],label]]),2);
 }
-console.log('PASS story: 101 chapter entries, 32 tasks, 39 operations, 96 individual valuables, JSAV/JSON, vehicle album and independent watched slots, live loot evidence');
+console.log('PASS story: 101 chapter entries, 32 importable and 2 manual tasks, 39 operations, 96 individual valuables, JSAV/JSON, vehicle album and independent watched slots, live loot evidence');

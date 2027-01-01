@@ -69,6 +69,84 @@ function indexSharedPlaces(byId,items){
  }
 }
 
+// These are independent locations. Visiting another logbook is optional.
+const logTitles=['Watch Guard Logbook','Журнал поста наблюдения','警卫日志','Registro de vigilante'];
+const lookoutLogs=new Map([
+ ['og6_magazine-124',{
+  towers:['Stone Hills','Каменные холмы','石山','Stone Hills'],
+  notes:[
+    'The logbook is in the shed at the foot of Stone Hills Tower. The door code is written in the cabin at the top. Once you’ve read the logbook, you’re done here. There’s no need to wait for fog. The other two logbooks are at the tops of Switchback and Kalaga towers.',
+    'Журнал лежит в сарае у подножия башни «Каменные холмы». Код от двери записан наверху в кабине. Прочитали журнал — здесь всё. Ждать тумана не нужно. Ещё два журнала лежат наверху башен «Свитчбек» и «Калага».',
+    '日志在石山瞭望塔脚下的小屋里。门锁密码写在塔顶的值班室里。读完日志就可以离开，不用等起雾。另外两本日志分别在折返点瞭望塔和卡拉加瞭望塔的塔顶。',
+    'El registro está en el cobertizo al pie de la torre de Stone Hills. El código de la puerta está escrito en la cabina de arriba. Cuando lo leas, habrás terminado aquí. No hace falta esperar a que haya niebla. Los otros dos registros están en lo alto de las torres de Switchback y Kalaga.'
+  ]
+ }],
+ ['og6_magazine-127',{
+  towers:['Kalaga','Калага','卡拉加','Kalaga'],
+  notes:['The logbook is at the top of Kalaga Tower.','Журнал лежит наверху вышки «Калага».','日志在卡拉加瞭望塔的塔顶。','El registro está en lo alto de la torre de Kalaga.']
+ }],
+ ['og6_magazine-136',{
+  towers:['Switchback','Свитчбек','折返点','Switchback'],
+  notes:['The logbook is at the top of Switchback Tower.','Журнал лежит наверху вышки «Свитчбек».','日志在折返点瞭望塔的塔顶。','El registro está en lo alto de la torre de Switchback.']
+ }]
+]);
+for(const [id,log] of lookoutLogs){
+ log.names=logTitles.map((title,i)=>title+' · '+log.towers[i]);
+ log.links=[...lookoutLogs.keys()].filter(other=>other!==id);
+}
+export function lookoutDetails(id){return lookoutLogs.get(id)}
+
+// GPS at the table and on the pillar where both caps were collected.
+// Use the mesh for the map and the standing position for the game. Apply
+// before personal corrections, only to the two old catalogue coordinates.
+function locateMill(items,known){
+ const block=items.find(p=>p.id==='og6_easter-egg-044');
+ const table=items.find(p=>p.id==='og6_clothing-pickups-096');
+ if(!block||!table)return;
+ block.millLink=table.id;
+ table.millLink=block.id;
+ block.searchAliases=['Блок Марио','Блок из Супер Марио','Кепки Марио'];
+ table.searchAliases=['Стол Марио','Кепки Марио','Стол с бонгом'];
+ for(const [p,oldX,oldY,x,y,mapZ,gameZ] of [
+   [block,-4082.517,7389.588,-4067.74,7404.71,34.156,35.38],
+   [table,-4082,7401,-4072.89,7405.87,27.253,28.17]
+ ]){
+   if(Math.hypot(p.x-oldX,p.y-oldY)>.01)continue;
+   Object.assign(p,{x,y,z:mapZ,mapZ,gameZ,millGPS:true});
+   if(known?.[p.id])known[p.id]=[known[p.id][0],x,y];
+ }
+ // Only transfer the catalogue illustration. Personal photos stay with their ID.
+ if(block.img==='og6_easter-egg-044.webp'&&!table.img){
+   table.img=block.img;
+   delete block.img;
+ }
+}
+
+// Only the five object elevations with matching keys and XY. No rooftop
+// height is substituted for an object, or vice versa. Older edits and newer
+// catalogues with another XY or an explicit gameZ keep their own heights.
+const objectHeights=new Map([
+ ['v_0xada38d42_-1988_-2161',[-1987.6,-2160.9,5.786980152130127]], // native_shop_region_f8877000_3164892382
+ ['v_0xd8d1e843_-753_1783',[-752.7,1783.2,5.276994228363037]], // liquor_stores D8D1E843
+ ['v_0x56b5fe57_1420_1321',[1419.7,1321,7.565281867980957]], // race_meet_ocean_beach
+ ['safe_1770_677',[1769.7,677,3.2727200984954834]], // native_safe_45359d2b4680ade4
+ ['arc_-2657_644',[-2657.2,643.9,3.20161509513855]] // native_world_entity_95ec1a3eb87bb6a1
+]);
+export function reviewMapPositions(items,known){
+ locateMill(items,known);
+ for(const p of items){
+   // The old catalogue pin was outside. GPS at the pickup is under the
+   // roof, so map surface and in-game navigation need different heights.
+   if(p.id==='og6_collectible-card-002'&&Math.hypot(p.x+3558.163,p.y-8148.71)<.01&&
+      (p.gameZ==null||Math.abs(p.gameZ-83.28684)<.01)){
+     Object.assign(p,{x:-3552.47,y:8150.44,z:84.053,mapZ:84.053,gameZ:81.12});
+     if(known?.[p.id])known[p.id]=[known[p.id][0],p.x,p.y];
+   }
+   const row=objectHeights.get(p.id);
+   if(row&&p.gameZ==null&&Math.hypot(row[0]-p.x,row[1]-p.y)<.01)p.gameZ=row[2];
+ }
+}
+
 // These two map estimates have no matching game position. Keep saved IDs
 // and coordinates intact, separate from the confirmed pickups at the truck.
 const forestEstimates=new Map([
@@ -90,7 +168,21 @@ export function addFilterGroups(categories,items){
  const missions=byId.get('misiones');
  if(missions){
    const groups=new Map();
-   for(const p of items)if(p.c===missions.id){
+   for(const p of items){
+     if(p.id==='og6_random-event-075'&&p.c==='og6_event'){
+       // Keep the original event visible in old presets. Both categories
+       // refer to the same saved location and the same in-game icon.
+       p.extraCat=p.c;p.c=missions.id;
+       missions.count++;
+       p.shirley='home';
+     }else if(p.id==='v_0x0eb9c7e8_-2479_-5973'&&p.c===missions.id){
+       p.shirley='rum';
+     }else if(p.id==='miss_cap1_keys_side'&&p.c==='perdibles'){
+       p.shirley='warning';
+       // The old photo shows Stefanie Gates. Keep the player's own photos.
+       if(p.img==='bbda1297f664fa4a.jpg')delete p.img;
+     }
+     if(p.c!==missions.id)continue;
      const row=missionGroup(p.id)||missionGroup(p.alt?.id);
      if(!row)continue;
      if(!groups.has(row.id))groups.set(row.id,{...row,count:0});

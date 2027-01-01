@@ -205,6 +205,55 @@ export function lostEvidence(keys,s,verified,done,kits){
  });
 }
 
+// In catalogues through revision 11 the Ahol flags were assigned by list order.
+// The raw game flag (r + decimal ID) is stable. Keep manual marks, exclusions,
+// imports without a flag and other saves intact. Build all moves before applying
+// any of them, since several scans can form a cycle.
+export function reconcileAhol(disk,found,lookup,available){
+ const tracked=disk.trackedV2;
+ if(!Array.isArray(tracked?.auto))return false;
+ const isArt=id=>typeof id==='string'&&/^og6_ahol-street-art-\d{3}$/.test(id)&&available.has(id);
+ const manual=new Set(tracked.manual||[]),excluded=new Set(tracked.excluded||[]);
+ let changed=false;
+ // A scan corrected while running the old client can have a temporary
+ // exclusion. Only release that specific guard once this table can read it.
+ const guard=disk.legacyAholGuard;
+ if(guard?.id==='og6_ahol-street-art-115'&&guard.key==='r4269505236'&&
+    lookup[4269505236]==='og6_ahol-street-art-105'&&lookup[0x2580d40a]===guard.id){
+   const latest=disk.activity?.find(e=>e.id===guard.id);
+   if((!latest||latest.at<=guard.at||latest.auto)&&excluded.delete(guard.id))tracked.excluded=[...excluded];
+   delete disk.legacyAholGuard;
+   changed=true;
+ }
+ const moves=new Map();
+ for(const [id,keys] of tracked.auto){
+   if(!isArt(id)||!found.has(id)||manual.has(id)||excluded.has(id)||
+      !Array.isArray(keys)||keys.length!==1||!/^r\d+$/.test(keys[0]))continue;
+   const target=lookup[keys[0].slice(1)];
+   if(isArt(target)&&target!==id)moves.set(id,target);
+ }
+ if(!moves.size)return changed;
+ const kept=tracked.auto.filter(([id])=>!moves.has(id));
+ const history=new Map(),duplicates=new Set();
+ for(const event of disk.activity||[])if(moves.has(event.id)&&!history.has(event.id))history.set(event.id,event);
+ for(const id of moves.keys())found.delete(id);
+ for(const row of tracked.auto){
+   const [id,keys]=row,target=moves.get(id);
+   if(!target)continue;
+   const event=history.get(id);
+   if(event?.auto&&event.on){
+     if(found.has(target)&&manual.has(target))duplicates.add(event);
+     else event.id=target;
+   }
+   if(found.has(target)||manual.has(target)||excluded.has(target))continue;
+   found.add(target);
+   kept.push([target,keys]);
+ }
+ tracked.auto=kept;
+ if(duplicates.size)disk.activity=disk.activity.filter(event=>!duplicates.has(event));
+ return true;
+}
+
 // The visible set includes manual marks and confirmed tracker entries.
 // Only an authoritative negative from the source that supplied a mark can retract it.
 export function makeProgressSync(disk,found,canonical,tables,available,collect){

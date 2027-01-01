@@ -63,8 +63,8 @@ add('main_5','Chapter 5|Глава 5|第5章|Capítulo 5',5,[
 // A group's order is for display, not an unlock condition. For example,
 // Pete's middle two deliveries can be played in either order.
 add('side_shirley',"Shirley’s errands|Поручения Ширли|雪莉的差事|Recados de Shirley",101,[
-  'v_0x0eb9c7e8_-2479_-5973'
-]);
+  'v_0x0eb9c7e8_-2479_-5973','og6_random-event-075'
+], ['906b8d31','ed7417da']);
 add('side_homecoming',"Lucia’s homecoming|К возвращению Лусии|迎接露西娅回家|El regreso de Lucía",102,[
   'v_0xf51ef13e_-2929_-6367','v_0x55224cae_-3205_-6682'
 ], ['30d513e9','f51ef13e','64957eea','55224cae','e77dd015','dd3cb651']);
@@ -132,11 +132,11 @@ add('side_bonus_cars',"Bonus cars|Бонусные машины|奖励车辆|Coc
 add('side_acosta',"Eddie Acosta’s party|Вечеринка Эдди Акосты|埃迪·阿科斯塔的派对|La fiesta de Eddie Acosta",122,[
   'v_0x8078614c_305_1127'
 ]);
-add('side_dodos',"Dodos Rising|Движение «Додо»|嘟嘟鸟崛起|Dodos Rising",123,[
+add('side_dodos',"Dodos Rising|Восстание додо|嘟嘟鸟崛起|Dodos Rising",123,[
   'v_0x454bba7f_-2239_-1678','v_0xc14e510a_-2170_-1969','og6_strangers-011','v_0x75032933_-54_-1695',
   'v_0xdfdfe85f_17_-1841','v_0x143ade4f_-4840_-3402','v_0x42c1fe07_-4086_2557'
 ]);
-add('side_merle',"No Flushers|Последний смыв|拒绝冲水|La descarga final",124,[
+add('side_merle',"No Flushers|Несмыватели|拒冲|Anticisterna",124,[
   'og6_side-mission-046','og6_side-mission-047','v_0xd4f31cf4_-1207_-1214','v_0x1fca43b4_-1207_-1220',
   'v_0x026788ef_331_-1507'
 ]);
@@ -156,3 +156,41 @@ add('side_russo',"President Russo’s bunkers|Бункеры президент�
 export function missionGroup(id){return locations.get(id)}
 export function sideStoryGroup(hash){return tasks.get(hash)}
 export function sideStoryRank(hash){return ranks.get(hash)}
+
+// Two errands, one contact. The shop is the rum objective, the house is
+// where both errands start. No confirmed pin for Peggy's parked scooter.
+// https://www.powerpyx.com/gta-6-get-shirleys-rum-walkthrough/
+// https://www.powerpyx.com/gta-6-steal-the-scooter-walkthrough/
+const shirleyPlaces={
+  rum:{
+    names:["Get Shirley's Rum","Забрать ром для Ширли","拿到雪莉的朗姆酒","Consigue el ron de Shirley"],
+    notes:[
+      "First talk to Shirley at her house. At Three Sheets Liquor, ask the clerk for her rum and take it back to her.",
+      "Сначала поговорите с Ширли у её дома. В магазине «Пьяные паруса» попросите у продавца ром для Ширли и отнесите ей бутылку.",
+      "先在雪莉家门口与她交谈，再到三巡酒行向店员索要雪莉的朗姆酒，把酒送回她家。",
+      "Habla primero con Shirley en su casa. Pide su ron al dependiente de Three Sheets Liquor y llévaselo a Shirley."
+    ],
+    aliases:["A Favor for Shirley","Услуга для Ширли","帮雪莉一个忙","Un favor para Shirley"]
+  },
+  home:{
+    names:["Steal the Scooter · Shirley’s house","Угнать скутер · дом Ширли","偷走代步车 · 雪莉家","Roba la scooter · Casa de Shirley"],
+    notes:[
+      "Both errands start here. After delivering the rum, return when Shirley calls you over again. Peggy’s scooter is across the water beside the steps. Bring it inside Shirley’s house.",
+      "Оба поручения начинаются здесь. После доставки рома дождитесь, когда Ширли снова вас окликнет. Скутер Пегги стоит у лестницы на другом берегу канала. Загоните его в дом Ширли.",
+      "两项差事都从这里开始。送完酒后，等雪莉再次招呼你。佩吉的代步车停在水道对岸的台阶旁。把车开进雪莉家。",
+      "Los dos recados empiezan aquí. Tras entregar el ron, espera a que Shirley vuelva a llamarte. La scooter de Peggy está junto a la escalera al otro lado del canal. Métela en casa de Shirley."
+    ],
+    aliases:["Shirley, the Neighbor","Ширли, соседка","邻居雪莉","Shirley, la vecina"]
+  },
+  warning:{
+    names:["Shirley’s errands · Chapter 1","Поручения Ширли · Глава 1","雪莉的差事 · 第1章","Recados de Shirley · Capítulo 1"],
+    notes:[
+      "This pin marks the liquor store. Start at Shirley’s house in Key Lento. Bring her rum first, then steal Peggy’s scooter.",
+      "Здесь магазин. Начните у дома Ширли в Ки-Ленто. Сначала принесите ей ром, затем угоните скутер Пегги.",
+      "此处是酒行。先去基伦托的雪莉家，给她送朗姆酒，然后偷走佩吉的代步车。",
+      "Aquí está la licorería. Empieza en casa de Shirley en Key Lento. Llévale el ron y luego roba la scooter de Peggy."
+    ],
+    aliases:["Shirley’s errands · Leonida Keys","Поручения Ширли · Леонида-Кис","雪莉的委托 · 雷奥奈达礁岛群","Encargos de Shirley · Cayos de Leónida"]
+  }
+};
+export function shirleyDetails(role){return Object.hasOwn(shirleyPlaces,role)?shirleyPlaces[role]:undefined}

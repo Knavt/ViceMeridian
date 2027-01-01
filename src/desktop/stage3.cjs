@@ -29,7 +29,7 @@ module.exports=function desktop(html){
    html=html.slice(0,i)+replacement+'\n'+html.slice(j);
  };
  // Both maps use the same quest links, including the first and last portal steps.
- cut("  let portalNav =","  const icoFile = poi.ic || cat.icon;","  const portalNav = poi.requires||poi.unlocks ? '<div id=\"vm-steps\"></div>' : '';");
+ cut("  let portalNav =","  const icoFile = poi.ic || cat.icon;","  const portalNav = poi.requires||poi.unlocks||poi.shirley||poi.lookout||poi.millLink ? '<div id=\"vm-steps\"></div>' : '';");
  cut("  const bPrev = document.getElementById('ic-prev-step');","\n}\n\n// Draw crisp minimal vector glyph","  questLinks(poi);");
  edit('#set-tab-host .sm-check:nth-of-type(1) span','.sm-check:has(#sm-live-wifi) span');
  edit('#set-tab-host .sm-check:nth-of-type(2) span','.sm-check:has(#sm-perf-mode) span');

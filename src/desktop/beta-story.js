@@ -156,6 +156,19 @@ const vmStoryExtras=[
  ["8d14cfe4","The Last Mile: Stormy Weather|Последняя миля: штормовая погода|最后一英里：狂风暴雨|La última milla: Vientos de tormenta"],
  ["a3bc7019","Veteran Hunted|Ветеранская охота|老兵猎人|Cazado por veteranos"]
 ];
+// These hashes identify localized text only. Keep them outside the save
+// import list until each errand has its own verified completion record.
+const vmStoryManualExtras=[
+ ["906b8d31","Get Shirley's Rum|Забрать ром для Ширли|拿到雪莉的朗姆酒|Consigue el ron de Shirley",{
+   pin:'v_0x0eb9c7e8_-2479_-5973',label:'Store|Магазин|商店|Tienda',
+   hint:'Show the store on the map|Показать магазин на карте|在地图上查看商店|Mostrar la tienda en el mapa'
+ }],
+ ["ed7417da","Steal the Scooter|Угнать скутер|偷走代步车|Roba la scooter",{
+   pin:'og6_random-event-075',label:'Start point|Место старта|起点|Punto de inicio',
+   hint:'The task starts at Shirley’s house. The scooter location is unconfirmed.|Задание начинается у дома Ширли. Точное место скутера неизвестно.|任务从雪莉家开始。代步车的位置尚未确认。|La tarea comienza en casa de Shirley. Se desconoce la ubicación exacta de la scooter.'
+ }]
+];
+const vmStoryManualKeys=new Set(vmStoryManualExtras.map(([id])=>'o'+id));
 const vmStoryGroups={
  KING:"Kingfishers|Зимородки|翠鸟帮|Kingfishers",
  KOLT:"Kolt & Associates|Кольты и партнеры|寇特联帮|Kolt & Associates",
@@ -364,7 +377,7 @@ function vmStoryApply(change,source=1){
  const state=vmStoryRead();
  let n=0,dirty=false;
  for(const key of change.keys){
-   if(Object.hasOwn(state.flags,key))continue;
+   if(vmStoryManualKeys.has(key)||Object.hasOwn(state.flags,key))continue;
    state.flags[key]=source;dirty=true;
    if(!key.startsWith('p'))n++;
  }
@@ -394,7 +407,7 @@ function vmStoryPercent(n){
 // locations, or none at all, and still has exactly one checkbox here.
 function vmStorySideGroups(){
  const groups=new Map();
- for(const row of vmStoryExtras){
+ for(const row of [...vmStoryExtras,...vmStoryManualExtras]){
    const {id,names,order}=sideStoryGroup(row[0]);
    if(!groups.has(id))groups.set(id,{id,title:vt(names.join('|')),order,rows:[]});
    groups.get(id).rows.push(row);
@@ -441,11 +454,11 @@ function vmStory(main){
  };
  list.addEventListener('focusin',selectEntry);
  list.addEventListener('pointerdown',selectEntry);
- function link(host,pin){
+ function link(host,pin,location){
    const p=mapPin(pin);
    if(!p)return;
-   const button=vb(host,vt('Map|Карта|地图|Mapa'),()=>{vmDlg.close();tripUi.visit(p)},'vs-map');
-   button.title=placeTitle(p);
+   const button=vb(host,vt(location?.label||'Map|Карта|地图|Mapa'),()=>{vmDlg.close();tripUi.visit(p)},'vs-map');
+   button.title=location?vt(location.hint):placeTitle(p);
  }
  function check(host,key,name,hint=''){
    const on=isDone(key),row=vx(host,'div','','vs-entry');
@@ -530,6 +543,13 @@ function vmStory(main){
          // The Last Mile is already the group heading. Keep the full name searchable.
          const suffix=mode==='o'&&text.startsWith(title)&&text.slice(title.length).match(/^[:：]\s*(.+)/)?.[1];
          const label=suffix?suffix[0].toUpperCase()+suffix.slice(1):text;
+         if(mode==='o'&&native){
+           rowsToShow.push(host=>{
+             const row=check(host,key,label,vt('Manual|Вручную|手动|Manual'));
+             if(visible)link(row,native.pin,native);
+           });
+           return;
+         }
          const partial=owner==='5c00d590'&&!checked?['5c00d590','f17f1279','ae78970f'].filter(id=>flags['p'+id]).length:0;
          rowsToShow.push(host=>check(host,key,label,partial?partial+' / 3':i===next?vt('Next|Дальше|下一步|Siguiente'):
            vmStoryMixed.has(owner)?vt('Side|Доп.|支线|Extra'):visible?'':'•••'));

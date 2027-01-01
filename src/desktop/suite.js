@@ -93,7 +93,7 @@ function vmRefresh(){
 }
 const vmQualities={gps:'GPS position|Измерено по GPS|GPS 实测|Medido por GPS',game:'Game coordinates|Координаты из игры|游戏坐标|Coordenadas del juego',paired:'Multiple sources|Несколько источников|多个来源|Varias fuentes',review:'Needs review|Требует сверки|待复核|Por verificar',approx:'Approximate|Примерная позиция|大致位置|Aproximada'};
 function vmQuality(p){
- if(corrections.has(p.id)&&Number.isFinite(p.gameZ))return 'gps';
+ if((corrections.has(p.id)||p.millGPS)&&Number.isFinite(p.gameZ))return 'gps';
  if(vmCalibration?.point(p.id))return 'game';
  if(vmReview.has(p.id)||vmReview.has(p.alt?.id))return 'review';
  return p.alt?'paired':'approx';
@@ -575,6 +575,8 @@ function initSuite(){
  initCategoryActions();
  checkSettings();
  missionKeys=missionJournalKeys(poiItems,vmStoryChapters,vmStoryExtras);
+ // Explicit manual links only. A tick on the house never completes the shop.
+ for(const [id,,{pin}] of vmStoryManualExtras)missionKeys.set(pin,'o'+id);
  vmPoints=new Map(poiItems.map(p=>[p.id,p]));for(const id of disk.favorites||[])vmFav.add(canonical(id));if(vmHasFilter){pinVersion++;markRenderDirty()}vmPrevious=new Set(foundSet);
  const f=vb(null,'',()=>vmOpen('filters'),'vmx-link');f.id='vmx-filter';document.getElementById('fd-close').before(f);
  const stats=document.querySelector('.fd-prog-row');stats.setAttribute('role','button');stats.tabIndex=0;

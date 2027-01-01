@@ -11,7 +11,7 @@
 
 [![A nine-stop trading card route through Vice City. The next leg is highlighted in mint and the full itinerary is on the right.](docs/gallery/route.jpg)](docs/gallery/route.jpg)
 
-[Browse all 54 screenshots](docs/gallery/README.md) · Demo profiles and simulated GPS.
+[Browse all 57 images](docs/gallery/README.md) · Demo profiles, simulated GPS and an [icon preview](docs/gallery/icons.png).
 
 | 12,215 map locations | 11,157 progress goals | 480 card editions | 67 standard categories |
 | --- | --- | --- | --- |
@@ -26,6 +26,8 @@ Search above the list to narrow it as you type. Clear the search to return to th
 **Settings → General** can show 152 unverified locations on the map. These include 150 old jump references and two unconfirmed pickups in the woods. They stay out of game GPS, in-game icons and progress. Saved marks remain in your profile.
 
 Already finished a mission? Open its map card to check which stops you can skip. Completing a mission in the journal leaves pickups on your checklist until you collect them.
+
+Looking for [Brianna Blue’s pink card](docs/gallery/brianna.png)? Check the floor to the right of the chair. At the waterwheel, follow the link from the table to the [block on the brick pillar](docs/gallery/pillar.png).
 
 Add stops to **My route** to plan a trip on the road network. With VISE connected and automatic GPS enabled, marking a stop as found sends the next destination to the game.
 
@@ -57,6 +59,8 @@ For phone access, open **Settings → Wi-Fi**, start sharing and scan the QR cod
 
 VISE scripts can update supported pickups, deliveries and counters as you play. Driving past a pin doesn’t collect it. Manual corrections survive a repeated sync. **Settings → Saves** previews JSAV v3 and supported JSON files. Protected ASAV saves require live tracking.
 
+**Upgrading to 2.2.11** fixes 109 of the 112 Ahol scan assignments. When you open a playthrough, ViceMeridian moves an automatic mark only if its saved game key identifies the correct object. Manual marks, exclusions and entries without a key stay where they are.
+
 [Tracking coverage](docs/progress.md) · [Save formats](docs/save-import.md) · [Album sources](docs/album.md)
 
 ## First run
@@ -65,6 +69,8 @@ VISE scripts can update supported pickups, deliveries and counters as you play. 
 2. Choose a language and a profile. Search, route planning, notes and manual progress work with the game closed. Select a separate profile for each save.
 3. For live GPS and statistics, open **Settings → Game**, select your VISE folder and install or update the scripts. For the panel, enable **VISE connection** and **Controls**. In-game markers are optional.
 4. To sync with [ViceNav](https://vicenav.ru/), sign in under **Settings → Account** and link the current playthrough to a web profile.
+
+After updating the app, update the VISE scripts from **Settings → Game**. Enable in-game markers to see **Pin colours**. Choose **Match ViceMeridian** for the framed eye on WAiNK scans and the same flag for all mini-golf locations. If VISE cannot draw a custom icon, the game uses a built-in one. **GTA palette** uses the game’s own icons and colours.
 
 > **Upgrading?** Close the app and copy your profile folder first. Portable uses `profile` beside the EXE. Setup uses `%APPDATA%\ViceMeridian`. The standalone EXE is for installations that already have the `data` folder. For a fresh install choose Setup or Portable. The GitHub source archives omit map assets.
 

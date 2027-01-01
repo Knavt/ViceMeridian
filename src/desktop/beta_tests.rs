@@ -11,6 +11,7 @@ fn frame() -> Frame {
             z: 0.0,
             color: 0xffd464,
             sprite: "blip_cash".into(),
+            art: String::new(),
         }],
         x: 0.,
         y: 0.,
@@ -52,6 +53,15 @@ fn script_is_data_and_only_managed_files_are_replaced() {
     assert!(s.contains(r#"name="Карта \"\\ A""#));
     assert!(s.contains(r#"color=0xFFD464,sprite="blip_cash""#));
     assert!(s.contains("palette=false"));
+    let mut scan = f.clone();
+    scan.pins[0].art = "scan-70daf1".into();
+    assert!(scan.check().is_ok());
+    assert!(scan.script().contains(r#"art="scan-70daf1""#));
+    assert!(BRIDGE.contains(r#"["scan-70daf1"]"#));
+    for invalid in ["../scan", "bad\"}", &"a".repeat(65)] {
+        scan.pins[0].art = invalid.into();
+        assert!(scan.check().is_err());
+    }
     let mut bad = f.clone();
     bad.pins[0].color = 0x1000000;
     assert!(bad.check().is_err());

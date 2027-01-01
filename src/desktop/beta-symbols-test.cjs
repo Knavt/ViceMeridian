@@ -14,8 +14,8 @@ addFilterGroups(desktop.categories,desktop.items);
 assignSymbols(db,native);
 
 const code=fs.readFileSync(path.join(__dirname,'beta-symbols.js'),'utf8');
-const {sprite,layers,details,clients,exceptions}=new Function(code+
-  ';return {sprite:vmBetaSprite,layers:vmBetaSpriteLayers,details:vmBetaSpriteDetails,clients:vmBetaSpriteClients,exceptions:vmBetaSpriteExceptions}')();
+const {sprite,artwork,layers,details,clients,exceptions}=new Function('nativeIcons',code+
+  ';return {sprite:vmBetaSprite,artwork:vmBetaArtwork,layers:vmBetaSpriteLayers,details:vmBetaSpriteDetails,clients:vmBetaSpriteClients,exceptions:vmBetaSpriteExceptions}')(native);
 // Reviewed names from https://sixstarmods.com/wiki/blips/ beyond the
 // project's existing stock icon filenames. These are identifiers only.
 const extra=String.raw`
@@ -27,7 +27,7 @@ const extra=String.raw`
   cash_robbery cell_tower collectible_bottle_message collectible_magazine collectible_playlist
   collectible_watch drugs_pack expires_soon garage health
   hunting_quality index_activities index_vehicles index_weapons investigation
-  location_bus_stop location_car_rental location_no_flush location_synthetic_lab location_train_station
+  location_bus_stop location_car_rental location_synthetic_lab location_train_station
   lock mission_moses mission_randy mission_wyman parking
   robbery_atm store_car_showroom store_car_wash store_clothes_souvenir store_clothes_sports
   store_loans vehicle_cargo vehicle_key plane location_ferry emoji_fire ambient_tv emoji_paw_prints
@@ -70,6 +70,12 @@ assert.equal(sprite({c:'pesca_caza',sf:'pesca'}),'blip_activity_fishing');
 assert.equal(sprite({c:'bares_comida',ic:'blip_store_food_burgershot-fff000.png'}),'blip_store_food_burgershot');
 assert.equal(sprite({c:'og6_card',id:'og6_garage-001',ic:'blip_store_bar.png'}),'blip_collectible_card');
 assert.equal(sprite({c:'og6_scoop',ic:'blip_not_in_game.png'}),'blip_vehicle_cargo');
+assert.equal(sprite({c:'og6_scoop'},'blip_not_in_game.png'),'blip_vehicle_cargo');
+assert.equal(sprite({c:'propiedades',sf:'garage'},'blip_house-AB1234.png'),'blip_house');
+assert.equal(artwork('Mini-Golf-9EB6f4.svg'),'Mini-Golf-9EB6f4');
+for(const file of [null,undefined,{},1,'','.svg','blip_house.png','../scan.svg','scan.svg.js','scan.svg?x=1']){
+  assert.equal(artwork(file),'');
+}
 for(const p of [null,{}, {c:'constructor'}, {c:'__proto__'}, {c:'unknown',ic:'blip_store_bar.png'}])assert.equal(sprite(p),'');
 console.log(db.items.length+' markers · '+layers.size+' categories · '+names.size+' stock sprite names');
 
@@ -99,7 +105,51 @@ const {icons,order}=new Function('assignSymbols','nativeIcons','assignFilterIcon
  markerUI.slice(markerUI.indexOf('function vmDesktopSymbols('),markerUI.indexOf('async function preloadIcons('))+
  'return {icons:vmDesktopSymbols,order:vmOrderAtmPins}')(assignSymbols,native,assignFilterIcons);
 const sources=icons(desktop.categories,desktop.items);
-for(const p of desktop.items)assert(allowed.has(sprite(p)),p.id+' → '+sprite(p));
+const desktopCats=new Map(desktop.categories.map(c=>[c.id,c]));
+const scanPins=[],clues=[];
+const stocks=new Set(),drawings=new Set();
+let png=0,svg=0,corrected=0;
+for(const p of desktop.items){
+ const icon=displaySymbol(p.ic||desktopCats.get(p.c).icon,false);
+ const fallback=sprite(p),name=sprite(p,icon);
+ assert(allowed.has(name),p.id+' → '+name);
+ // Jump reference markers are excluded by vmBetaSnapshot.
+ if(p.c==='jump_reference')continue;
+ if(icon.endsWith('.png')){
+   const original=icon.replace(/-[0-9a-f]{6}\.png$/i,'.png');
+   assert.equal(name+'.png',original,p.id);
+   assert.equal(sources[icon],native[original],p.id);
+   assert.equal(artwork(icon),'',p.id);
+   if(name!==fallback)corrected++;
+   stocks.add(name);
+   png++;
+ }else{
+   const key=artwork(icon);
+   assert.equal(key+'.svg',icon,p.id);
+   assert.match(sources[icon],/^data:image\/svg\+xml;base64,/,p.id);
+   assert.equal(name,fallback,p.id);
+   drawings.add(key);
+   svg++;
+ }
+ // The stock magnifier is only a fallback for scanners without custom art.
+ assert.equal(name==='blip_discoverables',icon==='scan-70daf1.svg',p.id);
+ if(icon==='scan-70daf1.svg')scanPins.push(p);
+ if(p.c==='pistas'){
+   const expected=icon==='package-ffd464.svg'?'blip_ambient_collectible':
+     icon==='meteor-70daf1.svg'?'blip_ambient_collectible_meteorite':icon.replace(/\.png$/,'');
+   assert.equal(name,expected,p.id+' → '+icon);
+   clues.push(icon);
+ }
+}
+assert.deepEqual([png,svg,png+svg],[6050,6013,12063]);
+assert.deepEqual([stocks.size,drawings.size,corrected],[48,54,252]);
+require('./render-game-icons.cjs')(drawings,sources).catch(err=>{console.error(err);process.exitCode=1});
+console.log(png+' stock PNG markers · '+svg+' SVG markers · '+corrected+' corrected stock fallbacks');
+assert.deepEqual(scanPins,desktop.items.filter(p=>p.c==='og6_waink'));
+assert.equal(scanPins.length,131);
+assert.equal(scanPins.filter(p=>p.sf==='no_flusher').length,4);
+assert.equal(clues.length,25);
+assert.equal(clues.filter(icon=>icon==='blip_ambient_collectible.png').length,10);
 for(const [icon,expected] of Object.entries({
   'mini-golf':'activity_golf',drone:'activity_racing_drone',aircraft:'plane',ferry:'location_ferry',
   hospital:'health',fire:'emoji_fire',train:'location_train_station',paw:'emoji_paw_prints',

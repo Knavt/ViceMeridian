@@ -6,6 +6,18 @@ The screenshots use demo profiles and simulated GPS. Select an image to open it 
 
 Для съёмки использованы демонстрационные профили и тестовые координаты. Нажмите на изображение, чтобы открыть его в полном размере.
 
+## Locations and game icons · Места и значки в игре
+
+| Brianna Blue · Брианна Блю | Waterwheel · Опора у водяного колеса |
+| --- | --- |
+| [![Pink card by the chair](brianna.png)](brianna.png) | [![Map link to the table](pillar.png)](pillar.png) |
+
+The left icon in each pair is the map drawing. The right icon shows the pixels sent to VISE before rendering in GTA.
+
+В каждой паре слева показан значок на карте, справа — изображение, которое приложение передаёт в VISE до отрисовки в игре.
+
+[![Map and VISE icons · Сравнение значков](icons.png)](icons.png)
+
 ## Map · Карта
 
 | Street map · Город | 3D terrain · Рельеф и здания |

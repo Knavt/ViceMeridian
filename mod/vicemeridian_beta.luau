@@ -15,7 +15,7 @@ end
 -- game session across mods; reserve some for other scripts and fall back to
 -- stock GTA colour modifiers for any extra looks.
 local safehouse = 0xFA79D23F
-local styleNames, styles, styleCount = {}, {}, 0
+local slots, styles, preferred = {}, {}, {}
 local palette = {
     {0xFFD464,0x020EAFA0}, {0xAA81DE,0x3B249995}, {0x49AC59,0x0493C56C},
     {0xD8303A,0x4A03AC42}, {0x5DD5F0,0xBAA4FFB4}, {0xFAB708,0x1AD05544},
@@ -45,27 +45,34 @@ local function releaseUnusedStyles()
     for _,held in pairs(blips) do
         if held.style then used[held.style]=true end
     end
-    for name,style in pairs(styles) do
-        if not used[style] then
-            local ok,removed=pcall(ui.map.remove_style,name)
-            if ok and removed then styles[name]=nil else retryBlips=true end
+    for key,style in pairs(styles) do
+        if not used[style.id] then
+            local ok,removed=pcall(ui.map.remove_style,"vm2_slot_"..style.slot)
+            if ok and removed then
+                slots[style.slot],styles[key]=nil,nil
+            else retryBlips=true end
         end
     end
 end
 local function register(rgb,sprite)
     if not ui.map or not ui.map.style then return nil end
-    local name=string.format("vm2_%06x_%08x",rgb,sprite)
-    if styles[name] then return styles[name] end
-    if not styleNames[name] and styleCount>=48 then return nil end
-    local ok,style=pcall(ui.map.style,name,{
+    local key=string.format("%06x_%08x",rgb,sprite)
+    if styles[key] then return styles[key].id end
+    -- Reuse the same VISE look across visits. A name can be rebound only
+    -- after the previous style and every blip using it have been released.
+    local slot=preferred[key] or 1
+    for _=1,48 do
+        if not slots[slot] then break end
+        slot=slot%48+1
+    end
+    if slots[slot] then return nil end
+    local ok,style=pcall(ui.map.style,"vm2_slot_"..slot,{
         parent=safehouse,sprite=sprite,sprite_color=rgb,frame_color=0x151823
     })
     if not ok or type(style)~="number" or style==0 then return nil end
-    if not styleNames[name] then
-        styleNames[name]=true
-        styleCount=styleCount+1
-    end
-    styles[name]=style
+    preferred[key]=preferred[key] or slot
+    slots[slot]=true
+    styles[key]={id=style,slot=slot}
     return style
 end
 local function make(opts)
@@ -77,8 +84,34 @@ local function make(opts)
     if ok and type(handle)=="number" and handle~=0 then return handle end
     return nil,err
 end
+-- The desktop prepends its bundled icons. Feeds supply only a lookup key.
+-- Decode on first use. Never swap a global GTA sprite or load a user path.
+local custom={}
+local function artwork(key)
+    if not key or key=="" then return nil end
+    if custom[key]~=nil then return custom[key] end
+    local map=ui.map
+    local runs=vmMapArtwork and vmMapArtwork[key]
+    if not runs or not map or not map.sprite or not map.remove_sprite or not map.style then return nil end
+    local pixels={}
+    for count,r,g,b,a in runs:gmatch("(%x%x)(%x%x)(%x%x)(%x%x)(%x%x)") do
+        local pixel=string.char(tonumber(r,16),tonumber(g,16),tonumber(b,16),tonumber(a,16))
+        pixels[#pixels+1]=string.rep(pixel,tonumber(count,16))
+    end
+    local ok,id=pcall(map.sprite,"vm2_"..key,{rgba=table.concat(pixels),width=vmIconSize,height=vmIconSize,frame="none"})
+    custom[key]=ok and type(id)=="number" and id>0 and id or false
+    return custom[key]
+end
 local function create(p,stock)
     local sprite=vise.joaat(p.sprite~="" and p.sprite or "blip_discoverables")
+    local icon=not stock and artwork(p.art)
+    if icon then
+        local look=register(0xFFFFFF,icon)
+        if look then
+            local h=make({coords={p.x,p.y,p.z},scale=0.78,text=p.name,style=look})
+            if h then return h,1,p.color,look end
+        end
+    end
     local style=nil
     if not stock then style=register(p.color,sprite) end
     local opts={coords={p.x,p.y,p.z},scale=0.78,text=p.name,style=style}
@@ -111,7 +144,7 @@ local function present(handle)
     if valid and type(exists)=="boolean" then return exists end
 end
 local function visualKey(p,stock)
-    local sprite=p.sprite~="" and p.sprite or "blip_discoverables"
+    local sprite=not stock and artwork(p.art) and p.art or (p.sprite~="" and p.sprite or "blip_discoverables")
     local rgb=stock and nearest(p.color)[1] or p.color
     return string.format("%.17g/%.17g/%.17g/%s/%06x",p.x+0,p.y+0,p.z+0,sprite,rgb)
 end
@@ -155,6 +188,7 @@ local function updateBlips(frame)
         end
     end
     -- Retiring blips still count against the user's selected limit.
+    releaseUnusedStyles()
     for _ in pairs(blips) do available=available-1 end
     for key,p in pairs(keep) do
         if available>0 and not blips[key] and not blocked[p.id] then
@@ -221,6 +255,7 @@ vise.events.on("vm_beta:frame",function(data)
     for _,p in ipairs(data.pins) do
         if type(p)~="table" or type(p.id)~="string" or p.id=="" or ids[p.id]
            or type(p.name)~="string" or type(p.sprite)~="string" or type(p.color)~="number"
+           or (p.art~=nil and (type(p.art)~="string" or #p.art>64 or p.art:find("[^%w_%-]")))
            or p.color%1~=0 or p.color<0 or p.color>0xFFFFFF
            or not coordinate(p.x) or not coordinate(p.y) or not coordinate(p.z) then return end
         ids[p.id]=true
@@ -275,5 +310,13 @@ vise.on_tick(function(dt)
     end
     if current then controls() end
 end)
-vise.on_unload(function() updateBlips(nil) end)
+vise.on_unload(function()
+    updateBlips(nil)
+    -- GameUI owns deferred releases if the game is paused at unload.
+    if not next(blips) and not next(styles) and ui.map then
+        for key,id in pairs(custom) do
+            if id then pcall(ui.map.remove_sprite,"vm2_"..key) end
+        end
+    end
+end)
 vise.events.emit("vm_beta:request",true)

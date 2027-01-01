@@ -7,7 +7,7 @@ const {spawnSync}=require('node:child_process');
 const vm=require('node:vm');
 const assert=require('node:assert/strict');
 const read=name=>fs.readFileSync(path.join(__dirname,name),'utf8');
-const bridge=read('../../mod/vicemeridian_beta.luau');
+const bridge=read('game-icons.inc')+'\n'+read('../../mod/vicemeridian_beta.luau');
 const sender=read('beta.rs').match(/const SENDER:\s*&str\s*=\s*r#"([\s\S]*?)"#;/)?.[1];
 if(!sender)throw Error('Missing VISE feed');
 const test=String.raw`
@@ -329,8 +329,7 @@ frame(packet(25,{default_pin}))
 expect(25,"ready 1 0 1 0 1")
 check_pin(default_pin,0x020EAFA0)
 ui.map=map
--- 48 custom style names for the entire session, including those
--- already registered above. Excess looks must stay visible via modifiers.
+-- Rebind unused slots. Old looks must not consume the active budget.
 local many={}
 for i=1,48 do many[i]=point("N"..i,1000+i,"Crowded",0x111100+i) end
 frame(packet(26,many))
@@ -338,7 +337,7 @@ local names,live,stock=0,0,0
 for _ in pairs(style_ids) do names=names+1 end
 for _ in pairs(handles) do live=live+1 end
 for _ in pairs(modifiers) do stock=stock+1 end
-assert(names==48 and live==48 and stock>0,"custom style budget or stock fallback")
+assert(names==48 and live==48 and stock==0,"custom style slots not reused")
 frame(packet(27,{a,b}))
 expect(27,"ready 2 2 0 0 2")
 -- Several missions may share a map icon, while every target keeps its menu index.
@@ -436,7 +435,57 @@ remove_failure=false
 for i=1,3 do tick(.5) end
 assert(liveCount()==48)
 for _,opts in pairs(handles) do assert(opts.coords[1]>1000,"retired blip survived") end
+local art,loads,drops={},0,0
+ui.map.sprite=function(name,opts)
+    loads=loads+1
+    if name=="vm2_book-ffd464" then return nil,"out_of_memory" end
+    if art[name] or opts.frame~="none" or opts.width~=96 or opts.height~=96
+       or #opts.rgba~=96*96*4 or not opts.rgba:find("[^%z]") then
+        invalid_call="invalid or duplicated custom art" return nil
+    end
+    art[name]=0x4D535052+loads
+    return art[name]
+end
+ui.map.remove_sprite=function(name)
+    if not art[name] or next(active_styles) or next(handles) then invalid_call="unreleased style" end
+    art[name]=nil
+    drops=drops+1
+    return true
+end
+local eye=point("Eye",20,"Scan",0x70DAF1,"blip_discoverables")
+eye.art="scan-70daf1"
+local same=point("Twin",20,"Scan",0x70DAF1,"blip_cash")
+same.art=eye.art
+local rock=point("Stone",20,"Stone",0x70DAF1,"blip_discoverables")
+rock.art="meteor-70daf1"
+frame(packet(46,{eye,same,rock}))
+assert(liveCount()==2 and loads==2,"custom icons deduplicated by fallback")
+local seen={}
+for _,opts in pairs(handles) do
+    local style=active_styles[opts.style]
+    assert(style.sprite_color==0xFFFFFF)
+    seen[style.sprite]=true
+end
+assert(seen[art["vm2_scan-70daf1"]] and seen[art["vm2_meteor-70daf1"]])
+start=created
+frame(packet(47,{same,rock,eye}))
+assert(created==start and loads==2,"repeated frame recreated custom artwork")
+local missing=point("Missing",25,"Book")
+missing.art="book-ffd464"
+frame(packet(48,{missing}))
+check_pin(missing)
+frame(packet(49,{eye,missing}))
+assert(loads==3 and liveCount()==2,"failed sprite registration retried")
+frame(packet(50,{eye},nil,nil,true))
+check_pin(eye,0xBAA4FFB4)
+frame(packet(51,{eye}))
+assert(loads==3 and liveCount()==1)
+local invalid=point("Invalid",60)
+invalid.art="../scan"
+frame(packet(52,{invalid}))
+assert(liveCount()==1 and loads==3 and handles[next(handles)].coords[1]==20)
 unload()
+assert(drops==2 and not next(art),"custom sprites leaked across reload")
 assert(not invalid_call,invalid_call or "")
 assert(not bad_handle and created==removed and next(handles)==nil and not next(active_styles),"leak or invalid handle")
 `;
@@ -493,12 +542,14 @@ async function desktop(){
  const stops=['A','B','C','D'].map((id,i)=>({id,x:30+i*10,y:0,z:10,c:'shop'}));
  stops[2].fill='#fFd464';
  stops[2].sprite='blip_cash';
+ stops[2].ic='package-ffd464.svg';
  const c=vm.createContext({
    disk:{betaGameV1:{enabled:true,count:2}},Date:{now:()=>now},crypto:require('node:crypto').webcrypto,
    document:{getElementById:()=>null},vmSwitching:false,vmDlg:{open:false},selectedPoi:null,
    foundSet:new Set(),poiItems:stops,progressItems:()=>stops,selectedCardKeys:()=>new Set(),cardPoints:[],isCardReport:()=>false,vmPoints:new Map(stops.map(p=>[p.id,p])),
    freshStart:()=>({x:0,y:0,gps:true}),isTracked:()=>true,filterAllows:()=>true,placeTitle:p=>p.id,
    pinFillForItem:(p,color)=>p.fill||color,catById:new Map([['shop',{color:'#aa81de'}]]),vmBetaSprite:p=>p.sprite||'blip_car',
+   pinIcon:(p,cat)=>p.ic||cat?.icon,vmBetaArtwork:file=>file?.endsWith('.svg')?file.slice(0,-4):'',
    vmAlbumVehicles:()=>({owned:new Set()}),pinVersion:0,trip:{legs:[{stop:stops[2]}]},
    async invoke(cmd,arg){assert.equal(cmd,'beta_feed');frame=arg.frame},
    vmBetaCyclePreset(delta){cycles.push(delta);return 'Набор'},
@@ -510,6 +561,7 @@ async function desktop(){
  assert.equal(frame.blips,false,'game pins require explicit opt-in');
  assert.equal(frame.palette,false);
  assert.deepEqual(Array.from(frame.pins,p=>[p.color,p.sprite]),[[0xFFD464,'blip_cash'],[0xAA81DE,'blip_car']]);
+ assert.deepEqual(Array.from(frame.pins,p=>p.art),['package-ffd464','']);
  assert.equal(c.vmBetaColor({c:'shop',fill:'#000000'}),0);
  assert.equal(c.vmBetaColor({c:'no-category',fill:'wrong'}),0xF9F9F9);
  const old=frame.seq;

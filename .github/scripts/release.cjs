@@ -48,6 +48,14 @@ function releaseNotes(repo, tag, sha, runId) {
   const prefix = download + '/ViceMeridian-' + tag.slice(1);
   return [
     '**Windows x64**  ·  [Setup](' + prefix + '-Setup.exe)  ·  [Portable ZIP](' + prefix + '-Portable.zip)  ·  [SHA-256](' + download + '/SHA256SUMS.txt)',
+    ...(tag === 'v2.2.11' ? [
+      '### Что нового в 2.2.11',
+      '**Стрит-арт Ahol.** В базе 12 исправлены 109 из 112 привязок. Теперь «Конус 344» и «Контейнер 415» засчитываются на месте. При открытии профиля приложение переносит автоматические отметки по сохранённым кодам игры. Ручные отметки и отмены сохраняются.',
+      '**Карта.** Розовую карточку Брианны Блю ищите в доме справа от стула. У водяного колеса можно переключаться между столом и опорой с блоком. В списке заданий разделены поручения Ширли. Уточнены подсказки к журналам вышек.',
+      '**Значки в GTA.** В режиме «Как в ViceMeridian» у сканов WAiNK появился глаз в рамке. В настройках обновите скрипт VISE. Если игра не принимает рисунок, используется штатный значок.',
+      '**In 2.2.11** · Fixed 109 Ahol scan mappings. Saved scan codes restore automatic marks while manual choices stay intact. Updated mission hints, pickup locations and in-game icons.',
+      '[Скриншоты · Screenshots](' + url + '/blob/' + tag + '/docs/gallery/README.md) · [Lava.top](https://app.lava.top/vicemeridian) · [Hipolink](https://hipolink.net/vicemeridian)'
+    ] : []),
     ...(tag === 'v2.2.10' ? [
       '### Что нового в 2.2.10',
       'В «Сюжете и заданиях» теперь две ветки. Основной сюжет разбит на 5 глав, побочные задания сгруппированы по 25 историям и сериям на карте.',

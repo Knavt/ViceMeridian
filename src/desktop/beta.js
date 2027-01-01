@@ -27,7 +27,8 @@ function vmBetaSnapshot(){
    if(p?.c==='jump_reference')return;
    if(!p?.id||foundSet.has(p.id)||ownedCards.has(p.cardKey)||sentCards.has(p.cardKey)||seen.has(p.id)||entries.length>=limit||!Number.isFinite(p.x)||!Number.isFinite(p.y))return;
    if(p.cardKey)sentCards.add(p.cardKey);
-   seen.add(p.id);entries.push({id:String(p.id),title:String(placeTitle(p)||'•').replace(/[~\x00-\x1f]/g,' ').slice(0,96),x:p.x,y:p.y,z:p.gameZ??p.mapZ??p.z??10,color:vmBetaColor(p),sprite:vmBetaSprite(p)});
+   const file=pinIcon(p,catById.get(p.c),false);
+   seen.add(p.id);entries.push({id:String(p.id),title:String(placeTitle(p)||'•').replace(/[~\x00-\x1f]/g,' ').slice(0,96),x:p.x,y:p.y,z:p.gameZ??p.mapZ??p.z??10,color:vmBetaColor(p),sprite:vmBetaSprite(p,file),art:vmBetaArtwork(file)});
  }
  if(vmPausePin&&!cfg.routeOnly&&cfg.blips&&cfg.enabled)append(vmPausePin);
  if(needPins&&trip)for(const leg of trip.legs){append(leg.stop);if(entries.length===limit)break}

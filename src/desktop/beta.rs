@@ -23,6 +23,8 @@ pub struct Point {
     z: f64,
     color: u32,
     sprite: String,
+    #[serde(default)]
+    art: String,
 }
 #[derive(Deserialize, Serialize, Clone)]
 pub struct Frame {
@@ -56,6 +58,8 @@ impl Frame {
                     || p.title.len() > 500
                     || p.color > 0xFFFFFF
                     || p.sprite.len() > 100
+                    || p.art.len() > 64
+                    || !p.art.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_'))
                     || (!p.sprite.is_empty()
                         && (!p.sprite.starts_with("blip_")
                             || !p.sprite.bytes().all(|b| {
@@ -74,14 +78,15 @@ impl Frame {
         let mut pins = String::new();
         for p in &self.pins {
             pins += &format!(
-                "{{id={},name={},x={},y={},z={},color=0x{:06X},sprite={}}},\n",
+                "{{id={},name={},x={},y={},z={},color=0x{:06X},sprite={},art={}}},\n",
                 super::lua_quote(&p.id),
                 super::lua_quote(&p.title),
                 p.x,
                 p.y,
                 p.z,
                 p.color,
-                super::lua_quote(&p.sprite)
+                super::lua_quote(&p.sprite),
+                super::lua_quote(&p.art)
             );
         }
         let msg = if self.until > super::now_ms() {
@@ -93,7 +98,11 @@ impl Frame {
             self.seq,self.controls,self.blips,self.palette,super::lua_quote(msg),self.until)
     }
 }
-const BRIDGE: &str = include_str!("../../mod/vicemeridian_beta.luau");
+const BRIDGE: &str = concat!(
+    include_str!("game-icons.inc"),
+    "\n",
+    include_str!("../../mod/vicemeridian_beta.luau")
+);
 const HEADER: &str = "-- ViceMeridian Beta / generated feed 1\n";
 const SENDER: &str = r#"local sent = false
 vise.events.on("vm_beta:request",function() sent=false end)
@@ -137,7 +146,7 @@ fn install_with_manifest(
             .collect::<String>()
     };
     // Only touch our unmodified files, including the dynamically written data script.
-    // Accept only our shipped beta 1 and 2.2.0–2.2.8 bridges after normalizing Git line endings.
+    // Accept only shipped bridges through 2.2.10 after normalizing Git line endings.
     let old = read_optional_file(&ui)?
         .map(String::from_utf8)
         .transpose()
@@ -153,6 +162,7 @@ fn install_with_manifest(
                 digest(s.as_bytes()).as_str(),
                 "3aae4d4cb4c594bbdb155ddf787c12f5f04a0163109f29dfc584cbfe43ddc7f0"
                     | "3b9f34a3b08ba469419a05c6925cdac5a6a21b791e697892ce7475609d40f6d5"
+                    | "ee66beb8627e735954c3841e557abba6f08fdd6e809c6e1786eaa402dcc3fab0"
             )
         }))
         || previous

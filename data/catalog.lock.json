@@ -25,7 +25,7 @@
     "src/desktop/labels.txt": "6e82924631c8ca525e743f6faa96d1b531f3c74de83281775442c76ebecfbacd",
     "src/desktop/streets.txt": "ae0a1fe402d3b6047dd7cd2a0bc7660eb87c41a250da55b7afd78398fa8b2938",
     "src/desktop/safes.json": "72729c540a9d09a61d058fc4b287b96eabcb1c37797e867fa5ef54674df091d8",
-    "src/desktop/tracker/ids.json": "7c180db8233878767aefc8cd7117b001983c8052a8bbf60ee2c97becbd47f0c1",
+    "src/desktop/tracker/ids.json": "6c2ac10793eb48421d58077f6655906bc787f16bbbbabc99165c7c63591f259d",
     "src/desktop/tracker/weapons.json": "a3c286175a2441a218cad0cb17fb58685207bdb206582739c4cdfae52900e186",
     "src/desktop/tracker/inventory.json": "d874740a72020c1a8d9840f0bfd326560abeb86c11abd1f35ff643bd51d82191"
   },
@@ -41,7 +41,7 @@
     "src/desktop/portal.mjs": "6b5ad9fd0d8287f56869237fb2abbe4e20fefb2eb606973f3c8fe0aaf1d72f2b"
   },
   "published": {
-    "updates/map-db.json": "9ee1223ad1afa89877ad05105d4c751383c32c9d62479e5e580ae7b70d236623",
-    "updates/map-db.br": "c80133654954eb09aaf7283f6b9a7e92d279bf90b03bba11f8a79178e370431e"
+    "updates/map-db.json": "d91f678e40bf35492b9186dc2c4de1516736e6245c99f91dccbc1df837b71d22",
+    "updates/map-db.br": "9de0441fbf10341b19da6819eb3c45740d5b5bbc05c4b64876667e4cdf462c74"
   }
 }

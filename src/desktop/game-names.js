@@ -4,9 +4,16 @@ function forestTitle(p){
  return p.id==='og6_meteorite-156'?'Meteorite fragment|Фрагмент метеорита|陨石碎片|Fragmento de meteorito':'Mushrooms|Грибы|蘑菇|Setas';
 }
 function catalogEntry(p){
+ if(p?.shirley){
+   const {names,aliases}=shirleyDetails(p.shirley);
+   return [...names,[...aliases,'Шейла','Шейлы']];
+ }
  if(p?.forestEstimate)return [...forestTitle(p).split('|'),[]];
  const ref=p&&bundle.titles.ids[p.id];
- return Number.isInteger(ref)?bundle.titles.pool[ref]:null;
+ const row=Number.isInteger(ref)?bundle.titles.pool[ref]:null;
+ const names=p?.lookout?.names||p?.reviewed?.names;
+ if(names)return [...names,[...(row?.slice(0,4)||[]),...(row?.[4]||[])]];
+ return row;
 }
 function catalogName(p){
  const name=vmTranslation(p,'title')||(p.safeLabel&&vmTranslation(p.safeLabel,'title'))||catalogEntry(p.safeLabel||p)?.[languageIndex[vmI.lang]];
@@ -54,6 +61,7 @@ function indexCatalog(items){
    for(const point of [p,p.alt,p.safeLabel]){
      if(!point)continue;
      const row=catalogEntry(point);
+     for(const tag of point.searchAliases||[])extra.add(catalogKey(tag));
      if(point.safeBase)for(const label of catalogEntry({id:point.safeBase})?.slice(0,4)||[])names.add(catalogKey(label));
      const custom=vmTextById.get(point.id)?.title;
      for(const label of [point.n,...(row?.slice(0,4)||[]),...(custom||[])]){

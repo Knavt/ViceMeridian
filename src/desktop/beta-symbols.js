@@ -1,4 +1,5 @@
-// Stock sprite names only. VISE GameUI.blip takes sprite = vise.joaat(name).
+// VISE GameUI.blip takes a stock fallback as sprite = vise.joaat(name).
+// Custom SVG artwork has a separate key that includes its desktop tint.
 // https://github.com/letilav0/VISE/blob/main/docs/ui/map.md
 // https://github.com/letilav0/VISE/blob/main/scripts/lib/game_ui.luau
 // Cross-checked names against https://sixstarmods.com/wiki/blips/ and data/icons.
@@ -53,7 +54,7 @@ const vmBetaSpriteDetails=new Map(Object.entries({
   'submarino/kenton':'collectible_kentons_treasure','pistas/snapmatic':'collectible_photo_op',
   'pistas/meteoritos':'ambient_collectible_meteorite','cajas_fuertes/claves':'lock',
   'og6_event/car-meet':'car_sports','og6_transport/car-dealership':'store_car_showroom',
-  'og6_waink/waink-noflusher':'location_no_flush','misiones/side-mission':'index_story',
+  'misiones/side-mission':'index_story',
   'misiones/strangers':'mission_unknown','secretos/vice-city-portal':'cell_tower',
   'og6_clothing/clothing-souvenir':'store_clothes_souvenir','ropa/clothing-sportswear':'store_clothes_sports',
   'og6_request/wyman-car':'mission_wyman'
@@ -72,13 +73,21 @@ const vmBetaSpriteExceptions=new Map(Object.entries({
   comercios:['store_electronics'],ropa:['store_shoe'],empeno:['store_jewelry'],
   bares_comida:['store_bar','store_liquor','store_food_burgershot','store_food_pollodiablo','store_food_tacobomb'],
   clubes:['store_bar','location_strip_club'],combustible:['location_charge_station'],botes:['impounded'],
-  lugares:['location_hotel','store_mall','location_police_station'],pistas:['collectible_photo_op'],
+  lugares:['location_hotel','store_mall','location_police_station'],
+  pistas:['collectible_photo_op','ambient_collectible','ambient_treasure_chest','secret'],
   submarino:['collectible_kentons_treasure'],og6_civic:['location_police_station'],og6_transport:['location_dock']
 }));
-function vmBetaSprite(p){
+function vmBetaArtwork(file){
+  return typeof file==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]*\.svg$/.test(file)?file.slice(0,-4):'';
+}
+function vmBetaSprite(p,file){
   const category=p?.c;
   const base=vmBetaSpriteLayers.get(category);
   if(!base)return '';
+  // Only the explicit argument is the final desktop icon, after grouping
+  // and tinting. Check the bundled PNGs rather than trusting a catalogue ID.
+  const stock=typeof file==='string'&&/^(blip_[a-z0-9_]+)(?:-[A-Fa-f0-9]{6})?\.png$/.exec(file)?.[1];
+  if(stock&&Object.hasOwn(nativeIcons,stock+'.png'))return stock;
   if(p.extraCat==='arcades'&&p.alsoSf==='mini_golf')return 'blip_activity_golf';
   // The desktop has already split the mixed race and transit groups by ID.
   // Forward only reviewed stock symbols, never the downloaded artwork name.
@@ -91,6 +100,8 @@ function vmBetaSprite(p){
     if(p.ic==='ferry-f9f9f9.svg')return 'blip_location_ferry';
   }
   if(category==='og6_civic'&&p.ic==='fire-ffad79.svg')return 'blip_emoji_fire';
+  // Five clues use the same parcel drawing as hidden packages.
+  if(category==='pistas'&&p.ic==='package-ffd464.svg')return 'blip_ambient_collectible';
   if(category==='og6_leisure'&&p.ic==='cinema-9eb6f4.svg')return 'blip_ambient_tv';
   if(category==='pesca_caza'&&p.sf==='animals')return 'blip_emoji_paw_prints';
   const id=typeof p.id==='string'?p.id:'';
@@ -98,7 +109,7 @@ function vmBetaSprite(p){
   const type=typeof source==='string'&&source.startsWith('og6_')?source.slice(4).replace(/-\d+$/,''):id;
   const client=category==='og6_request'&&vmBetaSpriteClients.get(id);
   const detail=vmBetaSpriteDetails.get(category+'/'+p.sf)||vmBetaSpriteDetails.get(category+'/'+type);
-  const file=typeof p.ic==='string'&&/^blip_([a-z0-9_]+)(?:-[a-f0-9]{6})?\.png$/.exec(p.ic)?.[1];
-  const exact=vmBetaSpriteExceptions.get(category)?.includes(file)&&file;
+  const icon=typeof p.ic==='string'&&/^blip_([a-z0-9_]+)(?:-[a-f0-9]{6})?\.png$/.exec(p.ic)?.[1];
+  const exact=vmBetaSpriteExceptions.get(category)?.includes(icon)&&icon;
   return 'blip_'+(client||detail||exact||base);
 }
