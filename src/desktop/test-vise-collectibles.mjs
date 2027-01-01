@@ -3,7 +3,8 @@ import {readFileSync} from 'node:fs';
 import {brotliDecompressSync} from 'node:zlib';
 import {collect,merge,applyRevision} from './collections.mjs';
 import {installPack} from './packs.mjs';
-import {makeProgressSync,readingTables} from './sync.mjs';
+import {reviewMapPositions} from './filter-groups.mjs';
+import {makeCounterGuard,makeProgressSync,readingTables} from './sync.mjs';
 
 const read=path=>readFileSync(new URL(path,import.meta.url));
 const {pois,catalog}=JSON.parse(brotliDecompressSync(read('../../updates/map-db.br')));
@@ -13,13 +14,67 @@ installPack(pois,catalog.patch,new Set());
 const available=new Set([...pois.items.map(p=>p.id),...merged.aliases.keys()]);
 Object.assign(tracker.lookup,revision.lookup);
 Object.assign(tracker.known,revision.known);
+reviewMapPositions(pois.items,tracker.known);
 const tables={...tracker,...readingTables(tracker,merged.aliases)};
 const canonical=id=>merged.aliases.get(id)||id;
+const unknown=0xfeedc0de;
+const allowed=makeCounterGuard(tables,canonical);
+assert(!tables.lookup[unknown]&&!tables.multi[unknown]);
+for(const [hash,id] of Object.entries(tables.lookup)){
+ assert(allowed(hash,id),id);
+ assert(!allowed(unknown,id),id);
+}
+for(const [hash,ids] of Object.entries(tables.multi))for(const id of ids){
+ assert(allowed(hash,id),id);
+ assert(!allowed(unknown,id),id);
+}
 function profile(disk={},found=new Set(),ids=available,resolve=canonical){
  const sync=makeProgressSync(disk,found,resolve,tables,ids,collect);
  const send=(collectibles,extra={})=>sync.apply({playing:true,ramValid:false,baseline:false,
    events:[],found:{},done:null,collectibles,...extra});
  return {disk,found,send,sync};
+}
+// A shared edition may remain in the script's polling list after its
+// direct binding is withdrawn. Only the effective lookup can grant a pin.
+{
+ const script=read('../../mod/leonida_stats.luau').toString();
+ const block=script.match(/local COLLECTIBLES[^=]*=\s*\{([\s\S]*?)\}/)[1];
+ const ids=[...block.matchAll(/0x([0-9a-f]{8})/gi)].map(m=>m[1].toLowerCase());
+ const p=profile(),expected=new Set(Object.values(tables.lookup).map(canonical));
+ assert.deepEqual(p.send(ids).added,expected);
+ const resumed=profile(structuredClone(p.disk),new Set(p.found));
+ const replay=resumed.send(ids);
+ assert.equal(replay.changed,false);
+ assert.equal(replay.metadata,false);
+ assert.deepEqual(resumed.found,expected);
+}
+// An unrelated counter can rise near a previous guide position, even when
+// the real edition lives 85 m away. A known shared ID still needs one hit.
+{
+ const at=(hash,x,y,types)=>({ramValid:true,found:{[hash]:1},events:[[hash,x,y,types]]});
+ const p=profile();
+ for(const [id,x,y,types] of [
+   ['og6_card-right-wing-024',-1861,7699,['card','package','loot']],
+   ['og6_card-right-wing-014',-490,1225,['card','package','loot']],
+   ['og6_waink-curiosity-020',2032,326.4,['waink','mural','streetart','magazine']],
+   ['og6_magazine-114',341.668,4437.179,['magazine']],
+   ['og6_luxury-watch-030',2110.686,1397.475,['watch']]
+ ]){
+   assert(!allowed(unknown,id));
+   assert.equal(p.send(null,at(unknown,x,y,types)).changed,false,id);
+ }
+ assert.equal(p.send(null,at(unknown,-1047.21,218.38,['magazine'])).changed,false);
+ const right=profile();
+ assert.deepEqual(right.send(null,at(unknown,-468.424,1236.2,['card','package','loot'])).added,new Set(['og6_card-right-wing-035']));
+ const hoop='og6_basketball-022',[,x,y]=tables.known[hoop];
+ assert.deepEqual(p.send(null,at(unknown,x,y,['hoop'])).added,new Set([hoop]));
+ const shared=profile();
+ assert.deepEqual(shared.send(null,at(0x01832c64,341.668,4437.179,['magazine'])).added,new Set(['og6_magazine-114']));
+ const id=canonical('og6_card-right-wing-024'),card=profile();
+ assert.deepEqual(card.send(['70aea6d9']).added,new Set([id]));
+ const resumed=profile(structuredClone(card.disk),new Set(card.found));
+ resumed.send(null,at(unknown,-1861,7699,['card','package','loot']));
+ assert.deepEqual(resumed.disk.trackedV2.auto,[[id,['r'+0x70aea6d9]]]);
 }
 
 // Independent edition list, including cards whose pins were merged with another marker.

@@ -102,6 +102,17 @@ function categoryOptions(c){
 }
 // Filtering the drawer must never change the saved category selection.
 let drawerPick=()=>{};
+function recordDrawerHit(hits,p){
+ // A merged pin may belong to two layers, and verified doors also
+ // appear under safe codes. Only include children of their own layer.
+ for(const id of [p.c,p.extraCat,p.doorCode&&'cajas_fuertes']){
+   if(!id)continue;
+   const c=catById.get(id);
+   if(!c)continue;
+   if(!hits.has(id))hits.set(id,new Set());
+   for(const sf of c.subfilters||[])if(filterMember(p,id,sf.id))hits.get(id).add(sf.id);
+ }
+}
 function initDrawerSearch(){
  const wrap=searchEl.closest('.search-wrap');
  fdList.before(wrap);
@@ -177,8 +188,7 @@ function initDrawerSearch(){
      if(searchRes.style.display==='none')break;
      const p=result.vmPoint;
      if(!p)continue;
-     if(!hits.has(p.c))hits.set(p.c,new Set());
-     hits.get(p.c).add(p.sf);
+     recordDrawerHit(hits,p);
    }
    const match=text=>normPlace(text).includes(q);
    let best=null,rank=Infinity;

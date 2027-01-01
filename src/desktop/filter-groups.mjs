@@ -185,6 +185,25 @@ const objectHeights=new Map([
 // [old X, old Y, new X, new Y, map surface, physical target].
 // Retain the existing IDs, including the links to garage and save data.
 const movedTargets=new Map([
+ // Reviewed reading positions. The last value, when present, is the
+ // previous pickup height of a pin that was on the wrong edition.
+ ['og6_comics-007',[-631,1932,-628.318,1919.517,7.135,2.151396929519251]],
+ ['og6_comics-008',[-5283,3586,-5287.39,3586.594,68.602,64.16799926757812]],
+ ['og6_magazine-010',[1430.4,1747.2,1428.371,1746.726,20.093,6.2856950759887695]],
+ ['og6_magazine-026',[-2348.8,-5520,-2350.699,-5517.653,4.944,5.473005771636963]],
+ ['og6_magazine-027',[-2345.6,-5526.4,-2348.543,-5521.203,4.944,1.8539999723434448]],
+ ['og6_magazine-040',[-2348.8,-5536,-2354.166,-5533.322,9.363,6.780832827091217]],
+ ['og6_magazine-041',[-2361.6,-5529.6,-2348.922,-5526.094,9.921,6.730026841163635]],
+ ['og6_magazine-045',[-2358.4,-5516.8,-2346.911,-5527.895,9.534,6.781321823596954]],
+ ['og6_magazine-056',[-478,1218,-476.947,1236.336,26.85,7.643371820449829]],
+ ['og6_magazine-057',[-476.947,1236.336,-469.313,1242.196,26.85,7.543767929077148,7.643371820449829]],
+ ['og6_magazine-084',[-1414,2518,-1415.049,2520.427,18.969,13.739151954650879]],
+ ['og6_magazine-102',[-1417,2518,-1415.881,2520.262,18.967,13.739151954650879]],
+ ['og6_magazine-116',[-10,-952,-9.148,-920.047,193.256,183.78399255871773]],
+ ['og6_magazine-128',[-6,-950,-15.34,-962.157,198.266,183.78361156582832]],
+ ['og6_magazine-130',[1425,1745,1430.024,1746.55,20.093,7.05625307559967]],
+ ['og6_magazine-142',[2013,1598,1992.937,1574.403,72.12,4.646153926849365]],
+ ['og6_magazine-168',[-631.2,1926,-628.318,1919.517,7.135,2.151396929519251]],
  ['og6_random-event-916',[-6942,3530,-6948.7,3514,0.4,-0.2]],
  // Walkable deck at the camp, measured on the map mesh.
  ['ec_driftwood_tent_-5910_-6159',[-5909.9,-6159.2,-5927,-6148,2.252,null]],
@@ -217,11 +236,16 @@ export function reviewMapPositions(items,known){
      if(known?.[p.id])known[p.id]=[known[p.id][0],p.x,p.y];
    }
    const target=movedTargets.get(p.id);
-   if(target&&p.gameZ==null&&Math.hypot(p.x-target[0],p.y-target[1])<.01){
+   if(target&&(p.gameZ==null||target[6]!=null&&Math.abs(p.gameZ-target[6])<.0001)&&
+      Math.hypot(p.x-target[0],p.y-target[1])<.01){
      const [,,x,y,mapZ,gameZ]=target;
      Object.assign(p,{x,y,z:mapZ,mapZ,gameZ});
      if(known?.[p.id])known[p.id]=[known[p.id][0],x,y];
    }
+   // The old Foiled trigger was attached to The Johnsons.
+   if(p.id==='og6_magazine-077'&&known?.[p.id]&&
+      Math.hypot(known[p.id][1]+5287.39,known[p.id][2]-3586.594)<.01)
+     known[p.id]=['magazine',p.x,p.y];
    const row=objectHeights.get(p.id);
    if(row&&p.gameZ==null&&Math.hypot(row[0]-p.x,row[1]-p.y)<.01){
      p.gameZ=row[2];

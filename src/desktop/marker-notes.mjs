@@ -2208,5 +2208,9 @@ add(["og6_yellow-loot-box-1068"],{
   names:["Yellow loot box · tower platform","Жёлтый ящик · площадка вышки","黄色战利品箱 · 塔顶平台","Caja amarilla · plataforma de la torre"],
   notes:["On the red-lit platform at the top of the tower.","На вершине вышки, на площадке с красной подсветкой.","在塔顶亮着红灯的平台上。","En la plataforma iluminada en rojo, arriba de la torre."],
 });
+add(["og6_comics-007"],{
+  names:["Special Friends Force","Special Friends Force","Special Friends Force","Special Friends Force"],
+  notes:["On the magazine rack at the gas station, next to Legends of Ratface.","На журнальной стойке в магазине на заправке, рядом с Legends of Ratface.","在加油站商店的杂志架上，紧挨着 Legends of Ratface。","En el revistero de la gasolinera, junto a Legends of Ratface."],
+});
 export function reviewedText(id){return rows.get(id)}
 export function reviewedIds(){return rows.keys()}

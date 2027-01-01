@@ -29,7 +29,8 @@ const expected = [
   ['seven book swaps', '12,159 locations', '11,100 progress goals', '/blob/v2.2.13/docs/coordinates-20.tsv', '/blob/v2.2.13/docs/coordinates-19.md', '/blob/v2.2.13/mod/README.md'],
   ['Tequila', 'Native', 'active VISE folder', 'across drives', 'custom executable names', 'manual VISE folder setting', '.exe', 'Save discovery', 'watched slot'],
   ['Tequila', '1,405 individual game counters', '480 card editions', 'two matching scans', 'Manual marks and exclusions', 'GPS destination'],
-  ['Hide found', 'three basketball hoops', 'personal pin', 'Rapid waypoint changes', 'Switching saves', 'VISE loot event']
+  ['Hide found', 'three basketball hoops', 'personal pin', 'Rapid waypoint changes', 'Switching saves', 'VISE loot event'],
+  ['17 reading markers', 'Remote Strike', 'unrelated counter', 'VISE snapshot', '99 main missions', 'door codes']
 ];
 for (const [patch, details] of expected.entries()) {
   const release = '2.2.' + patch;

@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import {collect,applyRevision,merge} from './collections.mjs';
 import {makeProgressSync,readingTables,reconcileTrackedFlags} from './sync.mjs';
 import {installPack} from './packs.mjs';
+import {reviewMapPositions} from './filter-groups.mjs';
 import {previewSaveImport} from './save-import.mjs';
 const json=p=>JSON.parse(readFileSync(new URL(p,import.meta.url)));
 const db=json('../../data/pois.json'),revision=json('../../data/revision2.json');
@@ -15,7 +16,23 @@ const tables=json('tracker/ids.json');
 Object.assign(tables.lookup,revision.lookup);
 Object.assign(tables.known,revision.known);
 tables.weapons={};
+reviewMapPositions(db.items,tables.known);
+Object.assign(tables,readingTables(tables,merged.aliases));
 const books=[
+ ["9bc2e95d",1428.371,1746.726,"og6_magazine-010"],
+ ["9bc2e95d",-2350.699,-5517.653,"og6_magazine-026"],
+ ["9bc2e95d",-2218,-3186.8,"og6_magazine-166"],
+ ["1740a366",-1415.881,2520.262,"og6_magazine-102"],
+ ["8bfd8fef",-1415.049,2520.427,"og6_magazine-084"],
+ ["05063356",-5284,3584,"og6_magazine-077"],
+ ["b62aeacf",-5287.39,3586.594,"og6_comics-008"],
+ ["b62aeacf",-723,1145,"og6_comics-004"],
+ ["b62aeacf",-887.3,886.8,"og6_comics-012"],
+ ["84c90081",-2210,-3186,"og6_magazine-063"],
+ ["84c90081",-1047.21,218.38,"og6_magazine-161"],
+ ["5de029f9",-1047.21,218.38,"og6_magazine-160"],
+ ["5de029f9",-628.318,1919.517,"og6_magazine-168"],
+ ["4354f2a1",-628.318,1919.517,"og6_comics-007"],
  ["01832c64",341.668,4437.179,"og6_magazine-114"],
  ["01832c64",-874.192,1569.578,"og6_magazine-081"],
  ["01832c64",-6245.949,3473.515,"og6_magazine-112"],
@@ -32,7 +49,7 @@ const books=[
  ["71722012",-1518.662,-641.765,"og6_magazine-100"],
  ["71722012",-6757.958,3810.27,"og6_magazine-039"],
  ["71722012",-2945.464,-6524.108,"og6_magazine-090"],
- ["bddb04f2",1992.937,1574.403,null],
+ ["bddb04f2",1992.937,1574.403,"og6_magazine-142"],
  ["bddb04f2",1668.885,1863.533,"og6_magazine-174"],
  ["bddb04f2",-1659.647,-2049.7,"og6_magazine-153"],
  ["bddb04f2",-5342.308,3508.69,null],
@@ -46,7 +63,7 @@ const books=[
  ["f23c4e7e",1911.493,1578.734,"og6_magazine-129"],
  ["f23c4e7e",1503.111,1174.239,"og6_magazine-126"],
  ["f23c4e7e",1679.588,1129.802,"og6_magazine-146"],
- ["f23c4e7e",-2348.922,-5526.094,null],
+ ["f23c4e7e",-2348.922,-5526.094,"og6_magazine-041"],
  ["5ff750e5",-6.407,-939.302,"og6_magazine-169"],
  ["5ff750e5",-1249.186,-1606.485,"og6_magazine-140"],
  ["5ff750e5",-2723.818,477.698,"og6_magazine-108"],
@@ -54,17 +71,17 @@ const books=[
  ["5ff750e5",-677.14,1201.856,"og6_magazine-172"],
  ["5ff750e5",-362.43,-2633.299,"og6_magazine-079"],
  ["4b05caad",-2348.543,-5521.203,"og6_magazine-027"],
- ["970debe3",-9.148,-920.047,null],
+ ["970debe3",-9.148,-920.047,"og6_magazine-116"],
  ["970debe3",-888.205,-133.798,"og6_magazine-171"],
  ["970debe3",120.117,5014.354,"og6_magazine-119"],
- ["970debe3",-2346.911,-5527.895,null],
- ["f117fc1a",-476.947,1236.336,null],
+ ["970debe3",-2346.911,-5527.895,"og6_magazine-045"],
+ ["f117fc1a",-476.947,1236.336,"og6_magazine-056"],
  ["f117fc1a",-1125.67,239.501,"og6_magazine-097"],
  ["f117fc1a",648.439,1152.311,"og6_magazine-092"],
  ["f117fc1a",-2474.537,-5653.359,"og6_magazine-058"],
- ["6e69f5f0",-15.34,-962.157,null],
+ ["6e69f5f0",-15.34,-962.157,"og6_magazine-128"],
  ["6e69f5f0",-1716.608,420.017,"og6_magazine-046"],
- ["6e69f5f0",1430.024,1746.55,null],
+ ["6e69f5f0",1430.024,1746.55,"og6_magazine-130"],
  ["6e69f5f0",-1904.948,7059.774,"og6_magazine-076"],
  ["dcda07aa",-1418.877,-1956.289,"og6_magazine-134"],
  ["dcda07aa",-167.7,2183.635,"og6_magazine-149"],
@@ -113,15 +130,15 @@ for(const [key,x,y,id] of books){
    assert.deepEqual([...found],skip?[]:[id],key);
  }
 }
-assert.equal(books.length,58);
-assert.equal(seen.size,50);
+assert.equal(books.length,72);
+assert.equal(seen.size,71);
 assert.equal(additions.length,17);
 for(const [key,id] of additions){
  const flag=parseInt(key,16);
  assert.deepEqual([...collect({found:{[flag]:1},events:[],playing:true},tables,available)],[id],key);
  assert(!seen.has(id));seen.add(id);
 }
-assert.equal(seen.size,67);
+assert.equal(seen.size,88);
 // Order of the native shelf positions, independent of the guide's numbering.
 const swaps=[
  [0xb3c27fe3,'001','005',-1965.158,-2015.445],
@@ -138,6 +155,7 @@ const importShelf=(flag,opts={})=>previewSaveImport({
    '$0x2c99b768':{$data:[flag|0]},'$0xcab27d5f':{$data:[5]}
  }}}
 },{items:db.items,tables,canonical:k=>merged.aliases.get(k)||k,collect,...opts}).ids;
+assert.deepEqual(importShelf(0xb62aeacf),[]);
 for(const [flag,old,n,x,y] of swaps){
  const target=shelf(n),previous=shelf(old);
  const pos=db.items.find(p=>p.id===target);
@@ -197,4 +215,4 @@ const unknown=0xfeedc0de;
 assert(!tables.lookup[unknown]&&!tables.multi[unknown]);
 const ambiguous={playing:true,found:{[unknown]:1},events:[[unknown,x,y,['magazine']]]};
 assert.deepEqual([...collect(ambiguous,tables,available)],[]);
-console.log('PASS 58 reading locations, all 7 shelf flags and save imports, personal splits, exclusions and both RON magazines');
+console.log('PASS 72 reading cases, all 7 shelf flags and save imports, personal splits, exclusions and both RON magazines');

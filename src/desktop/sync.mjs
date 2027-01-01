@@ -284,21 +284,44 @@ export function readingGroups(tables,aliases){
  return groups;
 }
 
-// Killer Prom has two guide IDs for one book. In a profile that explicitly
-// split the two pins, require a unique nearby pickup, including on save import.
 export function readingTables(tables,aliases){
- const multi=readingGroups(tables,aliases);
- const key=0x9cf8524f,copy='og6_book-swap-010',alias='og6_book-swap-007';
- if(tables.lookup[key]!==copy||aliases.get(alias)===copy)return {lookup:tables.lookup,multi};
  const lookup={...tables.lookup};
- delete lookup[key];
- multi[key]=[alias,copy];
- return {lookup,multi};
+ const multi={...tables.multi};
+ // Title counters identify an edition. Use only racks that carry it,
+ // even when a different magazine is within the same pickup radius.
+ function racks(hash,wrong,...right){
+   const ids=multi[hash];
+   if(!ids||!right.every(id=>tables.known?.[id]))return;
+   multi[hash]=[...new Set([...ids.filter(id=>id!==wrong),...right])];
+ }
+ racks(0x9bc2e95d,'og6_magazine-130','og6_magazine-010'); // Body Copy
+ racks(0x6e69f5f0,null,'og6_magazine-130','og6_magazine-128'); // Remote Strike
+ racks(0x1740a366,'og6_magazine-084','og6_magazine-102'); // DriveShaft
+ racks(0x05063356,'og6_comics-008','og6_magazine-077'); // Foiled
+ racks(0xf23c4e7e,null,'og6_magazine-041'); // Lethal by Design
+ racks(0x970debe3,null,'og6_magazine-045','og6_magazine-116'); // ORCA
+ racks(0xf117fc1a,null,'og6_magazine-056'); // Passion BC
+ racks(0xbddb04f2,null,'og6_magazine-142'); // Help Me Help You
+ racks(0x84c90081,'og6_magazine-166','og6_magazine-063','og6_magazine-161'); // Bombazo
+ racks(0x5de029f9,'og6_comics-007','og6_magazine-168','og6_magazine-160'); // Ratface
+ const johnsons=['og6_comics-004','og6_comics-008','og6_comics-012'];
+ if(lookup[0xb62aeacf]==='og6_magazine-077'&&johnsons.every(id=>tables.known?.[id])){
+   delete lookup[0xb62aeacf];
+   multi[0xb62aeacf]=johnsons;
+ }
+ // A personal split of the two Killer Prom IDs requires a unique
+ // nearby pickup, including on save import.
+ const key=0x9cf8524f,copy='og6_book-swap-010',alias='og6_book-swap-007';
+ if(lookup[key]===copy&&aliases.get(alias)!==copy){
+   delete lookup[key];
+   multi[key]=[alias,copy];
+ }
+ return {lookup,multi:readingGroups({...tables,multi},aliases)};
 }
 
 // The bridge confirms positive counters across two revisions. A partial list
 // cannot establish a negative or tell us which item was just picked up.
-function viseCounters(s){
+export function viseCounters(s){
  const rows=s.collectibles;
  if(s.ramValid||s.baseline||!Array.isArray(rows)||!rows.length||rows.length>1800)return;
  const keys=new Set();
@@ -307,6 +330,25 @@ function viseCounters(s){
    keys.add(String(parseInt(h,16)));
  }
  if(keys.size===rows.length)return keys;
+}
+
+// A player's position cannot replace a known edition or copy ID.
+// Check the canonical marker so an old alias cannot bypass the binding.
+export function makeCounterGuard(tables,canonical=id=>id){
+ const bound=new Set(Object.values(tables.lookup).map(id=>canonical(id)));
+ for(const ids of Object.values(tables.multi||{}))for(const id of ids)bound.add(canonical(id));
+ return (hash,id)=>{
+   const target=canonical(id),direct=tables.lookup[hash],group=tables.multi?.[hash];
+   if(direct)return canonical(direct)===target;
+   if(group)return group.some(candidate=>canonical(candidate)===target);
+   // A merged guide pin can sit outside the 15 m search radius of its
+   // corrected position. Only the current pin can locate a pickup there.
+   if(target!==id){
+     const old=tables.known?.[id],pin=tables.known?.[target];
+     if(old&&pin&&old[0]===pin[0]&&Math.hypot(old[1]-pin[1],old[2]-pin[2])>15)return false;
+   }
+   return !bound.has(target);
+ };
 }
 
 // The visible set includes manual marks and confirmed tracker entries.
@@ -322,6 +364,7 @@ export function makeProgressSync(disk,found,canonical,tables,available,collect){
    sources.get(k).push(key);
  }
  for(const [h,id] of Object.entries(tables.lookup))evidence(id,'r'+h);
+ const allowed=makeCounterGuard(tables,canonical);
  for(const [h,id] of Object.entries(tables.stat))if(!/^og6_(unique-weapon|weapon-spawn)-/.test(id))evidence(id,'v'+Number(h).toString(16).padStart(8,'0'));
  for(const [id,kits] of Object.entries(tables.weapons))for(const h of kits)evidence(id,'v'+h);
  let previous=new Set(found),lastRam=null,seeded=false,previousStats=null;
@@ -346,7 +389,7 @@ export function makeProgressSync(disk,found,canonical,tables,available,collect){
    const validStats=Array.isArray(s.done);
    const verified=new Set(validStats?s.checked||[]:[]);
    const done=new Set(s.done||[]);
-   const observed=collect({...s,found:raw,events},tables,available);
+   const observed=collect({...s,found:raw,events:[]},tables,available);
    const current=new Set([...observed].map(canonical));
    const counters=viseCounters(s);
    if(counters)for(const h of counters){
@@ -359,7 +402,12 @@ export function makeProgressSync(disk,found,canonical,tables,available,collect){
      const key=String(e[0]);
      if(!raw[key])continue;
      const hit=collect({playing:true,events:[e],found:{[key]:raw[key]},done:null},tables,available);
-     for(const id of hit)eventIds.set(canonical(id),'r'+key);
+     for(const id of hit){
+       if(!allowed(key,id))continue;
+       const target=canonical(id);
+       current.add(target);
+       eventIds.set(target,'r'+key);
+     }
    }
    for(const [id,keys] of owned){
      if(!available.has(id)||current.has(id))continue;

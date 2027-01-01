@@ -59,6 +59,8 @@ For phone access, open **Settings → Wi-Fi**, start sharing and scan the QR cod
 
 VISE scripts can update supported pickups, deliveries and counters as you play. Driving past a pin doesn’t collect it. Manual corrections survive a repeated sync. **Settings → Saves** previews JSAV v3 and supported JSON files. Protected ASAV saves require live tracking.
 
+**In 2.2.17** the map corrects 17 reading locations and distinguishes titles on nearby shelves. VISE imports now include confirmed cards. The chapter filter covers all 99 main missions, and search includes secondary categories and door codes.
+
 **In 2.2.16** open markers reflect tracker and phone updates while you type. The map also handles rapid GPS changes, protects personal pins during sync and fixes score detection at three basketball hoops.
 
 The tracker can recover missed collectibles through VISE when Windows blocks access to game memory. Update the scripts in **Settings → Game**. After two matching scans, the map adds confirmed finds without changing manual marks or exclusions.

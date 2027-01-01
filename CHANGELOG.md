@@ -1,5 +1,12 @@
 # ViceMeridian
 
+## 2.2.17 · Windows x64
+
+- Corrected 17 reading markers and their heights. The tracker now distinguishes magazines and comics on nearby shelves, including Body Copy and Remote Strike. Seven previously missed pickups now register, and four no longer mark a different title.
+- A nearby event with an unrelated counter can no longer mark a collectible that has its own game ID. This also covers old map aliases and manual imports.
+- Importing a VISE snapshot now includes confirmed card editions. A shared title without a location no longer grants a specific copy of The Johnsons.
+- The chapter filter now shows all 99 main missions under their chapters. Search also lists matching markers under their secondary categories, additional subgroups and door codes.
+
 ## 2.2.16 · Windows x64
 
 - An open marker now shows a new find immediately after a tracker or phone update. You can keep typing a note without losing focus. With **Hide found** on, a confirmed card also closes the open pin for another location of the same edition.

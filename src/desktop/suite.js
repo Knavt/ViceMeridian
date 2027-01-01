@@ -76,7 +76,14 @@ function vmArea(p){
  vmAreas.set(p,{x:p.x,y:p.y,id});return id;
 }
 function vmAreaLabel(id){const c=countyData?.counties?.find(c=>c.id===id);return c?districtName(c.name):id==='?'?vt(vmNames.other):id}
-const vmCh=p=>String(p.ch||p.alt?.ch||'').match(/\d+/)?.[0]||'';
+// Main missions use drawer chapters. Other markers may have their own
+// chapter tag, including the prologue grouped with chapter 1 in the journal.
+const vmCh=p=>{
+ const chapter=p.ch||p.alt?.ch;
+ if(chapter==='Prólogo')return '1';
+ return String(chapter||'').match(/\d+/)?.[0]||
+   (p.c==='misiones'&&/^main_(\d+)$/.exec(p.sf)?.[1])||'';
+};
 function vmAllows(p){
  if(p.c==='jump_reference'&&!vmShowReferences)return false;
  if(!vmHasFilter)return true;

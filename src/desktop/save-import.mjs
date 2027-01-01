@@ -1,5 +1,7 @@
 // Local preview only. Never open save files, execute input or mutate the profile.
 // The caller supplies the active catalog (including aliases and personal edits).
+import {makeCounterGuard,viseCounters} from './sync.mjs';
+
 export function previewSaveImport(input,{items,tables,canonical=id=>id,collect,slotId,found=[],excluded=[],places,goals={},story,pendingVehicles,measurements,optionalTasks}={}){
  const fail=code=>{throw Object.assign(new Error(code),{code})};
  const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
@@ -316,21 +318,30 @@ export function previewSaveImport(input,{items,tables,canonical=id=>id,collect,s
      done.add(hex(key(v)));
    }
  }
+ function readCounterList(packet){
+   for(const k of viseCounters(packet)||[])flag(+k);
+ }
  function readLive(){
    if(data.done!=null)readDone(data.done);
+   readCounterList(data);
    if(data.ramValid===true){
      for(const [hash,count] of limit(Object.entries(data.found))){
        if(!/^\d{1,10}$/.test(hash)||key(+hash)===undefined||!Number.isSafeInteger(count)||count<=0)continue;
        if(tables.lookup[hash])flag(+hash);
      }
-     if(collect){
+     if(collect&&!data.baseline){
        const events=limit(data.events,2000).filter(e=>Array.isArray(e)&&e.length===4&&
          key(e[0])!==undefined&&Number.isFinite(e[1])&&Number.isFinite(e[2])&&
          Array.isArray(e[3])&&e[3].length<=20&&Number.isSafeInteger(data.found[e[0]])&&data.found[e[0]]>0);
        const available=new Set(index.keys());
        for(const id of Object.keys(tables.known||{}))if(index.has(canonical(id)))available.add(id);
-       const eventFlags=Object.fromEntries(events.map(e=>[e[0],data.found[e[0]]]));
-       for(const id of collect({playing:true,found:eventFlags,events,done:[]},tables,available))add(id,'collectibles');
+       const allowed=makeCounterGuard(tables,canonical);
+       for(const e of events){
+         const h=e[0];
+         if(tables.lookup[h])continue; // Already read from the direct flags.
+         const hit=collect({playing:true,found:{[h]:data.found[h]},events:[e],done:[]},tables,available);
+         for(const id of hit)if(allowed(h,id))add(id,'collectibles');
+       }
      }
    }
    if(!data.baseline)for(const action of limit(data.actions??[],4096)){
@@ -466,6 +477,14 @@ export function previewSaveImport(input,{items,tables,canonical=id=>id,collect,s
      }
    }
    readDone(values);
+   // Manual previews have no save-slot identity. Only the explicitly
+   // reviewed positive list can contribute finds, never a negative.
+   if(typeof data.collectibles_json==='string'&&data.collectibles_json.length<=32768){
+     let sweep;
+     try{sweep=JSON.parse(data.collectibles_json)}catch{} // Optional field, keep verified stats.
+     if(Array.isArray(sweep)&&sweep.length===2&&Number.isSafeInteger(sweep[0])&&sweep[0]>0)
+       readCounterList({collectibles:sweep[1]});
+   }
  }else if(format==='live')readLive();
  else if(format==='checklist')checklist(data.lines);
  else if(format==='containers'){

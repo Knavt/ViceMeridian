@@ -144,6 +144,26 @@ assert.deepEqual(run(checkedGoals,{goals:{0:1,1:28,34:100}}).goals,{});
 assert(run(vise).ids.includes('og6_weapon-spawn-066'));
 assert(!run({done_json:'["a8151ff9"]'}).ids.includes('og6_weapon-spawn-066'));
 const live={playing:true,found:{[0x69818e68]:1},ramValid:true,done,events:[],actions:[{kind:'randy',model:'tempesta'}]};
+{
+ const ids=['og6_card-ed-comics-026','og6_card-los-santos-pounders-026'].map(canonical);
+ const pair=['6ba59690','18c5df20'];
+ const snapshot={done_json:'[]',collectibles_json:JSON.stringify([12,pair])};
+ const packet={playing:true,ramValid:false,found:{},events:[],collectibles:pair};
+ for(const input of [snapshot,packet]){
+   assert.deepEqual(new Set(run(input).ids),new Set(ids));
+   const manual=run(input,{found:ids.slice(0,1),excluded:ids.slice(1)});
+   assert.deepEqual([manual.ids,manual.existing,manual.excluded],[[],1,1]);
+ }
+ for(const raw of ['[]','[0,["18c5df20"]]','[1,["6ba59690","6ba59690"]]','[1,["18c5df20","123"]]','[1,["ffffffff"]]']){
+   assert.deepEqual(run({...snapshot,collectibles_json:raw}).ids,[]);
+ }
+ for(const flags of [{ramValid:true},{baseline:true}])assert.deepEqual(run({...packet,...flags}).ids,[]);
+ const event=(h,x,y)=>({playing:true,ramValid:true,found:{[h]:1},events:[[h,x,y,['magazine']]]});
+ const atBook=event(0x01832c64,341.668,4437.179);
+ assert.deepEqual(run(atBook).ids,['og6_magazine-114']);
+ assert.deepEqual(run({...atBook,baseline:true}).ids,[]);
+ assert.deepEqual(run(event(0xdeadbeef,341.668,4437.179)).ids,[]);
+}
 assert.deepEqual(run({playing:true,found:{},events:[],actions:Array(4096).fill(live.actions[0])}).ids,['og6_vehicle-request-002']);
 assert(run(live).ids.includes(card)&&run(live).ids.includes('og6_vehicle-request-002'));
 assert(!run({...live,ramValid:false}).ids.includes(card));
