@@ -1,0 +1,51 @@
+scope	id	oldX	oldY	oldMapZ	oldGameZ	x	y	mapZ	gameZ	reference
+review	v_0xa686a8f1_1963_-317	1963.2	-316.8	143.7		1962.6673583984375	-315.1987609863281	131	128.64151000976562	VI Mapper 4313 / GTAVIMap native_shop_region_f886d000_3631492490
+review	v_0xd613e97e_-1154_-1995	-1154.4	-1995.1	96.7		-1154.4	-1995.1	87.948	88.7	restaurants_and_bars.tsv D613E97E
+review	v_0xd4f31cf4_-1207_-1214	-1206.6	-1214.2	3		-1206.6	-1214.2	9.853	3	side_jobs.tsv D4F31CF4
+review	v_0x169aaedf_-193_3995	-193.1	3994.7	19.2		-193.1	3994.7	17.906	6.8	places.tsv 169AAEDF
+review	v_0xa86adefb_-2529_7934	-2529.1	7934	30.2		-2529.1	7934	23.948	25.1	places.tsv A86ADEFB
+review	v_0xdcac365e_-2163_-772	-2163	-772	16.3		-2163	-772	24.896	16.3	places.tsv DCAC365E
+review	v_0x9d0866db_-2171_-700	-2170.6	-699.7	38.5		-2170.6	-699.7	32.58	4.3	places.tsv 9D0866DB west entrance
+review	v_0x9d0866db_-2100_-700	-2100.4	-699.6	38.5		-2100.4	-699.6	32.58	4.5	places.tsv 9D0866DB east entrance
+review	v_0xbcda90ec_-1100_947	-1100.2	947	6.6		-1100.2	947	4.93	6.6	places.tsv BCDA90EC
+review	ec_tiger_cage_rooftop_0_-720_1319	-719.6	1320.6	13.5		-719.6	1320.6	13.5	11.2	LeonidaPedia rooftop tiger cage A
+review	ec_snapmatic_mural_sb_1_1451_1338	1451.3	1337.9	44.1	25.1	1451.3	1337.9	43.5	25.1	LeonidaPedia photo mystery D / separate photo spot mural_1010_04
+review	ec_rooftops_pigeon_keep_-1108_95	-1106	93.9	12.877		-1106	93.9	12.877	14.3	LeonidaPedia rooftop pigeon keeper A
+review	ec_fairyhouse01_-5437_6592	-5436.8	6591.7	105		-5436.8	6591.7	74.103		Fairy house / separate scan waink_fairy_lane
+review	ec_res_holdout_shed_-3189_3751	-3189.2	3750.9	25.7		-3189.2	3750.9	23.598		LeonidaPedia interior 0x7f60e1e16b955d50
+review	ec_apple_farm_main_dtl_-5834_5270	-5833.6	5269.5	69.7		-5833.6	5269.5	77.8		Orchard barn / separate scan og6_waink-landmark-010
+review	ec_carving_-6956_3521	-6956.4	3520.8	1.8		-6956.4	3520.8	0.498		Lakeshore tree / separate submerged car og6_random-event-916
+review	ec_kudzu_house_02_vault_-4083_2037	-4082.7	2037	16.4		-4082.7	2037	15.104		Kudzu house / separate scan waink_deserted_home
+review	ec_sofaswing_-6459_3681	-6458.7	3679.7	7.77		-6458.7	3679.7	7.77	9.7	LeonidaPedia suspended sofa A
+review	ec_house_47_01_cloth_-3208_4077	-3207.9	4076.6	31.8		-3207.9	4076.6	27.209		Yard / separate scan waink_spaceship_house
+review	ec_bareknuckle_fight_01_-3063_4026	-3054.1	4033.9	25.542	24.3	-3054.1	4033.9	25.542	24.3	LeonidaPedia bareknuckle fight club A
+review	ec_homeless_gym_04_-4609_-3847	-4608.6	-3849.3	0.692		-4608.6	-3849.3	0.692	1.1	LeonidaPedia homeless boxing gym A
+review	ec_abandoned_car_ufo01_-4374_-2447	-4373.8	-2447.1	3.3		-4373.8	-2447.1	2.926		Abandoned car / UFO unverified
+review	ec_carg_cont_torture_01_-5298_-1781	-5297.4	-1780.7	1.669		-5297.4	-1780.7	1.669	2	LeonidaPedia torture container A
+review	ec_backyard_wrestling_l_-2824_-3345	-2821.1	-3345.6	3.38		-2821.1	-3345.6	3.38	4.9	LeonidaPedia B.A.M. wrestling ring D
+review	ec_christmas_dog_house_-2788_-6145	-2788	-6144.6	16.4		-2788	-6144.6	9.44		Decorated house / separate scan waink_christmas_house
+review	ec_drugisland_banner_do_-7973_-520	-7972.9	-519.9	4		-7972.9	-519.9	1.495		Banner / separate scan waink_belpoint_lighthouse
+review	ec_islands_camp_-4813_-4239	-4813.1	-4238.9	5.3		-4813.1	-4238.9	5.081		Camp / separate scan waink_noflusher_homestead
+review	ec_hunters01_-4129_-4843	-4128.8	-4843.2	1.6		-4128.8	-4843.2	0.221		Shore / separate scan waink_dead_sharks
+review	ec_driftwood_tent_-5910_-6159	-5927	-6148	2.252		-5927	-6148	2.252		LeonidaPedia Freedom Raft driftwood camp B
+review	flt_283256267_-6727_-6579	-6727.1	-6579.4	5.1		-6727.1	-6579.4	2.057		Mile Zero apron / separate spawn native_vehicle_b5adda93448214b8
+review	flt_1999414050_-2849_4304	-2849.5	4304	35.8		-2849.5	4304	29.96		Leonida g_helipuertos_-2850_4304
+review	flt_3096208602_-1247_-1403	-1246.8	-1403	24.3		-1246.8	-1403	23.188		Tequesta roof / separate challenge helipad_06
+review	flt_2192675947_1132_3255	1131.6	3254.6	4.1		1131.6	3254.6	2.57		Flamingo Island pad / separate spawn native_vehicle_3f947bb7a44d491e
+review	miss_cap3_pete_plane	-780	4373.6	20.4		-780	4373.6	25.923	20.4	missions.tsv 4AC3EB03 / COM_SMGLR_RP
+review	code_icegem_2532	-622.1	-182.7	16.4		-614.304	-156.819	11.262	3.2975339889526367	native_safe_07bf01f7c63c8628 / obj:safe:360
+review	code_covgari_0502	-306.8	2307.9	19		-317.582	2306.969	6.904	3.468902111053467	native_safe_b71b4a233545371e / obj:safe:443
+review	code_vcpd_parking_5270	-843	794	20.5		-843	794	20.5		Crosstown garage / native_contact_vehicle_da9123e7 / keypad position unverified
+review	og6_vehicle-spawn-124	-6645.558	2649.039	13.616		-6645.558	2649.039	13.616		GTAVIMap scoop_d39e48d2
+review	og6_easter-egg-123	152	3381.1	2.496		152	3381.1	2.496	2.7	LeonidaPedia killer Karen A
+review	og6_easter-egg-124	98.7	3566.9	2.387		98.7	3566.9	6.964	2.8	LeonidaPedia killer Karen D
+review	og6_easter-egg-125	8	3414	2.717		8	3414	2.717	2.6	LeonidaPedia killer Karen B
+review	og6_luxury-watch-045	532.77	4262.95	6.104	5.96	532.77	4262.95	6.104	5.96	Leonida relojes_533_4263_6
+review	og6_random-event-916	-6948.7	3514	0.4	-0.2	-6948.7	3514	0.4	-0.2	Submerged car / separate lakeshore tree
+review	og6_luxury-watch-048	1475.83	2802.82	2.621	2.72	1475.83	2802.82	2.621	2.72	Leonida relojes_1476_2803_3
+review	og6_street-food-191	1590.1	298.5	23.387	3.2	1590.1	298.5	23.387	3.2	VI Mapper EBDE8FCE / interior:placed:25622ef4:0
+review	og6_luxury-watch-049	429.51	-2087.21	3.208	1.78	429.51	-2087.21	3.208	1.78	Leonida relojes_430_-2087_2
+linked	v_0x4ac3eb03_-780_4374	-780	4373.6	20.4		-780	4373.6	25.923	20.4	missions.tsv 4AC3EB03
+linked	v_0xb349f375_-622_-183	-622.1	-182.7	16.4		-622.1	-182.7	6.948	4.8	jewelry_stores.tsv B349F375
+linked	v_0x89602855_-307_2308	-306.8	2307.9	13.6		-306.8	2307.9	9.41	5	other_businesses.tsv 89602855
+linked	og6_safe-149	-614.304	-156.819	1.569	3.2975339889526367	-614.304	-156.819	11.262	3.2975339889526367	GTAVIMap native_safe_07bf01f7c63c8628

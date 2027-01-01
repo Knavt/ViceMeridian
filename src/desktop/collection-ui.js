@@ -234,6 +234,7 @@ function questLinks(poi){
  if(poi.shirley==='rum'||poi.shirley==='warning')add(['og6_random-event-075'],'Show Shirley’s house|Показать дом Ширли|查看雪莉家|Ver la casa de Shirley',true);
  if(poi.shirley==='home')add(['v_0x0eb9c7e8_-2479_-5973'],'Show liquor store|Показать магазин с ромом|查看酒行|Ver la licorería',true);
  for(const id of poi.lookout?.links||[])add([id],lookoutDetails(id).towers.join('|'),true);
+ for(const [id,label] of poi.reviewed?.links||[])add([id],label,true);
  if(poi.millLink)add([poi.millLink],poi.id==='og6_easter-egg-044'?'Show the table|Показать стол|查看桌子|Ver la mesa':'Show the pillar|Показать опору|查看砖柱|Ver el pilar',true);
 }
 const categoryRows=new Map();

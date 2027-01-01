@@ -1,5 +1,12 @@
 # ViceMeridian
 
+## 2.2.18 · Windows x64
+
+- Reviewed 46 disputed markers. Corrected positions or heights for 37 of them and aligned four related markers. The two Manatee parking entrances now have distinct labels and GPS heights.
+- Moved the ICEGEM and Covgari job codes to the actual safes. The stores keep their own markers, and the codes are still specific to Yasmani’s jobs.
+- Added 17 two-way links between related places. Jump from a mural to the photo spot, a landmark to its WAiNK scan, or the police garage to the Infernus. Each marker keeps its own notes and progress.
+- Updated clues for the five-mural contest, the three Waning Sands notes and several landmarks. The garage marker stays visible above the roof while GPS targets the note inside.
+
 ## 2.2.17 · Windows x64
 
 - Corrected 17 reading markers and their heights. The tracker now distinguishes magazines and comics on nearby shelves, including Body Copy and Remote Strike. Seven previously missed pickups now register, and four no longer mark a different title.

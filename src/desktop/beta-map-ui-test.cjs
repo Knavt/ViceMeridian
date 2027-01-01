@@ -455,11 +455,45 @@ function unpack(b){
    assert.equal(await page.locator('#ic-toggle-found.found-on').count(),0);
  }
  await checkLinkedCards(page,pathOut);
+ await checkReviewedLinks(page);
  await checkLiveMarker(page);
  assert.deepEqual(errors,[]);
  console.log('PASS panel, search, GPS, mark, filters, overview, selection, Escape, preview.');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+async function checkReviewedLinks(page){
+ const pairs=[
+   ['2532','code_icegem_2532','v_0xb349f375_-622_-183','og6_safe-149'],
+   ['0502','code_covgari_0502','v_0x89602855_-307_2308','og6_safe-156'],
+   ['5270','code_vcpd_parking_5270','og6_vehicle-request-011'],
+   ['стена паркинга','ec_snapmatic_mural_sb_1_1451_1338','og6_mural-001'],
+   ['Дом с космическим кораблём','ec_house_47_01_cloth_-3208_4077','og6_waink-curiosity-012']
+ ];
+ const notes=Object.fromEntries(pairs.flatMap(row=>row.slice(1)).map(id=>[id,id]));
+ await page.evaluate(notes=>sessionStorage.setItem('nextProfile',JSON.stringify({
+   lang:'ru',onboarded:true,hideFound:false,notes,found:[]
+ })),notes);
+ await page.reload();
+ await page.waitForFunction(()=>!!window.receivers['leonida-collections']);
+ const verify=async id=>assert.equal(await page.locator('#ic-note-input').inputValue(),id);
+ const open=async id=>{
+   const link=page.locator('#vm-steps button[data-step="'+id+'"]');
+   assert.equal(await link.count(),1,id);
+   await link.click();await verify(id);
+ };
+ for(const [query,id,...other] of pairs){
+   await page.locator('#search').fill(query);
+   await page.locator('#search-results .sr-item:visible').first().click();
+   await verify(id);
+   for(const next of other){await open(next);await open(id)}
+   await page.keyboard.press('Escape');
+ }
+ const saved=await page.evaluate(()=>JSON.parse(sessionStorage.testProfile));
+ assert.deepEqual(saved.found,[]);
+ for(const id of Object.keys(notes))assert.equal(saved.notes[id],id);
+ console.log('PASS two-way store, safe, garage, mural and scan links with independent notes and marks');
+}
 
 async function checkLiveMarker(page){
  const id='og6_card-los-santos-pounders-026';

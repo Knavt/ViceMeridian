@@ -8,8 +8,10 @@ add(["bj_1233595086_1852_1960","bj_1256378696_-524_552","bj_1471443669_-3465_649
 });
 add(["code_icegem_2532"],{
   names:["ICEGEM · East Royale","ICEGEM · Ист-Ройаль-стрит","爱斯珍 · East Royale","ICEGEM · East Royale"],
+  notes:["The safe inside ICEGEM holds the Fuego necklace for Yasmani.","В сейфе внутри магазина ICEGEM лежит ожерелье Fuego для Ясмани.","ICEGEM 店内的保险箱里有亚斯马尼要的 Fuego 项链。","La caja fuerte de ICEGEM contiene el collar Fuego para Yasmani."],
+  hints:["Use 2532 during the necklace job.","Во время задания на ожерелье введите 2532.","在项链任务中输入 2532。","Usa 2532 durante el encargo del collar."],
 });
-add(["ec_bird_cages_-2250_-5547","ec_broken_bridge_01x_-2751_7028","ec_burntwreckage_02_-4826_4689","ec_car_crushed_-3813_7695","ec_cigar_boxes_-6118_-5878","ec_dine_01_cloth_-4325_3786","ec_double_cross_bike_ac_-4784_4940","ec_drivingmemorial_01_-6300_3113","ec_dumpfind_loc1_-1063_2107","ec_ex_king_cone_01_-4104_-2475","ec_farmhouse_-5544_1116","ec_fishbuilding_01_-1230_7060","ec_found_abandoned_van__-4704_5891","ec_found_golf_club_cadd_645_2547","ec_fracking_ladder3_-4460_-3746","ec_fracking_protest_sig_-4518_-3325","ec_fumigation_tent_-6582_-57","ec_garden_details_-6536_3725","ec_grape_stand_-4014_5690","ec_homeless_booth_01_-1745_-2592","ec_hookup_bed_-2676_6539","ec_house_47_01_cloth_-3208_4077","ec_hunters01_-4129_-4843","ec_hunting_blind_01x_-2619_6797","ec_huntingblind_01x_-5706_3412","ec_islands_camp_-4813_-4239","ec_laihama_side_01_4656_-3726","ec_lost_pet_01_-5725_6734","ec_monument_-5848_3611","ec_mound_fence03_-5915_1427","ec_mudslide_-3903_8389","ec_orange_bus_stop_-2045_414","ec_overlypackedcar_lug_-2969_6613","ec_oversizedtireframe_-1207_-66","ec_oyster_farm01_-9298_3955","ec_paddleboat_-3123_-5943","ec_papermill_wall_-4143_7364","ec_pigeon_cages_-2405_1186","ec_res_holdout_shed_-3189_3751","ec_resfac_blood01_-3974_-4113","ec_sandbar_stations_01_-5528_-5992","ec_sandbar_table_a_-6893_-271","ec_swamptour_01_cloth_-3904_1608","ec_tele_pole_art_02_-3752_2761","ec_telephonepoleart_02_-4550_932","ec_tower_stairwell_-5936_1446","ec_vegcovered_-3180_-4671"],{
+add(["ec_bird_cages_-2250_-5547","ec_broken_bridge_01x_-2751_7028","ec_burntwreckage_02_-4826_4689","ec_car_crushed_-3813_7695","ec_cigar_boxes_-6118_-5878","ec_dine_01_cloth_-4325_3786","ec_double_cross_bike_ac_-4784_4940","ec_drivingmemorial_01_-6300_3113","ec_dumpfind_loc1_-1063_2107","ec_ex_king_cone_01_-4104_-2475","ec_farmhouse_-5544_1116","ec_fishbuilding_01_-1230_7060","ec_found_abandoned_van__-4704_5891","ec_found_golf_club_cadd_645_2547","ec_fracking_ladder3_-4460_-3746","ec_fracking_protest_sig_-4518_-3325","ec_fumigation_tent_-6582_-57","ec_garden_details_-6536_3725","ec_grape_stand_-4014_5690","ec_homeless_booth_01_-1745_-2592","ec_hookup_bed_-2676_6539","ec_hunting_blind_01x_-2619_6797","ec_huntingblind_01x_-5706_3412","ec_laihama_side_01_4656_-3726","ec_lost_pet_01_-5725_6734","ec_monument_-5848_3611","ec_mound_fence03_-5915_1427","ec_mudslide_-3903_8389","ec_orange_bus_stop_-2045_414","ec_overlypackedcar_lug_-2969_6613","ec_oversizedtireframe_-1207_-66","ec_oyster_farm01_-9298_3955","ec_paddleboat_-3123_-5943","ec_papermill_wall_-4143_7364","ec_pigeon_cages_-2405_1186","ec_resfac_blood01_-3974_-4113","ec_sandbar_stations_01_-5528_-5992","ec_sandbar_table_a_-6893_-271","ec_swamptour_01_cloth_-3904_1608","ec_tele_pole_art_02_-3752_2761","ec_telephonepoleart_02_-4550_932","ec_tower_stairwell_-5936_1446","ec_vegcovered_-3180_-4671"],{
   notes:["","","",""],
 });
 add(["leg_animal_coyote"],{
@@ -2009,7 +2011,7 @@ add(["safe_1799_-489"],{
   notes:["Near the till at Fin & Farm.","У кассы бара Fin & Farm.","在 Fin & Farm 酒吧收银台旁。","Junto a la caja del bar Fin & Farm."],
 });
 add(["og6_street-food-191"],{
-  notes:["Chacey’s counter in the arcade, near Burger Shot.","Прилавок Chacey’s в зале игровых автоматов рядом с Burger Shot.","在游戏厅内，靠近 Burger Shot 的 Chacey’s 柜台。","Mostrador de Chacey’s en el salón recreativo, cerca de Burger Shot."],
+  notes:["Chacey’s counter is on the ground floor of the arcade, near Burger Shot.","Прилавок Chacey’s на первом этаже в зале игровых автоматов, рядом с Burger Shot.","Chacey’s 柜台位于游戏厅一楼，靠近 Burger Shot。","El mostrador de Chacey’s está en la planta baja del salón recreativo, cerca de Burger Shot."],
 });
 add(["ec_carving_-6956_3521"],{
   names:["Carving on the lakeshore","Резьба на дереве у воды","湖边树上的刻痕","Talla en el árbol junto al agua"],
@@ -2212,5 +2214,141 @@ add(["og6_comics-007"],{
   names:["Special Friends Force","Special Friends Force","Special Friends Force","Special Friends Force"],
   notes:["On the magazine rack at the gas station, next to Legends of Ratface.","На журнальной стойке в магазине на заправке, рядом с Legends of Ratface.","在加油站商店的杂志架上，紧挨着 Legends of Ratface。","En el revistero de la gasolinera, junto a Legends of Ratface."],
 });
+add(["code_covgari_0502"],{
+  names:["Covgari · job safe","Covgari · сейф по заданию","Covgari · 任务保险箱","Covgari · caja del encargo"],
+  notes:["Inside the Covgari boutique in the Decor District.","Внутри бутика Covgari в районе Декор.","位于装饰区的 Covgari 精品店内。","Dentro de la boutique Covgari del Distrito de Decor."],
+  hints:["Enter 0502 for Yasmani’s Crowex watch job.","В задании Ясмани на часы Crowex введите 0502.","在亚斯马尼的 Crowex 手表任务中输入 0502。","Usa 0502 en el encargo del reloj Crowex de Yasmani."],
+});
+add(["v_0xb349f375_-622_-183"],{
+  hints:["The Fuego necklace is in the safe inside the store.","Ожерелье Fuego лежит в сейфе внутри магазина.","Fuego 项链在店内保险箱里。","El collar Fuego está en la caja fuerte de la tienda."],
+});
+add(["v_0x89602855_-307_2308"],{
+  hints:["Look for the safe inside the boutique during Yasmani’s watch job.","В задании Ясмани на часы ищите сейф внутри бутика.","执行亚斯马尼的手表任务时，在精品店里找保险箱。","Busca la caja fuerte dentro de la boutique durante el encargo del reloj de Yasmani."],
+});
+add(["code_vcpd_parking_5270"],{
+  names:["Crosstown police garage · Infernus","Полицейский паркинг Кросстауна · Infernus","克罗斯敦警局停车场 · Infernus","Aparcamiento policial de Crosstown · Infernus"],
+  notes:["At the Vice-Dale police garage in Crosstown, look for the stairwell door.","На полицейской парковке Вайс-Дейла в Кросстауне найдите дверь на лестницу.","在克罗斯敦的 Vice-Dale 警局停车场找到通往楼梯间的门。","En el aparcamiento policial de Vice-Dale en Crosstown, busca la puerta de las escaleras."],
+  hints:["Enter 5270 at the door to reach Randy’s Infernus.","Введите 5270 у двери, чтобы добраться до Infernus по заказу Рэнди.","在门口输入 5270，前往兰迪要的 Infernus。","Introduce 5270 en la puerta para llegar al Infernus que pide Randy."],
+});
+add(["ec_snapmatic_mural_sb_1_1451_1338"],{
+  names:["1010 mural · garage wall","Мурал 1010 · стена паркинга","1010 壁画 · 停车场外墙","Mural de 1010 · pared del aparcamiento"],
+  notes:["This pin marks the mural on the parking garage. Take the photo from the sidewalk on Barlow St.","Здесь отмечен рисунок на стене паркинга. Снимайте его с тротуара на Барлоу-стрит.","这里标记的是停车场外墙的壁画。请从 Barlow 街的人行道上拍照。","Este punto marca el mural del aparcamiento. Haz la foto desde la acera de Barlow St."],
+  hints:["Line up the pieces in Snapmatic. This is one of five murals in the 1010 and Grotti contest.","Совместите части рисунка в кадре Snapmatic. Это одна из пяти работ конкурса художника 1010 и Grotti.","用 Snapmatic 对齐图案。这是 1010 与 Grotti 比赛的五幅壁画之一。","Alinea las partes con Snapmatic. Es uno de los cinco murales del concurso de 1010 y Grotti."],
+});
+add(["og6_mural-001"],{
+  notes:["Stand on the sidewalk mark and point Snapmatic at the parking garage.","Встаньте на отметку на тротуаре и направьте камеру Snapmatic на паркинг.","站在人行道的标记上，用 Snapmatic 对准停车场。","Ponte en la marca de la acera y apunta al aparcamiento con Snapmatic."],
+});
+add(["v_0xa686a8f1_1963_-317"],{
+  names:["Acai Dreams · indoor bar","Acai Dreams · бар в помещении","Acai Dreams · 室内酒吧","Acai Dreams · bar interior"],
+  notes:["Look inside the building, away from the rooftop pool.","Ищите бар внутри здания, в стороне от бассейна на крыше.","酒吧在楼内，离屋顶泳池有一段距离。","Busca el bar dentro del edificio, apartado de la piscina de la azotea."],
+});
+add(["v_0xd613e97e_-1154_-1995"],{
+  names:["Peacock Bay · north rooftop bar","Пикок-Бэй · северный бар на крыше","孔雀湾 · 北侧屋顶酒吧","Peacock Bay · bar de la terraza norte"],
+  notes:["On the open terrace, by the bar counter.","На открытой террасе у барной стойки.","在露天平台的吧台旁。","En la terraza al aire libre, junto a la barra."],
+});
+add(["v_0xdcac365e_-2163_-772"],{
+  notes:["By the metro ticket machines. The platform has its own marker to the east.","У билетных автоматов метро. Платформа отмечена отдельно к востоку.","在地铁售票机旁。东边的站台另有标记。","Junto a las máquinas de billetes del metro. El andén tiene su propio marcador al este."],
+});
+add(["v_0x9d0866db_-2171_-700"],{
+  names:["VCIA · Manatee Parking West","Аэропорт Вайс-Сити · парковка Manatee, запад","VCIA · Manatee 停车场西区","VCIA · aparcamiento Manatee oeste"],
+  notes:["Use the lower level on the west side, by the parking meters.","Ищите нижний уровень с западной стороны у паркоматов.","在西侧下层的停车缴费机旁。","En el nivel inferior del lado oeste, junto a los parquímetros."],
+});
+add(["v_0x9d0866db_-2100_-700"],{
+  names:["VCIA · Manatee Parking East","Аэропорт Вайс-Сити · парковка Manatee, восток","VCIA · Manatee 停车场东区","VCIA · aparcamiento Manatee este"],
+  notes:["Use the lower level on the east side, by the parking meters.","Ищите нижний уровень с восточной стороны у паркоматов.","在东侧下层的停车缴费机旁。","En el nivel inferior del lado este, junto a los parquímetros."],
+});
+add(["ec_tiger_cage_rooftop_0_-720_1319"],{
+  notes:["On a rooftop in La Perla near I-97.","На крыше в Ла-Перле у трассы I-97.","在拉佩拉区靠近 I-97 的屋顶上。","En una azotea de La Perla cerca de la I-97."],
+});
+add(["ec_rooftops_pigeon_keep_-1108_95"],{
+  names:["Rooftop pigeon coops","Голубятня на крыше","屋顶鸽舍","Palomares en la azotea"],
+  notes:["Look on the roof near NW 3rd Ave in Little Cuba.","Ищите на крыше у NW 3rd Ave в Маленькой Кубе.","在小古巴 NW 3rd Ave 附近的屋顶上。","Busca en la azotea cerca de NW 3rd Ave en Little Cuba."],
+});
+add(["ec_fairyhouse01_-5437_6592"],{
+  notes:["Look along the forest path for the miniature houses.","Ищите маленькие домики у лесной тропы.","沿林间小径寻找迷你小屋。","Busca las casitas en miniatura junto al sendero del bosque."],
+});
+add(["ec_res_holdout_shed_-3189_3751"],{
+  names:["Backyard shed · Ambrosia","Сарай во дворе · Амброзия","安布罗西亚 · 后院棚屋","Cobertizo del patio · Ambrosia"],
+  notes:["Behind the house on the western edge of Ambrosia.","Во дворе дома на западной окраине Амброзии.","在安布罗西亚西郊的房子后面。","Detrás de la casa en el extremo oeste de Ambrosia."],
+});
+add(["ec_apple_farm_main_dtl_-5834_5270"],{
+  notes:["Look for the large barn in the middle of the apple orchard.","Ориентир — большой амбар посреди яблоневого сада.","寻找苹果园中央的大谷仓。","Busca el granero grande en medio del manzanal."],
+});
+add(["ec_sofaswing_-6459_3681"],{
+  notes:["The sofa hangs from ropes in front of the trailer near Tanglewood Ln.","Диван висит на верёвках перед трейлером у Tanglewood Ln.","沙发用绳子吊在 Tanglewood Ln 附近的拖车前。","El sofá cuelga de unas cuerdas delante de la caravana cerca de Tanglewood Ln."],
+});
+add(["ec_house_47_01_cloth_-3208_4077"],{
+  names:["Spaceship house · yard","Дом с космическим кораблём · двор","飞船之家 · 院子","Casa de la nave · patio"],
+  notes:["Look for a model spaceship on the roof and a satellite dish in Ambrosia.","В Амброзии ищите дом с макетом космического корабля на крыше и спутниковой тарелкой.","在安布罗西亚寻找屋顶有飞船模型和卫星天线的房子。","En Ambrosia, busca la casa con una maqueta de nave en el tejado y una antena parabólica."],
+});
+add(["ec_bareknuckle_fight_01_-3063_4026"],{
+  names:["Makeshift boxing ring · Ambrosia","Самодельный ринг · Амброзия","安布罗西亚 · 简易拳击台","Ring improvisado · Ambrosia"],
+  notes:["About 30 m from Birch St.","Примерно в 30 м от Birch St.","离 Birch St 约 30 米。","A unos 30 m de Birch St."],
+});
+add(["ec_abandoned_car_ufo01_-4374_-2447"],{
+  names:["Abandoned car","Брошенный автомобиль","废弃汽车","Coche abandonado"],
+  notes:["The marker points to the car. A UFO sighting here is unconfirmed.","Метка указывает на машину. Появление НЛО здесь не подтверждено.","标记指向汽车。尚未证实此处会出现飞碟。","El marcador indica el coche. No se ha confirmado ningún ovni aquí."],
+});
+add(["ec_backyard_wrestling_l_-2824_-3345"],{
+  notes:["Turn off Grisette Ave in Hamlet and look for the B.A.M. sign in the yard.","В Гамлете сверните с Grisette Ave во двор с вывеской B.A.M.","在哈姆雷特从 Grisette Ave 转入有 B.A.M. 招牌的院子。","En Hamlet, sal de Grisette Ave y busca el cartel de B.A.M. en el patio."],
+});
+add(["ec_christmas_dog_house_-2788_-6145"],{
+  names:["Christmas house","Дом с рождественскими украшениями","圣诞装饰屋","Casa de Navidad"],
+  notes:["Look for Santa and a snowman outside the house on Sunset Dr.","На Sunset Dr ищите Санту и снеговика перед домом.","在 Sunset Dr 寻找门前有圣诞老人和雪人的房子。","Busca a Papá Noel y un muñeco de nieve delante de la casa en Sunset Dr."],
+});
+add(["ec_islands_camp_-4813_-4239"],{
+  names:["Island camp on stilts","Лагерь на сваях","岛上高脚营地","Campamento sobre pilotes"],
+  notes:["Take a boat to the Y-shaped island in Wetman Bay.","Доберитесь на лодке до Y-образного острова в заливе Уэтман.","乘船前往 Wetman 湾的 Y 形岛屿。","Ve en barco a la isla en forma de Y en la bahía de Wetman."],
+});
+add(["ec_hunters01_-4129_-4843"],{
+  names:["Shore near the dead sharks","Берег у мёртвых акул","死鲨附近的海岸","Orilla junto a los tiburones muertos"],
+  notes:["Look for the boat on the shore. The scan is around 12 m away.","Ищите лодку на берегу. Точка сканирования примерно в 12 м отсюда.","在岸边找船。扫描点离这里约 12 米。","Busca la barca en la orilla. El punto de escaneo está a unos 12 m."],
+});
+add(["og6_easter-egg-123"],{
+  notes:["Check the note by the victim in the yard near the wall marked White Wash.","Обойдите дом и осмотрите записку у жертвы рядом со стеной с надписью White Wash.","到屋后院子，在写着 White Wash 的墙边查看受害者旁的字条。","Examina la nota junto a la víctima en el patio, al lado de la pared que dice White Wash."],
+});
+add(["og6_easter-egg-124"],{
+  notes:["Look for a lawn mower in the garage. The note is to the left of the entrance.","Найдите газонокосилку в гараже. Записка лежит слева у входа.","在车库里找到割草机。字条在入口左边。","Busca el cortacésped en el garaje. La nota está a la izquierda de la entrada."],
+});
+add(["og6_easter-egg-125"],{
+  notes:["Check the note by the pool near the words Filthy Fornicator on the tiles.","У бассейна найдите надпись Filthy Fornicator на плитке и осмотрите записку рядом.","在泳池边找到瓷砖上的 Filthy Fornicator 字样，查看旁边的字条。","Busca Filthy Fornicator en las baldosas junto a la piscina y examina la nota."],
+});
+add(["og6_luxury-watch-048"],{
+  names:["B&G Ark Royal Ashore · low wall","B&G Ark Royal Ashore · за низкой стеной","B&G Ark Royal Ashore · 矮墙后","B&G Ark Royal Ashore · muro bajo"],
+});
+add(["og6_luxury-watch-049"],{
+  names:["B&G Ark Royal Ashore · beach bushes","B&G Ark Royal Ashore · кусты на пляже","B&G Ark Royal Ashore · 海滩灌木丛","B&G Ark Royal Ashore · arbustos de la playa"],
+});
+// Navigation only. Opening a related location never completes a task.
+function connect(a,b,toB,toA){
+  for(const [id,target,label] of [[a,b,toB],[b,a,toA]]){
+    const text=rows.get(id);
+    rows.set(id,{...text,links:[...(text?.links||[]),[target,label]]});
+  }
+}
+connect("ec_snapmatic_mural_sb_1_1451_1338","og6_mural-001","Show photo spot|Показать место съёмки|查看拍摄位置|Ver punto de la foto","Show mural wall|Показать стену с муралом|查看壁画墙|Ver pared del mural");
+connect("miss_cap3_pete_plane","miss_cap3_pete_rifle","Show Pete’s KZ-59|Показать KZ-59 Пита|查看皮特的 KZ-59|Ver el KZ-59 de Pete","Show mission start|Показать начало задания|查看任务起点|Ver inicio de la misión");
+connect("code_vcpd_parking_5270","og6_vehicle-request-011","Show Infernus|Показать Infernus|查看 Infernus|Ver Infernus","Show police garage|Показать полицейский паркинг|查看警局停车场|Ver aparcamiento policial");
+for(const [shop,code,safe] of [
+  ["v_0xb349f375_-622_-183","code_icegem_2532","og6_safe-149"],
+  ["v_0x89602855_-307_2308","code_covgari_0502","og6_safe-156"],
+]){
+  connect(shop,code,"Show job safe|Показать сейф по заданию|查看任务保险箱|Ver caja del encargo","Show store|Показать магазин|查看商店|Ver tienda");
+  connect(safe,code,"Show job code|Показать код по заданию|查看任务密码|Ver código del encargo","Show safe marker|Показать метку сейфа|查看保险箱标记|Ver marcador de la caja");
+}
+for(const [site,scan] of [
+  ["ec_fairyhouse01_-5437_6592","og6_waink-curiosity-009"],
+  ["ec_res_holdout_shed_-3189_3751","og6_waink-curiosity-014"],
+  ["ec_apple_farm_main_dtl_-5834_5270","og6_waink-landmark-010"],
+  ["ec_kudzu_house_02_vault_-4083_2037","og6_waink-curiosity-017"],
+  ["ec_house_47_01_cloth_-3208_4077","og6_waink-curiosity-012"],
+  ["ec_christmas_dog_house_-2788_-6145","og6_waink-curiosity-031"],
+  ["ec_drugisland_banner_do_-7973_-520","og6_waink-landmark-023"],
+  ["ec_islands_camp_-4813_-4239","og6_waink-curiosity-025"],
+  ["ec_hunters01_-4129_-4843","og6_waink-curiosity-027"],
+  ["ec_driftwood_tent_-5910_-6159","og6_waink-curiosity-032"],
+]){
+  connect(site,scan,"Show nearby WAiNK scan|Показать скан WAiNK рядом|查看附近的 WAiNK 扫描点|Ver escaneo de WAiNK cercano","Show nearby landmark|Показать ориентир рядом|查看附近的地标|Ver lugar cercano");
+}
 export function reviewedText(id){return rows.get(id)}
 export function reviewedIds(){return rows.keys()}
