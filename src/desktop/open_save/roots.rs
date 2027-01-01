@@ -17,7 +17,12 @@ const LAYOUTS: &[&str] = &[
     "d3d12/data",
     "game/data",
 ];
-static CACHE: Mutex<Option<(Instant, Vec<Root>)>> = Mutex::new(None);
+struct CachedRoots {
+    when: Instant,
+    active_install: Option<PathBuf>,
+    roots: Vec<Root>,
+}
+static CACHE: Mutex<Option<CachedRoots>> = Mutex::new(None);
 
 fn leaf(path: &Path) -> &str {
     path.file_name().and_then(|s| s.to_str()).unwrap_or("")
@@ -48,12 +53,14 @@ impl Root {
         if leaf(base).eq_ignore_ascii_case("data") {
             base = base.parent().unwrap_or(base)
         }
-        if ["d3d12", "game", "runner"].contains(&leaf(base).to_ascii_lowercase().as_str()) {
+        if ["d3d12", "game", "runner", "native"].contains(&leaf(base).to_ascii_lowercase().as_str())
+        {
             base = base.parent().unwrap_or(base)
         }
         let name = match leaf(base).to_ascii_lowercase().as_str() {
             "app.skuza.vodka" | "vodka" => "VODKA",
             "app.vglalala.vodka-rdna" => "VODKA RDNA",
+            "app.tequila.launcher" => "Tequila",
             "victory" => "VIctory / FoxHound",
             "larp" => "Larp",
             "darner" => "Darner",
@@ -102,7 +109,8 @@ impl Search {
     }
     fn configured(&mut self, dir: &Path) {
         self.install(dir);
-        if ["bin", "runner", "d3d12", "launcher", "game"]
+        self.data(&dir.join("Native/data"));
+        if ["bin", "runner", "d3d12", "launcher", "game", "native"]
             .contains(&leaf(dir).to_ascii_lowercase().as_str())
         {
             if let Some(parent) = dir.parent() {
@@ -218,7 +226,7 @@ impl Search {
     }
 }
 #[cfg(windows)]
-fn drives() -> Vec<PathBuf> {
+pub(crate) fn drives() -> Vec<PathBuf> {
     use windows_sys::Win32::Storage::FileSystem::{GetDriveTypeW, GetLogicalDrives};
     // SAFETY: GetLogicalDrives takes no arguments. Each root is NUL-terminated.
     let mask = unsafe { GetLogicalDrives() };
@@ -235,19 +243,49 @@ fn drives() -> Vec<PathBuf> {
         .collect()
 }
 #[cfg(not(windows))]
-fn drives() -> Vec<PathBuf> {
+pub(crate) fn drives() -> Vec<PathBuf> {
     Vec::new()
 }
 
 pub(super) fn discover(refresh: bool) -> Vec<Root> {
     let mut cache = CACHE.lock().unwrap_or_else(|e| e.into_inner());
+    let active = ACTIVE_INSTALL
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .clone();
+    discover_with(&mut cache, refresh, active, configured_sources)
+}
+
+fn discover_with(
+    cache: &mut Option<CachedRoots>,
+    refresh: bool,
+    active: Option<PathBuf>,
+    sources: impl FnOnce() -> Search,
+) -> Vec<Root> {
     if !refresh {
-        if let Some((when, roots)) = &*cache {
-            if when.elapsed() < Duration::from_secs(300) {
-                return roots.clone();
+        if let Some(previous) = cache.as_ref() {
+            if previous.active_install == active
+                && previous.when.elapsed() < Duration::from_secs(300)
+            {
+                return previous.roots.clone();
             }
         }
     }
+    // Preserve all configured roots and their existing slot IDs, including
+    // legacy VODKA links. A new runner never changes a watched slot.
+    let mut search = sources();
+    if let Some(dir) = &active {
+        search.configured(dir);
+    }
+    *cache = Some(CachedRoots {
+        when: Instant::now(),
+        active_install: active,
+        roots: search.0.clone(),
+    });
+    search.0
+}
+
+fn configured_sources() -> Search {
     let mut search = Search::default();
     let var = |name: &str| env::var_os(name).map(PathBuf::from);
     search.app_data(var("APPDATA").as_deref(), var("LOCALAPPDATA").as_deref());
@@ -280,8 +318,7 @@ pub(super) fn discover(refresh: bool) -> Vec<Root> {
     for dir in folders() {
         search.add(dir)
     }
-    *cache = Some((Instant::now(), search.0.clone()));
-    search.0
+    search
 }
 
 fn registry() -> PathBuf {

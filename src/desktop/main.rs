@@ -1,6 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod tracker;
+mod launcher;
 mod pause_map;
 use base64::Engine;
 use serde::{Deserialize, Serialize};
@@ -112,7 +113,7 @@ fn lua_quote(s: &str) -> String {
 
 // Escribe leonida_phone_sync.luau (VISE lo recarga solo) con los encontrados y el idioma.
 fn write_phone_sync(app_data_dir: &Path, scripts_dir: &Path) {
-    if preview() {return;}
+    if preview() || !scripts_dir.is_absolute() {return;}
     if !scripts_dir.join("leonida_phone.luau").is_file() {
         return;
     }
@@ -267,6 +268,7 @@ fn file_contains_ci(p: &Path, needle: &str) -> bool {
 
 // VISE: vise_core.dll, o su cargador xinput1_4.dll.
 fn detect_vise_loader(dir: &Path) -> bool {
+    if !dir.is_absolute() { return false; }
     dir.join("vise_core.dll").is_file() || file_contains_ci(&dir.join("xinput1_4.dll"), "vise")
 }
 
@@ -279,18 +281,19 @@ fn detect_scripthook(dir: &Path) -> bool {
             .any(|f| file_contains_ci(&dir.join(f), "scripthook"))
 }
 
-// El .exe para jugar: el que eligió el usuario, o vodka.exe / larp.exe de la carpeta del juego.
+// The launch button uses only an explicit choice or a known entry point.
 fn resolve_game_exe(app_data_dir: &Path, dir: &Path) -> Option<PathBuf> {
     let cfg = load_config(app_data_dir);
     if !cfg.game_exe.trim().is_empty() {
         let p = PathBuf::from(cfg.game_exe.trim());
-        if p.is_file() {
+        if p.is_absolute() && p.is_file() {
             return Some(p);
         }
     }
+    if !dir.is_absolute() { return None; }
     for base in [Some(dir), dir.parent()] {
         let Some(b) = base else { continue };
-        for name in ["vodka.exe", "larp.exe"] {
+        for name in ["tequila-launcher.exe", "tequila.exe", "vodka.exe", "larp.exe"] {
             let p = b.join(name);
             if p.is_file() {
                 return Some(p);
@@ -303,6 +306,7 @@ fn resolve_game_exe(app_data_dir: &Path, dir: &Path) -> Option<PathBuf> {
 #[derive(Clone, Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 struct ModStatus {
+    runner: String,
     vise_dir: String,
     vise_found: bool,
     scripts_dir_exists: bool,
@@ -359,7 +363,7 @@ struct FloatState {
 struct SharedApp {
     live_state: Mutex<LiveState>,
     actions: Mutex<tracker::Actions>,
-    vise_dir: Mutex<PathBuf>,
+    source: Mutex<launcher::Source>,
     watcher_reset: Mutex<bool>,
     data_dir: PathBuf,
     app_data_dir: PathBuf,
@@ -430,44 +434,10 @@ fn resolve_data_dir() -> PathBuf {
     exe_dir.join("data")
 }
 
-fn detect_default_vise_dir(app_data_dir: &Path) -> PathBuf {
-    let cfg_path = app_data_dir.join("config.json");
-    if let Ok(raw) = fs::read_to_string(&cfg_path) {
-        if let Ok(cfg) = serde_json::from_str::<AppConfig>(&raw) {
-            if !cfg.vise_dir.trim().is_empty() {
-                return PathBuf::from(cfg.vise_dir);
-            }
-        }
-    }
-
-    let candidates = [
-        r"E:\Vodka",
-        r"C:\Games\GTA\vodka-win64",
-        r"D:\Games\GTA\vodka-win64",
-        r"E:\Games\GTA\vodka-win64",
-        r"C:\Games\GTA VI\vodka-win64",
-    ];
-    for c in candidates {
-        let p = PathBuf::from(c);
-        if p.is_dir() {
-            return p;
-        }
-    }
-    PathBuf::from(r"C:\Games\GTA\vodka-win64")
-}
-
 fn save_vise_dir(app_data_dir: &Path, dir: &Path) {
     let mut cfg = load_config(app_data_dir);
     cfg.vise_dir = dir.to_string_lossy().to_string();
     save_config(app_data_dir, &cfg);
-}
-
-fn is_vise_folder(dir: &Path) -> bool {
-    dir.is_dir()
-        && (dir.join("vise_core.dll").is_file()
-            || dir.join("vise.ini").is_file()
-            || dir.join("vodka.exe").is_file()
-            || dir.join("scripts").is_dir())
 }
 
 fn check_watch_enabled(dir: &Path) -> bool {
@@ -528,9 +498,10 @@ fn ensure_watch_enabled(dir: &Path) -> Result<(), String> {
 }
 
 fn compute_mod_status(shared: &SharedApp, message: Option<String>) -> ModStatus {
-    let dir = shared.vise_dir.lock().unwrap().clone();
+    let source = shared.source.lock().unwrap().clone();
+    let dir = source.dir;
     let live = shared.live_state.lock().unwrap().live;
-    let vise_found = is_vise_folder(&dir);
+    let vise_found = detect_vise_loader(&dir);
     let scripts_dir = dir.join("scripts");
     let tracker_path = scripts_dir.join("leonida_tracker.luau");
     let mod_installed = tracker_path.is_file();
@@ -543,6 +514,7 @@ fn compute_mod_status(shared: &SharedApp, message: Option<String>) -> ModStatus 
     let watch_enabled = check_watch_enabled(&dir);
 
     ModStatus {
+        runner: source.runner.map(|r| r.name()).unwrap_or_default(),
         vise_dir: dir.to_string_lossy().to_string(),
         vise_found,
         scripts_dir_exists: scripts_dir.is_dir(),
@@ -552,7 +524,7 @@ fn compute_mod_status(shared: &SharedApp, message: Option<String>) -> ModStatus 
         live,
         data_dir: shared.data_dir.to_string_lossy().to_string(),
         message,
-        vise_loader: detect_vise_loader(&dir),
+        vise_loader: vise_found,
         scripthook: detect_scripthook(&dir),
         game_exe: resolve_game_exe(&shared.app_data_dir, &dir)
             .map(|p| p.to_string_lossy().to_string())
@@ -808,6 +780,7 @@ fn read_vise_chunk(
 
 fn start_vise_watcher(app_handle: tauri::AppHandle, shared: Arc<SharedApp>) {
     std::thread::spawn(move || {
+        let mut revision = 0;
         let mut log_offset: Option<u64> = None;
         let mut partial_line = String::new();
         let mut speed_kmh: f64 = 0.0;
@@ -816,9 +789,11 @@ fn start_vise_watcher(app_handle: tauri::AppHandle, shared: Arc<SharedApp>) {
         loop {
             std::thread::sleep(Duration::from_millis(60));
 
+            let source = shared.source.lock().unwrap();
             {
                 let mut rst = shared.watcher_reset.lock().unwrap();
-                if *rst {
+                if *rst || revision != source.revision {
+                    revision = source.revision;
                     *rst = false;
                     shared.actions.lock().unwrap().clear();
                     *shared.live_state.lock().unwrap() = LiveState::default();
@@ -830,13 +805,15 @@ fn start_vise_watcher(app_handle: tauri::AppHandle, shared: Arc<SharedApp>) {
                 }
             }
 
-            let vise_log = shared.vise_dir.lock().unwrap().join("vise.log");
+            if !source.dir.is_absolute() { continue; }
+            let vise_log = source.dir.join("vise.log");
             let now = now_ms();
             // VISE can keep logging unrelated messages while GPS is paused.
             {
                 let mut st = shared.live_state.lock().unwrap();
                 if st.live && now.saturating_sub(st.updated_at) > 2500 {
                     st.live = false;
+                    let _ = app_handle.emit("vm-launcher-changed", ());
                     st.speed_kmh = 0.0;
                     speed_kmh = 0.0;
                     let snap = st.clone();
@@ -851,6 +828,7 @@ fn start_vise_watcher(app_handle: tauri::AppHandle, shared: Arc<SharedApp>) {
                     let mut st = shared.live_state.lock().unwrap();
                     if st.log_found || st.live {
                         st.log_found = false;
+                        if st.live { let _ = app_handle.emit("vm-launcher-changed", ()); }
                         st.live = false;
                         st.log_path = vise_log.to_string_lossy().to_string();
                         let snap = st.clone();
@@ -982,6 +960,7 @@ fn start_vise_watcher(app_handle: tauri::AppHandle, shared: Arc<SharedApp>) {
 
                     let deg = ((360.0 - h.to_degrees()) % 360.0 + 360.0) % 360.0;
                     st.has_pos = true;
+                    if is_fresh && !st.live { let _ = app_handle.emit("vm-launcher-changed", ()); }
                     st.live = is_fresh;
                     st.x = round2(x);
                     st.y = round2(y);
@@ -1020,6 +999,7 @@ fn set_waypoint(
     live_only: Option<bool>,
 ) -> WaypointResult {
     if preview() {return WaypointResult {ok:false,seq:None,mode:None,live:false,error:Some("Preview".into())};}
+    let source = state.source.lock().unwrap();
     let is_clear = clear.unwrap_or(false);
     let (live, updated_at) = {
         let gps = state.live_state.lock().unwrap();
@@ -1028,8 +1008,8 @@ fn set_waypoint(
     if live_only == Some(true) && (!live || now_ms().saturating_sub(updated_at) > 2500) {
         return WaypointResult { ok:false, seq:None, mode:None, live:false, error:Some("GPS offline".into()) };
     }
-    let scripts_dir = state.vise_dir.lock().unwrap().join("scripts");
-    if !scripts_dir.is_dir() {
+    let scripts_dir = source.dir.join("scripts");
+    if !scripts_dir.is_absolute() || !scripts_dir.is_dir() {
         return WaypointResult {
             ok: false,
             seq: None,
@@ -1098,15 +1078,15 @@ fn get_mod_status(state: State<'_, Arc<SharedApp>>) -> ModStatus {
 
 #[tauri::command]
 fn pick_vise_folder(state: State<'_, Arc<SharedApp>>) -> ModStatus {
-    let cur = state.vise_dir.lock().unwrap().clone();
-    let mut dlg = rfd::FileDialog::new().set_title("Elegí la carpeta de VISE / GTA VI (ej. vodka-win64)");
+    let cur = state.source.lock().unwrap().dir.clone();
+    let mut dlg = rfd::FileDialog::new().set_title("VISE / GTA VI");
     if cur.is_dir() {
         dlg = dlg.set_directory(&cur);
     }
     if let Some(chosen) = dlg.pick_folder() {
-        *state.vise_dir.lock().unwrap() = chosen.clone();
-        save_vise_dir(&state.app_data_dir, &chosen);
-        *state.watcher_reset.lock().unwrap() = true;
+        let dir = launcher::near(&chosen).unwrap_or(chosen);
+        save_vise_dir(&state.app_data_dir, &dir);
+        state.source.lock().unwrap().select(&state, dir, None);
         return compute_mod_status(&state, Some("Carpeta actualizada.".to_string()));
     }
     compute_mod_status(&state, None)
@@ -1114,16 +1094,20 @@ fn pick_vise_folder(state: State<'_, Arc<SharedApp>>) -> ModStatus {
 
 #[tauri::command]
 fn pick_game_exe(state: State<'_, Arc<SharedApp>>) -> ModStatus {
-    let dir = state.vise_dir.lock().unwrap().clone();
+    let dir = state.source.lock().unwrap().dir.clone();
     let mut dlg = rfd::FileDialog::new()
-        .set_title("Elegí el .exe de GTA VI o el launcher del port")
-        .add_filter("Programa (.exe)", &["exe"]);
+        .set_title("GTA VI · .exe")
+        .add_filter("Windows (.exe)", &["exe"]);
     if dir.is_dir() {
         dlg = dlg.set_directory(&dir);
     }
     if let Some(chosen) = dlg.pick_file() {
         let mut cfg = load_config(&state.app_data_dir);
         cfg.game_exe = chosen.to_string_lossy().to_string();
+        if let Some(folder) = launcher::for_exe(&chosen) {
+            cfg.vise_dir = folder.to_string_lossy().into_owned();
+            state.source.lock().unwrap().select(&state, folder, None);
+        }
         save_config(&state.app_data_dir, &cfg);
         return compute_mod_status(&state, Some("Listo: ese .exe se abre con el botón Jugar.".to_string()));
     }
@@ -1132,7 +1116,7 @@ fn pick_game_exe(state: State<'_, Arc<SharedApp>>) -> ModStatus {
 
 #[tauri::command]
 fn launch_game(state: State<'_, Arc<SharedApp>>) -> Result<String, String> {
-    let dir = state.vise_dir.lock().unwrap().clone();
+    let dir = state.source.lock().unwrap().dir.clone();
     let exe = resolve_game_exe(&state.app_data_dir, &dir)
         .ok_or_else(|| "No encontré el .exe del juego. Elegilo con «Elegir .exe».".to_string())?;
     let cwd = exe.parent().map(|p| p.to_path_buf()).unwrap_or(dir);
@@ -1144,17 +1128,20 @@ fn launch_game(state: State<'_, Arc<SharedApp>>) -> Result<String, String> {
 }
 
 #[tauri::command]
-fn install_mod(state: State<'_, Arc<SharedApp>>) -> Result<ModStatus, String> {
+fn install_mod(state: State<'_, Arc<SharedApp>>, expected_dir: String) -> Result<ModStatus, String> {
     if preview(){return Err("Preview".into())}
-    let dir = state.vise_dir.lock().unwrap().clone();
-    vault::install(&dir)?;
+    let source = state.source.lock().unwrap();
+    if source.dir != Path::new(&expected_dir) { return Err("launcher_changed".into()); }
+    vault::install(&source.dir)?;
+    drop(source);
     *state.watcher_reset.lock().unwrap() = true;
     Ok(compute_mod_status(&state, None))
 }
 
 #[tauri::command]
 fn uninstall_mod(state: State<'_, Arc<SharedApp>>) -> Result<ModStatus, String> {
-    let dir = state.vise_dir.lock().unwrap().clone();
+    let dir = state.source.lock().unwrap().dir.clone();
+    if !dir.is_absolute() {return Err("VISE".into())}
     let scripts_dir = dir.join("scripts");
     if preview(){return Err("Preview".into())}
     for (i,(name,_)) in vault::SCRIPTS.iter().enumerate() {
@@ -1177,10 +1164,10 @@ fn uninstall_mod(state: State<'_, Arc<SharedApp>>) -> Result<ModStatus, String> 
 
 #[tauri::command]
 fn install_phone_mod(state: State<'_, Arc<SharedApp>>) -> Result<ModStatus, String> {
-    let dir = state.vise_dir.lock().unwrap().clone();
+    let dir = state.source.lock().unwrap().dir.clone();
     if !dir.is_dir() {
         return Err(format!(
-            "La carpeta no existe: {}. Elegí la carpeta correcta de VISE (vodka-win64).",
+            "La carpeta no existe: {}. Elegí la carpeta correcta de VISE.",
             dir.display()
         ));
     }
@@ -1199,7 +1186,8 @@ fn install_phone_mod(state: State<'_, Arc<SharedApp>>) -> Result<ModStatus, Stri
 
 #[tauri::command]
 fn uninstall_phone_mod(state: State<'_, Arc<SharedApp>>) -> Result<ModStatus, String> {
-    let dir = state.vise_dir.lock().unwrap().clone();
+    let dir = state.source.lock().unwrap().dir.clone();
+    if !dir.is_absolute() {return Err("VISE".into())}
     let scripts_dir = dir.join("scripts");
     for name in ["leonida_phone.luau", "leonida_phone_sync.luau"] {
         let p = scripts_dir.join(name);
@@ -1234,7 +1222,7 @@ fn load_progress(state: State<'_, Arc<SharedApp>>) -> Option<String> {
 fn save_progress(state: State<'_, Arc<SharedApp>>, json: String) -> Result<(), String> {
     let _write = state.progress_lock.lock().unwrap();
     vault::save(&state.app_data_dir, &json)?;
-    let scripts_dir = state.vise_dir.lock().unwrap().join("scripts");
+    let scripts_dir = state.source.lock().unwrap().dir.join("scripts");
     write_phone_sync(&state.app_data_dir, &scripts_dir);
     Ok(())
 }
@@ -1666,8 +1654,9 @@ fn is_marker_preview() -> bool { preview() }
 // must never be consumed as an automatic update for the current playthrough.
 #[tauri::command]
 fn last_vise_stats(state: State<'_, Arc<SharedApp>>) -> Result<String, String> {
-    let path = state.vise_dir.lock().map_err(|_| "busy")?
+    let path = state.source.lock().map_err(|_| "busy")?.dir
         .join("scripts").join(".data").join("leonida_stats.json");
+    if !path.is_absolute() { return Err("missing".into()); }
     let mut text = String::new();
     fs::File::open(path).and_then(|f| f.take(1_000_001).read_to_string(&mut text))
         .map_err(|_| "missing")?;
@@ -1685,13 +1674,13 @@ fn main() {
     let app_data_dir = resolve_app_data_dir();
     let data_dir = resolve_data_dir();
     let _ = fs::create_dir_all(&app_data_dir);
-    let default_vise = detect_default_vise_dir(&app_data_dir);
+    let source = launcher::Source::initial(&app_data_dir);
     let host_cfg = load_host_config(&app_data_dir);
 
     let shared = Arc::new(SharedApp {
         live_state: Mutex::new(LiveState::default()),
         actions: Mutex::new(tracker::Actions::default()),
-        vise_dir: Mutex::new(default_vise),
+        source: Mutex::new(source),
         watcher_reset: Mutex::new(false),
         data_dir: data_dir.clone(),
         app_data_dir,
@@ -1744,7 +1733,7 @@ fn main() {
         })
         .setup(move |app| {
             // Sync only when the optional phone is installed. Leave script changes to the installer.
-            let scripts_dir = shared_for_setup.vise_dir.lock().unwrap().join("scripts");
+            let scripts_dir = shared_for_setup.source.lock().unwrap().dir.join("scripts");
             write_phone_sync(&shared_for_setup.app_data_dir, &scripts_dir);
             start_vise_watcher(app.handle().clone(), shared_for_setup.clone());
             if !preview() { pause_map::watch(app.handle().clone(), shared_for_setup.clone()); }

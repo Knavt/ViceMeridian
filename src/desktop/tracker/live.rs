@@ -12,25 +12,21 @@ use std::path::{Path, PathBuf};
 use std::ptr;
 use std::time::{Duration, Instant, SystemTime};
 use windows_sys::Win32::Foundation::{
-    CloseHandle, GetLastError, ERROR_ACCESS_DENIED, FILETIME, HANDLE, INVALID_HANDLE_VALUE,
+    CloseHandle, GetLastError, ERROR_ACCESS_DENIED, HANDLE, INVALID_HANDLE_VALUE,
     STILL_ACTIVE,
 };
 use windows_sys::Win32::System::Diagnostics::Debug::ReadProcessMemory;
-use windows_sys::Win32::System::Diagnostics::ToolHelp::{
-    CreateToolhelp32Snapshot, Process32FirstW, Process32NextW, PROCESSENTRY32W, TH32CS_SNAPPROCESS,
-};
+use crate::launcher::{process_start_time, query_process_path, Runner};
 use windows_sys::Win32::System::Memory::{
     VirtualQueryEx, MEMORY_BASIC_INFORMATION, MEM_COMMIT, PAGE_EXECUTE_READ,
     PAGE_EXECUTE_READWRITE, PAGE_EXECUTE_WRITECOPY, PAGE_GUARD, PAGE_NOACCESS, PAGE_READONLY,
     PAGE_READWRITE, PAGE_WRITECOPY,
 };
 use windows_sys::Win32::System::Threading::{
-    GetExitCodeProcess, GetProcessTimes, OpenProcess, QueryFullProcessImageNameW,
+    GetExitCodeProcess, OpenProcess,
     PROCESS_QUERY_INFORMATION, PROCESS_QUERY_LIMITED_INFORMATION, PROCESS_VM_READ,
 };
 
-/// Supported runner executables (VODKA and upstream LarpCity).
-const TARGET_EXES: &[&str] = &["vodka.exe", "larp.exe"];
 /// GTA VI Xbox Series build 1.0.2.1 BLAKE3 prefix & PE header fingerprints.
 const BUILD_1_0_2_1_PREFIX: &str = "b99f876b74d4a77f";
 const BUILD_1_0_2_1_COFF_TIMESTAMP: u32 = 0x6AF7_83D4;
@@ -115,8 +111,6 @@ pub struct LiveTracker {
     proc_handle: HANDLE,
     pid: u32,
     exe_name: String,
-    /// Optional exact runner process name override (for GTA VI forks).
-    watch_exe: Option<String>,
     game_base: usize,
     title_id: String,
     larp_root: Option<PathBuf>,
@@ -169,24 +163,12 @@ impl Drop for LiveTracker {
 }
 
 impl LiveTracker {
-    pub fn with_watch_exe(watch_exe: Option<String>) -> Self {
-        let mut tracker = Self::new();
-        tracker.set_watch_exe(watch_exe);
-        tracker
-    }
-
-    /// Override the runner process name to watch (None keeps vodka.exe / larp.exe).
-    pub fn set_watch_exe(&mut self, watch_exe: Option<String>) {
-        self.watch_exe = normalize_watch_exe(watch_exe.as_deref());
-    }
-
     pub fn new() -> Self {
         let default_root = None;
         Self {
             proc_handle: ptr::null_mut(),
             pid: 0,
             exe_name: String::new(),
-            watch_exe: None,
             game_base: 0,
             title_id: "7952987A".into(),
             larp_root: default_root,
@@ -255,13 +237,13 @@ impl LiveTracker {
 
     /// Poll live player position (every call) and latest save header (every 3s).
     /// Returns `true` if any visible live/save state changed and the UI should repaint.
-    pub fn poll(&mut self) -> bool {
+    pub fn poll(&mut self, candidates: &[Runner]) -> bool {
         self.snapshot_read = false;
         self.snapshot_baseline = false;
         let mut changed = false;
         let now = Instant::now();
 
-        // 1. Live larp.exe telemetry
+        // Check only candidates identified by the local launcher resolver.
         if self.proc_handle.is_null() {
             if self
                 .last_proc_scan
@@ -269,7 +251,10 @@ impl LiveTracker {
             {
                 self.last_proc_scan = Some(now);
                 let prev_denied = self.access_denied;
-                if self.try_attach() || self.access_denied != prev_denied {
+                self.access_denied = false;
+                if candidates.iter().any(|p| self.try_attach(p))
+                    || self.access_denied != prev_denied
+                {
                     changed = true;
                 }
             }
@@ -349,11 +334,12 @@ impl LiveTracker {
         }
         changed
     }
-    fn try_attach(&mut self) -> bool {
-        let Some((pid, exe_name)) = find_game_process(self.watch_exe.as_deref()) else {
-            self.access_denied = false;
-            return false;
-        };
+    pub fn pid(&self) -> u32 {
+        self.pid
+    }
+
+    fn try_attach(&mut self, candidate: &Runner) -> bool {
+        let pid = candidate.pid;
         let handle = unsafe {
             let h = OpenProcess(PROCESS_VM_READ | PROCESS_QUERY_INFORMATION, 0, pid);
             if h.is_null() || h == INVALID_HANDLE_VALUE {
@@ -363,15 +349,17 @@ impl LiveTracker {
             }
         };
         if handle.is_null() || handle == INVALID_HANDLE_VALUE {
-            self.access_denied = unsafe { GetLastError() } == ERROR_ACCESS_DENIED;
+            self.access_denied |= unsafe { GetLastError() } == ERROR_ACCESS_DENIED;
             return false;
         }
-        self.access_denied = false;
-        let exe_path = query_process_path(handle);
-        let root = exe_path
-            .as_deref()
-            .and_then(resolve_root_from_exe)
-            .or_else(|| self.larp_root.clone());
+        // The process may have exited and Windows may already have reused its PID.
+        if query_process_path(handle).as_ref() != Some(&candidate.exe)
+            || process_start_time(handle) != Some(candidate.started)
+        {
+            unsafe { CloseHandle(handle) };
+            return false;
+        }
+        let root = resolve_root_from_exe(&candidate.exe).or_else(|| Some(candidate.dir.clone()));
 
         // 1. Try LarpCity's logs/play.log first, but verify the logged base against live memory
         //    so a stale log from an earlier run never pins a dead address.
@@ -395,14 +383,15 @@ impl LiveTracker {
 
         self.proc_handle = handle;
         self.pid = pid;
-        self.exe_name = exe_name;
+        self.access_denied = false;
+        self.exe_name = candidate.name();
         self.game_base = mapped_base;
         self.title_id = title_id;
         if let Some(r) = root {
             self.larp_root = Some(r);
         }
         self.game_running = true;
-        self.session_started_at = Some(process_start_time(handle).unwrap_or_else(SystemTime::now));
+        self.session_started_at = Some(candidate.started);
         true
     }
 
@@ -646,30 +635,6 @@ fn ptr_ok(at: u64) -> bool {
     at >= 0x1_0000 && (at >> 47) == 0 && (at & 3) == 0
 }
 
-/// Windows FILETIME (100 ns ticks since 1601 UTC) to `SystemTime`.
-fn filetime_to_system_time(ft: FILETIME) -> Option<SystemTime> {
-    const WINDOWS_TO_UNIX_100NS: u64 = 116_444_736_000_000_000;
-    let ticks = ((ft.dwHighDateTime as u64) << 32) | ft.dwLowDateTime as u64;
-    let unix_ticks = ticks.checked_sub(WINDOWS_TO_UNIX_100NS)?;
-    let nanos = unix_ticks.checked_mul(100)?;
-    SystemTime::UNIX_EPOCH.checked_add(Duration::from_nanos(nanos))
-}
-
-fn process_start_time(handle: HANDLE) -> Option<SystemTime> {
-    let (mut creation, mut exit, mut kernel, mut user) = (
-        FILETIME::default(),
-        FILETIME::default(),
-        FILETIME::default(),
-        FILETIME::default(),
-    );
-    let ok = unsafe { GetProcessTimes(handle, &mut creation, &mut exit, &mut kernel, &mut user) };
-    if ok == 0 {
-        None
-    } else {
-        filetime_to_system_time(creation)
-    }
-}
-
 fn read_f32_le(b: &[u8], off: usize) -> f32 {
     f32::from_le_bytes(b[off..off + 4].try_into().unwrap())
 }
@@ -849,72 +814,6 @@ fn verify_game_base(handle: HANDLE, base: usize) -> bool {
     rva_ok != 0 && probe_n == 8
 }
 
-fn normalize_watch_exe(input: Option<&str>) -> Option<String> {
-    let text = input?.trim();
-    if text.is_empty() {
-        return None;
-    }
-    let base = Path::new(text).file_name()?.to_string_lossy();
-    let base = base.trim();
-    if base.is_empty() {
-        return None;
-    }
-    if base.to_ascii_lowercase().ends_with(".exe") {
-        Some(base.to_string())
-    } else {
-        Some(format!("{base}.exe"))
-    }
-}
-
-fn matched_process_exe(name: &str, custom_exe: Option<&str>) -> Option<(usize, String)> {
-    if let Some(custom) = custom_exe {
-        return name
-            .eq_ignore_ascii_case(custom)
-            .then(|| (0, custom.to_string()));
-    }
-    TARGET_EXES
-        .iter()
-        .enumerate()
-        .find(|(_, &exe)| name.eq_ignore_ascii_case(exe))
-        .map(|(prio, &exe)| (prio, exe.to_string()))
-}
-
-fn find_game_process(custom_exe: Option<&str>) -> Option<(u32, String)> {
-    unsafe {
-        let snap = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
-        if snap == INVALID_HANDLE_VALUE || snap.is_null() {
-            return None;
-        }
-        let mut entry: PROCESSENTRY32W = std::mem::zeroed();
-        entry.dwSize = std::mem::size_of::<PROCESSENTRY32W>() as u32;
-        let mut best: Option<(usize, u32, String)> = None;
-        if Process32FirstW(snap, &mut entry) != 0 {
-            loop {
-                let len = entry
-                    .szExeFile
-                    .iter()
-                    .position(|&c| c == 0)
-                    .unwrap_or(entry.szExeFile.len());
-                let name = String::from_utf16_lossy(&entry.szExeFile[..len]);
-                if let Some((prio, exe)) = matched_process_exe(&name, custom_exe) {
-                    if best.as_ref().map_or(true, |(bp, _, _)| prio < *bp) {
-                        let done = custom_exe.is_some() || prio == 0;
-                        best = Some((prio, entry.th32ProcessID, exe));
-                        if done {
-                            break;
-                        }
-                    }
-                }
-                if Process32NextW(snap, &mut entry) == 0 {
-                    break;
-                }
-            }
-        }
-        CloseHandle(snap);
-        best.map(|(_, pid, exe)| (pid, exe))
-    }
-}
-
 fn resolve_root_from_exe(exe_path: &Path) -> Option<PathBuf> {
     let exe_dir = exe_path.parent()?;
     // VODKA layout: vodka.exe sits directly beside data/
@@ -1000,17 +899,4 @@ fn find_game_base_in_memory(handle: HANDLE) -> Option<usize> {
         }
     }
     None
-}
-
-fn query_process_path(handle: HANDLE) -> Option<PathBuf> {
-    let mut buf = [0u16; 1024];
-    let mut len = buf.len() as u32;
-    let ok = unsafe { QueryFullProcessImageNameW(handle, 0, buf.as_mut_ptr(), &mut len) };
-    if ok != 0 && len > 0 {
-        Some(PathBuf::from(String::from_utf16_lossy(
-            &buf[..len as usize],
-        )))
-    } else {
-        None
-    }
 }

@@ -59,6 +59,8 @@ For phone access, open **Settings → Wi-Fi**, start sharing and scan the QR cod
 
 VISE scripts can update supported pickups, deliveries and counters as you play. Driving past a pin doesn’t collect it. Manual corrections survive a repeated sync. **Settings → Saves** previews JSAV v3 and supported JSON files. Protected ASAV saves require live tracking.
 
+**In 2.2.14** the map follows the running game across compatible launchers, including Tequila Classic and Native. The game and the map can start in either order. Open **Settings → Game** to check the detected process and VISE folder. Automatic detection keeps your saved folder preference.
+
 **In 2.2.13** all seven book swaps use their own save keys. The tracker can correct earlier automatic marks from stored game codes while keeping your manual marks and exclusions. We moved 32 markers and merged 50 duplicates in [the latest map review](docs/coordinates-20.tsv). The VISE script shows safe codes as you approach.
 
 **In 2.2.12** the Burg safe holds meteorite 092. Look for 326 and 327 by the same rock on the seabed and tick 327 manually. Its save key is ambiguous. The map now separates the floor box and wall phone box in the blue building by the basketball court. [Map changes](docs/marker-updates.md)
@@ -71,7 +73,7 @@ VISE scripts can update supported pickups, deliveries and counters as you play. 
 
 1. [Open the latest release](https://github.com/Knavt/ViceMeridian/releases/latest). Run **Setup** or extract the **Portable ZIP** completely and open `ViceMeridian.exe`. Both packages include the offline map. Windows x64 and [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) are required. The binaries are unsigned.
 2. Choose a language and a profile. Search, route planning, notes and manual progress work with the game closed. Select a separate profile for each save.
-3. For live GPS and statistics, open **Settings → Game**, select your VISE folder and install or update the scripts. For the panel, enable **VISE connection** and **Controls**. In-game markers are optional.
+3. For live GPS and statistics, start the game with VISE and open **Settings → Game**. Check the folder and install or update the scripts there. If detection fails, choose the game executable or the VISE folder manually. For the panel, enable **VISE connection** and **Controls**. In-game markers are optional.
 4. To sync with [ViceNav](https://vicenav.ru/), sign in under **Settings → Account** and link the current playthrough to a web profile.
 
 After updating the app, update the VISE scripts from **Settings → Game**. Enable in-game markers to see **Pin colours**. Choose **Match ViceMeridian** for the framed eye on WAiNK scans and the same flag for all mini-golf locations. If VISE cannot draw a custom icon, the game uses a built-in one. **GTA palette** uses the game’s own icons and colours.

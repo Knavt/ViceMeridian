@@ -44,137 +44,34 @@ function newerThan(tag, other) {
 
 function releaseNotes(repo, tag, sha, runId) {
   const url = 'https://github.com/' + repo;
+  const files = url + '/blob/' + tag;
   const download = url + '/releases/download/' + tag;
-  const prefix = download + '/ViceMeridian-' + tag.slice(1);
+  const release = tag.slice(1);
+  const prefix = download + '/ViceMeridian-' + release;
+
+  // Publish exactly one Windows section. GitHub releases need absolute links
+  // pinned to the release tag, even when the default branch moves on.
+  const heading = release + ' · Windows x64\n';
+  const section = fs.readFileSync(path.resolve(__dirname, '../../CHANGELOG.md'), 'utf8')
+    .replaceAll('\r\n', '\n').split(/^## /m).find(s => s.startsWith(heading));
+  const notes = section?.slice(heading.length).trim()
+    .replace(/\]\(((?:docs|mod)\/[^)\s]+)\)/g, (_, file) => '](' + files + '/' + file + ')');
+  const links = [];
+  if (newerThan(tag, 'v2.2.8')) links.push('[Screenshots](' + files + '/docs/gallery/README.md)');
+  if (newerThan(tag, 'v2.2.8') && newerThan('v2.2.13', tag)) {
+    links.push('[Lava.top](https://app.lava.top/vicemeridian)', '[Hipolink](https://hipolink.net/vicemeridian)');
+  }
   return [
-    '**Windows x64**  ·  [Setup](' + prefix + '-Setup.exe)  ·  [Portable ZIP](' + prefix + '-Portable.zip)  ·  [SHA-256](' + download + '/SHA256SUMS.txt)',
-    ...(tag === 'v2.2.13' ? [
-      '### Что нового в 2.2.13',
-      '**Книгообмен.** Исправили привязку всех семи шкафов к кодам игры. Приложение сверяет прежние автоматические отметки по сохранённым кодам. Ручные отметки и отмены сохраняются.',
-      '**Карта.** Проверили 143 расхождения. Объединили 50 дублей, перенесли 32 метки, у 54 сохранили исходные координаты. Ещё семь исправлений относятся к книгообмену. В базе 20 теперь 12 159 мест и 11 100 целей.',
-      '**Сейфы.** Скрипт для VISE показывает код рядом с сейфом. Подсказка исчезает при отходе или получении подтверждения об открытии.',
-      '**In 2.2.13** · Fixed tracking for all seven book swaps, merged 50 duplicate locations, moved 32 markers and added nearby safe codes for VISE. Manual progress and exclusions are preserved.',
-      '[Сверка 143 меток](' + url + '/blob/' + tag + '/docs/coordinates-20.tsv) · [Скриншоты · Screenshots](' + url + '/blob/' + tag + '/docs/gallery/README.md)'
-    ] : []),
-    ...(tag === 'v2.2.12' ? [
-      '### Что нового в 2.2.12',
-      '**Метеориты Burg.** № 092 находится в сейфе, № 326 и № 327 лежат на дне у большого камня. Отметьте № 327 вручную. Его код повторяется в сохранениях. Старую автоматическую отметку приложение перенесёт на сейф, если сохранился однозначный код подбора.',
-      '**Карта.** В базе 14 и приложении уточнены высоты 22 подводных реликвий, 14 мест сбора гонщиков и семи ящиков. Исправлены точки у гаража Нэнси, затонувшей машины и лагеря Freedom Raft. В карточках ICEGEM и Covgari указано, для каких заданий Ясмани подходят коды.',
-      '**Прогресс.** На карте 12 215 мест и 11 156 целей. В синем здании у баскетбольной площадки отдельно отмечены ящик у электрощитов и телефонный ящик на стене. Лишняя метка перенесена в неподтверждённые места. Ваши отметки сохраняются.',
-      '**In 2.2.12** · Corrected Burg meteorite tracking, underwater and racing elevations, garage and camp locations, and job-specific safe hints. Mark meteorite 327 manually.',
-      '[Скриншоты · Screenshots](' + url + '/blob/' + tag + '/docs/gallery/README.md) · [Lava.top](https://app.lava.top/vicemeridian) · [Hipolink](https://hipolink.net/vicemeridian)'
-    ] : []),
-    ...(tag === 'v2.2.11' ? [
-      '### Что нового в 2.2.11',
-      '**Стрит-арт Ahol.** В базе 12 исправлены 109 из 112 привязок. Теперь «Конус 344» и «Контейнер 415» засчитываются на месте. При открытии профиля приложение переносит автоматические отметки по сохранённым кодам игры. Ручные отметки и отмены сохраняются.',
-      '**Карта.** Розовую карточку Брианны Блю ищите в доме справа от стула. У водяного колеса можно переключаться между столом и опорой с блоком. В списке заданий разделены поручения Ширли. Уточнены подсказки к журналам вышек.',
-      '**Значки в GTA.** В режиме «Как в ViceMeridian» у сканов WAiNK появился глаз в рамке. В настройках обновите скрипт VISE. Если игра не принимает рисунок, используется штатный значок.',
-      '**In 2.2.11** · Fixed 109 Ahol scan mappings. Saved scan codes restore automatic marks while manual choices stay intact. Updated mission hints, pickup locations and in-game icons.',
-      '[Скриншоты · Screenshots](' + url + '/blob/' + tag + '/docs/gallery/README.md) · [Lava.top](https://app.lava.top/vicemeridian) · [Hipolink](https://hipolink.net/vicemeridian)'
-    ] : []),
-    ...(tag === 'v2.2.10' ? [
-      '### Что нового в 2.2.10',
-      'В «Сюжете и заданиях» теперь две ветки. Основной сюжет разбит на 5 глав, побочные задания сгруппированы по 25 историям и сериям на карте.',
-      'Поиск над списком сокращает его по мере ввода. После очистки остаются видны и подсвечены последний выбранный раздел или строка.',
-      '150 старых ориентиров и две спорные точки в лесу скрыты. Их можно посмотреть в «Настройки → Основные». Они исключены из прогресса и передачи в GTA. Прежние отметки сохранены.',
-      'На карте 12 215 мест, в прогрессе 11 157 целей. Для этой версии подходит база 11.',
-      '**In 2.2.10** · Choose a story chapter or a side mission series. Search above the list and clear the query to return to the highlighted row. Unverified locations are optional and stay out of game GPS and progress.',
-      '[Скриншоты · Screenshots](' + url + '/blob/' + tag + '/docs/gallery/README.md) · [Lava.top](https://app.lava.top/vicemeridian) · [Hipolink](https://hipolink.net/vicemeridian)'
-    ] : []),
-    ...(tag === 'v2.2.9' ? [
-      '### Что нового в 2.2.9',
-      'В карточках 213 меток появились подсказки о пройденных заданиях и пропускаемых предметах. Завершение миссии не отмечает находки автоматически.',
-      'В базе 11 теперь 12 215 мест и 11 159 целей. Добавлены 39 игровых высот. Объединены дубли Grotti RSX и фламинго, старые отметки сохранены.',
-      'Исправлены значки 368 мест, включая мини-гольф. Совпадающие игровые значки рисуются один раз. Каждое задание по-прежнему можно выбрать отдельно.',
-      'Исправлены возврат старой цели GPS после паузы, повторные кнопки входа и ошибки наборов фильтров. При временной блокировке файлов VISE приложение повторяет запись.',
-      '**In 2.2.9** · Mission hints at 213 locations, 39 new GPS heights and corrected icons at 368 locations. Duplicate pins share a single in-game icon while objectives remain separate. Includes fixes for GPS after a pause, VISE file updates, sign-in and filter presets.',
-      '[Скриншоты · Screenshots](' + url + '/blob/' + tag + '/docs/gallery/README.md) · [Lava.top](https://app.lava.top/vicemeridian) · [Hipolink](https://hipolink.net/vicemeridian)'
-    ] : []),
-    ...(tag === 'v2.2.8' ? [
-      '### Что нового в 2.2.8',
-      'В разделе «Настройки → Основные → Поддержите меня» теперь можно выбрать Lava.top или Hipolink.',
-      '**In 2.2.8** · Choose Lava.top or Hipolink in Settings → General → Support me.',
-      '♥ **Support me · Поддержите меня · 支持我 · Apóyame**  \n[Lava.top](https://app.lava.top/vicemeridian) · [Hipolink](https://hipolink.net/vicemeridian)'
-    ] : []),
-    ...(tag === 'v2.2.7' ? [
-      '### Что нового в 2.2.7',
-      'В разделе «Настройки → Основные» появилась кнопка «Поддержите меня». Она открывает Lava.top в браузере.',
-      '**In 2.2.7** · Open Settings → General to support the project in your browser.',
-      '♥ [Support me · Поддержите меня · 支持我 · Apóyame](https://app.lava.top/vicemeridian)'
-    ] : []),
-    ...(tag === 'v2.2.6' ? [
-      '### Что нового в 2.2.6',
-      [
-        '- Панель карты учитывает фильтры и применяет F7 и F8 к свежему результату поиска. Радар пропускает собранные выпуски карточек. Поиск двери по коду сохраняет выбранные категории.',
-        '- После отказа игры GPS можно поставить повторно. Переключение на соседнюю метку больше не снимает предыдущую по ошибке.',
-        '- Защитили прохождения от записи с телефона после смены профиля. Исправили удаление заметок и перенос личных меток через резервную копию.',
-        '- В базе 10 исправлены русские названия четырёх пролётов, парковки и прыжка, а также район карточки Хесуса де Фуэнте.'
-      ].join('\n'),
-      '**In 2.2.6** · Fixed panel selection, GPS retries, nearby targets, filters and card radar. Protected profile switching and note updates over LAN. Preserved personal pins on import. Includes database 10 with seven marker corrections.'
-    ] : []),
-    ...(tag === 'v2.2.5' ? [
-      '### Что нового в 2.2.5',
-      [
-        '- Заметка на текущей метке больше не создаёт дубликат после перезапуска. Ручная отмена находки сохраняется, даже если в старом профиле осталась копия отметки.',
-        '- После паузы маршрут учитывает установку и снятие цели в игре. Карта теперь замечает перемещения GPS больше двух метров.',
-        '- Команда «Все» в группе сбрасывает вложенный выбор этой группы. Поиск учитывает избранное и другие условия отбора.'
-      ].join('\n'),
-      '**In 2.2.5** · Fixed duplicate pins and progress after adding notes, manual GPS overrides after a pause, small waypoint moves, group filters and filtered search.'
-    ] : []),
-    ...(tag === 'v2.2.4' ? [
-      '### Что нового в 2.2.4',
-      [
-        '- Заметка, фото, вход или результат проверки больше не возвращают метку на старое место после перезапуска. Исправлена повторная привязка задания Пита к стройке. Ваши ручные координаты остаются в приоритете.',
-        '- Луч GPS на 3D-карте привязан к значку. В игру передаётся высота самого объекта.',
-        '- Исправлен ложный зачёт соседнего ящика. База №9 включает 4 621 дополнительную игровую высоту и 37 поправок высоты значков по сравнению с базой №7.'
-      ].join('\n'),
-      '**In 2.2.4** · Saved notes, photos and entrances keep the current pin location. Manual positions still take priority. The 3D beam follows the pin while game GPS uses the object height. Includes database 9 and a fix for a nearby loot box triggering the wrong marker.'
-    ] : []),
-    ...(tag === 'v2.2.3' ? [
-      '### Что нового в 2.2.3',
-      [
-        '- Включите «Ставить метку маршрута в игре». Теперь кнопки «Построить» и «Перестроить» передают цель в GPS. Если игра на паузе, приложение ждёт свежих координат.',
-        '- Снизили нагрузку на видеокарту при работе с панелью поверх игры. Уведомление GPS теперь помещается над кнопками. В справке указаны клавиши панели.',
-        '- Исправили выбор ближайшей точки с кодом и подсчёт собранных карточек при выборе нескольких серий. Базы можно найти по названию банды.',
-        '- Уточнили 56 названий и высоту 81 значка. Добавили в фильтр буксируемых банкоматов ещё 12 групп. Из 473 меток банкоматов 133 отмечены зелёным.'
-      ].join('\n'),
-      '**In 2.2.3** · Planning or rebuilding a route now sends the destination to GPS when enabled. The map panel uses less GPU time. GPS messages are compact, and Help lists panel shortcuts. Fixed nearest-pin selection and card counts, updated 56 labels and 81 pin heights, and identified 12 more groups with towable ATMs.'
-    ] : []),
-    ...(tag === 'v2.2.2' ? [
-      '### Что нового в 2.2.2',
-      [
-        '- Выровняли счётчики в списке фильтров. Раскройте категорию стрелкой и выберите несколько пунктов. При следующем запуске выбор восстановится.',
-        '- В разделе «Базы банд» 43 места разбиты по группам. Можно показать сразу несколько банд.',
-        '- В разделе «Банкоматы» теперь 352 обычных банкомата и 121 буксируемый. Если метки накладываются друг на друга, зелёный значок буксируемого банкомата виден поверх обычного.',
-        '- В списке осталось 68 категорий. На карте по-прежнему 12 220 мест, в прогрессе 11 164 цели.'
-      ].join('\n'),
-      '**In 2.2.2** · Filter counts line up in one column. Pick several gangs or other filters at once and keep your selection between sessions. Green towable ATM pins appear above overlapping standard ATM pins.'
-    ] : []),
-    ...(tag === 'v2.2.1' ? [
-      '### Что нового в 2.2.1',
-      [
-        '- Уточнили 550 названий и координаты 76 меток. Бар отеля Bello теперь отмечен на Капри, а пистолет Kalinga .50 — у сейфа на складе Black Eagle.',
-        '- На 101 метке SCOOP заменили «контейнер» на «ящик». Семь чёрных ящиков перенесли в «Другие ящики», восемь предметов добавили в фильтр «Уникальное оружие».',
-        '- Объединили 15 дублей, в том числе шесть сейфов. На карте 12 220 мест, в прогрессе 11 164 цели.'
-      ].join('\n'),
-      '**In 2.2.1** · Updated 550 labels and 76 pin locations, corrected SCOOP crate labels and weapon filters, and merged 15 duplicate locations.'
-    ] : []),
-    ...(tag === 'v2.2.0' ? [
-      '### Что нового в 2.2',
-      [
-        '- **Карта поверх игры.** Нажмите Alt + M, найдите точку и передайте её в GPS. Следующая остановка маршрута выбирается и после ручной отметки.',
-        '- **Карта и прогресс.** В каталоге 12 231 место, в прогрессе 11 174 цели. Справочные объекты и дополнительные адреса одной карточки больше не вызывают путаницы.',
-        '- **Быстрые отметки.** ПКМ по значку ставит или снимает отметку. ПКМ по категории предлагает отметить оставшиеся цели с подтверждением и резервной копией.',
-        '- **Альбом и задания.** Проверяйте 480 выпусков карточек, сравнивайте транспорт и отслеживайте 96 ценностей отдельно от 39 операций банд.'
-      ].join('\n'),
-      '![ViceMeridian · Карта и поиск](https://raw.githubusercontent.com/' + repo + '/' + sha + '/docs/screens/atlas-22.jpg)',
-      '**In 2.2** · Open the in-game map panel with Alt + M, toggle a pin with right-click or confirm a whole category. Follow the next stop after a manual pickup, browse the collection album and track gang loot separately from completed operations.'
-    ] : []),
-    '### Установка и обновление',
-    'Закройте приложение и сохраните копию профиля. Запустите Setup или распакуйте весь Portable ZIP в доступную для записи папку. Для обновления установленной карты с папкой `data` достаточно [ViceMeridian.exe](' + download + '/ViceMeridian.exe). Обновите скрипты VISE в разделе **Настройки → Игра**.',
-    'Back up your profile, then run Setup or extract the entire Portable ZIP. The standalone EXE requires an existing data folder. Update VISE scripts under **Settings → Game**. Microsoft Edge WebView2 is required. Binaries are unsigned.',
-    '[Инструкция](' + url + '/blob/' + tag + '/docs/start-ru.md) · [Commit ' + sha.slice(0,8) + '](' + url + '/commit/' + sha + ') · [Build and tests](' + url + '/actions/runs/' + runId + ')'
-  ].join('\n\n');
+    '**Windows x64** · [Setup](' + prefix + '-Setup.exe) · [Portable ZIP](' + prefix + '-Portable.zip) · [SHA-256](' + download + '/SHA256SUMS.txt)',
+    notes ? '### What’s new in ' + release : '',
+    notes || '[Changelog](' + files + '/CHANGELOG.md)',
+    tag === 'v2.2.0' ? '![ViceMeridian · Map and search](https://raw.githubusercontent.com/' + repo + '/' + sha + '/docs/screens/atlas-22.jpg)' : '',
+    links.join(' · '),
+    '### Installation and updates',
+    'Close ViceMeridian and back up your profile. Run Setup or extract the entire Portable ZIP to a writable folder. If you already have the map and its `data` folder, you can update just [ViceMeridian.exe](' + download + '/ViceMeridian.exe).',
+    'Update the VISE scripts under **Settings → Game**. Microsoft Edge WebView2 is required. The binaries are unsigned.',
+    '[First run](' + files + '/README.md#first-run) · [Russian guide](' + files + '/docs/start-ru.md) · [Commit ' + sha.slice(0,8) + '](' + url + '/commit/' + sha + ') · [Build and tests](' + url + '/actions/runs/' + runId + ')'
+  ].filter(Boolean).join('\n\n');
 }
 
 function run(command) {

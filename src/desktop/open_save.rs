@@ -16,6 +16,14 @@ const SMALL: u64 = 64 * 1024;
 static PICKED: Mutex<()> = Mutex::new(());
 pub mod roots;
 
+// A detected runner adds a local search location for this session only.
+// Keep this lock independent of the slower scan of all configured sources.
+static ACTIVE_INSTALL: Mutex<Option<PathBuf>> = Mutex::new(None);
+pub(crate) fn set_active_install(dir: &Path) {
+    let install = local(dir).then(|| dir.to_owned());
+    *ACTIVE_INSTALL.lock().unwrap_or_else(|e| e.into_inner()) = install;
+}
+
 #[derive(Serialize, Clone, Debug)]
 pub struct SaveSource {
     pub id: String,
@@ -46,7 +54,7 @@ fn plain(m: &Metadata) -> bool {
     }
     !m.file_type().is_symlink()
 }
-fn local(path: &Path) -> bool {
+pub(crate) fn local(path: &Path) -> bool {
     if !path.is_absolute() {
         return false;
     }

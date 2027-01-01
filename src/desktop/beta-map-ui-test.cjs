@@ -61,12 +61,18 @@ function unpack(b){
      }
      if(cmd==='checkpoints'){window.calls.push([cmd]);return ['1714758000000-progress.json']}
      if(cmd==='get_host_status')return {running:false,addresses:[],port:8787};
-     if(cmd==='get_mod_status')return {viseLoader:true,gpsCurrent:true,statsCurrent:true,safesCurrent:true,watchEnabled:true,modUpToDate:true,live:true};
+     if(cmd==='pick_game_exe')window.mockGame={runner:'custom.exe',viseDir:'D:\\Custom',modUpToDate:false};
+     if(cmd==='install_mod'){
+       window.calls.push([cmd,param]);
+       window.mockGame={runner:'tequila.exe',viseDir:'D:\\Tequila'};
+       throw 'launcher_changed';
+     }
+     if(cmd==='get_mod_status'||cmd==='pick_game_exe')return {viseLoader:true,gpsCurrent:true,statsCurrent:true,safesCurrent:true,watchEnabled:true,modUpToDate:true,live:true,runner:'tequila.exe',viseDir:'D:\\Tequila',...window.mockGame};
      if(cmd==='preview_status'&&param.details?.includes('Error'))console.error(param.details);
      if(['pause_binding','pause_layout','set_waypoint','beta_feed','checkpoint'].includes(cmd))window.calls.push([cmd,param]);
      if(cmd==='set_waypoint')return {ok:true,live:false};
      return {};
-   }},event:{listen:async(k,fn)=>{window.receivers[k]=fn;return ()=>{}}}};
+   }},event:{listen:async(k,fn)=>{window.receivers[k]=fn;return ()=>{if(window.receivers[k]===fn)delete window.receivers[k]}}}};
  });
  const builtin=fs.readFileSync(path.join(ui,'index.html'),'utf8').match(/const vmBuiltin=([^;]+);/);
  await page.addInitScript(digest=>{window.testDatabase=digest},JSON.parse(builtin[1]).digest);
@@ -350,7 +356,23 @@ function unpack(b){
  await page.screenshot({path:path.join(pathOut,'beta3-narrow.png')});
  await page.setViewportSize({width:1280,height:760});
  await nav.locator('[data-page=setup]').click();
+ await page.getByText('tequila.exe',{exact:true}).waitFor();
  await page.screenshot({path:path.join(pathOut,'beta3-game.png')});
+ await page.evaluate(()=>{
+   window.mockGame={runner:'fork.exe',viseDir:'D:\\Fork'};
+   return window.receivers['vm-launcher-changed']({});
+ });
+ await page.getByText('fork.exe',{exact:true}).waitFor();
+ await page.getByText('Указать .exe игры',{exact:true}).click();
+ await page.getByText('custom.exe',{exact:true}).waitFor();
+ page.once('dialog',dialog=>dialog.accept());
+ await page.getByText('Установить или исправить',{exact:true}).click();
+ await page.getByText(/Папка VISE изменилась/).waitFor();
+ assert.deepEqual(await page.evaluate(()=>window.calls.filter(([cmd])=>cmd==='install_mod')),[['install_mod',{expectedDir:'D:\\Custom'}]]);
+ await page.getByText('tequila.exe',{exact:true}).waitFor();
+ await nav.locator('[data-page=general]').click();
+ assert.equal(await page.evaluate(()=>!!window.receivers['vm-launcher-changed']),false);
+ await nav.locator('[data-page=setup]').click();
  await page.getByText('Предпросмотр',{exact:true}).last().click();
  await page.locator('.vmp-row').first().click();
  assert(await page.locator('.vmp-go').isDisabled());

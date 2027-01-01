@@ -3,79 +3,58 @@ const {versionFor, newerThan, releaseNotes} = require('./release.cjs');
 assert.deepEqual(versionFor(1), {release:'2.1.1',version:3});
 assert.deepEqual(versionFor(2), {release:'2.1.2',version:4});
 assert.deepEqual(versionFor(23), {release:'2.1.23',version:25});
-assert.deepEqual(versionFor(24), {release:'2.2.0',version:22005});
-assert.deepEqual(versionFor(25), {release:'2.2.1',version:22006});
-assert.deepEqual(versionFor(26), {release:'2.2.2',version:22007});
-assert.deepEqual(versionFor(27), {release:'2.2.3',version:22008});
-assert.deepEqual(versionFor(28), {release:'2.2.4',version:22009});
-assert.deepEqual(versionFor(29), {release:'2.2.5',version:22010});
-assert.deepEqual(versionFor(30), {release:'2.2.6',version:22011});
-assert.deepEqual(versionFor(32), {release:'2.2.8',version:22013});
-assert.deepEqual(versionFor(33), {release:'2.2.9',version:22014});
-assert.deepEqual(versionFor(34), {release:'2.2.10',version:22015});
-assert.deepEqual(versionFor(35), {release:'2.2.11',version:22016});
-assert.deepEqual(versionFor(36), {release:'2.2.12',version:22017});
-assert.deepEqual(versionFor(37), {release:'2.2.13',version:22018});
-const shelfNotes=releaseNotes('Knavt/ViceMeridian','v2.2.13','abc123',37);
-for(const part of ['семи шкафов','12 159','11 100','coordinates-20.tsv','ViceMeridian-2.2.13-Portable.zip'])assert(shelfNotes.includes(part));
-assert(newerThan('v2.2.12','v2.2.11'));
-const burgNotes=releaseNotes('Knavt/ViceMeridian','v2.2.12','abc123',36);
-for(const part of ['№ 327 вручную','11 156','базе 14','ViceMeridian-2.2.12-Portable.zip'])assert(burgNotes.includes(part));
-assert(newerThan('v2.2.11','v2.2.10'));
-const artNotes=releaseNotes('Knavt/ViceMeridian','v2.2.11','abc123',35);
-for(const part of ['109 из 112','Контейнер 415','WAiNK','базе 12','/blob/v2.2.11/docs/gallery/README.md','ViceMeridian-2.2.11-Portable.zip'])assert(artNotes.includes(part));
-assert(newerThan('v2.2.10','v2.2.9'));
-const filterNotes=releaseNotes('Knavt/ViceMeridian','v2.2.10','abc123',34);
-for(const part of ['11 157','12 215','150','Поиск','/blob/v2.2.10/docs/gallery/README.md','ViceMeridian-2.2.10-Portable.zip'])assert(filterNotes.includes(part));
-const markerNotes=releaseNotes('Knavt/ViceMeridian','v2.2.9','abc123',33);
-assert(newerThan('v2.2.9','v2.2.8'));
-assert.match(markerNotes,/базе 11.*12 215 мест.*11 159 целей.*39 игровых высот/);
-assert.match(markerNotes,/368 мест.*мини-гольф/);
-for(const name of ['ViceMeridian-2.2.9-Setup.exe','ViceMeridian-2.2.9-Portable.zip','ViceMeridian.exe','SHA256SUMS.txt']){
-  assert(markerNotes.includes('/releases/download/v2.2.9/'+name+')'));
-}
-assert(markerNotes.includes('/blob/v2.2.9/docs/gallery/README.md'));
-const supportNotes=releaseNotes('Knavt/ViceMeridian','v2.2.8','abc123',32);
-for(const url of ['https://app.lava.top/vicemeridian','https://hipolink.net/vicemeridian'])assert(supportNotes.includes(url));
-assert.deepEqual(versionFor(31), {release:'2.2.7',version:22012});
-assert(releaseNotes('Knavt/ViceMeridian','v2.2.7','abc123',31).includes('https://app.lava.top/vicemeridian'));
-assert(newerThan('v2.2.6','v2.2.5'));
-assert.match(releaseNotes('Knavt/ViceMeridian','v2.2.6','abc123',30),/базе 10/);
-assert(newerThan('v2.2.5','v2.2.4'));
-assert.match(releaseNotes('Knavt/ViceMeridian','v2.2.5','abc123',29),/отмена находки/);
-assert(newerThan('v2.2.4','v2.2.3'));
-assert.match(releaseNotes('Knavt/ViceMeridian','v2.2.4','abc123',28),/Пита/);
+assert.deepEqual(versionFor(38), {release:'2.2.14',version:22019});
 assert.deepEqual(versionFor(10024), {release:'2.3.0',version:32005});
-assert(newerThan('v2.2.0', 'v2.1.23'));
-const body = releaseNotes('Knavt/ViceMeridian','v2.2.0','abc123',24);
-assert.match(body,/ViceMeridian-2\.2\.0-Portable\.zip/);
-assert.match(body,/ViceMeridian-2\.2\.0-Setup\.exe/);
-assert.doesNotMatch(body,/vicenav|веб|web version|beta|бета/i);
-const patch = releaseNotes('Knavt/ViceMeridian','v2.2.1','abc123',25);
-assert(newerThan('v2.2.1', 'v2.2.0'));
-assert.match(patch,/ViceMeridian-2\.2\.1-Portable\.zip/);
-assert.match(patch,/ViceMeridian-2\.2\.1-Setup\.exe/);
-assert.match(patch,/550 названий.*76 меток/);
-assert.match(patch,/12 220 мест.*11 164 цели/);
-assert.doesNotMatch(patch,/vicenav|веб|web version|beta|бета|12 231|11 174/i);
-const filters = releaseNotes('Knavt/ViceMeridian','v2.2.2','abcdef12',26);
-assert(newerThan('v2.2.2', 'v2.2.1'));
-for (const file of ['ViceMeridian-2.2.2-Setup.exe','ViceMeridian-2.2.2-Portable.zip','ViceMeridian.exe','SHA256SUMS.txt']) {
-  assert(filters.includes('/releases/download/v2.2.2/' + file + ')'),file);
+
+const repo = 'Knavt/ViceMeridian';
+const url = 'https://github.com/' + repo;
+const support = ['https://app.lava.top/vicemeridian', 'https://hipolink.net/vicemeridian'];
+const nonEnglishScripts = /[\p{Script=Cyrillic}\p{Script=Han}]/u;
+const changelog = require('node:fs').readFileSync(require.resolve('../../CHANGELOG.md'), 'utf8');
+assert.doesNotMatch(changelog, nonEnglishScripts);
+const expected = [
+  ['Alt + M', '12,231 locations', '11,174 progress goals', '480 card editions', '39 gang operations', '96 loot items', '/abcdef12/docs/screens/atlas-22.jpg'],
+  ['550 map labels', '76 pin locations', '12,220 locations', '11,164 progress goals', '101 SCOOP pins'],
+  ['select multiple items', 'Selections return', '43 locations by gang', '352 standard', '121 towable', 'Green towable', '68 filter categories', '12,220 locations', '11,164 progress goals'],
+  ['plan or rebuild a route', 'GPS', '56 names', '81 map pin heights', '473 ATM pins', '133'],
+  ['Pete’s mission', 'Database 9', '4,621 new in-game elevations'],
+  ['Manual unmarks', 'more than two metres'],
+  ['Database 10', 'F7 and F8'],
+  [support[0]],
+  support,
+  ['Database 11', '12,215 locations', '11,159 progress goals', '39 GPS heights', '213 locations', '368 locations', 'mini-golf', ...support],
+  ['11,157 progress goals', '12,215 locations', '150 older jump landmarks', 'Search', ...support],
+  ['109 of 112', 'Container 415', 'WAiNK', 'Database 12', ...support],
+  ['327 manually', '11,156 progress goals', 'Database 14', ...support],
+  ['seven book swaps', '12,159 locations', '11,100 progress goals', '/blob/v2.2.13/docs/coordinates-20.tsv', '/blob/v2.2.13/docs/coordinates-19.md', '/blob/v2.2.13/mod/README.md'],
+  ['Tequila', 'Native', 'active VISE folder', 'across drives', 'custom executable names', 'manual VISE folder setting', '.exe', 'Save discovery', 'watched slot']
+];
+for (const [patch, details] of expected.entries()) {
+  const release = '2.2.' + patch;
+  const tag = 'v' + release;
+  const run = 24 + patch;
+  assert.deepEqual(versionFor(run), {release, version:22005 + patch});
+  assert(newerThan(tag, patch ? 'v2.2.' + (patch - 1) : 'v2.1.23'));
+  const body = releaseNotes(repo, tag, 'abcdef12', run);
+  assert(body.includes('### What’s new in ' + release + '\n'));
+  assert.equal(body.match(/^### What’s new/gm)?.length, 1);
+  assert.doesNotMatch(body, nonEnglishScripts);
+  assert.doesNotMatch(body, /vicenav|web version|beta|\]\((?:docs|mod)\//i);
+  assert.deepEqual([...new Set(body.match(/2\.2\.\d+/g))], [release]);
+  for (const detail of details) assert(body.includes(detail), tag + ' missing ' + detail);
+  for (const file of ['ViceMeridian-' + release + '-Setup.exe', 'ViceMeridian-' + release + '-Portable.zip', 'ViceMeridian.exe', 'SHA256SUMS.txt']) {
+    assert(body.includes(url + '/releases/download/' + tag + '/' + file + ')'), tag + ' missing ' + file);
+  }
+  if (patch >= 9) assert(body.includes('/blob/' + tag + '/docs/gallery/README.md'));
+  assert(body.includes('/blob/' + tag + '/docs/start-ru.md'));
+  assert(body.includes('/commit/abcdef12'));
+  assert(body.includes('/actions/runs/' + run + ')'));
+  assert(body.includes('### Installation and updates'));
+  assert(body.includes('Microsoft Edge WebView2'));
 }
-assert.match(filters,/выберите несколько пунктов.*выбор восстановится/);
-assert.match(filters,/43 места.*по группам/);
-assert.match(filters,/352 обычных банкомата.*121 буксируемый.*зелёный/);
-assert.match(filters,/68 категорий.*12 220 мест.*11 164 цели/);
-assert.doesNotMatch(filters,/vicenav|веб|web version|beta|бета|2\.2\.[01]\b/i);
-const gps = releaseNotes('Knavt/ViceMeridian','v2.2.3','abcdef12',27);
-assert(newerThan('v2.2.3', 'v2.2.2'));
-for (const file of ['ViceMeridian-2.2.3-Setup.exe','ViceMeridian-2.2.3-Portable.zip','ViceMeridian.exe','SHA256SUMS.txt']) {
-  assert(gps.includes('/releases/download/v2.2.3/' + file + ')'),file);
-}
-assert.match(gps,/«Построить» и «Перестроить».*GPS/);
-assert.match(gps,/56 названий.*81 значка.*473 меток.*133/);
-assert.doesNotMatch(gps,/vicenav|сайт|веб|web version|beta|бета|агент|ИИ\b|2\.2\.[012]\b/i);
+const fallback = releaseNotes(repo, 'v2.3.0', 'abcdef12', 10024);
+assert(fallback.includes('/blob/v2.3.0/CHANGELOG.md'));
+assert.doesNotMatch(fallback, /2\.2\.\d+/);
 assert.throws(() => versionFor(0));
 assert(newerThan('v2.1.1', undefined));
 assert(newerThan('v2.1.10', 'v2.1.9'));

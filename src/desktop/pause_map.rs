@@ -1,8 +1,7 @@
 //! Temporary ViceMeridian companion for a windowed or borderless game.
 //! Only the foreground window's executable path and rectangle are queried.
-use super::{preview, resolve_game_exe, SharedApp};
+use super::{launcher, preview, SharedApp};
 use std::{
-    path::Path,
     sync::{
         atomic::{AtomicU8, Ordering},
         Arc, Mutex,
@@ -15,7 +14,7 @@ use tauri_plugin_global_shortcut::{GlobalShortcutExt, Modifiers, Shortcut};
 use windows_sys::Win32::{
     Foundation::{CloseHandle, HWND, RECT},
     System::Threading::{
-        OpenProcess, QueryFullProcessImageNameW, PROCESS_QUERY_LIMITED_INFORMATION,
+        OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION,
     },
     UI::WindowsAndMessaging::{
         GetForegroundWindow, GetWindowRect, GetWindowThreadProcessId, IsIconic, SetForegroundWindow,
@@ -35,35 +34,23 @@ struct View {
     decorated: bool,
 }
 
-fn matches_exe(game: usize, exe: &Path) -> bool {
-    if game == 0 || !exe.is_absolute() {
+fn game_matches(game: usize, shared: &SharedApp) -> bool {
+    let Some(runner) = shared.source.lock().ok().and_then(|s|s.runner.clone()) else {
         return false;
-    }
+    };
     let mut pid = 0;
     unsafe {
         GetWindowThreadProcessId(game as HWND, &mut pid);
-        if pid == 0 || pid == std::process::id() {
+        if pid != runner.pid || pid == 0 || pid == std::process::id() {
             return false;
         }
         let proc = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid);
-        if proc.is_null() {
-            return false;
-        }
-        let mut path = [0u16; 1024];
-        let mut len = path.len() as u32;
-        let ok = QueryFullProcessImageNameW(proc, 0, path.as_mut_ptr(), &mut len);
+        if proc.is_null() { return false; }
+        let matches = launcher::process_start_time(proc) == Some(runner.started)
+            && launcher::query_process_path(proc).as_ref() == Some(&runner.exe);
         CloseHandle(proc);
-        ok != 0
-            && String::from_utf16_lossy(&path[..len as usize])
-                .eq_ignore_ascii_case(&exe.to_string_lossy())
+        matches
     }
-}
-
-fn game_matches(game: usize, shared: &SharedApp) -> bool {
-    let Ok(dir) = shared.vise_dir.lock().map(|d| d.clone()) else {
-        return false;
-    };
-    resolve_game_exe(&shared.app_data_dir, &dir).is_some_and(|exe| matches_exe(game, &exe))
 }
 fn foreground() -> usize {
     unsafe { GetForegroundWindow() as usize }
@@ -116,7 +103,7 @@ pub fn shortcut(app: &tauri::AppHandle, sc: &Shortcut) -> bool {
 pub fn watch(app: tauri::AppHandle, shared: Arc<SharedApp>) {
     thread::spawn(move || {
         let mut registered: Option<Shortcut> = None;
-        let mut last = (0usize, 0u8);
+        let mut last = (0usize, 0u8, 0u64);
         let mut lost = 0u8;
         loop {
             let key = KEY.load(Ordering::Relaxed);
@@ -144,8 +131,9 @@ pub fn watch(app: tauri::AppHandle, shared: Arc<SharedApp>) {
             } else {
                 lost = 0;
             }
-            if last != (fg, key) {
-                last = (fg, key);
+            let revision = shared.source.lock().unwrap().revision;
+            if last != (fg, key, revision) {
+                last = (fg, key, revision);
                 if let Some(sc) = registered.take() {
                     let _ = app.global_shortcut().unregister(sc);
                 }

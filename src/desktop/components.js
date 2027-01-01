@@ -178,6 +178,7 @@ function vmReport(p){
  },'accent');
 }
 async function vmSetup(main){
+ if(window.vmLan)return;
  const top=vx(main,'div');
  if(!disk.onboarded){
    const row=vr(top);
@@ -189,21 +190,50 @@ async function vmSetup(main){
  vmBetaGame(main);
  main.append(top);
  if(!disk.onboarded)vb(vr(main),vt('Open map|Открыть карту|打开地图|Abrir mapa'),()=>{disk.onboarded=true;writeProgress();vmDlg.close();document.getElementById('lm-splash')?.dispatchEvent(new PointerEvent('pointerdown'))},'accent');
+ let detached=false,unlisten,request=0;
+ const active=()=>!detached&&vmDlg.open&&info.isConnected;
+ vmRestorePanel=()=>{detached=true;unlisten?.()};
+ async function refresh(command='get_mod_status'){
+   if(!active())return;
+   const id=++request;
+   try{
+     const s=await invoke(command);
+     if(active()&&id===request)show(s);
+   }catch(e){if(active()&&id===request)vmError(e)}
+ }
  const show=s=>{
-   info.replaceChildren();vx(info,'strong',s.viseLoader?'VISE ✓':vt('VISE not found|VISE не найден|未找到 VISE|No se encontró VISE'));
+   info.replaceChildren();
+   const heading=vr(info);
+   vx(heading,'strong',s.viseLoader?'VISE ✓':vt('VISE not found|VISE не найден|未找到 VISE|No se encontró VISE'));
+   vx(heading,'span',s.runner||vt('Game not detected|Игра не обнаружена|未检测到游戏|Juego no detectado'));
    if(s.viseDir)vx(info,'small',s.viseDir);
+   vx(info,'small',vt('The map automatically detects a running game with VISE. If it is missing, select the game .exe.|Карта автоматически находит запущенную игру с VISE. Если игра не найдена, укажи её .exe.|地图会自动检测正在运行且已安装 VISE 的游戏。若未检测到，请选择游戏的 .exe 文件。|El mapa detecta automáticamente el juego en ejecución con VISE. Si no aparece, elige el .exe del juego.'));
    const status=vr(info);
    for(const [name,ok] of [['GPS',s.gpsCurrent],[vt('Statistics|Статистика|统计|Estadísticas'),s.statsCurrent],
      [vt('Safe codes|Коды сейфов|保险箱密码|Códigos de cajas fuertes'),s.safesCurrent],
      [vt('Script reload|Автообновление скриптов|脚本重载|Recarga de scripts'),s.watchEnabled],
      [vt('Live data|Данные из игры|实时数据|Datos en directo'),s.live]])vx(status,'b',(ok?'✓ ':'○ ')+name,ok?'':'bad');
    const actions=vr(info);
-   vb(actions,vt('Choose VISE folder|Указать папку VISE|选择 VISE 文件夹|Carpeta de VISE'),async()=>show(await invoke('pick_vise_folder')));
-   vb(actions,vt('Check again|Проверить|重新检查|Comprobar'),async()=>show(await invoke('get_mod_status')));
-   if(s.viseLoader&&(!s.modUpToDate||!s.watchEnabled)){
+   vb(actions,vt('Choose VISE folder|Указать папку VISE|选择 VISE 文件夹|Carpeta de VISE'),()=>refresh('pick_vise_folder'));
+   vb(actions,vt('Choose game .exe|Указать .exe игры|选择游戏 .exe|Elegir .exe del juego'),()=>refresh('pick_game_exe'));
+   vb(actions,vt('Check again|Проверить|重新检查|Comprobar'),()=>refresh());
+   if(s.viseDir&&s.viseLoader&&(!s.modUpToDate||!s.watchEnabled)){
      const msg=vt('Update GPS, statistics and safe codes and enable Luau watch? Backup in ViceMeridian-backups.|Обновить GPS, статистику и подсказки для сейфов и включить автообновление скриптов? Копия в ViceMeridian-backups.|更新 GPS、统计和保险箱密码提示并启用 Luau 监视？备份位于 ViceMeridian-backups。|¿Actualizar el GPS, las estadísticas y los códigos de cajas fuertes y activar Luau watch? Copia en ViceMeridian-backups.');
-     vb(actions,vt('Install / repair|Установить или исправить|安装或修复|Instalar o reparar'),async()=>{if(confirm(msg))show(await invoke('install_mod'))},'accent');
+     const install=vb(actions,vt('Install / repair|Установить или исправить|安装或修复|Instalar o reparar'),async()=>{
+       if(!confirm(msg+'\n\n'+s.viseDir))return;
+       install.disabled=true;
+       const id=++request;
+       try{
+         const result=await invoke('install_mod',{expectedDir:s.viseDir});
+         if(active()&&id===request)show(result);
+       }catch(e){
+         await refresh();
+         if(active())vmError(e==='launcher_changed'?vt('VISE folder changed. Check the path and retry.|Папка VISE изменилась. Проверь путь и повтори установку.|VISE 文件夹已更改。请检查路径并重试。|La carpeta de VISE cambió. Revisa la ruta e inténtalo de nuevo.'):e);
+       }finally{install.disabled=false}
+     },'accent');
    }
  };
- show(await invoke('get_mod_status'));
+ try{unlisten=await listen('vm-launcher-changed',()=>refresh())}catch{/* Manual refresh remains available. */}
+ if(detached){unlisten?.();return}
+ await refresh();
 }

@@ -1,38 +1,45 @@
 # ViceMeridian
 
+## 2.2.14 · Windows x64
+
+- ViceMeridian now finds the active VISE folder when GTA VI runs through Tequila or another compatible launcher, including builds with a `Native` folder. Detection works across drives and accepts custom executable names.
+- ViceMeridian keeps your manual VISE folder setting. If it cannot find the game, open **Settings → Game** and choose the game `.exe` or the VISE folder.
+- Save discovery also checks the active installation. Each watched slot keeps its original link.
+
 ## 2.2.13 · Windows x64
 
-- Исправили все семь привязок книгообмена. Если в профиле сохранился код игры, трекер может исправить старую автоматическую отметку. Ручные отметки и отмены сохраняются.
-- В [базе 20](docs/coordinates-20.tsv) объединили 50 дублей с сохранением старых ID и перенесли 32 точки. Ещё у 54 мест после сверки сохранили координаты. На карте 12 159 мест и 11 100 целей.
-- Уточнили расположение журналов, часов и ящиков. [Предыдущая сверка](docs/coordinates-19.md) описывает изменения до ревизии 19 включительно.
-- Добавили подсказки с кодами сейфов рядом с игроком. Для работы нужен [скрипт VISE](mod/README.md).
+- Corrected the game codes for all seven book swaps. The tracker can repair earlier automatic marks when the profile contains the pickup code. Manual marks and exclusions stay intact.
+- The [database 20 review](docs/coordinates-20.tsv) covered 143 discrepancies, including the seven book swaps. We merged 50 duplicates, kept their old IDs, moved 32 pins and confirmed the original coordinates for 54 locations. The map now has 12,159 locations and 11,100 progress goals.
+- Updated the positions of magazines, watches and crates. The [previous review](docs/coordinates-19.md) covers changes through revision 19.
+- The [VISE script](mod/README.md) shows the code when you approach a safe. The hint disappears when you move away or the game confirms that the safe is open.
 
 ## 2.2.12 · Windows x64
 
-- У подводной станции Burg сейф связан с метеоритом № 092. Фрагменты № 326 и № 327 отмечены у камня на дне. № 327 отмечается вручную из-за повторяющегося кода. Ручные находки и исключения сохранены.
-- Уточнены высоты 22 реликвий, 14 мест сбора гонщиков и семи ящиков. Исправлены позиции гаража Нэнси, затонувшей машины и настила лагеря Freedom Raft. Обновлены подсказки к посадочным зонам, баннеру, резьбе на дереве и заданиям Ясмани.
-- В здании у баскетбольной площадки отмечены два предмета. Старая третья метка доступна в неподтверждённых местах. В обычном списке 1 142 жёлтых ящика. На карте 12 215 мест, 946 справочных точек и 11 156 целей.
+- At the underwater Burg station, meteorite 092 is in the safe. Fragments 326 and 327 are beside the large rock on the seabed. Mark fragment 327 manually because its code appears more than once in saves. A unique pickup code lets the app move an earlier automatic mark to the safe. Manual finds and exclusions stay intact.
+- Database 14 and the app correct the elevations of 22 underwater relics, 14 racer meeting points and seven crates. Updated the locations of Nancy’s garage, a sunken car and the deck at Freedom Raft camp.
+- Revised the hints for landing zones, a banner and a tree carving. The ICEGEM and Covgari cards now specify which of Yasmani’s jobs each code applies to.
+- The blue building by the basketball court has two pins, one for the box by the electrical panels and one for the phone box on the wall. The old third pin is available under unverified locations. The standard list contains 1,142 yellow crates. The map has 12,215 locations, 946 reference points and 11,156 progress goals.
 
 ## 2.2.11 · Windows x64
 
-- В базе 12 исправлены привязки 109 из 112 сканов Ahol. При открытии прохождения переносятся только автоматические отметки с сохранённым игровым кодом. Ручные отметки, исключения и записи без кода остаются на месте.
-- В режиме «Как в ViceMeridian» у сканов WAiNK появился глаз в рамке. Площадка и три задания мини-гольфа обозначены одним флажком. «Палитра GTA» возвращает штатные значки и цвета игры. После обновления установите скрипты заново через «Настройки → Игра».
-- У водяного колеса связаны «Стол Марио» и «Блок Марио». Уточнены положение розовой карточки Брианны Блю, оба поручения Ширли и место старта поездки на скутере.
-- Исправлены подсказки на четырёх языках, в том числе о журналах на вышках. Скрыты 58 фотографий с неверными или бесполезными ориентирами.
+- Database 12 fixes 109 of 112 Ahol scan mappings, including Cone 344 and Container 415. Opening a playthrough moves only automatic marks with a saved game code. Manual marks, exclusions and entries without a code stay in place.
+- In **Match ViceMeridian** mode, WAiNK scans use a framed eye icon. The mini-golf venue and its three challenges share a flag. If the game cannot display a custom icon, it uses its own. **GTA palette** restores the original game icons and colours. Reinstall the VISE scripts under **Settings → Game** after updating.
+- At the waterwheel, switch between the Mario table and the block on the brick pillar. The pink Brianna Blue card is inside the house, just to the right of the chair. The mission list now separates Shirley’s two errands and clarifies where the scooter ride starts.
+- Corrected hints in all four languages, including directions to magazines on towers. Hid 58 photos with misleading or unhelpful landmarks.
 
 ## 2.2.10 · Windows x64
 
-- Поиск теперь над списком. По мере ввода список сокращается, после очистки последняя выбранная строка остаётся на экране с подсветкой.
-- На карте основной сюжет разбит на пять глав. Побочные задания собраны в 25 историй и серий. В журнале также можно выбрать отдельную историю.
-- В настройках можно включить 150 старых ориентиров для прыжков и два неподтверждённых места в лесу. Они скрыты по умолчанию, исключены из прогресса, GPS и значков в GTA. Сохранённые отметки и заметки остаются в профиле.
-- В базе 11 осталось 12 215 мест. В новом интерфейсе учитываются 11 157 целей.
+- Search now sits above the list and filters it as you type. Clear the query to see the last selected section or row highlighted.
+- The mission list now has two branches. The map groups the main story into five chapters and side missions into 25 stories and series. You can also select an individual story in the journal.
+- Under **Settings → General**, you can show 150 older jump landmarks and two unverified forest locations. These pins are hidden by default and excluded from progress, game GPS and in-game icons. Your profile keeps existing marks and notes.
+- Database 11 contains 12,215 locations. The updated interface tracks 11,157 progress goals.
 
 ## 2.2.9 · Windows x64
 
 - Three mini-golf challenges and the separate Dino Golf venue now share one flag. Activity, wildlife, public service and transport icons were corrected across 368 locations.
 - Game markers with the same position, height, sprite and colour share a single drawing. Each task keeps its own menu entry. Alternate locations of a trading card no longer crowd out other nearby stops.
-- Mission cards explain when to skip an earlier clue, a finished mission or a missed pickup. Journal entries and map progress stay separate.
-- Database 11 adds 39 GPS heights, corrects the 3D pin at Frontier Adventure Golf and merges duplicate Grotti RSX and flamingo locations. Existing links still work.
+- Mission cards at 213 locations explain when to skip an earlier clue, a finished mission or a missed pickup. Completing a mission leaves pickup progress unchanged.
+- Database 11 has 12,215 locations and 11,159 progress goals. It adds 39 GPS heights, corrects the 3D pin at Frontier Adventure Golf and merges duplicate Grotti RSX and flamingo locations. Existing links and marks still work.
 - A stale GPS reading after a pause no longer replaces a newly set destination or restores a cleared one.
 - The VISE log reader resumes at the last byte read after an interruption. The bridge retries short file locks, restores the previous data if its checksum cannot be written and stops refreshing when pins, controls and alerts are all off.
 - The account form has a single submit button. Closing settings during sign-in keeps the window closed.
@@ -48,22 +55,22 @@
 
 ## 2.2.6 · Windows x64
 
-- Keep panel actions aligned with the latest filtered search. Preserve cross-category code filters and skip completed card editions in the radar.
-- Retry failed GPS commands and distinguish adjacent targets.
-- Guard phone sync against profile changes, preserve deliberate note deletions, and retain personal marker heights and identities on import.
-- Database 10 corrects six Russian titles and one card district without changing marker IDs.
+- F7 and F8 now act on the latest filtered result in the map panel. Searching for a door code keeps your category selection. The radar skips completed card editions.
+- You can retry rejected GPS commands. Switching to an adjacent target no longer clears the previous one by mistake.
+- Switching profiles blocks stale updates from the phone. Deleted notes stay deleted, and restoring a backup preserves personal marker IDs and heights.
+- Database 10 corrects the Russian names of four flight challenges, a car park and a jump, plus the district for the Jesús de Fuente card. All marker IDs stay the same.
 
 ## 2.2.5 · Windows x64
 
-- Keep progress on one marker when a current pin has a note, photo, entrance or location check. Respect explicit unmarks and preserve edits on retired pins.
-- Respect manual game GPS changes after a pause and mirror waypoint moves over two metres.
-- Clear nested selections for the selected group with All and apply advanced filters to search results.
+- Notes, photos, entrances and location checks now keep progress on a single pin after a restart. Manual unmarks survive duplicate entries in older profiles. Edits to retired pins stay intact.
+- Routes respect destinations you set or clear in the game during a pause. The map follows waypoint moves of more than two metres.
+- Select **All** in a group to clear its nested selections. Search now applies favourites and other advanced filters.
 
 ## 2.2.4 · Windows x64
 
-- Notes, photos, entrances and location checks now keep updated marker coordinates across restarts. Resetting a manual position restores the current catalog location.
+- Notes, photos, entrances and location checks now keep updated marker coordinates across restarts. Fixed a bug that moved Pete’s mission back to the construction site. Manual positions take priority until you reset them to the current catalog location.
 - Keep the local GPS beam on the map surface and send the object's height to the game. Ignore stale heights after a rollback to a different position.
-- Prevent opening a nearby loot box from marking the wrong one. Include database 9 with five additional 3D pin corrections.
+- Opening a loot box no longer marks a nearby box by mistake. Database 9 adds five more 3D pin corrections, bringing the total since database 7 to 37 pin height corrections and 4,621 new in-game elevations.
 
 ## 2.2.3 · Windows x64
 
@@ -75,7 +82,7 @@
 
 ## 2.2.2 · Windows x64
 
-- Aligned filter counts and added multiple selections within a category. Selections return when you reopen the app or load a saved preset.
+- Aligned filter counts in one column. Expand a category with the arrow to select multiple items. Selections return when you reopen the app or load a saved preset.
 - Grouped 43 locations by gang. Choose multiple groups to show their locations together.
 - Combined 352 standard and 121 towable ATM pins in one category. Green towable ATM symbols appear above overlapping standard ATM symbols.
 - The map now has 68 filter categories. The 12,220 locations and 11,164 progress goals are unchanged.
@@ -83,7 +90,7 @@
 ## 2.2.1 · Windows x64
 
 - Updated 550 map labels and corrected 76 pin locations, including the Hotel Bello bar on Capri and the Kalinga .50 in the Black Eagle warehouse safe.
-- Relabeled 101 SCOOP crates, moved seven black boxes to Other boxes and added eight items to the Unique weapons filter.
+- Changed “container” to “crate” on 101 SCOOP pins, moved seven black boxes to Other boxes and added eight items to the Unique weapons filter.
 - Merged 15 duplicate locations, including six safes. The map now shows 12,220 locations and 11,164 progress goals across 69 categories.
 
 ## 2.2.0 · Windows x64
@@ -91,7 +98,7 @@
 - Open the pause map with Alt + M, search for a location and send a single GPS waypoint. Manual finds now advance the current route as well.
 - Toggle a pin with a right-click. Right-click a category to review the number of new marks and save a backup before completing it.
 - The map now distinguishes 12,231 locations from 11,174 progress goals. The 63 entries from Other appear in named categories with their existing IDs.
-- Browse the collection album and track 39 gang operations separately from 96 loot items. Keep distinct playthroughs and preview local save imports.
+- Browse 480 card editions in the collection album, compare vehicles and track 39 gang operations separately from 96 loot items. Keep distinct playthroughs and preview local save imports.
 - Fixed stacked map labels and kept the album inside the window at intermediate display heights.
 
 ## Earlier releases · Map, saves and performance

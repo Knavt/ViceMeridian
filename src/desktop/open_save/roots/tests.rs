@@ -36,6 +36,7 @@ fn different_launchers_same_slot_and_multiple_discovery_routes() {
         moved.join("data/7952987A/saves"),
         portable.join("data/7952987A/saves"),
         games.join("TEQUILA 1/runner/data/7952987A/saves"),
+        roaming.join("app.tequila.launcher/data/7952987A/saves"),
     ];
     fs::create_dir_all(local.join("darner")).unwrap();
     fs::write(
@@ -68,6 +69,7 @@ fn different_launchers_same_slot_and_multiple_discovery_routes() {
     search.app_data(Some(&roaming), Some(&local));
     search.children(&games, false);
     assert_eq!(search.0.len(), homes.len(), "{:?}", search.0);
+    assert!(search.0.iter().any(|r| r.name == "Tequila"));
     for dir in [
         portable.clone(),
         portable.join("bin"),
@@ -119,5 +121,63 @@ fn different_launchers_same_slot_and_multiple_discovery_routes() {
     assert_eq!(scan(&root, None)[0].info.format, "jsav");
     assert_eq!(base.parent(), Some(tmp.as_path()));
     assert!(leaf(&base).starts_with("vm-save-roots-"));
+    fs::remove_dir_all(&base).unwrap();
+}
+
+#[test]
+fn active_install_refreshes_cached_roots_without_rebinding_slots() {
+    let tmp = env::temp_dir();
+    let base = tmp.join(format!(
+        "vm-active-save-{:016x}",
+        RandomState::new().hash_one(Instant::now())
+    ));
+    fs::create_dir(&base).unwrap();
+    let configured = base.join("Old install");
+    let first = base.join("Моя сборка/Native");
+    let second = base.join("Custom launcher/Native");
+    fs::create_dir_all(&second).unwrap();
+    let saves = [
+        configured.join("data/7952987A/saves"),
+        first.join("data/7952987A/saves"),
+        second.parent().unwrap().join("runner/data/7952987A/saves"),
+    ];
+    for dir in &saves {
+        put(&slot(dir), "v1", "SARC0015", b"{}");
+    }
+    let sources = || {
+        let mut search = Search::default();
+        search.configured(&configured);
+        search
+    };
+    let mut cache = None;
+    let original = discover_with(&mut cache, false, None, sources);
+    assert_eq!(original.len(), 1);
+    let bound_id = original[0].id(&slot(&saves[0]));
+    let roots = discover_with(&mut cache, false, Some(first.clone()), sources);
+    assert_eq!(roots.len(), 2);
+    assert_eq!(roots[1].name, "Моя сборка");
+    let first_id = roots[1].id(&slot(&saves[1]));
+    assert_ne!(first_id, bound_id);
+    let from_cache = discover_with(&mut cache, false, Some(first.clone()), || {
+        panic!("cache miss")
+    });
+    assert_eq!(key(&from_cache[1].path), key(&saves[1]));
+    let roots = discover_with(&mut cache, false, Some(second), sources);
+    assert_eq!(roots.len(), 2);
+    assert_eq!(key(&roots[1].path), key(&saves[2]));
+    assert!(roots.iter().all(|r| scan(r, Some(&first_id)).is_empty()));
+    assert_eq!(scan(&roots[0], Some(&bound_id)).len(), 1);
+    assert!(scan(&roots[1], Some(&bound_id)).is_empty());
+    assert_eq!(discover_with(&mut cache, false, None, sources).len(), 1);
+    assert_eq!(
+        discover_with(&mut cache, false, Some(configured.clone()), sources).len(),
+        1
+    );
+    let mut picked = Search::default();
+    picked.selected(first.parent().unwrap());
+    assert_eq!(picked.0.len(), 1);
+    assert_eq!(key(&picked.0[0].path), key(&saves[1]));
+    assert_eq!(base.parent(), Some(tmp.as_path()));
+    assert!(leaf(&base).starts_with("vm-active-save-"));
     fs::remove_dir_all(&base).unwrap();
 }

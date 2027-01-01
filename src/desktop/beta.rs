@@ -202,7 +202,7 @@ pub fn beta_feed(
     frame: Option<Frame>,
 ) -> Result<(), String> {
     let _lock = GAME.lock().map_err(|_| "Busy")?;
-    let dir = state.vise_dir.lock().map_err(|_| "Busy")?.clone();
+    let dir = state.source.lock().map_err(|_| "Busy")?.dir.clone();
     if preview() || !dir.is_absolute() || !dir.join("scripts").is_dir() {
         return Err("VISE · scripts".into());
     }
