@@ -1,5 +1,11 @@
 # ViceMeridian
 
+## 2.2.15 · Windows x64
+
+- Fixed missing collectible marks when a launcher such as Tequila could send GPS updates but Windows blocked access to the game's memory. Update the VISE scripts in **Settings → Game** to enable the fix.
+- The tracker now checks 1,405 individual game counters through VISE, including all 480 card editions. It waits for two matching scans before adding confirmed finds, so items you picked up earlier can appear automatically.
+- A missing counter never clears a mark. Manual marks and exclusions stay intact, and catching up on earlier pickups leaves your GPS destination in place.
+
 ## 2.2.14 · Windows x64
 
 - ViceMeridian now finds the active VISE folder when GTA VI runs through Tequila or another compatible launcher, including builds with a `Native` folder. Detection works across drives and accepts custom executable names.

@@ -59,7 +59,9 @@ For phone access, open **Settings → Wi-Fi**, start sharing and scan the QR cod
 
 VISE scripts can update supported pickups, deliveries and counters as you play. Driving past a pin doesn’t collect it. Manual corrections survive a repeated sync. **Settings → Saves** previews JSAV v3 and supported JSON files. Protected ASAV saves require live tracking.
 
-**In 2.2.14** the map follows the running game across compatible launchers, including Tequila Classic and Native. The game and the map can start in either order. Open **Settings → Game** to check the detected process and VISE folder. Automatic detection keeps your saved folder preference.
+**In 2.2.15** the tracker can recover missed collectibles through VISE when Windows blocks access to game memory. Update the scripts in **Settings → Game**. After two matching scans, the map adds confirmed finds without changing manual marks or exclusions.
+
+The map follows the running game across compatible launchers, including Tequila Classic and Native. The game and the map can start in either order. Open **Settings → Game** to check the detected process and VISE folder. Automatic detection keeps your saved folder preference.
 
 **In 2.2.13** all seven book swaps use their own save keys. The tracker can correct earlier automatic marks from stored game codes while keeping your manual marks and exclusions. We moved 32 markers and merged 50 duplicates in [the latest map review](docs/coordinates-20.tsv). The VISE script shows safe codes as you approach.
 
