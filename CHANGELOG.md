@@ -1,5 +1,14 @@
 # ViceMeridian
 
+## 2.2.16 · Windows x64
+
+- An open marker now shows a new find immediately after a tracker or phone update. You can keep typing a note without losing focus. With **Hide found** on, a confirmed card also closes the open pin for another location of the same edition.
+- Fixed score detection at three basketball hoops. Two outdated tracker coordinates caused missed shots and made both ends of one court look like the same target. The map pins were already in the right places.
+- An old marker window can no longer delete a different personal pin after a sync or clear a newer GPS destination.
+- Rapid waypoint changes now ignore delayed replies for earlier destinations. On routes that start at a pin, collecting the next card elsewhere advances the route for that edition. Personal routes still follow the exact pins you picked.
+- When several launchers are open, the tracker prefers a recent VISE session over an older log. Switching saves no longer assigns a shared pickup to a nearby pin when another counter drops.
+- Preserved matching inventory and collectible evidence between scans. A temporary loss of memory access no longer drops a confirmed VISE loot event.
+
 ## 2.2.15 · Windows x64
 
 - Fixed missing collectible marks when a launcher such as Tequila could send GPS updates but Windows blocked access to the game's memory. Update the VISE scripts in **Settings → Game** to enable the fix.

@@ -42,7 +42,7 @@ module.exports=function stage(html){
  edit('</head>','<style>'+read('trip.css')+'</style></head>');
  edit('function initStreets(data) {',read('trip.js')+'\nfunction initStreets(data) { routeRoads=data.segs;');
  edit(' catalogSettings();',' catalogSettings();initTrips();');
- edit('function updateProgressUI() { pinVersion++;', 'function updateProgressUI() { pinVersion++;tripUi?.progress();if(vmReady&&selectedPoi)showMissionHint(selectedPoi);');
+ edit('function updateProgressUI() { pinVersion++;', 'function updateProgressUI() { pinVersion++;tripUi?.progress();if(vmReady&&selectedPoi)refreshOpenPoiProgress(selectedPoi);');
  edit('function saveMarkers() {','function saveMarkers() { tripUi?.custom();');
  edit('place(p,sourcePoints.get(p.id),edit);','place(p,sourcePoints.get(p.id),edit);tripUi?.edited();');
  edit('<button class="ic-btn" id="lm-capture">','<button class="ic-btn" id="vm-add-trip"></button><div id="vm-gps-tools" hidden><button class="ic-btn" id="lm-capture">');
@@ -99,7 +99,6 @@ module.exports=function stage(html){
   if(!hit&&trip){`);
  edit('      showInfoCard(m.name,',`      if(pickMode){placePickedPoint(m);return}
       showInfoCard(m.name,`);
- edit('waypoint = null; wpGroup.visible = false; rebuildMarkerDOM(); hideInfoCard();','clearGameWaypoint(); hideInfoCard();');
  edit('if (e.shiftKey) clearGameWaypoint();','if (e.shiftKey) { setPickMode(null);clearGameWaypoint(); }');
  edit('projV.set(m.x,flatActive?0:12,-m.y)','projV.set(m.x,flatActive?0:(m.z??12),-m.y)');
  if(process.env.VM_DRIVE_TEST==='1'){

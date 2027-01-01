@@ -431,6 +431,15 @@ function unpack(b){
    }}));
    const radar=page.locator('#prox-radar.show .pr-name').filter({hasText:'Правое Крыло'});
    assert.equal(await radar.count(),done?0:1);
+   if(!done){
+     await page.locator('#pr-view').click();
+     assert(await page.locator('#ic-toggle-found').isVisible());
+     await page.evaluate(()=>window.receivers['leonida-collections']({payload:{
+       playing:true,baseline:false,ramValid:false,found:{},events:[],done:[],collectibles:['9da2089c']
+     }}));
+     assert.equal(await radar.count(),0);
+     assert(await page.locator('#info-card').isHidden(),'Hide alternative pin when its edition is confirmed');
+   }
  }
  // Journal completion is scoped to the active save and never grants a map tick.
  for(const value of [1,0]){
@@ -446,10 +455,41 @@ function unpack(b){
    assert.equal(await page.locator('#ic-toggle-found.found-on').count(),0);
  }
  await checkLinkedCards(page,pathOut);
+ await checkLiveMarker(page);
  assert.deepEqual(errors,[]);
  console.log('PASS panel, search, GPS, mark, filters, overview, selection, Escape, preview.');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+async function checkLiveMarker(page){
+ const id='og6_card-los-santos-pounders-026';
+ await page.evaluate(id=>sessionStorage.setItem('nextProfile',JSON.stringify({
+   lang:'ru',onboarded:true,cats:['og6_card'],hideFound:false,notes:{[id]:'bronze'},found:[]
+ })),id);
+ await page.reload();
+ await page.waitForFunction(()=>!!window.receivers['leonida-collections']);
+ await page.locator('#search').fill('Райдер Батлер');
+ await page.locator('#search-results .sr-item').filter({hasText:/бронзовая/i}).first().click();
+ const note=page.locator('#ic-note-input'),toggle=page.locator('#ic-toggle-found');
+ assert.equal(await note.inputValue(),'bronze');
+ const original=await toggle.textContent();
+ await note.fill('unfinished note');
+ await page.evaluate(()=>window.receivers['leonida-collections']({payload:{
+   playing:true,baseline:false,ramValid:false,found:{},events:[],done:[],collectibles:['18c5df20']
+ }}));
+ assert(await page.evaluate(id=>JSON.parse(sessionStorage.testProfile).found.includes(id),id));
+ assert.equal(await toggle.evaluate(b=>b.classList.contains('found-on')),true,'Open card should reflect a live pickup');
+ assert.notEqual(await toggle.textContent(),original);
+ assert.equal(await note.evaluate(n=>n===document.activeElement),true);
+ assert.equal(await note.inputValue(),'unfinished note');
+ const phone=found=>page.evaluate(([id,found])=>window.receivers['leonida-phone-found']({payload:{id,found}}),[id,found]);
+ await phone(false);
+ assert.equal(await toggle.textContent(),original);
+ await phone(true);
+ assert.equal(await toggle.evaluate(b=>b.classList.contains('found-on')),true);
+ assert.equal(await note.evaluate(n=>n===document.activeElement),true);
+ console.log('PASS live VISE and phone changes in an open card, without replacing the note editor');
+}
 
 async function checkLinkedCards(page,pathOut){
  const store='v_0x0eb9c7e8_-2479_-5973',home='og6_random-event-075';

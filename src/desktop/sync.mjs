@@ -339,10 +339,14 @@ export function makeProgressSync(disk,found,canonical,tables,available,collect){
    const finish=()=>({added,removed,picked,matched:owned.size,changed:!!(added.size+removed.size)});
    if(!s.playing){lastRam=null;seeded=false;previousStats=null;return finish()}
    const raw=s.ramValid?s.found:{};
+   const decreased=s.ramValid&&lastRam&&Object.keys(lastRam).some(h=>(raw[h]||0)<lastRam[h]);
+   // A save change can both lower one counter and raise another. The new
+   // player's position cannot locate an earlier pickup of a shared item.
+   const events=s.ramValid&&!s.baseline&&!decreased?s.events:[];
    const validStats=Array.isArray(s.done);
    const verified=new Set(validStats?s.checked||[]:[]);
    const done=new Set(s.done||[]);
-   const observed=collect({...s,found:raw},tables,available);
+   const observed=collect({...s,found:raw,events},tables,available);
    const current=new Set([...observed].map(canonical));
    const counters=viseCounters(s);
    if(counters)for(const h of counters){
@@ -351,7 +355,7 @@ export function makeProgressSync(disk,found,canonical,tables,available,collect){
    }
    // Event-only matches retain their hash so they survive subsequent event-free polls.
    const eventIds=new Map();
-   if(s.ramValid)for(const e of s.events){
+   for(const e of events){
      const key=String(e[0]);
      if(!raw[key])continue;
      const hit=collect({playing:true,events:[e],found:{[key]:raw[key]},done:null},tables,available);
@@ -366,7 +370,6 @@ export function makeProgressSync(disk,found,canonical,tables,available,collect){
      const absent=!manual.has(id)&&lostEvidence(proof,s,verified,done,tables.weapons[id]);
      if(absent){owned.delete(id);if(found.delete(id))removed.add(id)}
    }
-   const decreased=lastRam&&Object.keys(lastRam).some(h=>(raw[h]||0)<lastRam[h]);
    if(s.baseline||!s.ramValid||decreased)seeded=false;
    // Only confirmed 0 → 1 transitions in consecutive snapshots can advance a route.
    const statRise=key=>key.startsWith('v')&&previousStats?.missing.has(key.slice(1))&&done.has(key.slice(1));
@@ -374,8 +377,12 @@ export function makeProgressSync(disk,found,canonical,tables,available,collect){
    for(const id of current){
      if(manual.has(id)||excluded.has(id))continue;
      const eventKey=eventIds.get(id);
+     // Inventory and collectible counters can confirm the same weapon.
+     // A packet between VISE sweeps cannot discard the other source.
+     const prior=owned.get(id);
      const keys=eventKey?[eventKey]:(sources.get(id)||[]).filter(k=>k[0]==='r'?
-        raw[k.slice(1)]||counters?.has(k.slice(1)):done.has(k.slice(1)));
+        raw[k.slice(1)]||counters?.has(k.slice(1))||(!(s.ramValid&&s.ramStable)&&prior?.includes(k)):
+        done.has(k.slice(1))||(!verified.has(k.slice(1))&&prior?.includes(k)));
      if(!keys.length)continue;
      owned.set(id,keys);
      if(!found.has(id)){

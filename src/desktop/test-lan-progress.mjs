@@ -31,7 +31,7 @@ const desktopCtx=createContext({
  disk:{activeRun:'A'},vmSwitching:false,readyToSave:true,selectedPoi:null,
  customMarkers:[],foundSet:new Set(),userNotes:{[id]:'original'},canonical:x=>x,
  saveFound:noop,saveMarkers:noop,saveNotes:noop,updateProgressUI:noop,markRenderDirty:noop,
- flushProgress:async()=>{},document:{},rebuildMarkerDOM:noop
+ flushProgress:async()=>{},document:{},rebuildMarkerDOM:noop,hideNewFinds:added=>assert.deepEqual([...added],[id])
 });
 runInContext(desktop.slice(desktop.indexOf('async function applyLanProgress(')),desktopCtx);
 const delta={found:[id],notes:{[id]:null},prior:{[id]:'original'},markers:[]};

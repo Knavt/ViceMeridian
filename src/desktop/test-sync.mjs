@@ -81,6 +81,19 @@ feed({},{playing:false});
 feed({},{baseline:true});
 assert.equal(feed({10:1},hit(10)).picked.size,0);
 console.log('PASS stable baseline required after load');
+{
+ const marks=new Set(),sync=makeProgressSync({},marks,x=>x,tables,all,collect);
+ const event=[45,50,50,['art']];
+ const read=(found,flags)=>sync.apply({playing:true,ramValid:true,found,events:[event],...flags});
+ read({10:1},{baseline:true});
+ // Save swap without a loading screen. A direct ID is conclusive, the
+ // current player position is not evidence for the shared counter.
+ assert.deepEqual(read({11:1,45:1}).added,new Set(['book']));
+ assert(!marks.has('art'));
+ assert(!read({11:1,45:1},{baseline:true}).changed);
+ read({11:1},{ramStable:true});
+ assert.deepEqual(read({11:1,45:1}).added,new Set(['art']));
+}
 
 const scoop={id:'scoop',c:'og6_scoop',x:10,y:20,z:80};
 const box={...scoop,id:'box',c:'og6_loot'};
@@ -89,6 +102,13 @@ const loot={kind:'loot',model:'30c4edff75b22870',x:10,y:20,z:2,fresh:true};
 const yellow={...loot,model:'1beed6bac0323ac3'};
 const delivery={kind:'randy',model:'tempesta'};
 const actions=makeActionIndex([scoop,box,car]);
+{
+ const sync=makeProgressSync({},new Set(),x=>x,{...tables,actions},new Set([...all,'scoop']),collect);
+ sync.apply({playing:true,ramValid:true,found:{10:1},events:[]});
+ const result=sync.apply({playing:true,ramValid:false,found:{},events:[],actions:[loot]});
+ assert.deepEqual(result.added,new Set(['scoop']));
+ assert.equal(result.picked.size,0);
+}
 assert.equal(actions.match(loot),'scoop');
 assert.equal(actions.match(yellow),'box');
 assert.equal(actions.match({...loot,x:17,fresh:false}),null);

@@ -93,7 +93,7 @@ function vmLanStart(){
    for(const pin of p.markers)customMarkers.push(pin);
    saveFound(true);saveNotes();saveMarkers();rebuildMarkerDOM();
    updateProgressUI();markRenderDirty();
-   if(selectedPoi&&hideFound&&foundSet.has(selectedPoi.id))hideInfoCard();
+   if(selectedPoi&&hideFound&&(foundSet.has(selectedPoi.id)||vmCardDone(selectedPoi)))hideInfoCard();
    lanBaseline=p;previous=current();
  }
  async function refresh(manual){

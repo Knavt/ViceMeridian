@@ -70,4 +70,16 @@ assert.deepEqual(b.send([funny],{ramValid:true,ramStable:true,found:{[0x18c5df20
 const alias=profile({},new Set(),available,id=>id==='og6_card-ed-comics-026'?'primary':id);
 assert.deepEqual(alias.send([funny]).added,new Set(['primary']));
 assert.deepEqual(alias.disk.trackedV2.auto,[['primary',['r'+0x6ba59690]]]);
+// The Crabshack VF5 SMG is tracked by both its counter and inventory.
+// Intermediate packets can report either source without the other.
+{
+ const gun='9da186b7',id=canonical(tables.lookup[0x9da186b7]),p=profile();
+ assert.equal(id,'uw_sec_smg_blood');
+ assert.deepEqual(p.send([gun],{done:[gun]}).added,new Set([id]));
+ assert.equal(p.send(null,{done:[gun]}).metadata,false);
+ assert.equal(p.send([gun],{done:null}).metadata,false);
+ assert.equal(p.send(null,{done:[],checked:[gun]}).changed,false);
+ assert(p.found.has(id));
+ assert.deepEqual(p.send(null,{ramValid:true,ramStable:true,done:[],checked:[gun]}).removed,new Set([id]));
+}
 console.log('PASS 480 VISE card editions, exact evidence, packet validation, RAM priority, profiles and manual edits');

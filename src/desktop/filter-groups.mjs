@@ -194,9 +194,21 @@ const movedTargets=new Map([
  ['code_nancy_garage_6156',[-4551.3,7519.9,-4547.1474609375,7527.3525390625,6.088,2.8942720890045166]],
  ['og6_meteorite-327',[-8767,-6798,-8796.01,-6758.852,0.2,-52.227386474609375]]
 ]);
+// Two old event positions disagree with the verified court locations. The
+// first also duplicates hoop 045, so neither end of that court matched.
+const legacyHoops=new Map([
+ ['og6_basketball-044',[1288.6,1063.47,1273.04,1063.47]],
+ ['og6_basketball-047',[-2000,800,-2025.473,782.991]]
+]);
 export function reviewMapPositions(items,known){
  locateMill(items,known);
  for(const p of items){
+   const hoop=legacyHoops.get(p.id);
+   if(hoop&&known?.[p.id]?.[0]==='hoop'){
+     const [,x,y]=known[p.id];
+     if(Math.hypot(x-hoop[0],y-hoop[1])<.01&&Math.hypot(p.x-hoop[2],p.y-hoop[3])<.01)
+       known[p.id]=['hoop',p.x,p.y];
+   }
    // The old catalogue pin was outside. GPS at the pickup is under the
    // roof, so map surface and in-game navigation need different heights.
    if(p.id==='og6_collectible-card-002'&&Math.hypot(p.x+3558.163,p.y-8148.71)<.01&&

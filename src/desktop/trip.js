@@ -228,13 +228,14 @@ function initTrips(){
    }
  }
  function found(ids,saved){
-   const id=itinerary[0]?.id;
-   const target=id&&ids.has(id)?id:trip?.legs[0]?.origin?nextLeg()?.stop?.id:null;
    // The game can award this edition from a second location. Keep personal stops literal.
-   const edition=!mine&&itinerary[0]?.cardKey;
-   const proof=target&&ids.has(target)?target:edition&&[...ids].find(k=>byId.get(k)?.cardKey===edition);
+   const match=p=>p?.id&&ids.has(p.id)?p.id:
+     !mine&&p?.cardKey&&[...ids].find(k=>byId.get(k)?.cardKey===p.cardKey);
+   // With a pinned start the active destination is the second stop.
+   const nextProof=trip?.legs[0]?.origin&&match(nextLeg()?.stop);
+   const proof=match(itinerary[0])||nextProof;
    if(running&&auto.checked&&proof&&foundSet.has(proof)){
-     if(target&&proof===target&&target!==id&&trip?.legs[0]?.origin)skipped.add(trip.legs[0].stop);
+     if(proof===nextProof)skipped.add(trip.legs[0].stop);
      const commit=saved||Promise.resolve().then(()=>flushProgress());
      commit.catch(console.error);
      progress({id:proof,saved:commit,...gpsTicket()});

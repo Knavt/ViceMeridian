@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {brotliDecompressSync} from 'node:zlib';
-import {merge,applyRevision} from './collections.mjs';
+import {merge,applyRevision,collect} from './collections.mjs';
 import {installPack} from './packs.mjs';
 import {groupMarkers,isProgressPoint} from './marker-groups.mjs';
 import {addFilterGroups,assignFilterIcons,lookoutDetails,reviewMapPositions} from './filter-groups.mjs';
@@ -39,6 +39,25 @@ assert.equal(cats.size,68);
 assert(!cats.has('og6_towatm'));
 assert.equal(points.size,12159);
 assert.equal(aliases.size,2867);
+{
+ const known={...catalog.tracker.known,...catalog.revision.known};
+ const tables={...catalog.tracker,lookup:{...catalog.tracker.lookup,...catalog.revision.lookup},known};
+ const hoops=items.filter(p=>known[p.id]?.[0]==='hoop'),ids=new Set(points.keys());
+ assert.equal(hoops.length,100);
+ reviewMapPositions(hoops,known);
+ const score=(hash,x,y,n=1)=>[...collect({playing:true,found:{[hash]:n},events:[[hash,x,y,['hoop']]]},tables,ids)];
+ for(const [hash,num] of [[0xd5655260,'044'],[0xebbb7f0c,'045'],[0x37211822,'047']]){
+   const p=points.get('og6_basketball-'+num);
+   assert.deepEqual(score(hash,p.x,p.y),[p.id]);
+   assert.deepEqual(score(hash,p.x,p.y,0),[]);
+ }
+ assert.deepEqual(score(0xd5655260,1281,1063.47),[],'Two possible hoops must stay ambiguous');
+ for(const p of hoops)assert.deepEqual(score(0x12345678,p.x,p.y),[p.id],p.id);
+ const id='og6_basketball-044';
+ known[id]=['hoop',102,203];
+ reviewMapPositions(hoops,known);
+ assert.deepEqual(known[id],['hoop',102,203],'Keep a newer tracker position');
+}
 assert.deepEqual(items.map(p=>[p.id,p.x,p.y,p.mapZ??p.z]),original);
 for(const id of reviewedIds()){
   const change=reviewedText(id);

@@ -152,6 +152,33 @@ import {markerIndex as makeMapIndex} from './map-index.js';
 import {groupLayers,groupMarkers,isProgressPoint} from './marker-groups.js';
 import {missionHint,missionJournalKeys} from './mission-hints.js';
 let missionKeys;
+function hideNewFinds(added){
+ if(!hideFound||!added.size)return;
+ // One edition can have several pins. Only dismiss the card or tooltip
+ // affected by this update, including an alternate location.
+ const completed=p=>p&&(added.has(p.id)||p.cardKey&&[...added].some(id=>vmPoints.get(id)?.cardKey===p.cardKey));
+ if(completed(selectedPoi))hideInfoCard();
+ if(completed(hoveredPoi)){hoveredPoi=null;poiTooltip.style.display='none'}
+}
+// Tracker, phone and LAN updates can arrive while a note is being typed.
+// Refresh only the controls that depend on progress, preserving focus and photos.
+function refreshOpenPoiProgress(poi){
+ showMissionHint(poi);
+ const toggle=icBody.querySelector('#ic-toggle-found'),found=foundSet.has(poi.id);
+ if(!toggle||toggle.classList.contains('found-on')===found)return;
+ toggle.classList.toggle('found-on',found);
+ toggle.classList.toggle('primary',!found);
+ toggle.textContent=found?T('✓ Encontrado','✓ Found'):T('✓ Marcar encontrado','✓ Mark as found');
+ const icon=icBody.querySelector('.ic-badge-ico'),cat=catById.get(poi.c);
+ const file=pinIcon(poi,cat,found);
+ if(icon&&file&&file!==icon.dataset.ico){
+   icon.dataset.ico=file;
+   icon.src=symbolSources[file];
+   const entry=getIconEntry(file);
+   icon.classList.toggle('dark-ink',!!entry&&!entry.hasDarkOutline);
+   icon.closest('.ic-badge').style.background=pinFillForItem(poi,cat?.color||'#f05a94');
+ }
+}
 function showMissionHint(poi){
  const key=missionKeys?.get(poi.id);
  const text=missionHint(poi,foundSet,key&&vmStoryRead().flags[key]);
@@ -367,9 +394,7 @@ async function watchCollections(){
    refreshStatus=renderStatus;renderStatus();
    if(!s.playing||s.baseline||result.removed.size)tripUi?.invalidateGPS();
    if(result.changed){
-     if(hideFound&&result.added.has(selectedPoi?.id))hideInfoCard();
-     if(hideFound&&result.added.has(hoveredPoi?.id)){hoveredPoi=null;poiTooltip.style.display='none'}
-     if(result.removed.has(selectedPoi?.id))openPoiCard(selectedPoi);
+     hideNewFinds(result.added);
      saveFound(true);
      const saved=flushProgress();
      tripUi?.pickup(result,saved);

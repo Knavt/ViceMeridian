@@ -7,7 +7,24 @@ module.exports=(html,read)=>{
  edit('function initTrips(){','const vmReview=new Set('+JSON.stringify(flagged)+');\n'+
    ['lan-qr.js','suite.js','beta-settings.js','location-checks.js','journal.js','components.js','account.js','save-panel.js','beta-symbols.js','beta.js','beta-map.js','beta-tools.js','beta-story.js','beta-album.js'].map(file=>file==='journal.js'?require('./beta-journal.cjs')(read(file)):file==='beta-album.js'?read(file).replace('__VM_ALBUM_DATA__',()=>read('beta-album.json')).replace('__VM_BETA_FACTS__',()=>read('beta-facts.json').replaceAll('<','\\u003c')):read(file)).join('\n')+'\nfunction initTrips(){');
  edit('<div class="pin-lbl">${m.name}</div>', '<div class="pin-lbl"></div>');
- edit('    el.onclick = e => {\n      e.stopPropagation();\n      showInfoCard(m.name,','    el.firstElementChild.textContent=m.name;\n    el.onclick = e => {\n      e.stopPropagation();\n      showInfoCard(m.name,');
+ edit('    el.onclick = e => {\n      e.stopPropagation();\n      showInfoCard(m.name,','    el.firstElementChild.textContent=m.name;\n    const target=m.isWp?waypoint:customMarkers[m.idx];\n    el.onclick = e => {\n      e.stopPropagation();\n      showInfoCard(m.name,');
+ // A sync can reorder or replace pins while an older card is still open.
+ // Bind the displayed button synchronously and only act on its original object.
+ edit(`      setTimeout(() => {
+        const b1 = document.getElementById('rm-wp');
+        if (b1) b1.onclick = () => { waypoint = null; wpGroup.visible = false; rebuildMarkerDOM(); hideInfoCard(); };
+        const b2 = document.getElementById('rm-mk');
+        if (b2) b2.onclick = () => { customMarkers.splice(m.idx, 1); saveMarkers(); rebuildMarkerDOM(); hideInfoCard(); };
+      }, 0);`,`      const remove=document.getElementById(m.isWp?'rm-wp':'rm-mk');
+      if(remove)remove.onclick=()=>{
+        if(m.isWp){
+          if(waypoint===target)clearGameWaypoint();
+        }else{
+          const index=customMarkers.indexOf(target);
+          if(index>=0){customMarkers.splice(index,1);saveMarkers();rebuildMarkerDOM()}
+        }
+        hideInfoCard();
+      };`);
  html=html.replaceAll("T('⌖ Fijar en GTA VI', '⌖ Set in GTA VI')","markInGame()")
           .replaceAll("T('Fijar destino en GTA VI', 'Set GTA VI waypoint')","markInGame()");
  edit('initTrips();initLocalHelp();','initTrips();initLocalHelp();initSuite();');
@@ -20,7 +37,7 @@ module.exports=(html,read)=>{
    "  if(holdFix(player,vmGameSession)){liveTxt.textContent=[tripText('GPS paused','GPS на паузе','GPS 已暂停','GPS en pausa'),zone].filter(Boolean).join(' · ')}else if (player.live) {\n    const sp = Math.round(player.speedKmh);");
  edit('positionControls(poi);tripCard(poi);','compactLockCard(poi);positionControls(poi);tripCard(poi);suiteCard(poi);');
  // Use one union for both memberships, code-only doors and multi-selection.
- edit("const sf = activeSubFilters.get(p.c);\n  const visible = enabledCats.has(p.c) && (!sf || sf === 'all' || p.sf === sf)","const visible = filterAllows(p)");
+ edit("const sf = activeSubFilters.get(p.c);\n  const visible = enabledCats.has(p.c) && (!sf || sf === 'all' || p.sf === sf) && !(hideFound && foundSet.has(p.id));","const visible = pinSelectable(p);");
  edit("const sfActive = activeSubFilters.get(it.c);\n      if (sfActive && sfActive !== 'all' && it.sf !== sfActive) continue;","");
  edit("const sfActive = activeSubFilters.get(it.c);\n    if (sfActive && sfActive !== 'all' && it.sf !== sfActive && !(selectedPoi && selectedPoi.id === it.id)) continue;","");
  edit("if (it.c !== onlyCat && it.extraCat !== onlyCat) continue;","if (!filterMember(it,onlyCat,onlySf)) continue;");

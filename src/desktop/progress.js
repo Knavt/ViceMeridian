@@ -35,7 +35,7 @@ async function startNativeSync(){
  const ids=new Set(poiItems.map(i=>i.id));
  await listen('leonida-phone-found',({payload:p})=>{
   p={...p,id:canonical(p.id)};if(!ids.has(p.id)||typeof p.found!=='boolean'||foundSet.has(p.id)===p.found)return;
-  if(p.found)foundSet.add(p.id);else foundSet.delete(p.id);
+  if(p.found){foundSet.add(p.id);hideNewFinds(new Set([p.id]))}else foundSet.delete(p.id);
   saveFound();updateProgressUI();markRenderDirty();writeProgress();
  });
  await listen('leonida-progress-sync',async ({payload})=>{
@@ -64,17 +64,17 @@ async function applyLanProgress({run,delta,expires},ids){
       (selectedPoi?.id===id&&document.activeElement?.id==='ic-note-input'))return 'notes';
    changes.set(id,text);
  }
- let added=false;
+ const added=new Set();
  for(const raw of delta.found){
    const id=canonical(raw);
-   if(ids.has(id)&&!foundSet.has(id)){foundSet.add(id);added=true}
+   if(ids.has(id)&&!foundSet.has(id)){foundSet.add(id);added.add(id)}
  }
  for(const [id,text] of changes){
    if(text===null)delete userNotes[id];else userNotes[id]=text;
  }
  const count=customMarkers.length;
  for(const pin of delta.markers)if(!customMarkers.some(p=>p.x===pin.x&&p.y===pin.y&&p.name===pin.name))customMarkers.push(pin);
- if(added){saveFound(false,false);updateProgressUI()}
+ if(added.size){hideNewFinds(added);saveFound(false,false);updateProgressUI()}
  if(changes.size)saveNotes();
  if(customMarkers.length!==count){saveMarkers();rebuildMarkerDOM()}
  if(selectedPoi&&changes.has(selectedPoi.id))openPoiCard(selectedPoi);

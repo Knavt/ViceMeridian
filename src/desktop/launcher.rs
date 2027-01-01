@@ -186,14 +186,21 @@ fn candidate(
     })
 }
 
-fn rank(cfg: &AppConfig, r: &Runner) -> (bool, bool, bool, SystemTime) {
-    let current = fs::metadata(r.dir.join("vise.log"))
-        .and_then(|m| m.modified())
-        .is_ok_and(|t| t >= r.started);
+fn rank(cfg: &AppConfig, r: &Runner, now: SystemTime) -> (bool, bool, bool, bool, SystemTime) {
+    // A launcher can stay open after its game exits. Its old log still
+    // postdates that process, but a live VISE session must take priority.
+    let age = |name: &str| {
+        let t = fs::metadata(r.dir.join(name)).ok()?.modified().ok()?;
+        (t >= r.started).then_some(())?;
+        now.duration_since(t).ok()
+    };
+    let log_age = age("vise.log");
+    let recent = log_age.is_some_and(|d| d <= Duration::from_secs(5))
+        || age("scripts/.data/leonida_stats.json").is_some_and(|d| d <= Duration::from_secs(40));
     let selected = same(&r.dir, Path::new(cfg.vise_dir.trim()))
         || same(&r.exe, Path::new(cfg.game_exe.trim()));
     let menu = r.name().to_ascii_lowercase().ends_with("launcher.exe");
-    (current, !menu, selected, r.started)
+    (recent, log_age.is_some(), !menu, selected, r.started)
 }
 
 pub fn running(cfg: &AppConfig) -> Vec<Runner> {
@@ -245,7 +252,8 @@ pub fn running(cfg: &AppConfig) -> Vec<Runner> {
         }
         CloseHandle(snap);
     }
-    result.sort_by_cached_key(|p| std::cmp::Reverse(rank(cfg, p)));
+    let now = SystemTime::now();
+    result.sort_by_cached_key(|p| std::cmp::Reverse(rank(cfg, p, now)));
     result
 }
 
@@ -319,7 +327,8 @@ mod tests {
         let a = make(old.join("vodka.exe")).unwrap();
         let b = make(new.join("native/tequila.exe")).unwrap();
         assert_eq!(b.dir, new);
-        assert!(rank(&cfg, &b) > rank(&cfg, &a));
+        let now = SystemTime::now();
+        assert!(rank(&cfg, &b, now) > rank(&cfg, &a, now));
         assert_eq!(
             for_exe(&new.join("native/tequila-native.exe")),
             Some(new.clone())
@@ -327,6 +336,43 @@ mod tests {
         assert!(make(new.join("tequila-launcher.exe")).is_none());
         assert_eq!(preferred(&cfg), old);
         assert_eq!(make(new.join("launcher.exe")).unwrap().dir, new);
+        fs::remove_dir_all(tmp).unwrap();
+    }
+    #[test]
+    fn stale_selected_log_cannot_hide_an_active_vise_session() {
+        let tmp = fixture("stale");
+        let old = tmp.join("previous");
+        let new = tmp.join("active");
+        let now = SystemTime::now();
+        let start = now - Duration::from_secs(300);
+        let cfg = AppConfig {
+            vise_dir: old.display().to_string(),
+            game_exe: String::new(),
+        };
+        for dir in [&old, &new] {
+            fs::create_dir_all(dir.join("scripts/.data")).unwrap();
+            fs::File::create(dir.join("vise.log"))
+                .unwrap()
+                .set_modified(now - Duration::from_secs(120))
+                .unwrap();
+        }
+        let make = |dir: &Path| {
+            candidate(&cfg, dir.join("game.exe"), 10, start, Some(dir.into())).unwrap()
+        };
+        let a = make(&old);
+        let b = make(&new);
+        assert!(rank(&cfg, &a, now) > rank(&cfg, &b, now));
+        let stats = fs::File::create(new.join("scripts/.data/leonida_stats.json")).unwrap();
+        stats.set_modified(now - Duration::from_secs(6)).unwrap();
+        assert!(rank(&cfg, &b, now) > rank(&cfg, &a, now));
+        stats.set_modified(now - Duration::from_secs(41)).unwrap();
+        assert!(rank(&cfg, &a, now) > rank(&cfg, &b, now));
+        drop(stats);
+        fs::File::create(new.join("vise.log"))
+            .unwrap()
+            .set_modified(now - Duration::from_secs(1))
+            .unwrap();
+        assert!(rank(&cfg, &b, now) > rank(&cfg, &a, now));
         fs::remove_dir_all(tmp).unwrap();
     }
     #[test]

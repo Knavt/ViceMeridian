@@ -7,6 +7,7 @@ const vm=require('node:vm');
 const path=require('node:path');
 const {plan}=require('./road-worker.mjs');
 const portal=require('./portal.mjs');
+const {cardStops,selectedCardKeys}=require('./collections.mjs');
 const {holdFix}=require('./session.mjs');
 const read=name=>fs.readFileSync(path.join(__dirname,name),'utf8');
 const source=read('trip.js').replace(/^import .*?;\s*/,'').replace(' initWindowPin();','');
@@ -44,6 +45,10 @@ async function route({fromPlayer=true,auto=true,hideFound=false,points,personal=
    flushProgress:()=>saved,writeProgress(){},vmBetaFound(){},markRenderDirty(){}});
  const ui=vm.runInContext(source+'\n'+log+'\ninitTrips();vmPrevious=new Set(foundSet);tripUi;',c);
  const current=()=>vm.runInContext('trip',c);
+ if(stops.some(p=>p.cardKey)){
+   // Mirror the release filter: one uncollected stop per card edition.
+   c.filterAllows=p=>cardStops(stops,selectedCardKeys(stops,c.foundSet),'all',stops[0]).includes(p);
+ }
  ui.toggle();if(personal)get('mine').onclick();
  if(offline){c.player.live=false;c.player.hasPos=false;c.vmGameSession=null}
  get('plan').onclick();await settled();
@@ -146,6 +151,22 @@ check('delayed first GPS echo cannot cancel a second destination',async()=>{
  assert.equal(c.pendingWpAck?.seq,'2');
  frame(300,{wpAckSeq:'2',wpAckMode:'SET'});assert.equal(c.pendingWpAck,null);
 });
+for(const clear of [false,true])check('old GPS echo during three rapid changes / clear='+clear,async()=>{
+ const r=await route(),frame=connectGame(r),c=r.c,send=c.invoke;
+ let seq=0;
+ c.invoke=async(...args)=>({...await send(...args),seq:String(++seq)});
+ if(clear)await c.clearGameWaypoint();else await c.setGameWaypoint(210,0,21,'one');
+ await c.setGameWaypoint(300,0,22,'two');
+ await c.setGameWaypoint(400,0,23,'three',false,11,'last');
+ frame(clear?null:210,{wpAckSeq:'1',wpAckMode:clear?'CLEAR':'SET'});
+ frame(300,{wpAckSeq:'2',wpAckMode:'SET'});
+ assert.equal(c.waypoint.x,400);
+ assert.equal(c.pendingWpAck?.seq,'3');
+ frame(400,{wpAckSeq:'3',wpAckMode:'SET'});
+ assert.equal(c.waypoint.z,11);
+ assert.equal(c.pendingWpAck,null);
+ frame(210);assert.equal(c.waypoint.x,210);
+});
 check('manual destination on resume supersedes a queued GPS command',async()=>{
  const r=await route(),frame=connectGame(r),c=r.c;
  r.live(false);await c.setGameWaypoint(300,0,21,'new');
@@ -245,6 +266,21 @@ check('no GPS start, next stop found',async()=>{
  const r=await route({fromPlayer:false});assert.equal(r.current().legs[0].origin,true);
  r.find('B');await settled();assert.equal(r.sent[0]?.label,'C');
  assert(!r.current().legs[0].origin);assert.match(r.get('leg').textContent,/① C/);
+});
+for(const automatic of [false,true])check('pinned start, next card collected at another location / auto='+automatic,async()=>{
+ const cardKey='card_pounders_bingo_johnson_standard';
+ const pin=(id,x,c='shop')=>({id,x,y:0,gameZ:3,c,...(c==='og6_card'?{cardKey}:{})});
+ const points=[pin('A',100),pin('og6_card-los-santos-pounders-006',200,'og6_card'),pin('C',300),pin('og6_collectible-card-116',500,'og6_card')];
+ const r=await route({fromPlayer:false,points});
+ assert.equal(r.current().legs[1].stop.id,points[1].id);
+ r.find(points[3].id,{automatic});await settled();
+ assert.deepEqual(r.sent.map(p=>p.label),['C']);
+ assert.equal(r.current().legs.length,1);
+ assert.equal(r.current().legs[0].stop.id,'C');
+ const personal=await route({fromPlayer:false,points,personal:true});
+ personal.find(points[3].id,{automatic});await settled();
+ assert.equal(personal.sent.length,0);
+ assert.equal(personal.current().legs[1].stop.id,points[1].id);
 });
 for(const personal of [true,false])check('rebuild after driving / personal='+personal,async()=>{
  const r=await route({personal});r.c.player.x=430;r.get('plan').onclick();await settled();

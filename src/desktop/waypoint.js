@@ -19,7 +19,9 @@ async function submitDestination(wp,label='',liveOnly=false,mapZ,pin){
  const index=++wpRequest,t=tripText;
  // Consecutive clicks must not turn another unconfirmed preview into the rollback target.
  wpRollback??={wp:waypoint,id:wpPin,mapZ:wpPin?waypoint?.z:undefined};
- wpEcho={original:wpRollback.wp,previous:waypoint,resume:true};
+ // More than one superseded command can still be echoed before the next
+ // waypoint poll. Bound the history even if the game remains paused.
+ wpEcho={original:wpRollback.wp,previous:[...(wpEcho?.previous||[]),waypoint].slice(-8),resume:true};
  wpPin=pin;
  clearTimeout(wpTimeout);pendingWpAck=null;lastLocalWpSendAt=Date.now();
  // The local beam and its label follow the pin on the mesh. VISE needs the object's height.
@@ -72,7 +74,7 @@ function onLiveData(d) {
      // Position and ACK can resume before the next 500 ms waypoint poll.
      // Consecutive clicks may also leave the first command in flight.
      if(wpEcho?.resume){wpEcho.resume=false;lastLocalWpSendAt=Date.now()}
-     const newChoice=wpEcho&&!sameDestination(gw,wpEcho.original)&&!sameDestination(gw,wpEcho.previous);
+     const newChoice=wpEcho&&!sameDestination(gw,wpEcho.original)&&!wpEcho.previous.some(wp=>sameDestination(gw,wp));
      if(sameDestination(gw,waypoint)){lastLocalWpSendAt=0;wpEcho=null}
      else if(newChoice||!lastLocalWpSendAt||Date.now()-lastLocalWpSendAt>1800){
        // A new in-game choice supersedes the previous request, including
