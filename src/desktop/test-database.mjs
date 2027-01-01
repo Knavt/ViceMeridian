@@ -54,6 +54,8 @@ for(const [reply,base] of [
 }
 // An offline build must render exactly the same data as its published snapshot.
 for(const key of keys)assert.equal(read('./ui/'+key+'.json').toString(),JSON.stringify(db[key]),key);
+const review20=manifest.revision>=20?read('../../docs/coordinates-20.tsv').toString().trimEnd().split(/\r?\n/).slice(1).map(s=>s.split('\t')):[];
+const mergedBoxes=new Map(review20.filter(r=>r[1]==='merge'&&r[2].startsWith('safe_')).map(r=>[r[2],r[3]]));
 if(manifest.revision>=8){
  const audit=read('../../docs/heights-8.tsv').toString().trim().split(/\r?\n/).slice(1).map(line=>line.split('\t'));
  const keys=new Set(audit.map(([id])=>id));
@@ -78,6 +80,14 @@ if(manifest.revision>=8){
    installPack(pois,b.patch,personal);
    const pins=new Map(pois.items.map(p=>[p.id,p]));
    for(const [id,x,y,z,,surface,ref] of audit){
+     // The same native chest can have a second, named guide pin.
+     if(manifest.revision>=17&&!personal.has(id)&&
+        (mergedBoxes.has(id)||['safe_-2088_720','safe_-2090_779','safe_-2449_6455'].includes(id))){
+       const q=pins.get(result.aliases.get(id));
+       assert(q&&q.sf==='yellow'&&Math.hypot(q.x-x,q.y-y)<.2,id);
+       assert.equal(q.gameZ,+z,id);
+       continue;
+     }
      const p=pins.get(id);
      assert(p&&ref,id);
      if(personal.has(id))assert.equal(p.gameZ,undefined,id);
@@ -125,6 +135,64 @@ if(manifest.revision>=11){
      assert.equal(pins.get(id).sf,'unassigned');
      assert(!pins.get(id).cardKey&&!result.aliases.has(id));
    }
+ }
+}
+if(manifest.revision>=19){
+ const rows=read('../../docs/coordinates-19.tsv').toString().trimEnd().split(/\r?\n/).slice(1).map(s=>s.split('\t'));
+ const ids=new Set(rows.map(row=>row[0]));
+ assert.equal(ids.size,415);
+ assert.equal(rows.length,ids.size);
+ assert.deepEqual(['XYZ','Z','alias','text'].map(action=>rows.filter(r=>r[1]===action).length),[78,228,6,103]);
+ for(const personal of [new Set(),ids]){
+   const {pois,catalog:b}=structuredClone(db);
+   const result=merge(pois,b.layer,b.tracker.weapons,personal);
+   applyRevision(pois,result,b.revision,personal);
+   installPack(pois,b.patch,personal);
+   const pins=new Map(pois.items.map(p=>[p.id,p]));
+   for(const [id,kind,primary,oldX,oldY,oldMapZ,oldGameZ,x,y,z,g,delta,evidence] of rows){
+     assert(evidence&&id&&primary,id);
+     if(kind==='alias'){
+       assert.equal(result.aliases.get(id),personal.has(id)?undefined:primary,id);
+       assert.equal(pins.has(id),personal.has(id),id);
+       assert(pins.has(primary),primary);
+       continue;
+     }
+     if(kind==='text')continue;
+     if(mergedBoxes.has(id)&&!personal.has(id)){
+       const target=mergedBoxes.get(id),q=pins.get(target);
+       assert.equal(result.aliases.get(id),target);
+       assert(q&&q.gameZ===+g&&Math.hypot(q.x-x,q.y-y)<.075,id);
+       continue;
+     }
+     assert.equal(oldGameZ,'',id);
+     assert.equal(Math.round(Math.hypot(x-oldX,y-oldY)*1000)/1000,+delta,id);
+     if(kind==='Z')assert.deepEqual([x,y,z],[oldX,oldY,oldMapZ],id);
+     const p=pins.get(id);
+     assert(p,id);
+     if(personal.has(id))assert.equal(p.gameZ,undefined,id);
+     else assert.deepEqual([p.x,p.y,p.mapZ,p.gameZ],[+x,+y,+z,+g],id);
+   }
+ }
+}
+if(manifest.revision===20){
+ assert.equal(review20.length,143);
+ assert.equal(new Set(review20.map(r=>r[0])).size,143);
+ assert.equal(mergedBoxes.size,49);
+ assert.deepEqual(['keep','move','merge','remap'].map(a=>review20.filter(r=>r[1]===a).length),[54,32,50,7]);
+ const {pois,catalog:b}=structuredClone(db);
+ const result=merge(pois,b.layer,b.tracker.weapons);
+ applyRevision(pois,result,b.revision);
+ installPack(pois,b.patch,new Set());
+ const pins=new Map(pois.items.map(p=>[p.id,p]));
+ for(const [id,action,removed,target,,,,,x,y,mapZ,gameZ,ref,reason] of review20){
+   const p=pins.get(target);
+   assert(p&&ref&&reason,id);
+   if(action==='merge'){
+     assert(!pins.has(removed),removed);
+     assert.equal(result.aliases.get(removed),target,removed);
+   }
+   if(action==='keep')continue; // Includes UI-specific positioning and separate GPS corrections.
+   assert.deepEqual([p.x,p.y,p.mapZ??p.z,p.gameZ],[+x,+y,+mapZ,+gameZ],id);
  }
 }
 console.log('Verified one source per session, offline fallback and all seven embedded tables.');

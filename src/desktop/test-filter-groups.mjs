@@ -37,8 +37,8 @@ addFilterGroups(categories,items);
 const cats=byId(categories),points=byId(items);
 assert.equal(cats.size,68);
 assert(!cats.has('og6_towatm'));
-assert.equal(points.size,12215);
-assert.equal(aliases.size,2811);
+assert.equal(points.size,12159);
+assert.equal(aliases.size,2867);
 assert.deepEqual(items.map(p=>[p.id,p.x,p.y,p.mapZ??p.z]),original);
 for(const id of reviewedIds()){
   const change=reviewedText(id);
@@ -124,7 +124,7 @@ assert.equal(legacyBox.c,'jump_reference');
 assert(!legacyBox.sf&&!isProgressPoint(legacyBox,cats));
 tracked.set(legacyBox.id,false);
 assert.equal(cats.get('jump_reference').count,153);
-assert.equal(cats.get('og6_loot').subfilters.find(row=>row.id==='yellow').count,1142);
+assert.equal(cats.get('og6_loot').subfilters.find(row=>row.id==='yellow').count,1141);
 {
  const checked=items.map(p=>({...p})),known=structuredClone(catalog.tracker.known);
  reviewMapPositions(checked,known);
@@ -174,7 +174,7 @@ for(const [branch,groups,count] of [['main',5,99],['side',25,98]]){
 assert.deepEqual(items.map(p=>isProgressPoint(p,cats)),[...tracked.values()]);
 const progress=markerIndex(items,p=>isProgressPoint(p,cats)).counts(new Set());
 const cards=items.filter(p=>p.c==='og6_card');
-assert.equal(progress.trackTotal-cards.length+cats.get('og6_card').size,11156);
+assert.equal(progress.trackTotal-cards.length+cats.get('og6_card').size,11100);
 assert.equal(items.length-progress.trackTotal,946);
 
 const sizes=id=>Object.fromEntries(cats.get(id).subfilters.map(s=>[s.id,s.count]));
@@ -311,4 +311,4 @@ const fixtures=[
 addFilterGroups([{id:'guaridas'},{id:'atms',trackable:false},{id:'og6_towatm',trackable:true}],fixtures);
 assert.deepEqual(fixtures.map(p=>p.sf),['atm_standard','atm_towable','atm_towable','gang_other']);
 assert.deepEqual(fixtures.slice(0,3).map(p=>p.trackable),[false,true,false]);
-console.log('PASS 197 mission pins, 153 optional locations, 43 gang locations, 39 operations, 340 regular and 133 towable ATM pins, 11156 goals');
+console.log('PASS 197 mission pins, 153 optional locations, 43 gang locations, 39 operations, 340 regular and 133 towable ATM pins, 11100 goals');

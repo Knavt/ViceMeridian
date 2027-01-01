@@ -142,14 +142,14 @@ for(const p of desktop.items){
  }
 }
 assert.equal(desktop.items.find(p=>p.id==='og6_yellow-loot-box-219').c,'jump_reference');
-assert.deepEqual([png,svg,png+svg],[6049,6013,12062]);
+assert.deepEqual([png,svg,png+svg],[5993,6013,12006]);
 assert.deepEqual([stocks.size,drawings.size,corrected],[48,54,252]);
 require('./render-game-icons.cjs')(drawings,sources).catch(err=>{console.error(err);process.exitCode=1});
 console.log(png+' stock PNG markers · '+svg+' SVG markers · '+corrected+' corrected stock fallbacks');
 assert.deepEqual(scanPins,desktop.items.filter(p=>p.c==='og6_waink'));
 assert.equal(scanPins.length,131);
 assert.equal(scanPins.filter(p=>p.sf==='no_flusher').length,4);
-assert.equal(clues.length,25);
+assert.equal(clues.length,24);
 assert.equal(clues.filter(icon=>icon==='blip_ambient_collectible.png').length,10);
 for(const [icon,expected] of Object.entries({
   'mini-golf':'activity_golf',drone:'activity_racing_drone',aircraft:'plane',ferry:'location_ferry',

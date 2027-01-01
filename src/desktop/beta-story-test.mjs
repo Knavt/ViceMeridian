@@ -251,6 +251,7 @@ assert.equal(context.disk.saveLink,null);
 // A cleared operation and the 96 individual valuables have separate state.
 stored={flags:{g56e1500e:1,v56e1500ew:0},chapter:4,percent:62};
 const live=api.vmStoryLive;
+assert.equal(ops.find(([id])=>id==='5fe3c3ea')[4].t,'og6_luxury-watch-019');
 const safe=['56e1500e','28c1baf5','c8134591'];
 const weapon=['56e1500e','1a4b1e08','15c91700'];
 assert.equal(live([safe,weapon]),1);

@@ -165,7 +165,7 @@ pub async fn export_settings(json: String) -> Result<bool, String> {
     replace(file.path(), json.as_bytes())?;
     Ok(true)
 }
-pub const SCRIPTS: [(&str, &str); 2] = [
+pub const SCRIPTS: [(&str, &str); 3] = [
     (
         "leonida_tracker.luau",
         include_str!("../../mod/leonida_tracker.luau"),
@@ -173,6 +173,10 @@ pub const SCRIPTS: [(&str, &str); 2] = [
     (
         "leonida_stats.luau",
         include_str!("../../mod/leonida_stats.luau"),
+    ),
+    (
+        "vicemeridian_safes.luau",
+        include_str!("../../mod/vicemeridian_safes.luau"),
     ),
 ];
 pub fn current(scripts: &Path, index: usize) -> bool {
@@ -253,7 +257,7 @@ mod tests {
         )
         .unwrap();
         install(&dir).unwrap();
-        assert!(current(&dir.join("scripts"), 0) && current(&dir.join("scripts"), 1));
+        assert!((0..SCRIPTS.len()).all(|i| current(&dir.join("scripts"), i)));
         assert!(fs::read_to_string(dir.join("vise.ini"))
             .unwrap()
             .contains("custom = yes"));

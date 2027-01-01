@@ -35,7 +35,7 @@ const flags=run(Object.fromEntries(Object.keys(t.lookup).map(k=>[k,1])),[]);
 const inventory=run({},Object.values(t.weapons).flat());
 const stats=run({},Object.keys(t.stat).map(h=>(+h).toString(16).padStart(8,'0')).filter(h=>!Object.values(t.weapons).flat().includes(h)));
 const all=resolveFound([...flags,...stats,...inventory],aliases);
-assert.equal(all.size,2046);
+assert.equal(all.size,2066);
 assert.deepEqual([...run({[0x3d3c36d9]:1},[])],['og6_meteorite-092']);
 assert.deepEqual([...run({[0x95e98a8c]:1},[])],['og6_meteorite-326']);
 assert.deepEqual([...run({[0xbb37d528]:1},[])],[]);

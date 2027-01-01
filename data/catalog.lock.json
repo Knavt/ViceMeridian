@@ -1,18 +1,18 @@
 {
   "version": "2.5",
-  "points": 12215,
+  "points": 12159,
   "categories": 70,
-  "aliases": 2811,
+  "aliases": 2867,
   "symbols": 108,
   "codes": 131,
   "codeFilter": 102,
-  "digest": "8af06901cec7a4e611fce4b14d994af5bf811a26185c6cd6624eb68282fac8a5",
+  "digest": "87158e0eb1b090262a876c3e6fa57a65197c838d783ded6ff5f4ca7917aff3a7",
   "data": {
     "data/pois.json": "d21866aa2c8897d82f2245c9eedd907897e859bc231336cbbfcbd5ffbf532dd4",
     "data/open-map.json": "0f83349dd070f5c08ab1a363b499c7ca17abefc3bf23ccfff0d829dd09cb9d75",
-    "data/revision2.json": "afc144f38a8571b8a4af515dfd28c61101a838691bbeac28e1bd5df7cd58eeaf",
+    "data/revision2.json": "4b797a8ab4ccad13eb7ccf974b7893efaa80df328dfc2426910615dc99e00be4",
     "data/descriptions.json": "486ee0c080b28431bc81a89b39accab6c48c5a0ec7635f7fee3a11f433707d9d",
-    "data/game-names.json": "ec5179994db78bc7e4e1de396c1fc546758334b84e7f4f881b4c05322cc8f25a",
+    "data/game-names.json": "30c73b74eea56989b000d7aa95bba63519a20008fa0386544b4eb1e5332e4679",
     "data/labels_es.json": "8e0dd7040984b1f3d94e5be1477775e1ec008e06ecac5a438dd49a59bc365674",
     "data/streets.json": "1c9b3e71845f45039aa06ec53c60debe6989d3cefce41cac0fd8c163c2699e98",
     "data/county_borders.json": "ca223389afcd0070c3dbc542d7ef26a5f08ca776aa6e38f8a10381a75200c2c5",
@@ -25,7 +25,7 @@
     "src/desktop/labels.txt": "6e82924631c8ca525e743f6faa96d1b531f3c74de83281775442c76ebecfbacd",
     "src/desktop/streets.txt": "ae0a1fe402d3b6047dd7cd2a0bc7660eb87c41a250da55b7afd78398fa8b2938",
     "src/desktop/safes.json": "6b8e9d9867bbf5a610176d9223ce2469d4ae198092b073b456682b7d690b0963",
-    "src/desktop/tracker/ids.json": "19f54938c7e1a0b2bc381c2511ad3f5b1fa81dbd340524fd864c613b5002940a",
+    "src/desktop/tracker/ids.json": "c4c33014a72095c74fe6f33178594c759e46611845358f6c9aa5a15f3e54d02f",
     "src/desktop/tracker/weapons.json": "a3c286175a2441a218cad0cb17fb58685207bdb206582739c4cdfae52900e186",
     "src/desktop/tracker/inventory.json": "d874740a72020c1a8d9840f0bfd326560abeb86c11abd1f35ff643bd51d82191"
   },
@@ -41,7 +41,7 @@
     "src/desktop/portal.mjs": "6b5ad9fd0d8287f56869237fb2abbe4e20fefb2eb606973f3c8fe0aaf1d72f2b"
   },
   "published": {
-    "updates/map-db.json": "4132fbd5b1341c931fab04601f562c086785d14762fe743d89eecfbb9fc61ed6",
-    "updates/map-db.br": "29eb9d670bd1143d64d4a9af704bafd014f6ea72c4371c176bd0895021e7c290"
+    "updates/map-db.json": "05f1da86d20a551ac8717a16802e9e419ca592206ed49cc4853bf35c37647b02",
+    "updates/map-db.br": "51483c835e1bc917f5761544dceec680c844ff95d24663879c5f901efc9597fc"
   }
 }

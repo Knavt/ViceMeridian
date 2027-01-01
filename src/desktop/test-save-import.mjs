@@ -151,7 +151,7 @@ assert(!run({...live,baseline:true}).ids.includes('og6_vehicle-request-002'));
 const all={playing:true,ramValid:true,found:Object.fromEntries(Object.keys(tables.lookup).map(k=>[k,1])),events:[],
  done:[...Object.keys(tables.stat).filter(k=>!/^og6_(unique-weapon|weapon-spawn)-/.test(tables.stat[k]))
  .map(k=>(+k).toString(16).padStart(8,'0')),...Object.values(tables.weapons).flat()]};
-assert.equal(run(all).ids.length,2046);
+assert.equal(run(all).ids.length,2066);
 // The duplicate entry can be set on either row in InfiniteCollectibles.
 const burg=(keys,stateFlags,foundCounts)=>run({CodeSaveBlock:{Collectibles_2:{
  InfiniteCollectibles:{keys,stateFlags,foundCounts}

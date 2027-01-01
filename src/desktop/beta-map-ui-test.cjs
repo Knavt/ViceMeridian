@@ -61,7 +61,7 @@ function unpack(b){
      }
      if(cmd==='checkpoints'){window.calls.push([cmd]);return ['1714758000000-progress.json']}
      if(cmd==='get_host_status')return {running:false,addresses:[],port:8787};
-     if(cmd==='get_mod_status')return {viseLoader:true,gpsCurrent:true,statsCurrent:true,watchEnabled:true,modUpToDate:true,live:true};
+     if(cmd==='get_mod_status')return {viseLoader:true,gpsCurrent:true,statsCurrent:true,safesCurrent:true,watchEnabled:true,modUpToDate:true,live:true};
      if(cmd==='preview_status'&&param.details?.includes('Error'))console.error(param.details);
      if(['pause_binding','pause_layout','set_waypoint','beta_feed','checkpoint'].includes(cmd))window.calls.push([cmd,param]);
      if(cmd==='set_waypoint')return {ok:true,live:false};
@@ -75,9 +75,9 @@ function unpack(b){
  const category=page.locator('.fd-cat[data-cat=og6_card]');
  await category.waitFor({state:'attached'});
  assert.equal(await page.locator('.fd-cat[data-cat=og6_other]').count(),0);
- assert.equal(await page.locator('.fd-catalog b').textContent(),'12215');
+ assert.equal(await page.locator('.fd-catalog b').textContent(),'12159');
  assert.match(await page.locator('.fd-catalog p').textContent(),/946.*593.*480/);
- assert.match(await page.locator('.fd-progress').innerText(),/11\s?156/);
+ assert.match(await page.locator('.fd-progress').innerText(),/11\s?100/);
  assert.equal(await page.locator('.fd-cat[data-cat=jump_reference]').count(),0);
  assert.equal(await page.locator('#filter-drawer .search-wrap + #fd-list').count(),1);
  const hint=page.locator('#info-card .vm-mission-hint');
@@ -567,6 +567,10 @@ async function checkMenus(page){
    for(const id of tabs){
      await press('.vmx nav button[data-page="'+id+'"]');
      assert.equal(await dialog.locator('[aria-current=page]').getAttribute('data-page'),id);
+     if(id==='setup'){
+       const codes={en:'Safe codes',es:'Códigos de cajas fuertes',zh:'保险箱密码',ru:'Коды сейфов'};
+       await main.getByText('✓ '+codes[lang],{exact:true}).waitFor();
+     }
      assert.ok(await main.evaluate(m=>m.childElementCount>0&&m.scrollWidth<=m.clientWidth+2),'Layout '+lang+' '+id);
      assert.equal(await main.locator('.bad:visible').count(),0,lang+' '+id);
      if(id==='general'){

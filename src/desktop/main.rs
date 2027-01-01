@@ -310,6 +310,7 @@ struct ModStatus {
     mod_up_to_date: bool,
     gps_current: bool,
     stats_current: bool,
+    safes_current: bool,
     watch_enabled: bool,
     live: bool,
     data_dir: String,
@@ -535,7 +536,8 @@ fn compute_mod_status(shared: &SharedApp, message: Option<String>) -> ModStatus 
     let mod_installed = tracker_path.is_file();
     let gps_current = vault::current(&scripts_dir,0);
     let stats_current = vault::current(&scripts_dir,1);
-    let mod_up_to_date = gps_current && stats_current;
+    let safes_current = vault::current(&scripts_dir, 2);
+    let mod_up_to_date = gps_current && stats_current && safes_current;
     let phone_installed = scripts_dir.join("leonida_phone.luau").is_file();
     let phone_up_to_date = phone_installed && phone_script_up_to_date(&scripts_dir);
     let watch_enabled = check_watch_enabled(&dir);
@@ -545,7 +547,7 @@ fn compute_mod_status(shared: &SharedApp, message: Option<String>) -> ModStatus 
         vise_found,
         scripts_dir_exists: scripts_dir.is_dir(),
         mod_installed,
-        mod_up_to_date, gps_current, stats_current,
+        mod_up_to_date, gps_current, stats_current, safes_current,
         watch_enabled,
         live,
         data_dir: shared.data_dir.to_string_lossy().to_string(),
@@ -1160,7 +1162,7 @@ fn uninstall_mod(state: State<'_, Arc<SharedApp>>) -> Result<ModStatus, String> 
             return Err(format!("Custom script preserved · {name}"));
         }
     }
-    for name in ["leonida_tracker.luau", "leonida_stats.luau", "leonida_waypoint_cmd.luau"] {
+    for name in vault::SCRIPTS.iter().map(|(name, _)| *name).chain(["leonida_waypoint_cmd.luau"]) {
         let p = scripts_dir.join(name);
         if p.is_file() {
             fs::remove_file(&p).map_err(|e| format!("Error eliminando {name}: {e}"))?;

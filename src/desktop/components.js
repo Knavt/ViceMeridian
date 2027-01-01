@@ -194,13 +194,14 @@ async function vmSetup(main){
    if(s.viseDir)vx(info,'small',s.viseDir);
    const status=vr(info);
    for(const [name,ok] of [['GPS',s.gpsCurrent],[vt('Statistics|Статистика|统计|Estadísticas'),s.statsCurrent],
+     [vt('Safe codes|Коды сейфов|保险箱密码|Códigos de cajas fuertes'),s.safesCurrent],
      [vt('Script reload|Автообновление скриптов|脚本重载|Recarga de scripts'),s.watchEnabled],
      [vt('Live data|Данные из игры|实时数据|Datos en directo'),s.live]])vx(status,'b',(ok?'✓ ':'○ ')+name,ok?'':'bad');
    const actions=vr(info);
    vb(actions,vt('Choose VISE folder|Указать папку VISE|选择 VISE 文件夹|Carpeta de VISE'),async()=>show(await invoke('pick_vise_folder')));
    vb(actions,vt('Check again|Проверить|重新检查|Comprobar'),async()=>show(await invoke('get_mod_status')));
    if(s.viseLoader&&(!s.modUpToDate||!s.watchEnabled)){
-     const msg=vt('Update both scripts and enable Luau watch? Backup in ViceMeridian-backups.|Обновить оба скрипта и включить Luau watch? Копия в ViceMeridian-backups.|更新两个脚本并启用 Luau 监视？备份位于 ViceMeridian-backups。|¿Actualizar ambos scripts y activar Luau watch? Copia en ViceMeridian-backups.');
+     const msg=vt('Update GPS, statistics and safe codes and enable Luau watch? Backup in ViceMeridian-backups.|Обновить GPS, статистику и подсказки для сейфов и включить автообновление скриптов? Копия в ViceMeridian-backups.|更新 GPS、统计和保险箱密码提示并启用 Luau 监视？备份位于 ViceMeridian-backups。|¿Actualizar el GPS, las estadísticas y los códigos de cajas fuertes y activar Luau watch? Copia en ViceMeridian-backups.');
      vb(actions,vt('Install / repair|Установить или исправить|安装或修复|Instalar o reparar'),async()=>{if(confirm(msg))show(await invoke('install_mod'))},'accent');
    }
  };

@@ -514,7 +514,7 @@ add(["og6_magazine-083"],{
 add(["og6_magazine-085"],{
   names:["Styling magazine · Floral Bun with Wavy Framing","Журнал стиля · Пучок с цветами и волнистой челкой","造型杂志 · Floral Bun with Wavy Framing","Revista de estilo · Floral Bun with Wavy Framing"],
 });
-add(["og6_magazine-090","og6_magazine-100","og6_magazine-104","og6_magazine-115","og6_magazine-137"],{
+add(["og6_magazine-039","og6_magazine-090","og6_magazine-100","og6_magazine-104","og6_magazine-115","og6_magazine-137"],{
   names:["Book · Dicked Down in Deep Space","Книга · «Погружение в черную дыру: сага о космической любви»","书籍 · Dicked Down in Deep Space","Libro · Dicked Down in Deep Space"],
 });
 add(["og6_magazine-096"],{
@@ -633,8 +633,9 @@ add(["og6_meteorite-115"],{
   notes:["Beside a bush on the shore below the cliff.","У куста на берегу под обрывом.","在悬崖下岸边的灌木旁。","Junto al arbusto de la orilla, al pie del acantilado."],
 });
 add(["og6_meteorite-116"],{
-  names:["Meteorite · Underwater Facility 2","Метеорит · подводная станция № 2","陨石 · 2 号水下设施","Meteorito · instalación submarina 2"],
-  notes:["On a table inside the station.","На столе внутри станции.","在设施内的桌上。","En una mesa dentro de la instalación."],
+  hidePhoto:true,
+  names:["Meteorite · Deep water near Burg Station 2","Метеорит · глубина у станции Burg № 2","陨石 · 2 号 Burg 站附近的深水区","Meteorito · aguas profundas junto a la estación Burg 2"],
+  notes:["About 65 m northeast of the station, at a depth of 88 m.","Примерно в 65 м к северо-востоку от станции, на глубине около 88 м.","在站点东北方向约 65 米处，水深约 88 米。","A unos 65 m al noreste de la estación, a unos 88 m de profundidad."],
 });
 add(["og6_meteorite-117"],{
   names:["Meteorite · Sunken submarine","Метеорит · затонувшая подлодка","陨石 · 沉没的潜艇","Meteorito · submarino hundido"],
@@ -951,7 +952,7 @@ add(["og6_style-magazine-015"],{
   names:["Tattoo magazine · Men From Mars / Women From Venus","Журнал татуировок · Мужчины родом с Марса и женщины с Венеры","纹身杂志 · Men From Mars / Women From Venus","Revista de tatuajes · Men From Mars / Women From Venus"],
 });
 add(["og6_treasure-009"],{
-  notes:["Look on the seabed beneath Burg Facility 2, by the fire extinguisher at the foot of a support. The pin is approximate.","Ищите на дне под станцией Burg № 2, у огнетушителя возле одной из опор. Метка приблизительная.","在 Burg 2 号设施下方的海床上，找支柱旁的灭火器。地图标记仅供参考。","Busca en el fondo marino bajo la instalación 2 de Burg, junto al extintor al pie de uno de los pilares. La ubicación es aproximada."],
+  notes:["On the seabed under Burg Facility 2, by the fire extinguisher at the foot of a support. Depth about 36 m.","На дне под станцией Burg № 2, у огнетушителя возле опоры. Глубина около 36 м.","在 Burg 2 号设施下方约 36 米深的海床上，靠近支柱底部的灭火器。","En el fondo marino bajo la instalación 2 de Burg, junto al extintor al pie de un pilar. Profundidad aproximada de 36 m."],
 });
 add(["og6_unique-weapon-072"],{
   notes:["Take the Island Poacher FF-50 from the hunter before leaving Hyde Island. Escaping does not add the weapon to your inventory.","Заберите FF-50 «Островной браконьер» у охотника до отъезда с острова Хайд. После побега винтовка не добавляется в инвентарь автоматически.","离开海德岛前从猎人身上拿走 FF-50 狙击步枪。逃脱后不会自动获得。","Recoge el FF-50 del cazador antes de salir de la isla Hyde. Escapar no añade el arma al inventario."],
@@ -1087,7 +1088,8 @@ add(["og6_yellow-loot-box-1032"],{
   names:["Yellow loot box · Aunt Zola's roof","Жёлтый ящик с добычей · на крыше Aunt Zola's","黄色战利品箱 · Aunt Zola's roof","Caja amarilla con botín · Aunt Zola's roof"],
 });
 add(["og6_yellow-loot-box-1033"],{
-  names:["Yellow loot box · south wall phone box","Жёлтый ящик с добычей · у южной стены","黄色战利品箱 · south wall phone box","Caja amarilla con botín · south wall phone box"],
+  names:["Yellow payphone","Жёлтый таксофон","黄色公用电话","Teléfono público amarillo"],
+  notes:["Inside the lot, on the south wall.","На территории предприятия, на южной стене.","在场地内的南墙上。","Dentro del recinto, en la pared sur."],
 });
 add(["og6_yellow-loot-box-1034"],{
   names:["Yellow loot box · rooftop, south-west corner","Жёлтый ящик с добычей · юго-западный угол крыши","黄色战利品箱 · rooftop, south-west corner","Caja amarilla con botín · rooftop, south-west corner"],
@@ -1096,7 +1098,8 @@ add(["og6_yellow-loot-box-1035"],{
   names:["Yellow loot box · Dave's Pit Stop roof","Жёлтый ящик с добычей · на крыше Dave's Pit Stop","黄色战利品箱 · Dave's Pit Stop roof","Caja amarilla con botín · Dave's Pit Stop roof"],
 });
 add(["og6_yellow-loot-box-1036"],{
-  names:["Yellow loot box · railway office barrels","Жёлтый ящик с добычей · на бочках со стороны железной дороги","黄色战利品箱 · railway office barrels","Caja amarilla con botín · railway office barrels"],
+  names:["Yellow loot box · barrels by the tracks","Жёлтый ящик · бочки у путей","黄色战利品箱 · 铁轨旁的桶","Caja amarilla · barriles junto a las vías"],
+  notes:["On the barrels on the side of the building facing the tracks.","На бочках у стены здания со стороны железнодорожных путей.","在建筑物朝向铁轨一侧的桶上。","Sobre los barriles junto a la pared que da a las vías."],
 });
 add(["og6_yellow-loot-box-1037"],{
   names:["Yellow loot box · abandoned gas station","Жёлтый ящик с добычей · заброшенная заправка","黄色战利品箱 · abandoned gas station","Caja amarilla con botín · abandoned gas station"],
@@ -1116,14 +1119,15 @@ add(["og6_yellow-loot-box-1045"],{
 add(["og6_yellow-loot-box-1047"],{
   names:["Yellow loot box · VCAI security stop","Жёлтый ящик с добычей · пост охраны аэропорта","黄色战利品箱 · VCAI security stop","Caja amarilla con botín · VCAI security stop"],
 });
-add(["og6_yellow-loot-box-1048","og6_yellow-loot-box-1068"],{
+add(["og6_yellow-loot-box-1048"],{
   names:["Yellow loot box · top of the tower","Жёлтый ящик с добычей · на вершине башни","黄色战利品箱 · top of the tower","Caja amarilla con botín · top of the tower"],
 });
 add(["og6_yellow-loot-box-1050"],{
   names:["Yellow loot box · roof by the police station","Жёлтый ящик с добычей · на крыше у полицейского участка","黄色战利品箱 · roof by the police station","Caja amarilla con botín · roof by the police station"],
 });
 add(["og6_yellow-loot-box-1052"],{
-  names:["Yellow loot box · Bonita Court Garage roof","Жёлтый ящик с добычей · телефонная будка на крыше Bonita Court Garage","黄色战利品箱 · Bonita Court Garage roof","Caja amarilla con botín · Bonita Court Garage roof"],
+  names:["Yellow payphone","Жёлтый таксофон","黄色公用电话","Teléfono público amarillo"],
+  notes:["On the roof of Bonita Court Garage. Take the ladder to the left of the stairs and jump across.","На крыше гаража Bonita Court. Поднимитесь по приставной лестнице слева от ступеней и перепрыгните на крышу.","在 Bonita Court 车库屋顶。爬上台阶左侧的梯子，再跳到对面。","En la azotea del garaje Bonita Court. Sube por la escalera de mano a la izquierda de los escalones y salta al otro lado."],
 });
 add(["og6_yellow-loot-box-1053"],{
   names:["Yellow loot box · apartment courtyard","Жёлтый ящик с добычей · двор жилого дома","黄色战利品箱 · apartment courtyard","Caja amarilla con botín · apartment courtyard"],
@@ -1153,7 +1157,8 @@ add(["og6_yellow-loot-box-1063"],{
   names:["Yellow loot box · Bright Spring Apartments roof","Жёлтый ящик с добычей · на крыше Bright Spring Apartments","黄色战利品箱 · Bright Spring Apartments roof","Caja amarilla con botín · Bright Spring Apartments roof"],
 });
 add(["og6_yellow-loot-box-1064"],{
-  names:["Yellow loot box · Xero Car Wash","Жёлтый ящик с добычей · автомойка Xero","黄色战利品箱 · Xero Car Wash","Caja amarilla con botín · Xero Car Wash"],
+  names:["Yellow payphone","Жёлтый таксофон","黄色公用电话","Teléfono público amarillo"],
+  notes:["Face the Xero car wash entrance. Look on the right wall by the electrical boxes.","Встаньте лицом ко въезду на мойку Xero. Справа на стене рядом с электрощитками.","面向 Xero 洗车场入口，查看右侧墙上的电箱旁。","Mira hacia la entrada del lavado Xero. A la derecha, en la pared junto a los cuadros eléctricos."],
 });
 add(["og6_yellow-loot-box-1065"],{
   names:["Yellow loot box · Lot6 billboard","Жёлтый ящик с добычей · рекламный щит Lot6","黄色战利品箱 · Lot6 billboard","Caja amarilla con botín · Lot6 billboard"],
@@ -1177,7 +1182,8 @@ add(["og6_yellow-loot-box-1073"],{
   names:["Yellow loot box · advertising sign","Жёлтый ящик с добычей · рекламная вывеска","黄色战利品箱 · advertising sign","Caja amarilla con botín · advertising sign"],
 });
 add(["og6_yellow-loot-box-1076"],{
-  names:["Yellow loot box · roof phone box, north door","Жёлтый ящик с добычей · в телефонной будке на крыше у северной двери","黄色战利品箱 · roof phone box, north door","Caja amarilla con botín · roof phone box, north door"],
+  names:["Yellow payphone","Жёлтый таксофон","黄色公用电话","Teléfono público amarillo"],
+  notes:["On the roof, by the north door.","На крыше у северной двери.","在屋顶北门旁。","En la azotea, junto a la puerta norte."],
 });
 add(["og6_yellow-loot-box-1077"],{
   names:["Yellow loot box · north side","Жёлтый ящик с добычей · с северной стороны","黄色战利品箱 · north side","Caja amarilla con botín · north side"],
@@ -1201,7 +1207,8 @@ add(["og6_yellow-loot-box-487"],{
   notes:["Outside, on the east side of the house. A Larry Bermont card was found here once. Contents vary.","Снаружи у восточной стены дома. В ящике находили карточку Ларри Бермонта. Содержимое меняется.","在屋外东墙边。曾有人在箱子里找到拉里·贝尔蒙特的卡片，物品可能不同。","Junto a la pared este de la casa, en el exterior. Aquí se encontró una carta de Larry Bermont. El contenido varía."],
 });
 add(["og6_yellow-loot-box-545"],{
-  names:["Yellow loot box · Train Yard Office","Жёлтый ящик с добычей · офис в железнодорожном депо","黄色战利品箱 · Train Yard Office","Caja amarilla con botín · Train Yard Office"],
+  names:["Yellow loot box · rail yard office","Жёлтый ящик · офис в депо","黄色战利品箱 · 车场办公室","Caja amarilla · oficina del depósito ferroviario"],
+  notes:["Go up the stairs to the rail yard office. The box is at the top.","Поднимитесь по лестнице к офису в железнодорожном депо. Ящик наверху.","沿楼梯上到铁路车场办公室，箱子在楼梯顶端。","Sube las escaleras a la oficina del depósito ferroviario. La caja está arriba."],
 });
 add(["portal_01"],{
   notes:["Enter through the door to the left of the L under the freeway. Press the button marked D.","Под эстакадой войдите в дверь слева от буквы L. Нажмите кнопку с меткой D.","在高架桥下，从字母 L 左侧的门进去。按下标有 D 的按钮。","Bajo la autopista, entra por la puerta a la izquierda de la L. Pulsa el botón marcado con D."],
@@ -2059,6 +2066,147 @@ add(["og6_yellow-loot-box-172"],{
 add(["og6_yellow-loot-box-182"],{
   names:["Yellow phone box · wall","Жёлтый телефонный ящик · на стене","黄色电话箱 · 墙上","Caja amarilla del teléfono · pared"],
   notes:["Inside the blue building, look for the phone symbol on the wall. The floor box has its own marker.","В синем здании ищите на стене жёлтый ящик со значком телефона. Ящик на полу отмечен отдельно.","在蓝色建筑内找墙上带电话图案的黄色箱子。地上的箱子另有标记。","Dentro del edificio azul, busca la caja con el símbolo del teléfono en la pared. La del suelo tiene su propia marca."],
+});
+add(["og6_kitty-litter-lab-001"],{
+  notes:["After the green gate on the northwest side, turn right. Turn left past the white van and look for purple smoke.","За зелёными воротами на северо-западе поверните направо. Сразу за белым фургоном сверните налево к дому с фиолетовым дымом.","从西北侧的绿色大门进去右转。过白色货车左转，找冒紫烟的房子。","Entra por el portón verde del noroeste y gira a la derecha. Pasada la furgoneta blanca, gira a la izquierda hacia la casa de la que sale humo morado."],
+});
+add(["og6_kitty-litter-lab-002"],{
+  notes:["Apartment 103, second floor. Look for purple cans outside a white door.","Квартира 103 на втором этаже. Перед белой дверью стоят фиолетовые банки.","二楼 103 室，白门前有紫色罐子。","Apartamento 103, en la segunda planta. Hay latas moradas junto a la puerta blanca."],
+});
+add(["og6_kitty-litter-lab-003"],{
+  notes:["Move the laundry van beside Peterson’s Autoshop to reach the roller door.","У мастерской Peterson’s отгоните фургон прачечной. За ним гаражные ворота.","挪开 Peterson’s 修车厂旁的洗衣店货车，后面就是卷帘门。","Aparta la furgoneta de lavandería junto al taller Peterson’s para llegar a la persiana."],
+});
+add(["og6_kitty-litter-lab-004"],{
+  notes:["Use the stairs on the right of the parking lot. Apartment 5 is the middle grey door upstairs.","Поднимитесь по лестнице справа от парковки. Квартира 5 за средней серой дверью.","从停车场右侧的楼梯上楼。中间的灰门就是 5 号公寓。","Sube por la escalera de la derecha del aparcamiento. La puerta gris del medio es la del apartamento 5."],
+});
+add(["og6_kitty-litter-lab-005"],{
+  notes:["Enter through the double gate to the east. Look for the last trailer on the right.","Войдите через двойные ворота с востока. Нужен последний трейлер справа.","从东侧的双扇门进入，找右边最后一辆拖车。","Entra por el portón doble del este y busca la última caravana de la derecha."],
+});
+add(["og6_kitty-litter-lab-006"],{
+  notes:["Turn left at the southeast entrance. Look for a trailer with green trim and purple smoke.","У юго-восточного въезда поверните налево. Ищите трейлер с зелёной отделкой и фиолетовым дымом.","从东南入口左转，找镶绿边、冒紫烟的拖车。","Gira a la izquierda en la entrada sureste. Busca la caravana con bordes verdes de la que sale humo morado."],
+});
+add(["og6_kitty-litter-lab-007"],{
+  notes:["Go through the guarded gate in the alley. The entrance is left of the kitten mural.","Пройдите через ворота с охраной в переулке. Вход слева от рисунка с котёнком.","穿过巷子里有人看守的大门，入口在小猫壁画左边。","Cruza el portón vigilado del callejón. La entrada está a la izquierda del dibujo del gatito."],
+});
+add(["og6_kitty-litter-lab-008"],{
+  notes:["The roller door is past the large gate by the laundry van. The code is on the billboard to the right.","За большими воротами у фургона прачечной ищите гаражный бокс. Код на рекламном щите справа.","穿过洗衣店货车旁的大门就能看到卷帘门。密码在右边的广告牌上。","La persiana está detrás del portón junto a la furgoneta de lavandería. El código figura en la valla publicitaria de la derecha."],
+});
+add(["og6_kitty-litter-lab-009"],{
+  notes:["Cross the parking lot from the south to the roller door.","Зайдите на парковку с юга и пересеките её до гаражных ворот.","从南侧穿过停车场，走到卷帘门前。","Cruza el aparcamiento desde el sur hasta la persiana del garaje."],
+});
+add(["og6_kitty-litter-lab-010"],{
+  notes:["Look for the apartment building by the laundry van. Use the second door on the left.","У дома стоит фургон прачечной. Войдите во вторую дверь слева.","找到洗衣店货车旁的公寓楼，走左边第二扇门。","Busca el edificio junto a la furgoneta de lavandería. Entra por la segunda puerta de la izquierda."],
+});
+add(["og6_kitty-litter-lab-011"],{
+  notes:["Go around the right side of the building. Climb the green dumpster at the back to reach the open window.","Обойдите дом справа. С зелёного мусорного контейнера за домом заберитесь в открытое окно.","从右侧绕到楼后，爬上绿色垃圾箱，从敞开的窗户进去。","Rodea el edificio por la derecha. Súbete al contenedor verde de atrás y entra por la ventana abierta."],
+});
+add(["og6_kitty-litter-lab-012"],{
+  notes:["From the parking lot with two laundry vans, climb the fence and turn left through the gate. Look for a guarded roller door.","На парковке с двумя фургонами прачечной перелезьте через забор. Слева за воротами найдите гараж с охранником.","在停着两辆洗衣店货车的停车场翻过围栏，穿过左侧大门，找有人看守的卷帘门。","Salta la valla del aparcamiento con dos furgonetas de lavandería. Cruza el portón de la izquierda y busca la persiana vigilada."],
+});
+add(["og6_kitty-litter-lab-013"],{
+  notes:["The apartment building has two staircases. Use the door at the top of the right one.","У дома две лестницы. Поднимитесь по правой и войдите в дверь наверху.","公寓楼有两处楼梯。上右边的楼梯，进楼梯顶端的门。","El edificio tiene dos escaleras. Entra por la puerta al final de la escalera derecha."],
+});
+add(["og6_kitty-litter-lab-014"],{
+  notes:["Follow the alley past the laundry van. Look for the yellow roller door on the left beside the kitten mural.","Пройдите по переулку мимо фургона прачечной. Слева у рисунка с котёнком жёлтые гаражные ворота.","沿巷子走过洗衣店货车，找左边小猫壁画旁的黄色卷帘门。","Pasa la furgoneta de lavandería en el callejón. Busca la persiana amarilla a la izquierda, junto al dibujo del gatito."],
+});
+add(["og6_kitty-litter-lab-015"],{
+  notes:["Follow the path to the parked car. Climb into the white trailer through its open window.","Идите по тропинке до припаркованной машины. Заберитесь в белый трейлер через открытое окно.","沿小路走到停放的汽车旁，从打开的窗户爬进白色拖车。","Sigue el sendero hasta el coche aparcado. Entra en la caravana blanca por la ventana abierta."],
+});
+add(["og6_kitty-litter-lab-016"],{
+  notes:["Behind the tattoo shop, look for a guard at the brown roller door.","За тату-салоном ищите коричневые гаражные ворота с охранником.","在纹身店后面找有人看守的棕色卷帘门。","Detrás del salón de tatuajes, busca la persiana marrón con un guardia."],
+});
+add(["og6_kitty-litter-lab-017"],{
+  notes:["Go around the right side of the building to the brown roller door.","Обойдите здание справа до коричневых гаражных ворот.","从建筑物右侧绕到棕色卷帘门前。","Rodea el edificio por la derecha hasta la persiana marrón."],
+});
+add(["og6_kitty-litter-lab-018"],{
+  notes:["Use the white side door at street level.","Белая дверь сбоку дома на первом этаже.","从楼侧一楼的白门进入。","Entra por la puerta blanca del lateral, a pie de calle."],
+});
+add(["og6_kitty-litter-lab-019"],{
+  notes:["Take the stairs from the parking lot. On the second floor, use the white door furthest to the right.","С парковки поднимитесь по лестнице на второй этаж. Нужна крайняя белая дверь справа.","从停车场上楼梯到二楼，找最右边的白门。","Sube por la escalera del aparcamiento a la segunda planta. Busca la puerta blanca del extremo derecho."],
+});
+add(["og6_kitty-litter-lab-020"],{
+  notes:["The roller door is directly behind the laundry van.","Гаражные ворота прямо за фургоном прачечной.","卷帘门就在洗衣店货车后面。","La persiana del garaje está justo detrás de la furgoneta de lavandería."],
+});
+add(["og6_magazine-053"],{
+  notes:["On the third floor.","На третьем этаже.","在三楼。","En la tercera planta."],
+});
+add(["og6_meteorite-311"],{
+  names:["Meteorite · Burg Station 2 kitchen","Метеорит · кухня станции Burg № 2","陨石 · 2 号 Burg 站的厨房","Meteorito · cocina de la estación Burg 2"],
+  notes:["Enter from below. Check the kitchen counter beside the stove.","Вход снизу. На кухне осмотрите столешницу у плиты.","从下方进入。查看厨房里炉灶旁的台面。","Entra por debajo. Busca en la encimera junto a los fogones."],
+});
+add(["og6_yellow-loot-box-1125"],{
+  names:["Yellow loot box · picnic table","Жёлтый ящик · стол во дворе","黄色战利品箱 · 院内野餐桌","Caja amarilla · mesa del patio"],
+  notes:["In the backyard, on the wooden picnic table by the chain-link fence. Look for the grill and a crate of bottles. Contents vary.","Во дворе дома, на деревянном столе у сетчатого забора. Рядом гриль и ящик для бутылок. Содержимое случайное.","在屋后院子的铁丝网旁，木制野餐桌上。旁边有烤架和瓶箱。物品随机。","En el patio trasero, sobre la mesa de madera junto a la valla de malla. Busca la parrilla y la caja de botellas. El contenido varía."],
+});
+add(["og6_yellow-loot-box-050"],{
+  notes:["On the roof of Fleeca Bank by the vents. The safe is downstairs.","На крыше банка Fleeca у вентиляции. Сейф находится внизу.","在 Fleeca 银行屋顶的通风口旁。保险箱在楼下。","En la azotea del banco Fleeca, junto a la ventilación. La caja fuerte está abajo."],
+});
+add(["og6_yellow-loot-box-320"],{
+  notes:["On the blue table by a lounger on the roof, near Clarissa’s card.","На крыше, на синем столике у шезлонга. Рядом карточка Клариссы.","在屋顶躺椅旁的蓝色小桌上，附近有克拉丽莎的卡片。","En la azotea, sobre la mesa azul junto a la tumbona, cerca de la carta de Clarissa."],
+});
+add(["og6_easter-egg-294"],{
+  names:["Meteor impact camp","Лагерь на месте падения метеорита","陨石撞击的营地","Campamento alcanzado por un meteorito"],
+  notes:["Look for the crater and burned tents. The collectible meteorite has a separate pin.","Ищите кратер и обгоревшие палатки. Метеорит для коллекции отмечен отдельно.","寻找陨石坑和烧焦的帐篷。可收集的陨石有单独的标记。","Busca el cráter y las tiendas quemadas. El meteorito coleccionable tiene su propio marcador."],
+});
+add(["og6_scoop-container-009"],{
+  notes:["Break open the wooden SCOOP crate. It may contain Molotov cocktails.","Разбейте деревянный ящик SCOOP. Внутри могут быть коктейли Молотова.","打破 SCOOP 木箱，里面可能有燃烧弹。","Rompe la caja de madera de SCOOP. Puede contener cócteles molotov."],
+});
+add(["og6_scoop-container-010"],{
+  notes:["Break open the wooden SCOOP crate behind the red container.","За красным контейнером. Разбейте деревянный ящик SCOOP.","打破红色集装箱后面的 SCOOP 木箱。","Rompe la caja de madera de SCOOP detrás del contenedor rojo."],
+});
+add(["og6_scoop-container-017"],{
+  notes:["Break open the wooden SCOOP crate in the corner behind the buildings.","За зданиями, в углу. Разбейте деревянный ящик SCOOP.","打破建筑物后方角落里的 SCOOP 木箱。","Rompe la caja de madera de SCOOP en la esquina detrás de los edificios."],
+});
+add(["og6_scoop-container-022"],{
+  notes:["Break open the wooden SCOOP crate. It may contain scuba gear.","Разбейте деревянный ящик SCOOP. Внутри может быть снаряжение для дайвинга.","打破 SCOOP 木箱，里面可能有潜水装备。","Rompe la caja de madera de SCOOP. Puede contener equipo de buceo."],
+});
+add(["og6_scoop-container-044","og6_scoop-container-218","og6_scoop-container-221","og6_scoop-container-222","og6_scoop-container-223","og6_scoop-container-224","og6_scoop-container-225","og6_scoop-container-226","og6_scoop-container-227","og6_scoop-container-228","og6_scoop-container-229","og6_scoop-container-230","og6_scoop-container-232","og6_scoop-container-233","og6_scoop-container-234","og6_scoop-container-235","og6_scoop-container-236","og6_scoop-container-237","og6_scoop-container-238","og6_scoop-container-239","og6_scoop-container-240","og6_scoop-container-241","og6_scoop-container-242","og6_scoop-container-243","og6_scoop-container-244","og6_scoop-container-246","og6_scoop-container-247","og6_scoop-container-249","og6_scoop-container-250","og6_scoop-container-251","og6_scoop-container-252","og6_scoop-container-253","og6_scoop-container-255","og6_scoop-container-256","og6_scoop-container-257","og6_scoop-container-258","og6_scoop-container-259","og6_scoop-container-260","og6_scoop-container-262","og6_scoop-container-263","og6_scoop-container-264","og6_scoop-container-265","og6_scoop-container-266","og6_scoop-container-268","og6_scoop-container-269","og6_scoop-container-272","og6_scoop-container-273","og6_scoop-container-274","og6_scoop-container-275","og6_scoop-container-276","og6_scoop-container-277","og6_scoop-container-278","og6_scoop-container-279","og6_scoop-container-280","og6_scoop-container-281","og6_scoop-container-282","og6_scoop-container-283","og6_scoop-container-285","og6_scoop-container-286","og6_scoop-container-288","og6_scoop-container-289","og6_scoop-container-292","og6_scoop-container-293","og6_scoop-container-294","og6_scoop-container-295","og6_scoop-container-296","og6_scoop-container-297","og6_scoop-container-299","og6_scoop-container-300","og6_scoop-container-303","og6_scoop-container-305","og6_scoop-container-306"],{
+  notes:["Break open the wooden SCOOP crate.","Разбейте деревянный ящик SCOOP.","打破 SCOOP 木箱。","Rompe la caja de madera de SCOOP."],
+});
+add(["og6_scoop-container-335"],{
+  notes:["Break open the wooden SCOOP crate. It may contain sticky bombs.","Разбейте деревянный ящик SCOOP. Внутри могут быть бомбы-липучки.","打破 SCOOP 木箱，里面可能有黏弹。","Rompe la caja de madera de SCOOP. Puede contener bombas adhesivas."],
+});
+add(["og6_yellow-loot-box-607"],{
+  names:["Yellow payphone","Жёлтый таксофон","黄色公用电话","Teléfono público amarillo"],
+  notes:["On the wall by the door, to the left of the stairs.","На стене у двери, слева от лестницы.","在楼梯左侧，门旁的墙上。","En la pared junto a la puerta, a la izquierda de las escaleras."],
+});
+add(["og6_yellow-loot-box-804"],{
+  names:["Yellow payphone","Жёлтый таксофон","黄色公用电话","Teléfono público amarillo"],
+  notes:["On the roof, to the right of the door.","На крыше, справа от двери.","在屋顶，门的右侧。","En la azotea, a la derecha de la puerta."],
+});
+add(["og6_yellow-loot-box-1030"],{
+  names:["Yellow payphone","Жёлтый таксофон","黄色公用电话","Teléfono público amarillo"],
+  notes:["At the top of the Rockridge communications tower.","На вершине вышки связи в Рокридже.","在 Rockridge 通信塔顶部。","En lo alto de la torre de comunicaciones de Rockridge."],
+});
+add(["og6_yellow-loot-box-1117"],{
+  names:["Yellow payphone","Жёлтый таксофон","黄色公用电话","Teléfono público amarillo"],
+  notes:["On the north side of the building.","На северной стене здания.","在建筑物北侧。","En la pared norte del edificio."],
+});
+add(["og6_yellow-loot-box-1132"],{
+  names:["Yellow payphone","Жёлтый таксофон","黄色公用电话","Teléfono público amarillo"],
+  notes:["Go up the stairs to the roof of the L-shaped houses.","По лестнице на крышу Г-образных домов.","沿楼梯登上 L 形房屋的屋顶。","Sube por las escaleras hasta la azotea de las casas en forma de L."],
+});
+add(["og6_yellow-loot-box-1138"],{
+  names:["Yellow payphone","Жёлтый таксофон","黄色公用电话","Teléfono público amarillo"],
+  notes:["At the quarry, on the wall by the roller shutter.","В карьере, на стене рядом с рольставней.","在采石场卷帘门旁的墙上。","En la cantera, en la pared junto a la persiana enrollable."],
+});
+add(["og6_yellow-loot-box-1144"],{
+  names:["Yellow payphone","Жёлтый таксофон","黄色公用电话","Teléfono público amarillo"],
+  notes:["At the airport, on the wall by the electricity meters.","В аэропорту, на стене у электросчётчиков.","在机场电表旁的墙上。","En el aeropuerto, en la pared junto a los contadores eléctricos."],
+});
+add(["og6_yellow-loot-box-054","og6_yellow-loot-box-122"],{
+  names:["Yellow payphone · tower","Жёлтый таксофон · вышка","黄色公用电话 · 塔顶","Teléfono amarillo · torre"],
+  notes:["Check the yellow phone box on the platform at the top of the tower.","Поднимитесь на верхнюю площадку вышки. Осмотрите жёлтый таксофон.","登上塔顶平台，检查黄色公用电话。","Sube a la plataforma superior de la torre y revisa el teléfono amarillo."],
+});
+add(["og6_yellow-loot-box-084"],{
+  notes:["On a table on the second floor of the construction site.","На столе на втором этаже строящегося здания.","在施工楼房二楼的桌子上。","En una mesa de la segunda planta del edificio en obras."],
+});
+add(["og6_yellow-loot-box-344"],{
+  notes:["On the upper grating, next to the yellow tank, to the right of the barrels.","На верхней решётчатой площадке у жёлтой ёмкости, справа от бочек.","在上层格栅平台上，黄色储罐旁、桶的右边。","En la plataforma superior de rejilla, junto al depósito amarillo, a la derecha de los barriles."],
+});
+add(["og6_yellow-loot-box-1068"],{
+  names:["Yellow loot box · tower platform","Жёлтый ящик · площадка вышки","黄色战利品箱 · 塔顶平台","Caja amarilla · plataforma de la torre"],
+  notes:["On the red-lit platform at the top of the tower.","На вершине вышки, на площадке с красной подсветкой.","在塔顶亮着红灯的平台上。","En la plataforma iluminada en rojo, arriba de la torre."],
 });
 export function reviewedText(id){return rows.get(id)}
 export function reviewedIds(){return rows.keys()}

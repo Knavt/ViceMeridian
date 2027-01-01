@@ -22,7 +22,7 @@ const member=(p,id)=>p.c===id||p.extraCat===id;
 assert.equal(before.get('og6_other').count,63);
 assert.equal(pois.items.filter(p=>member(p,'og6_other')).length,63);
 assert(!after.has('og6_other'));
-assert.equal(points.size,12215);
+assert.equal(points.size,12159);
 assert.equal(categories.length,69);
 const legacy=groupLayers(['og6_other','portal'],categories);
 assert.deepEqual(groupLayers(legacy,categories),legacy);
@@ -57,7 +57,7 @@ const {collectionCounts,progressItems}=Function('spatial','poiItems','catById','
 assert.equal(items.filter(p=>!tracked(p)).length,943);
 assert.equal(cards.length,593);
 assert.equal(after.get('og6_card').size,480);
-assert.equal(collectionCounts().trackTotal,11159);
+assert.equal(collectionCounts().trackTotal,11103);
 const readme=read('../../README.md').toString();
 const view=structuredClone({categories,items});
 addFilterGroups(view.categories,view.items);
@@ -68,12 +68,12 @@ for(const [count,label] of [[points.size,'map locations'],[shownGoals,'progress 
 }
 assert.equal(collectionCounts().trackFound,0);
 const goals=[...progressItems()];
-assert.equal(goals.filter(tracked).length,11159);
+assert.equal(goals.filter(tracked).length,11103);
 assert.equal(goals.filter(p=>p.c==='og6_card').length,480);
 for(const p of goals)if(member(p,'misiones'))found.add(p.id);
 assert.equal(collectionCounts().catFoundCounts.misiones,after.get('misiones').count);
 assert.equal(collectionCounts().trackFound,found.size-2);
 for(const p of items)found.add(p.id);
-assert.equal(collectionCounts().trackFound,11159);
+assert.equal(collectionCounts().trackFound,11103);
 assert.equal(collectionCounts().catFoundCounts.og6_card,480);
-console.log('PASS 12215 map locations, 11159 goals, 69 filter categories, legacy aliases and manual marks');
+console.log('PASS 12159 map locations, 11103 goals, 69 filter categories, legacy aliases and manual marks');

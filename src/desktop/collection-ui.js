@@ -1,4 +1,4 @@
-import {makeProgressSync,makeActionIndex,lostEvidence,makeCalibration,reconcileTrackedFlags} from './sync.js';
+import {makeProgressSync,makeActionIndex,lostEvidence,makeCalibration,reconcileTrackedFlags,readingTables} from './sync.js';
 import {holdFix,hasClock,raiseGoals} from './session.js';
 let vmGameSession=null;
 function vmTrackSession(s){
@@ -22,7 +22,7 @@ const [bundle,translations,savedMarkers,initialPhotos]=await Promise.all([
  invoke('marker_state'),invoke('list_poi_photos')
 ]);
 const vmDatabase=await databaseInfo;
-const tables=bundle.tracker;
+const tables={...bundle.tracker};
 // Older profiles keep their progress and personal edits on the current map.
 if(disk.mapRevision===1)disk.mapRevision=2;
 const revision=bundle.revision;
@@ -306,6 +306,7 @@ async function integrate(db){
    }
  }
  aliasMap=result.aliases;
+ Object.assign(tables,readingTables(bundle.tracker,aliasMap));
  // These kit IDs confirm ownership only, not identity across catalogues.
  Object.assign(tables.weapons,tables.inventory);
  tables.actions=makeActionIndex(db.items,revision.scoopObjects);
@@ -313,7 +314,7 @@ async function integrate(db){
  review.merged=result.merged.length;
  review.pending=result.ambiguous.length;
  foundSet=profileFinds(foundSet,aliasMap,disk.trackedV2);
- vmTrackedFlagsChanged=reconcileTrackedFlags(disk,foundSet,tables.lookup,availableIds);
+ vmTrackedFlagsChanged=reconcileTrackedFlags(disk,foundSet,tables.lookup,availableIds,aliasMap);
 }
 let vmTrackedFlagsChanged=false;
 let progressSync=null;

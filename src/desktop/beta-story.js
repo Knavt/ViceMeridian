@@ -217,7 +217,7 @@ const vmStoryOperations=[
  ["ca5c31e9","CRIMINAL","Exotic Animals Front|Торговля животными|奇珍动物门面|Tapadera de animales exóticos","og6_gang-operation-025",{"d":"og6_safe-061"}],
  ["aac2bafb","CRIMINAL","Gas Station Meth Front|Торговля метом|加油站门面的冰毒窝点|Gasolinera tapadera de meta","og6_gang-operation-030",{"s":"og6_safe-016"}],
  ["4b3cabc3","CRIMINAL","Industrial Weed Grow|Промышленное выращивание марихуаны|工业化大麻种植场|Plantación de hierba industrial","cmp_cmp_criminalindustrialweedgrow",{"s":"","w":"og6_unique-weapon-025","c":"uveh_sandkingxt_cmp_ind_weed_grow_pre_-5360_-1142"}],
- ["5fe3c3ea","CRIMINAL","Leonida Carrier Warehouse|Склад Leonida Carrier|雷奥奈达物流仓库|Almacén de Leonida Carrier","cmp_cmp_criminalweaponsexport",{"s":"og6_safe-023","w":"uw_cmp_wpnex","c":"uveh_kamacho_cmp_criminal_weaponsexpo_-2318_680","t":""}],
+ ["5fe3c3ea","CRIMINAL","Leonida Carrier Warehouse|Склад Leonida Carrier|雷奥奈达物流仓库|Almacén de Leonida Carrier","cmp_cmp_criminalweaponsexport",{"s":"og6_safe-023","w":"uw_cmp_wpnex","c":"uveh_kamacho_cmp_criminal_weaponsexpo_-2318_680","t":"og6_luxury-watch-019"}],
  ["c6168629","CRIMINAL","Mill Station Radar Base|Радар «Милл-Стейшн»|磨坊站雷达基地|Estación de radar Mill Station","cmp_cmp_criminalgrlab",{"s":"og6_safe-033","w":"uw_cmp_grlab"}],
  ["865ff13b","CRIMINAL","Ocean Beach Lab|Лаборатория в Оушен-Бич|大洋海滩实验室|Laboratorio de Ocean Beach","cmp_cmp_criminalecstasygarage",{"s":"og6_safe-025","w":"uw_cmp_ecstasy"}],
  ["28173bc2","CRIMINAL","Slator Towing Inc|Эвакуационная служба «Слейтор»|斯雷特拖车公司|Slator Towing Inc","cmp_cmp_criminalvehiclechopshop",{"s":"og6_safe-031","c":"uveh_phoenix_mis_cmp_chopshop_preset1_-1423_-1341"}],

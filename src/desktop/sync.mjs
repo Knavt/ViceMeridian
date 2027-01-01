@@ -209,7 +209,13 @@ export function lostEvidence(keys,s,verified,done,kits){
 // The raw game flag (r + decimal ID) is stable. Keep manual marks, exclusions,
 // imports without a flag and other saves intact. Build all moves before applying
 // any of them, since several scans can form a cycle.
-export function reconcileTrackedFlags(disk,found,lookup,available){
+// Before catalog 20 these raw flags were assigned by the guide's order.
+// Only move an automatic mark when both the old and new bindings are known.
+const oldBookSwaps=new Map([
+ [0xb3c27fe3,'001'],[0x58004870,'002'],[0x8e1cb498,'006'],[0x6f8f778e,'010'],
+ [0x574146e2,'005'],[0x798b8b76,'004'],[0x9cf8524f,'003']
+]);
+export function reconcileTrackedFlags(disk,found,lookup,available,aliases=new Map()){
  const tracked=disk.trackedV2;
  if(!Array.isArray(tracked?.auto))return false;
  const isArt=id=>typeof id==='string'&&/^og6_ahol-street-art-\d{3}$/.test(id)&&available.has(id);
@@ -231,6 +237,11 @@ export function reconcileTrackedFlags(disk,found,lookup,available){
       !Array.isArray(keys)||keys.length!==1||!/^r\d+$/.test(keys[0]))continue;
    const target=lookup[keys[0].slice(1)];
    if(isArt(id)&&isArt(target)&&target!==id)moves.set(id,target);
+   const oldSwap=oldBookSwaps.get(Number(keys[0].slice(1)));
+   if(oldSwap&&id==='og6_book-swap-'+oldSwap&&target!==id&&
+      /^og6_book-swap-(?:00[1-6]|010)$/.test(target)&&available.has(id)&&available.has(target)&&
+      !excluded.has(target)&&(![target,id].includes('og6_book-swap-010')||
+        aliases.get('og6_book-swap-007')==='og6_book-swap-010'))moves.set(id,target);
    // Revision 12 put the station safe's raw flag on the seabed. Only this
    // specific flag can establish a move. A save import or duplicated counter
    // does not distinguish the two, so retain the player's existing marks.
@@ -257,6 +268,32 @@ export function reconcileTrackedFlags(disk,found,lookup,available){
  tracked.auto=kept;
  if(duplicates.size)disk.activity=disk.activity.filter(event=>!duplicates.has(event));
  return true;
+}
+
+// Two catalogue IDs may denote one physical copy. Only collapse aliases
+// that the current profile actually merged and whose primary has the same type.
+export function readingGroups(tables,aliases){
+ const groups={...tables.multi};
+ for(const [key,ids] of Object.entries(groups)){
+   const distinct=new Set(ids.map(id=>{
+     const primary=aliases.get(id),kind=tables.known[id]?.[0];
+     return primary&&(kind==='bookswap'||kind==='magazine')&&tables.known[primary]?.[0]===kind?primary:id;
+   }));
+   if(distinct.size<ids.length)groups[key]=[...distinct];
+ }
+ return groups;
+}
+
+// Killer Prom has two guide IDs for one book. In a profile that explicitly
+// split the two pins, require a unique nearby pickup, including on save import.
+export function readingTables(tables,aliases){
+ const multi=readingGroups(tables,aliases);
+ const key=0x9cf8524f,copy='og6_book-swap-010',alias='og6_book-swap-007';
+ if(tables.lookup[key]!==copy||aliases.get(alias)===copy)return {lookup:tables.lookup,multi};
+ const lookup={...tables.lookup};
+ delete lookup[key];
+ multi[key]=[alias,copy];
+ return {lookup,multi};
 }
 
 // The visible set includes manual marks and confirmed tracker entries.
@@ -327,6 +364,20 @@ export function makeProgressSync(disk,found,canonical,tables,available,collect){
        if(!s.baseline&&!decreased&&!statDrop&&(
           (seeded&&eventKey&&lastRam&&raw[eventKey.slice(1)]>(lastRam[eventKey.slice(1)]||0))||
           (validStats&&keys.some(statRise))))picked.add(id);
+     }
+   }
+   // VISE reports the Leonida Carrier watch as a taken valuable even if
+   // the collection counter is unavailable. Slots vary between saves.
+   // Keep the warehouse, weapon and safe independent of the watch.
+   if(!s.baseline&&!decreased&&Array.isArray(s.valuables)&&s.valuables.length<=168){
+     const rows=s.valuables.filter(row=>Array.isArray(row)&&row.length===3&&row[0]==='5fe3c3ea');
+     const slots=new Set(['1a4b1e08','28c1baf5','76fb5767','8544f3fa']);
+     const hit=rows.find(([,slot,label])=>slots.has(slot)&&label==='9654ebf3');
+     const id='og6_luxury-watch-019';
+     if(hit&&rows.every(([,slot,label])=>slot!==hit[1]||label===hit[2])&&
+         tables.lookup[0x13495f7d]===id&&available.has(id)&&!manual.has(id)&&!excluded.has(id)){
+       if(!found.has(id)){found.add(id);added.add(id)}
+       owned.set(id,['a:valuable:5fe3c3ea:9654ebf3']);
      }
    }
    // Action observations are additive. Leaving draw distance is not a negative

@@ -13,7 +13,7 @@
 
 [Browse all 57 images](docs/gallery/README.md) · Demo profiles, simulated GPS and an [icon preview](docs/gallery/icons.png).
 
-| 12,215 map locations | 11,156 progress goals | 480 card editions | 67 standard categories |
+| 12,159 map locations | 11,100 progress goals | 480 card editions | 67 standard categories |
 | --- | --- | --- | --- |
 | Search names, addresses and safe codes | Track each playthrough separately | Collect all 18 sets | Save combinations of layers and filters |
 
@@ -58,6 +58,8 @@ For phone access, open **Settings → Wi-Fi**, start sharing and scan the QR cod
 **Map locations** shows the [catalog breakdown](docs/marker-updates.md). Progress excludes 946 reference locations. Cards can appear at 593 locations, but each edition counts once. The **100%** checklist tracks game objectives separately.
 
 VISE scripts can update supported pickups, deliveries and counters as you play. Driving past a pin doesn’t collect it. Manual corrections survive a repeated sync. **Settings → Saves** previews JSAV v3 and supported JSON files. Protected ASAV saves require live tracking.
+
+**In 2.2.13** all seven book swaps use their own save keys. The tracker can correct earlier automatic marks from stored game codes while keeping your manual marks and exclusions. We moved 32 markers and merged 50 duplicates in [the latest map review](docs/coordinates-20.tsv). The VISE script shows safe codes as you approach.
 
 **In 2.2.12** the Burg safe holds meteorite 092. Look for 326 and 327 by the same rock on the seabed and tick 327 manually. Its save key is ambiguous. The map now separates the floor box and wall phone box in the blue building by the basketball court. [Map changes](docs/marker-updates.md)
 

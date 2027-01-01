@@ -78,10 +78,17 @@ const card=cards.find(c=>c.points.length>1);
 assert(api.complete(card,new Set(),new Set([card.points[1].id])));
 assert.equal(places.filter(x=>x.group==='reports').length,111);
 assert.equal(places.filter(x=>x.group==='og6_scoop').length,434);
-assert.equal(places.filter(x=>x.group==='yellow').length,1143);
+assert.equal(places.filter(x=>x.group==='yellow').length,1142);
 assert.equal(arsenal.filter(x=>x.group==='kit').length,129);
 assert.equal(arsenal.filter(x=>x.group==='manual').length,11);
-assert.equal(items.length,892);
+assert.equal(items.length,912);
+assert.equal(items.filter(p=>p.id.startsWith('og6_book-swap-')).length,7);
+for(const id of ['og6_luxury-watch-019','og6_luxury-watch-011','og6_luxury-watch-034',
+  'og6_treasure-059','og6_waink-curiosity-063','og6_underwater-024']){
+  assert.equal(items.filter(p=>p.id===id).length,1,id);
+}
+// A shared reading counter cannot confirm one particular copy.
+assert(!items.some(p=>p.id==='og6_magazine-065'));
 const burg=items.find(row=>row.id==='og6_meteorite-327');
 assert.equal(burg.group,'og6_meteorite');
 assert(!Object.values(lookup).includes(burg.id));
@@ -147,5 +154,5 @@ api.mark('trophies',trophy.id,null);
 assert(api.complete(trophy,new Set(),allPins,state()));
 profile=oldProfile;
 assert.equal(state().get('animals/'+animals[0].id),'','Profile isolation');
-console.log('PASS album: 280 variants, 25 sets, 302 independent locations, 480 cards, 140 weapons, 892 other collectibles');
+console.log('PASS album: 280 variants, 25 sets, 302 independent locations, 480 cards, 140 weapons, 912 other collectibles');
 console.log('PASS album details: 240 vehicle ratings, '+weaponDetails.filter(w=>w.scores).length+' weapon ratings, 244 animals (245 IDs), 55 trophies');

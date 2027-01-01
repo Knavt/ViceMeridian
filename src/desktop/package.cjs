@@ -17,7 +17,7 @@ copy(path.join(binDir,'leonida-knavt.exe'),'ViceMeridian.exe');
 // MSVC links the loader statically. Tauri puts it next to the GNU executable.
 const loader=path.join(binDir,'WebView2Loader.dll');
 if(fs.existsSync(loader))copy(loader,'WebView2Loader.dll');
-for(const f of ['leonida_stats.luau','leonida_tracker.luau'])copy('../../mod/'+f,'Tracker/'+f);
+for(const f of ['leonida_stats.luau','leonida_tracker.luau','vicemeridian_safes.luau'])copy('../../mod/'+f,'Tracker/'+f);
 write('payload/vm-installed.flag',release);
 const text=p=>fs.readFileSync(p,'utf8');
 write('payload/NOTICE.txt',[`ViceMeridian ${release} | Windows x64 | WebView2 required`,
