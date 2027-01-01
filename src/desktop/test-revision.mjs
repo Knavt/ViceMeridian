@@ -203,7 +203,7 @@ Object.assign(tables.lookup,rev.lookup);
 const ids=new Set([...now.byId.keys(),...now.aliases.keys()]);
 const run=(found,done=[])=>resolveFound(collect({playing:true,events:[],found,done},tables,ids),now.aliases);
 assert.equal(run(Object.fromEntries(Object.keys(rev.lookup).map(k=>[k,1]))).size,41);
-assert.equal(run(Object.fromEntries(Object.keys(tables.lookup).map(k=>[k,1])),[...Object.keys(tables.stat).map(h=>(+h).toString(16).padStart(8,'0')),...Object.values(weapons).flat()]).size,2047);
+assert.equal(run(Object.fromEntries(Object.keys(tables.lookup).map(k=>[k,1])),[...Object.keys(tables.stat).map(h=>(+h).toString(16).padStart(8,'0')),...Object.values(weapons).flat()]).size,2046);
 for(const c of now.db.categories)assert.equal(c.count,now.db.items.filter(i=>i.c===c.id||i.extraCat===c.id).length);
 for(const item of rev.items)assert([item.x,item.y,item.z].every(Number.isFinite)&&!item.estimated);
 for(const item of [...json('../../data/pois.json').items,...layer.items,...rev.items]){
@@ -212,4 +212,4 @@ for(const item of [...json('../../data/pois.json').items,...layer.items,...rev.i
  if(rev.sourceLabels[item.id]?.d==='')assert(!now.byId.get(item.id).d&&!textIndex[item.id],item.id);
 }
 for(const row of descriptions)assert(row.length===4&&row.every(s=>s.trim()&&!/[<>]/.test(s)));
-console.log('PASS v1/v2, 1062 decisions, protected edits, category counts, 2047 direct checks, 4 languages');
+console.log('PASS v1/v2, 1062 decisions, protected edits, category counts, 2046 direct checks, 4 languages');

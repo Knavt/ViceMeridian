@@ -1,4 +1,4 @@
-import {makeProgressSync,makeActionIndex,lostEvidence,makeCalibration,reconcileAhol} from './sync.js';
+import {makeProgressSync,makeActionIndex,lostEvidence,makeCalibration,reconcileTrackedFlags} from './sync.js';
 import {holdFix,hasClock,raiseGoals} from './session.js';
 let vmGameSession=null;
 function vmTrackSession(s){
@@ -313,9 +313,9 @@ async function integrate(db){
  review.merged=result.merged.length;
  review.pending=result.ambiguous.length;
  foundSet=profileFinds(foundSet,aliasMap,disk.trackedV2);
- vmAholChanged=reconcileAhol(disk,foundSet,tables.lookup,availableIds);
+ vmTrackedFlagsChanged=reconcileTrackedFlags(disk,foundSet,tables.lookup,availableIds);
 }
-let vmAholChanged=false;
+let vmTrackedFlagsChanged=false;
 let progressSync=null;
 // The beta story catalogue has operation owners missing from the shared map
 // table. Only bind a named operation to its own live, verified clear flag.
@@ -343,7 +343,7 @@ function vmGangSync(disk,found,canonical,tables,available,collect,items,operatio
  return makeProgressSync(disk,found,canonical,{...tables,stat},available,checkedCollect);
 }
 async function watchCollections(){
- if(vmAholChanged)writeProgress();
+ if(vmTrackedFlagsChanged)writeProgress();
  const status=vx(fdDrawer.querySelector('.fd-prog-tools'),'span','','fd-sync');
  progressSync=vmGangSync(disk,foundSet,canonical,tables,availableIds,collect,poiItems,vmStoryOperations);
  let refreshStatus=()=>{};

@@ -13,7 +13,7 @@
 
 [Browse all 57 images](docs/gallery/README.md) · Demo profiles, simulated GPS and an [icon preview](docs/gallery/icons.png).
 
-| 12,215 map locations | 11,157 progress goals | 480 card editions | 67 standard categories |
+| 12,215 map locations | 11,156 progress goals | 480 card editions | 67 standard categories |
 | --- | --- | --- | --- |
 | Search names, addresses and safe codes | Track each playthrough separately | Collect all 18 sets | Save combinations of layers and filters |
 
@@ -23,7 +23,7 @@ Expand a category with the arrow. Select one or more filters and turn on **Hide 
 
 Search above the list to narrow it as you type. Clear the search to return to the last highlighted row. Under **Story and missions**, choose one of five main chapters or one of 25 side stories and mission series.
 
-**Settings → General** can show 152 unverified locations on the map. These include 150 old jump references and two unconfirmed pickups in the woods. They stay out of game GPS, in-game icons and progress. Saved marks remain in your profile.
+**Settings → General** can show 153 unverified locations on the map. These include 150 old jump references, two unconfirmed pickups in the woods and an extra loot box report by a basketball court. They stay out of game GPS, in-game icons and progress. Saved marks remain in your profile.
 
 Already finished a mission? Open its map card to check which stops you can skip. Completing a mission in the journal leaves pickups on your checklist until you collect them.
 
@@ -55,11 +55,13 @@ For phone access, open **Settings → Wi-Fi**, start sharing and scan the QR cod
 | [![A vehicle variant with a photo, ratings, map shortcut and GPS button](docs/gallery/vehicle.jpg)](docs/gallery/vehicle.jpg) | [![The journal tracks operations and their individual rewards separately](docs/gallery/gang-loot.jpg)](docs/gallery/gang-loot.jpg) |
 | Browse 280 vehicle variants, 140 weapon entries, 244 animals and 55 trophies. Filter by what’s missing, then jump to the map where a location is known. | Review 39 operations and 96 individual valuables. Completing an operation leaves any unconfirmed loot on your list. |
 
-**Map locations** shows the [catalog breakdown](docs/marker-updates.md). Progress excludes 945 reference locations. Cards can appear at 593 locations, but each edition counts once. The **100%** checklist tracks game objectives separately.
+**Map locations** shows the [catalog breakdown](docs/marker-updates.md). Progress excludes 946 reference locations. Cards can appear at 593 locations, but each edition counts once. The **100%** checklist tracks game objectives separately.
 
 VISE scripts can update supported pickups, deliveries and counters as you play. Driving past a pin doesn’t collect it. Manual corrections survive a repeated sync. **Settings → Saves** previews JSAV v3 and supported JSON files. Protected ASAV saves require live tracking.
 
-**Upgrading to 2.2.11** fixes 109 of the 112 Ahol scan assignments. When you open a playthrough, ViceMeridian moves an automatic mark only if its saved game key identifies the correct object. Manual marks, exclusions and entries without a key stay where they are.
+**In 2.2.12** the Burg safe holds meteorite 092. Look for 326 and 327 by the same rock on the seabed and tick 327 manually. Its save key is ambiguous. The map now separates the floor box and wall phone box in the blue building by the basketball court. [Map changes](docs/marker-updates.md)
+
+**Version 2.2.11** fixes 109 of the 112 Ahol scan assignments. When you open a playthrough, ViceMeridian moves an automatic mark only if its saved game key identifies the correct object. Manual marks, exclusions and entries without a key stay where they are.
 
 [Tracking coverage](docs/progress.md) · [Save formats](docs/save-import.md) · [Album sources](docs/album.md)
 

@@ -116,7 +116,9 @@ function vmAlbumIndex(items,lookup,weapons,resolve){
      row.group=inventory.has(p.id)?'kit':'manual';
      row.facts=vmAlbumFacts.weapons[p.id]||vmAlbumFacts.weapons[p.alt?.id];
      books.weapons.push(row);
-   }else if(flags.has(p.id)){
+   }else if(flags.has(p.id)||p.id==='og6_meteorite-327'){
+     // The second fragment by Burg is collectible even though the save
+     // duplicates its counter. Keep the player's manual tick in the album.
      books.items.push(row);
    }else if(p.c==='og6_card'||sites.has(p.c)){
      // Unconfirmed card locations are separate from the 480 named editions.

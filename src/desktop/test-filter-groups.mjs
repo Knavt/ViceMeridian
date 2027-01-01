@@ -87,6 +87,31 @@ for(const id of ['og6_magazine-124','og6_magazine-127','og6_magazine-136']){
   assert.equal(measured.gameZ,38);
   assert(moved.gameZ==null);
 }
+{
+ const rows=items.map(p=>({...p})),testById=byId(rows);
+ const known=structuredClone(catalog.tracker.known);
+ reviewMapPositions(rows,known);
+ const snapshot=rows.map(p=>[p.id,p.x,p.y,p.mapZ??p.z,p.gameZ]);
+ reviewMapPositions(rows,known);
+ assert.deepEqual(rows.map(p=>[p.id,p.x,p.y,p.mapZ??p.z,p.gameZ]),snapshot);
+ for(const [id,x,y,mapZ,z] of [
+   ['code_nancy_garage_6156',-4547.1474609375,7527.3525390625,6.088,2.8942720890045166],
+   ['og6_meteorite-327',-8796.01,-6758.852,.2,-52.227386474609375],
+   ['og6_meteorite-092',-8774.167,-6755.377,20.693,-43.16371154785156],
+   ['og6_treasure-011',-7658.926,-854.645,.2,-25.219480514526367],
+   ['v_0xaba2f237_-4700_-2460',-4700,-2460.5,1.5,2.2285919189453125],
+   ['ec_lighthouse_mystery_c_896_6336',895.8,6335.9,1.5,-14.1]
+ ]){
+   const p=testById.get(id),old=points.get(id);
+   assert.deepEqual([p.x,p.y,p.mapZ??p.z,p.gameZ],[x,y,mapZ,z],id);
+   const custom=[{...old,x:old.x+1},{...old,gameZ:88}];
+   const copy=structuredClone(custom);
+   reviewMapPositions(custom);
+   assert.deepEqual(custom,copy,id);
+ }
+ assert.deepEqual(known['og6_meteorite-327'],['meteorite',-8796.01,-6758.852]);
+ assert.equal(testById.get('og6_meteorite-326').gameZ,points.get('og6_meteorite-326').gameZ);
+}
 for(const id of ['og6_hidden-package-139','og6_meteorite-156']){
  const p=points.get(id);
  assert.equal(p.c,'jump_reference');
@@ -94,7 +119,25 @@ for(const id of ['og6_hidden-package-139','og6_meteorite-156']){
  assert(tracked.get(id));
  tracked.set(id,false);
 }
-assert.equal(cats.get('jump_reference').count,152);
+const legacyBox=points.get('og6_yellow-loot-box-219');
+assert.equal(legacyBox.c,'jump_reference');
+assert(!legacyBox.sf&&!isProgressPoint(legacyBox,cats));
+tracked.set(legacyBox.id,false);
+assert.equal(cats.get('jump_reference').count,153);
+assert.equal(cats.get('og6_loot').subfilters.find(row=>row.id==='yellow').count,1142);
+{
+ const checked=items.map(p=>({...p})),known=structuredClone(catalog.tracker.known);
+ reviewMapPositions(checked,known);
+ assert(!known[legacyBox.id]);
+ const at=byId(checked);
+ for(const [id,z] of Object.entries({'safe_-510_533':36.2,'safe_-1157_-763':1.9,'safe_-835_-804':2.2,
+   'safe_-306_2151':2.2,'safe_-320_2149':2.9,'safe_1751_-218':122.3,'safe_1799_-489':3,
+   'og6_random-event-916':-.2,'og6_street-food-191':3.2,'og6_yellow-loot-box-172':11.892330646514893,'og6_yellow-loot-box-182':12.728721618652344})){
+   assert.equal(at.get(id).gameZ,z,id);
+ }
+ const deck=at.get('ec_driftwood_tent_-5910_-6159');
+ assert.deepEqual([deck.x,deck.y,deck.mapZ],[-5927,-6148,2.252]);
+}
 for(const id of ['jump_reference','og6_package','og6_meteorite'])assert.equal(cats.get(id).count,items.filter(p=>p.c===id||p.extraCat===id).length);
 assert.equal(points.get('og6_meteorite-072').c,'og6_meteorite');
 assert.equal(points.get('og6_hidden-package-345').c,'og6_package');
@@ -131,8 +174,8 @@ for(const [branch,groups,count] of [['main',5,99],['side',25,98]]){
 assert.deepEqual(items.map(p=>isProgressPoint(p,cats)),[...tracked.values()]);
 const progress=markerIndex(items,p=>isProgressPoint(p,cats)).counts(new Set());
 const cards=items.filter(p=>p.c==='og6_card');
-assert.equal(progress.trackTotal-cards.length+cats.get('og6_card').size,11157);
-assert.equal(items.length-progress.trackTotal,945);
+assert.equal(progress.trackTotal-cards.length+cats.get('og6_card').size,11156);
+assert.equal(items.length-progress.trackTotal,946);
 
 const sizes=id=>Object.fromEntries(cats.get(id).subfilters.map(s=>[s.id,s.count]));
 const old={cats:['og6_towatm']};
@@ -268,4 +311,4 @@ const fixtures=[
 addFilterGroups([{id:'guaridas'},{id:'atms',trackable:false},{id:'og6_towatm',trackable:true}],fixtures);
 assert.deepEqual(fixtures.map(p=>p.sf),['atm_standard','atm_towable','atm_towable','gang_other']);
 assert.deepEqual(fixtures.slice(0,3).map(p=>p.trackable),[false,true,false]);
-console.log('PASS 197 mission pins, 152 optional locations, 43 gang locations, 39 operations, 340 regular and 133 towable ATM pins, 11157 goals');
+console.log('PASS 197 mission pins, 153 optional locations, 43 gang locations, 39 operations, 340 regular and 133 towable ATM pins, 11156 goals');

@@ -141,7 +141,8 @@ for(const p of desktop.items){
    clues.push(icon);
  }
 }
-assert.deepEqual([png,svg,png+svg],[6050,6013,12063]);
+assert.equal(desktop.items.find(p=>p.id==='og6_yellow-loot-box-219').c,'jump_reference');
+assert.deepEqual([png,svg,png+svg],[6049,6013,12062]);
 assert.deepEqual([stocks.size,drawings.size,corrected],[48,54,252]);
 require('./render-game-icons.cjs')(drawings,sources).catch(err=>{console.error(err);process.exitCode=1});
 console.log(png+' stock PNG markers · '+svg+' SVG markers · '+corrected+' corrected stock fallbacks');

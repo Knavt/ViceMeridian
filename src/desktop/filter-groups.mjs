@@ -122,15 +122,77 @@ function locateMill(items,known){
  }
 }
 
-// Only the five object elevations with matching keys and XY. No rooftop
+// Object elevations with matching keys and XY. No rooftop
 // height is substituted for an object, or vice versa. Older edits and newer
 // catalogues with another XY or an explicit gameZ keep their own heights.
 const objectHeights=new Map([
+ // Leonida 2.0–3.1.1, matched by ID, model and XY. Optional fourth
+ // value is the independent map surface at this pin (local mesh).
+ ['safe_-510_533',[-509.8,533.3,36.2,41.6]],
+ ['safe_-1157_-763',[-1157.2,-763.2,1.9,1.531]],
+ ['safe_-835_-804',[-835.2,-804.5,2.2,28.732]],
+ ['safe_-306_2151',[-305.6,2150.8,2.2,4.762]],
+ ['safe_-320_2149',[-319.8,2149.1,2.9,4.533]],
+ // Keep the current 3D clearance at the two roof edges.
+ ['safe_1751_-218',[1751.2,-218,122.3]],
+ ['safe_1799_-489',[1798.7,-489.2,3]],
+ ['v_0xaba2f237_-4700_-2460',[-4700,-2460.5,2.2285919189453125]], // native-races: meeting points, not individual starts
+ ['v_0x73e22a37_-2898_4820',[-2897.8,4820.3,23.290937423706055]],
+ ['v_0xf13dbbb8_-4043_4690',[-4043.1,4690.2,32.863006591796875]],
+ ['v_0x1b03afde_-3193_-3482',[-3193,-3481.8,5.672327995300293]],
+ ['v_0x87db2458_673_-1839',[672.5,-1838.8,2.1082348823547363]],
+ ['v_0xda361677_-6730_2340',[-6729.6,2339.7,17.617496490478516]],
+ ['v_0x2b7c98dd_-637_1945',[-637,1944.5,2.43031907081604]],
+ ['v_0x534de859_-3924_4988',[-3924.5,4988.3,18.471982955932617]],
+ ['v_0x050b44da_-1448_6525',[-1448.5,6525.1,34.08365249633789]],
+ ['v_0x09f8e7c5_-3136_6996',[-3136.3,6995.9,139.37245178222656]],
+ ['v_0x4881b612_-1328_-424',[-1327.8,-423.7,3.636863946914673]],
+ ['v_0xb0205e37_-6810_2245',[-6809.7,2244.6,18.649999618530273]],
+ ['v_0xc36784c5_-6842_2203',[-6842,2203.1,18.74070167541504]],
+ ['ec_snapmatic_mural_sb_1_1451_1338',[1451.3,1337.9,25.1]], // how_to: mural, ring and submerged body
+ ['ec_bareknuckle_fight_01_-3063_4026',[-3054.1,4033.9,24.3]],
+ ['ec_lighthouse_mystery_c_896_6336',[895.8,6335.9,-14.1]],
+ ['og6_race-054',[-5766.703,6596.115,15.460344314575195]],
+ ['og6_meteorite-092',[-8774.167,-6755.377,-43.16371154785156]], // underwater safe
+ ['og6_treasure-011',[-7658.926,-854.645,-25.219480514526367]], // native-kenton-relics
+ ['og6_treasure-012',[-7603.367,-865.973,-30.047306060791016]],
+ ['og6_treasure-013',[-7623.073,-866.67,-31.947311401367188]],
+ ['og6_treasure-014',[-7620.954,-878.253,-32.077301025390625]],
+ ['og6_treasure-015',[-7090.714,-2542.023,-16.8970947265625]],
+ ['og6_treasure-018',[-7100.774,-2574.639,-17.7390193939209]],
+ ['og6_treasure-019',[-7076.669,-2578.723,-20.519166946411133]],
+ ['og6_treasure-027',[-2795.174,-6888.559,-9.005938529968262]],
+ ['og6_treasure-029',[-2782.992,-6900.339,-10.135479927062988]],
+ ['og6_treasure-030',[-2796.338,-6904.019,-10.206244468688965]],
+ ['og6_treasure-032',[-2763.622,-6920.155,-11.320533752441406]],
+ ['og6_treasure-034',[-1870.834,-6998.302,-15.765254974365234]],
+ ['og6_treasure-035',[-1880.925,-7013.382,-15.906311988830566]],
+ ['og6_treasure-039',[-2641.497,-7152.968,-44.43618392944336]],
+ ['og6_treasure-042',[-2650.88,-7159.928,-44.172847747802734]],
+ ['og6_treasure-043',[-2614.238,-7159.771,-53.23601150512695]],
+ ['og6_treasure-044',[-2625.067,-7165.522,-51.736572265625]],
+ ['og6_treasure-045',[-2642.729,-7167.525,-48.22722244262695]],
+ ['og6_treasure-046',[-3251.557,-7489.971,-10.930463790893555]],
+ ['og6_treasure-047',[-3250.493,-7490.623,-10.993748664855957]],
+ ['og6_treasure-048',[-3246.255,-7498.403,-11.041376113891602]],
+ ['og6_treasure-049',[-3226.562,-7506.314,-10.985513687133789]],
  ['v_0xada38d42_-1988_-2161',[-1987.6,-2160.9,5.786980152130127]], // native_shop_region_f8877000_3164892382
  ['v_0xd8d1e843_-753_1783',[-752.7,1783.2,5.276994228363037]], // liquor_stores D8D1E843
  ['v_0x56b5fe57_1420_1321',[1419.7,1321,7.565281867980957]], // race_meet_ocean_beach
  ['safe_1770_677',[1769.7,677,3.2727200984954834]], // native_safe_45359d2b4680ade4
- ['arc_-2657_644',[-2657.2,643.9,3.20161509513855]] // native_world_entity_95ec1a3eb87bb6a1
+ ['arc_-2657_644',[-2657.2,643.9,3.20161509513855]], // native_world_entity_95ec1a3eb87bb6a1
+]);
+// [old X, old Y, new X, new Y, map surface, physical target].
+// Retain the existing IDs, including the links to garage and save data.
+const movedTargets=new Map([
+ ['og6_random-event-916',[-6942,3530,-6948.7,3514,0.4,-0.2]],
+ // Walkable deck at the camp, measured on the map mesh.
+ ['ec_driftwood_tent_-5910_-6159',[-5909.9,-6159.2,-5927,-6148,2.252,null]],
+ ['og6_street-food-191',[1590,298,1590.1,298.5,23.387,3.2]], // EBDE8FCE
+ ['og6_yellow-loot-box-172',[-6388,4224,-6389.656253717162,4226.624006871498,15.775,11.892330646514893]],
+ ['og6_yellow-loot-box-182',[-6390,4222,-6388.4277321885575,4224.468734589177,15.775,12.728721618652344]],
+ ['code_nancy_garage_6156',[-4551.3,7519.9,-4547.1474609375,7527.3525390625,6.088,2.8942720890045166]],
+ ['og6_meteorite-327',[-8767,-6798,-8796.01,-6758.852,0.2,-52.227386474609375]]
 ]);
 export function reviewMapPositions(items,known){
  locateMill(items,known);
@@ -142,13 +204,24 @@ export function reviewMapPositions(items,known){
      Object.assign(p,{x:-3552.47,y:8150.44,z:84.053,mapZ:84.053,gameZ:81.12});
      if(known?.[p.id])known[p.id]=[known[p.id][0],p.x,p.y];
    }
+   const target=movedTargets.get(p.id);
+   if(target&&p.gameZ==null&&Math.hypot(p.x-target[0],p.y-target[1])<.01){
+     const [,,x,y,mapZ,gameZ]=target;
+     Object.assign(p,{x,y,z:mapZ,mapZ,gameZ});
+     if(known?.[p.id])known[p.id]=[known[p.id][0],x,y];
+   }
    const row=objectHeights.get(p.id);
-   if(row&&p.gameZ==null&&Math.hypot(row[0]-p.x,row[1]-p.y)<.01)p.gameZ=row[2];
+   if(row&&p.gameZ==null&&Math.hypot(row[0]-p.x,row[1]-p.y)<.01){
+     p.gameZ=row[2];
+     if(row[3]!=null)p.z=p.mapZ=row[3];
+   }
+   // A report without its own physical object must not win proximity matching.
+   if(known&&p.id===unverifiedBox)delete known[p.id];
  }
 }
 
-// These two map estimates have no matching game position. Keep saved IDs
-// and coordinates intact, separate from the confirmed pickups at the truck.
+// Preserve old IDs without counting or transmitting an unverified reward.
+const unverifiedBox='og6_yellow-loot-box-219';
 const forestEstimates=new Map([
  ['og6_hidden-package-139','og6_package'],['og6_meteorite-156','og6_meteorite']
 ]);
@@ -156,12 +229,18 @@ export function addFilterGroups(categories,items){
  const byId=new Map(categories.map(c=>[c.id,c]));
  const references=byId.get('jump_reference');
  if(references)for(const p of items){
-   if(!forestEstimates.has(p.id)||forestEstimates.get(p.id)!==p.c||!byId.has(p.c))continue;
-   byId.get(p.c).count--;
+   const forest=forestEstimates.has(p.id)&&forestEstimates.get(p.id)===p.c;
+   const extraBox=p.id===unverifiedBox&&p.c==='og6_loot'&&p.sf==='yellow';
+   if(!(forest||extraBox)||!byId.has(p.c))continue;
+   const source=byId.get(p.c);
+   source.count--;
+   const child=source.subfilters?.find(s=>s.id===p.sf);
+   if(child)child.count--;
+   delete p.sf;
    references.count++;
    p.c=references.id;
    p.trackable=false;
-   p.forestEstimate=true;
+   if(forest)p.forestEstimate=true;
    delete p.img;
  }
  indexSharedPlaces(byId,items);

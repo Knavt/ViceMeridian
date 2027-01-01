@@ -76,8 +76,8 @@ function unpack(b){
  await category.waitFor({state:'attached'});
  assert.equal(await page.locator('.fd-cat[data-cat=og6_other]').count(),0);
  assert.equal(await page.locator('.fd-catalog b').textContent(),'12215');
- assert.match(await page.locator('.fd-catalog p').textContent(),/945.*593.*480/);
- assert.match(await page.locator('.fd-progress').innerText(),/11\s?157/);
+ assert.match(await page.locator('.fd-catalog p').textContent(),/946.*593.*480/);
+ assert.match(await page.locator('.fd-progress').innerText(),/11\s?156/);
  assert.equal(await page.locator('.fd-cat[data-cat=jump_reference]').count(),0);
  assert.equal(await page.locator('#filter-drawer .search-wrap + #fd-list').count(),1);
  const hint=page.locator('#info-card .vm-mission-hint');
@@ -121,7 +121,7 @@ function unpack(b){
  const picked=id=>page.locator('#fd-sub-'+id+' [data-sf][aria-pressed=true]').evaluateAll(rows=>rows.map(b=>b.dataset.sf));
  const total=id=>page.locator('.fd-cat[data-cat="'+id+'"] .fd-cnt').textContent();
  await press('#vm-jump-references');
- assert.equal(await total('jump_reference'),'152');
+ assert.equal(await total('jump_reference'),'153');
  for(const [id,term] of [['og6_hidden-package-139','Грибы'],['og6_meteorite-156','Фрагмент метеорита']]){
    await page.locator('#search').fill('у бревна предмет');
    const hit=page.locator('#search-results .sr-item').filter({hasText:term});

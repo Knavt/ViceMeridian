@@ -35,7 +35,15 @@ const flags=run(Object.fromEntries(Object.keys(t.lookup).map(k=>[k,1])),[]);
 const inventory=run({},Object.values(t.weapons).flat());
 const stats=run({},Object.keys(t.stat).map(h=>(+h).toString(16).padStart(8,'0')).filter(h=>!Object.values(t.weapons).flat().includes(h)));
 const all=resolveFound([...flags,...stats,...inventory],aliases);
-assert.equal(all.size,2047);
+assert.equal(all.size,2046);
+assert.deepEqual([...run({[0x3d3c36d9]:1},[])],['og6_meteorite-092']);
+assert.deepEqual([...run({[0x95e98a8c]:1},[])],['og6_meteorite-326']);
+assert.deepEqual([...run({[0xbb37d528]:1},[])],[]);
+assert(!all.has('og6_meteorite-327'));
+assert.deepEqual(t.known['og6_meteorite-327'],['meteorite',-8796.01,-6758.852]);
+assert.equal(collect({playing:true,found:{[0xbb37d528]:1},events:[
+ [0xbb37d528,-8774.167,-6755.377,['meteorite']]
+]},t,available).size,0);
 for(const [key,id] of Object.entries({
  1948671635:'og6_treasure-046',3997556639:'og6_treasure-047',2733656589:'og6_treasure-048',
  3754494715:'og6_waink-landmark-017',1501662632:'og6_mural-003',2618750160:'og6_mural-004',2925468000:'og6_mural-002'

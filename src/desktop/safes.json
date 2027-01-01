@@ -1,4 +1,12 @@
 {
+  "code_icegem_2532": {
+    "source": "Leonida 360",
+    "hint": "For Yasmani’s necklace job. The code can change in a regular robbery.|Для задания Ясмани на ожерелье. При обычном ограблении код может отличаться.|此密码用于亚斯马尼的项链任务。普通抢劫时密码可能不同。|Para el encargo del collar de Yasmani. En un atraco normal el código puede cambiar."
+  },
+  "code_covgari_0502": {
+    "source": "Leonida 360",
+    "hint": "For Yasmani’s Crowex watch job. The code can change in a regular robbery.|Для задания Ясмани на часы Crowex. При обычном ограблении код может отличаться.|此密码用于亚斯马尼的 Crowex 手表任务。普通抢劫时密码可能不同。|Para el encargo del reloj Crowex de Yasmani. En un atraco normal el código puede cambiar."
+  },
   "og6_safe-001": {
     "codes": [
       "0278",
@@ -696,5 +704,13 @@
   "og6_safe-135": {
     "source": "Open GTA 6 Map / GTA After Dark",
     "hint": "Search the hidden room with the synthesizer for the code.|Поищи код в тайной комнате с синтезатором.|在放有合成器的密室里找密码。|Busca el código en la sala secreta con el sintetizador."
+  },
+  "v_0xb349f375_-622_-183": {
+    "source": "Leonida 360",
+    "hint": "For Yasmani’s necklace job. The code can change in a regular robbery.|Для задания Ясмани на ожерелье. При обычном ограблении код может отличаться.|此密码用于亚斯马尼的项链任务。普通抢劫时密码可能不同。|Para el encargo del collar de Yasmani. En un atraco normal el código puede cambiar."
+  },
+  "v_0x89602855_-307_2308": {
+    "source": "Leonida 360",
+    "hint": "For Yasmani’s Crowex watch job. The code can change in a regular robbery.|Для задания Ясмани на часы Crowex. При обычном ограблении код может отличаться.|此密码用于亚斯马尼的 Crowex 手表任务。普通抢劫时密码可能不同。|Para el encargo del reloj Crowex de Yasmani. En un atraco normal el código puede cambiar."
   }
 }

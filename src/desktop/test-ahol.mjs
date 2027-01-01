@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {brotliDecompressSync} from 'node:zlib';
 import {collect} from './collections.mjs';
-import {reconcileAhol,makeProgressSync} from './sync.mjs';
+import {reconcileTrackedFlags,makeProgressSync} from './sync.mjs';
 const read=f=>readFileSync(new URL(f,import.meta.url));
 const t=JSON.parse(brotliDecompressSync(read('../../updates/map-db.br'))).catalog.tracker;
 const id=n=>'og6_ahol-street-art-'+String(n).padStart(3,'0');
@@ -45,14 +45,14 @@ assert.equal(t.lookup[0x5403237e],id(86));
    {id:id(86),on:true,auto:false},{id:id(38),on:true,auto:true}
  ]};
  const found=new Set([id(38),id(86)]);
- assert(reconcileAhol(disk,found,t.lookup,ids));
+ assert(reconcileTrackedFlags(disk,found,t.lookup,ids));
  assert.deepEqual(found,new Set([id(86)]));
  assert.deepEqual(disk.trackedV2.manual,[id(86)]);
  assert.deepEqual(disk.trackedV2.auto,[]);
  assert.deepEqual(disk.activity,[{id:id(86),on:true,auto:false}]);
 }
 const scan='r'+0xfe7b7ad4;
-const migrate=(disk,found)=>reconcileAhol(disk,found,t.lookup,ids);
+const migrate=(disk,found)=>reconcileTrackedFlags(disk,found,t.lookup,ids);
 // All four permutation cycles at once, including a second start.
 {
  const disk={trackedV2:{auto:legacy}},found=new Set(ids);

@@ -1,6 +1,27 @@
 import assert from 'node:assert/strict';
 import {collect} from './collections.mjs';
-import {makeProgressSync,makeActionIndex,makeCalibration} from './sync.mjs';
+import {makeProgressSync,makeActionIndex,makeCalibration,reconcileTrackedFlags} from './sync.mjs';
+{
+ const safe='og6_meteorite-092',seabed='og6_meteorite-327',flag=0x3d3c36d9;
+ const apply=(profile,marks)=>reconcileTrackedFlags(profile,marks,{[flag]:safe},new Set([safe,seabed]));
+ for(const mode of ['auto','manual','save','excluded','duplicate','mixed','already']){
+   const keys=['r'+flag],marks=new Set([seabed]),manual=[],excluded=[];
+   const profile={trackedV2:{auto:[[seabed,keys]],manual,excluded},activity:[{id:seabed,on:true,auto:true}]};
+   if(mode==='manual')manual.push(seabed);
+   if(mode==='excluded')excluded.push(safe);
+   if(mode==='save')keys[0]='a:save';
+   if(mode==='mixed')keys.push('a:save');
+   if(mode==='duplicate')keys[0]='r'+0xbb37d528;
+   if(mode==='already'){marks.add(safe);manual.push(safe)}
+   const before=structuredClone(profile),move=mode==='auto'||mode==='already';
+   assert.equal(apply(profile,marks),move,mode);
+   assert.deepEqual(marks,new Set([move?safe:seabed]),mode);
+   if(!move)assert.deepEqual(profile,before,mode);
+   if(mode==='auto')assert.deepEqual(profile.trackedV2.auto,[[safe,['r'+flag]]]);
+   if(mode==='already')assert.deepEqual(profile.trackedV2.manual,[safe]);
+   assert.equal(apply(profile,marks),false,mode);
+ }
+}
 const tables={lookup:{10:'card',11:'book',12:'manual'},stat:{27:'jump'},multi:{},known:{art:['art',50,50]},weapons:{rifle:['00900aaa']}};
 const all=new Set(['card','book','manual','jump','rifle','art']);
 const disk={},found=new Set(['card']);

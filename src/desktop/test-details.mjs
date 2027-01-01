@@ -59,6 +59,12 @@ for(const p of crates){
 }
 assert.equal(keyed.length,131);
 const point=id=>current.items.find(p=>p.id===id);
+for(const [id,code,store] of [['code_icegem_2532','2532','v_0xb349f375_-622_-183'],['code_covgari_0502','0502','v_0x89602855_-307_2308']]){
+ assert.equal(point(id).code,code);
+ assert.equal(point(store).codeHint,point(id).codeHint);
+ assert.match(point(id).codeHint.split('|')[1],/Ясмани.+ограблении/);
+ assert.match(ctx.codePanel(point(id)),/vm-code-hint/);
+}
 for(const [id,entry] of Object.entries(tables.safes)){
  const p=point(live.aliases.get(id)||id);
  assert.ok(p&&entry.source&&(entry.hint||entry.codes?.length||entry.door),id);

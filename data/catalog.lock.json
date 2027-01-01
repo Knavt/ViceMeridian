@@ -6,7 +6,7 @@
   "symbols": 108,
   "codes": 131,
   "codeFilter": 102,
-  "digest": "6c78f3d18da6df5a868987bc6cba6151c27320ca2c6ceac64427b3036e942ae6",
+  "digest": "8af06901cec7a4e611fce4b14d994af5bf811a26185c6cd6624eb68282fac8a5",
   "data": {
     "data/pois.json": "d21866aa2c8897d82f2245c9eedd907897e859bc231336cbbfcbd5ffbf532dd4",
     "data/open-map.json": "0f83349dd070f5c08ab1a363b499c7ca17abefc3bf23ccfff0d829dd09cb9d75",
@@ -24,8 +24,8 @@
     "src/desktop/item-labels.txt": "0ba922aa4b38654db9a74a721ada9f6270ab408652ed77fae0fc105627ed71a8",
     "src/desktop/labels.txt": "6e82924631c8ca525e743f6faa96d1b531f3c74de83281775442c76ebecfbacd",
     "src/desktop/streets.txt": "ae0a1fe402d3b6047dd7cd2a0bc7660eb87c41a250da55b7afd78398fa8b2938",
-    "src/desktop/safes.json": "72729c540a9d09a61d058fc4b287b96eabcb1c37797e867fa5ef54674df091d8",
-    "src/desktop/tracker/ids.json": "6c2ac10793eb48421d58077f6655906bc787f16bbbbabc99165c7c63591f259d",
+    "src/desktop/safes.json": "6b8e9d9867bbf5a610176d9223ce2469d4ae198092b073b456682b7d690b0963",
+    "src/desktop/tracker/ids.json": "19f54938c7e1a0b2bc381c2511ad3f5b1fa81dbd340524fd864c613b5002940a",
     "src/desktop/tracker/weapons.json": "a3c286175a2441a218cad0cb17fb58685207bdb206582739c4cdfae52900e186",
     "src/desktop/tracker/inventory.json": "d874740a72020c1a8d9840f0bfd326560abeb86c11abd1f35ff643bd51d82191"
   },
@@ -41,7 +41,7 @@
     "src/desktop/portal.mjs": "6b5ad9fd0d8287f56869237fb2abbe4e20fefb2eb606973f3c8fe0aaf1d72f2b"
   },
   "published": {
-    "updates/map-db.json": "d91f678e40bf35492b9186dc2c4de1516736e6245c99f91dccbc1df837b71d22",
-    "updates/map-db.br": "9de0441fbf10341b19da6819eb3c45740d5b5bbc05c4b64876667e4cdf462c74"
+    "updates/map-db.json": "4132fbd5b1341c931fab04601f562c086785d14762fe743d89eecfbb9fc61ed6",
+    "updates/map-db.br": "29eb9d670bd1143d64d4a9af704bafd014f6ea72c4371c176bd0895021e7c290"
   }
 }

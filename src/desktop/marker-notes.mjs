@@ -9,7 +9,7 @@ add(["bj_1233595086_1852_1960","bj_1256378696_-524_552","bj_1471443669_-3465_649
 add(["code_icegem_2532"],{
   names:["ICEGEM · East Royale","ICEGEM · Ист-Ройаль-стрит","爱斯珍 · East Royale","ICEGEM · East Royale"],
 });
-add(["ec_bird_cages_-2250_-5547","ec_broken_bridge_01x_-2751_7028","ec_burntwreckage_02_-4826_4689","ec_car_crushed_-3813_7695","ec_carving_-6956_3521","ec_cigar_boxes_-6118_-5878","ec_dine_01_cloth_-4325_3786","ec_double_cross_bike_ac_-4784_4940","ec_driftwood_tent_-5910_-6159","ec_drivingmemorial_01_-6300_3113","ec_dumpfind_loc1_-1063_2107","ec_ex_king_cone_01_-4104_-2475","ec_farmhouse_-5544_1116","ec_fishbuilding_01_-1230_7060","ec_found_abandoned_van__-4704_5891","ec_found_golf_club_cadd_645_2547","ec_fracking_ladder3_-4460_-3746","ec_fracking_protest_sig_-4518_-3325","ec_fumigation_tent_-6582_-57","ec_garden_details_-6536_3725","ec_grape_stand_-4014_5690","ec_homeless_booth_01_-1745_-2592","ec_hookup_bed_-2676_6539","ec_house_47_01_cloth_-3208_4077","ec_hunters01_-4129_-4843","ec_hunting_blind_01x_-2619_6797","ec_huntingblind_01x_-5706_3412","ec_islands_camp_-4813_-4239","ec_laihama_side_01_4656_-3726","ec_lost_pet_01_-5725_6734","ec_monument_-5848_3611","ec_mound_fence03_-5915_1427","ec_mudslide_-3903_8389","ec_orange_bus_stop_-2045_414","ec_overlypackedcar_lug_-2969_6613","ec_oversizedtireframe_-1207_-66","ec_oyster_farm01_-9298_3955","ec_paddleboat_-3123_-5943","ec_papermill_wall_-4143_7364","ec_pigeon_cages_-2405_1186","ec_res_holdout_shed_-3189_3751","ec_resfac_blood01_-3974_-4113","ec_sandbar_stations_01_-5528_-5992","ec_sandbar_table_a_-6893_-271","ec_swamptour_01_cloth_-3904_1608","ec_tele_pole_art_02_-3752_2761","ec_telephonepoleart_02_-4550_932","ec_tower_stairwell_-5936_1446","ec_vegcovered_-3180_-4671"],{
+add(["ec_bird_cages_-2250_-5547","ec_broken_bridge_01x_-2751_7028","ec_burntwreckage_02_-4826_4689","ec_car_crushed_-3813_7695","ec_cigar_boxes_-6118_-5878","ec_dine_01_cloth_-4325_3786","ec_double_cross_bike_ac_-4784_4940","ec_drivingmemorial_01_-6300_3113","ec_dumpfind_loc1_-1063_2107","ec_ex_king_cone_01_-4104_-2475","ec_farmhouse_-5544_1116","ec_fishbuilding_01_-1230_7060","ec_found_abandoned_van__-4704_5891","ec_found_golf_club_cadd_645_2547","ec_fracking_ladder3_-4460_-3746","ec_fracking_protest_sig_-4518_-3325","ec_fumigation_tent_-6582_-57","ec_garden_details_-6536_3725","ec_grape_stand_-4014_5690","ec_homeless_booth_01_-1745_-2592","ec_hookup_bed_-2676_6539","ec_house_47_01_cloth_-3208_4077","ec_hunters01_-4129_-4843","ec_hunting_blind_01x_-2619_6797","ec_huntingblind_01x_-5706_3412","ec_islands_camp_-4813_-4239","ec_laihama_side_01_4656_-3726","ec_lost_pet_01_-5725_6734","ec_monument_-5848_3611","ec_mound_fence03_-5915_1427","ec_mudslide_-3903_8389","ec_orange_bus_stop_-2045_414","ec_overlypackedcar_lug_-2969_6613","ec_oversizedtireframe_-1207_-66","ec_oyster_farm01_-9298_3955","ec_paddleboat_-3123_-5943","ec_papermill_wall_-4143_7364","ec_pigeon_cages_-2405_1186","ec_res_holdout_shed_-3189_3751","ec_resfac_blood01_-3974_-4113","ec_sandbar_stations_01_-5528_-5992","ec_sandbar_table_a_-6893_-271","ec_swamptour_01_cloth_-3904_1608","ec_tele_pole_art_02_-3752_2761","ec_telephonepoleart_02_-4550_932","ec_tower_stairwell_-5936_1446","ec_vegcovered_-3180_-4671"],{
   notes:["","","",""],
 });
 add(["leg_animal_coyote"],{
@@ -1979,6 +1979,86 @@ add(["v_0xd3661f7e_-6531_3229"],{
 });
 add(["v_0xe362c837_-1296_1005"],{
   notes:["Complete at least one of Yasmani’s payday loan store jobs first.","Сначала выполните хотя бы одно поручение Ясмани по ограблению офиса микрозаймов.","先完成至少一次亚斯马尼委托的贷款店抢劫任务。","Completa primero al menos un encargo de Yasmani en una tienda de préstamos rápidos."],
+});
+add(["uveh_cuban_hermes_scoop_draper_-7605_4695"],{
+  notes:["A black Hermes with flame decals is in the yellow SCOOP container on Draper Island’s southwest pier.","Чёрный Hermes с языками пламени на бортах стоит в жёлтом контейнере SCOOP на юго-западном причале острова Дрейпер.","德雷珀岛西南码头的黄色 SCOOP 集装箱里有一辆带火焰贴花的黑色 Hermes。","El Hermes negro con llamas está en el contenedor amarillo de SCOOP del muelle suroeste de la isla Draper."],
+  hints:["Move the red container with the orange forklift, then cut the lock on the yellow one.","Оранжевым погрузчиком сдвиньте красный контейнер. Срежьте замок на жёлтом.","用橙色叉车移开红色集装箱，再剪开黄色集装箱的锁。","Mueve el contenedor rojo con la carretilla elevadora naranja y corta el candado del amarillo."],
+});
+add(["uveh_pixel_elegy_scoop_capri_-6780_-110"],{
+  notes:["The pixelated Elegy is in a yellow SCOOP container at the waterfront construction site on South Cunningham Dr in Capri.","Elegy с пиксельной окраской стоит в жёлтом контейнере SCOOP на стройке у воды в Капри, на South Cunningham Dr.","在卡普里 South Cunningham Dr 沿岸工地的黄色 SCOOP 集装箱里可以找到像素涂装的 Elegy。","El Elegy con pintura pixelada está en un contenedor amarillo de SCOOP en la obra junto al agua, en South Cunningham Dr, Capri."],
+  hints:["Clear the container doors with the forklift, then cut the lock.","Погрузчиком освободите проход к дверям контейнера и срежьте замок.","用叉车清开箱门前的障碍物，再剪开锁。","Despeja las puertas con la carretilla elevadora y corta el candado."],
+});
+add(["og6_meteorite-327"],{
+  names:["Meteorite · West of Burg Station 1, south fragment","Метеорит · южный фрагмент к западу от станции Burg № 1","陨石 · Burg 1 号站西侧，南边的碎片","Meteorito · fragmento sur al oeste de la estación Burg 1"],
+  notes:["Use the metal detector by the large rock on the seabed. The two fragments are about a metre apart. Mark this one manually.","Проверьте металлоискателем дно у большого камня. Два фрагмента лежат примерно в метре друг от друга. Этот отметьте вручную.","用金属探测器检查海底大石旁。两块碎片相距约一米。请手动标记这一块。","Busca con el detector junto a la roca grande del fondo. Los dos fragmentos están a un metro uno del otro. Marca este a mano."],
+});
+add(["safe_-306_2151"],{
+  notes:["By the wine stall. The other box is 14 m west.","У винного лотка. Второй ящик в 14 м к западу.","在葡萄酒摊旁。另一个箱子在西边 14 米处。","Junto al puesto de vinos. La otra caja está 14 m al oeste."],
+});
+add(["safe_-320_2149"],{
+  notes:["By the juice stall. The other box is 14 m east.","У лотка с соками. Второй ящик в 14 м к востоку.","在果汁摊旁。另一个箱子在东边 14 米处。","Junto al puesto de zumos. La otra caja está 14 m al este."],
+});
+add(["safe_1799_-489"],{
+  notes:["Near the till at Fin & Farm.","У кассы бара Fin & Farm.","在 Fin & Farm 酒吧收银台旁。","Junto a la caja del bar Fin & Farm."],
+});
+add(["og6_street-food-191"],{
+  notes:["Chacey’s counter in the arcade, near Burger Shot.","Прилавок Chacey’s в зале игровых автоматов рядом с Burger Shot.","在游戏厅内，靠近 Burger Shot 的 Chacey’s 柜台。","Mostrador de Chacey’s en el salón recreativo, cerca de Burger Shot."],
+});
+add(["ec_carving_-6956_3521"],{
+  names:["Carving on the lakeshore","Резьба на дереве у воды","湖边树上的刻痕","Talla en el árbol junto al agua"],
+  notes:["Look for the dead tree leaning over the water. The rusty car is about 10 m southeast.","Найдите сухое дерево, наклонившееся над водой. Ржавая машина в воде примерно в 10 м к юго-востоку.","找向水面倾斜的枯树。生锈的车在东南方约 10 米的水里。","Busca el árbol seco inclinado sobre el agua. El coche oxidado está en el agua, unos 10 m al sureste."],
+});
+add(["og6_random-event-916"],{
+  notes:["Check the partly submerged car and call the tip line. If you already reported the missing person, you can skip this stop.","Осмотрите затонувшую машину и позвоните по номеру с плаката. Если уже сообщили о пропавшем, возвращаться сюда не нужно.","检查泡在水里的车，拨打海报上的电话。已经报告过这名失踪者就可以跳过。","Examina el coche semihundido y llama al número del cartel. Si ya avisaste de la desaparición, puedes saltarte esta parada."],
+});
+add(["ec_drugisland_banner_do_-7973_-520"],{
+  names:["Max Manhours banner","Баннер Max Manhours","Max Manhours 横幅","Pancarta de Max Manhours"],
+  notes:["At the house south of the lighthouse, look above the veranda steps for a black banner with yellow lettering.","У дома к югу от маяка посмотрите над лестницей на веранду. Там висит чёрный баннер с жёлтыми буквами.","在灯塔南边的房子找通往门廊的台阶。上方挂着黑底黄字的横幅。","En la casa al sur del faro, mira encima de los escalones del porche. Hay una pancarta negra con letras amarillas."],
+});
+add(["ec_driftwood_tent_-5910_-6159"],{
+  names:["Freedom Raft camp · cabin deck","Лагерь Freedom Raft · настил у хижины","Freedom Raft 营地 · 木屋平台","Campamento Freedom Raft · plataforma de la cabaña"],
+  notes:["Take the ramp on the north shore to the wooden deck outside the cabin. The WAiNK beach party is farther southeast.","На северном берегу поднимитесь по пандусу на настил у деревянной хижины. Пляжная вечеринка WAiNK дальше к юго-востоку.","从北岸的斜坡走上木屋外的平台。WAiNK 海滩派对在更远的东南方。","Sube por la rampa de la orilla norte a la plataforma de la cabaña. La fiesta de WAiNK está más al sureste."],
+});
+add(["safe_-510_533"],{
+  notes:["By Maven on NE 7th St. Another box is about 30 m north.","У Maven на NE 7th St. Второй ящик примерно в 30 м к северу.","在 NE 7th St 的 Maven 旁。另一个箱子在北面约 30 米处。","Junto a Maven en NE 7th St. Hay otra caja unos 30 m al norte."],
+});
+add(["safe_-1157_-763"],{
+  notes:["Near the basketball court by I-97, about 55 m southeast of Waterway Coastal.","У баскетбольной площадки возле I-97, примерно в 55 м к юго-востоку от Waterway Coastal.","在 I-97 旁的篮球场附近，距 Waterway Coastal 东南约 55 米。","Junto a la cancha de baloncesto de la I-97, unos 55 m al sureste de Waterway Coastal."],
+});
+add(["safe_-835_-804"],{
+  notes:["Look at street level by Neo Paloma Apts, about 65 m from South Vice Ave.","Ищите на уровне улицы у Neo Paloma Apts, примерно в 65 м от South Vice Ave.","在 Neo Paloma Apts 旁的街面上找，距 South Vice Ave 约 65 米。","Busca a pie de calle junto a Neo Paloma Apts, a unos 65 m de South Vice Ave."],
+});
+add(["safe_1751_-218"],{
+  notes:["Look above street level, about 25 m southwest of the Annabelle Hotel.","Ищите выше уровня улицы, примерно в 25 м к юго-западу от отеля Annabelle.","在 Annabelle 酒店西南约 25 米处的高层寻找。","Busca por encima de la calle, unos 25 m al suroeste del hotel Annabelle."],
+});
+add(["flt_283256267_-6727_-6579"],{
+  names:["Landing area · Mile Zero Air Station","Посадочная зона · авиабаза «Нулевая миля»","降落区 · 零英里航空站","Zona de aterrizaje · base aérea Mile Zero"],
+  notes:["Flat apron on the base. A Valkyrie can appear about 25 m southeast.","Ровная площадка на территории авиабазы. Примерно в 25 м к юго-востоку может появиться Valkyrie.","基地内的平坦停机坪。东南约 25 米处可能出现 Valkyrie。","Explanada de la base. Puede aparecer un Valkyrie unos 25 m al sureste."],
+});
+add(["flt_3096208602_-1247_-1403"],{
+  names:["Landing area · Tequesta police station","Посадочная зона · полиция Текесты","降落区 · 特克斯塔警局","Zona de aterrizaje · comisaría de Tequesta"],
+  notes:["On the low roof of the police station by the impound lot. The rooftop challenge is at Eternity Apartments to the east.","На низкой крыше полицейского участка у штрафстоянки. Площадка для испытания находится восточнее, на высотке Eternity Apartments.","在扣车场旁警局的低层屋顶。挑战地点在东侧 Eternity Apartments 高楼屋顶。","En la azotea baja de la comisaría junto al depósito de vehículos. El desafío está al este, en la torre de Eternity Apartments."],
+});
+add(["og6_helipad-004"],{
+  names:["Helipad · Eternity Apartments","Вертолётная площадка · Eternity Apartments","直升机坪 · Eternity Apartments","Helipuerto · Eternity Apartments"],
+  notes:["On the high roof beside the BASE jump.","На крыше высотки у точки бейсджампинга.","在高楼屋顶，靠近定点跳伞点。","En la azotea de la torre, junto al salto BASE."],
+  hidePhoto:true,
+});
+add(["flt_2192675947_1132_3255"],{
+  names:["Landing area · Flamingo Island","Посадочная зона · остров Фламинго","降落区 · 火烈鸟岛","Zona de aterrizaje · isla Flamingo"],
+  notes:["Open area by the helicopter parking spots. The aircraft here can vary.","Открытая площадка у стоянки вертолётов. Состав техники может меняться.","直升机停机位旁的空地。这里的机型可能变化。","Explanada junto a los helicópteros. Los modelos pueden variar."],
+});
+add(["og6_yellow-loot-box-219"],{
+  names:["Old report · basketball court","Старая метка у баскетбольной площадки","篮球场旁的旧标记","Marca antigua junto a la cancha"],
+  notes:["Two boxes are marked in the blue building. A third box has not been confirmed here.","В синем здании отдельно отмечены ящик на полу и телефонный ящик на стене. Третий ящик здесь не подтверждён.","蓝色建筑里已标出地上的箱子和墙上的电话箱。此处尚未确认第三个箱子。","En el edificio azul están marcadas la caja del suelo y la del teléfono en la pared. No se ha confirmado una tercera caja."],
+});
+add(["og6_yellow-loot-box-172"],{
+  names:["Yellow box · electrical panels","Жёлтый ящик · у электрощитов","黄色箱子 · 配电柜旁","Caja amarilla · cuadros eléctricos"],
+  notes:["Go through the shutters of the blue building. Look down by the electrical panels.","Пройдите за рольставни синего здания. Ищите внизу у электрощитов.","进入蓝色建筑的卷帘门，在配电柜下方找。","Entra por la persiana del edificio azul. Mira abajo, junto a los cuadros eléctricos."],
+});
+add(["og6_yellow-loot-box-182"],{
+  names:["Yellow phone box · wall","Жёлтый телефонный ящик · на стене","黄色电话箱 · 墙上","Caja amarilla del teléfono · pared"],
+  notes:["Inside the blue building, look for the phone symbol on the wall. The floor box has its own marker.","В синем здании ищите на стене жёлтый ящик со значком телефона. Ящик на полу отмечен отдельно.","在蓝色建筑内找墙上带电话图案的黄色箱子。地上的箱子另有标记。","Dentro del edificio azul, busca la caja con el símbolo del teléfono en la pared. La del suelo tiene su propia marca."],
 });
 export function reviewedText(id){return rows.get(id)}
 export function reviewedIds(){return rows.keys()}

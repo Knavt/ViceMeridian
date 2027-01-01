@@ -151,7 +151,18 @@ assert(!run({...live,baseline:true}).ids.includes('og6_vehicle-request-002'));
 const all={playing:true,ramValid:true,found:Object.fromEntries(Object.keys(tables.lookup).map(k=>[k,1])),events:[],
  done:[...Object.keys(tables.stat).filter(k=>!/^og6_(unique-weapon|weapon-spawn)-/.test(tables.stat[k]))
  .map(k=>(+k).toString(16).padStart(8,'0')),...Object.values(tables.weapons).flat()]};
-assert.equal(run(all).ids.length,2047);
+assert.equal(run(all).ids.length,2046);
+// The duplicate entry can be set on either row in InfiniteCollectibles.
+const burg=(keys,stateFlags,foundCounts)=>run({CodeSaveBlock:{Collectibles_2:{
+ InfiniteCollectibles:{keys,stateFlags,foundCounts}
+}}}).ids;
+const duplicate=0xbb37d528;
+for(const states of [[5,0],[0,5],[5,5],[0,0]]){
+ assert.deepEqual(burg([duplicate,duplicate],states,[1,0]),[]);
+ assert.deepEqual(burg([duplicate,duplicate],states,[0,1]),[]);
+}
+assert.deepEqual(burg([0x3d3c36d9,duplicate],[5,7],[0,1]),['og6_meteorite-092']);
+assert.deepEqual(burg([0x95e98a8c],[7],[1]),['og6_meteorite-326']);
 for(const [input,code] of [['{','INVALID_JSON'],[{},'UNSUPPORTED'],[[track,track],'UNSUPPORTED'],
  [{...vise,verified_json:'[]'},'UNSUPPORTED'],[{CodeSaveBlock:{Collectibles_2:{UniqueCollectibles:{keys:[2],stateFlags:[]}}}},'UNSUPPORTED']]){
  assert.throws(()=>run(input),e=>e.code===code);

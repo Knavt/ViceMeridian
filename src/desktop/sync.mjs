@@ -209,7 +209,7 @@ export function lostEvidence(keys,s,verified,done,kits){
 // The raw game flag (r + decimal ID) is stable. Keep manual marks, exclusions,
 // imports without a flag and other saves intact. Build all moves before applying
 // any of them, since several scans can form a cycle.
-export function reconcileAhol(disk,found,lookup,available){
+export function reconcileTrackedFlags(disk,found,lookup,available){
  const tracked=disk.trackedV2;
  if(!Array.isArray(tracked?.auto))return false;
  const isArt=id=>typeof id==='string'&&/^og6_ahol-street-art-\d{3}$/.test(id)&&available.has(id);
@@ -227,10 +227,15 @@ export function reconcileAhol(disk,found,lookup,available){
  }
  const moves=new Map();
  for(const [id,keys] of tracked.auto){
-   if(!isArt(id)||!found.has(id)||manual.has(id)||excluded.has(id)||
+   if(!found.has(id)||manual.has(id)||excluded.has(id)||
       !Array.isArray(keys)||keys.length!==1||!/^r\d+$/.test(keys[0]))continue;
    const target=lookup[keys[0].slice(1)];
-   if(isArt(target)&&target!==id)moves.set(id,target);
+   if(isArt(id)&&isArt(target)&&target!==id)moves.set(id,target);
+   // Revision 12 put the station safe's raw flag on the seabed. Only this
+   // specific flag can establish a move. A save import or duplicated counter
+   // does not distinguish the two, so retain the player's existing marks.
+   if(id==='og6_meteorite-327'&&keys[0]==='r'+0x3d3c36d9&&target==='og6_meteorite-092'&&
+      available.has(id)&&available.has(target)&&!excluded.has(target))moves.set(id,target);
  }
  if(!moves.size)return changed;
  const kept=tracked.auto.filter(([id])=>!moves.has(id));
