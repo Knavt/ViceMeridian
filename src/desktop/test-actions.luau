@@ -1,5 +1,6 @@
 -- Inject the stats script at the comment below. See docs/progress.md.
 local tick
+local item_reads, bronze, invalid_counter = 0, 0, false
 local events, storage = {}, {}
 local enabled, looted, vehicle, driver, count = true, false, "", "player", 2
 local scoop, box = "0x30C4EDFF75B22870", "0x1BEED6BAC0323AC3"
@@ -37,6 +38,15 @@ local vise = {
         handle_valid = function(h) return h ~= "" end,
         call = function(name, signature, a, b, c, d, model)
             if name == "PLAYER::PLAYER_PED_ID" then return "player"
+            elseif name == "COLLECTABLE::_COLLECTABLE_GET_NUM_FOUND" then
+                assert(signature == "u32->i32")
+                item_reads += 1
+                if a == 0x6ba59690 then return 1 end
+                if a == 0x18c5df20 then return bronze end
+                if a == 0xddc7ab2b then return 2 end
+                if a == 0xff358ccb then error("unavailable") end
+                if invalid_counter then return -1 end
+                return 0
             elseif name == "STATS::STAT_ID_GET_INT" or name == "STATS::STAT_ID_GET_FLOAT" or name == "STATS::STAT_ID_GET_BOOL" then
                 local base, item, owner = buffer.readu32(a, 0), buffer.readu32(a, 4), buffer.readu32(a, 8)
                 if base ~= 0x3A9437FC then reads += 1 end
@@ -88,9 +98,9 @@ do
 end
 local function advance(n, dt)
     for i = 1,n do
-        reads = 0
+        reads, item_reads = 0, 0
         tick(dt or 0.21)
-        assert(reads <= 8)
+        assert(reads <= 8 and item_reads <= 8)
     end
 end
 advance(9)
@@ -179,4 +189,27 @@ sweep()
 assert(not string.find(storage.goals_json, '"0":', 1, true))
 advance(1, 1.5)
 assert(storage.verified_json == "[]" and storage.goals_json == "{}")
+-- Only two completed matching sweeps can publish a collectible. Resuming
+-- after a pause starts fresh even if the game returns the same ped.
+enabled = false
+advance(1)
+enabled = true
+advance(176, 1/60)
+assert(storage.collectibles_json == "[]")
+advance(176, 1/60)
+local snapshot = storage.collectibles_json
+assert(string.find(snapshot, '["6ba59690","ddc7ab2b"]', 1, true))
+bronze = 1
+advance(176, 1/60)
+assert(storage.collectibles_json == snapshot)
+advance(176, 1/60)
+assert(string.find(storage.collectibles_json, '["18c5df20","6ba59690","ddc7ab2b"]', 1, true))
+snapshot = storage.collectibles_json
+invalid_counter = true
+advance(352, 1/60)
+assert(storage.collectibles_json ~= snapshot)
+assert(string.find(storage.collectibles_json, '["18c5df20","6ba59690","ddc7ab2b"]', 1, true))
+advance(1, 1.5)
+assert(storage.collectibles_json == "[]")
+print("PASS 1405 VISE counters, two matching sweeps, heartbeat, reload and read limits")
 return "PASS Luau objects, deliveries, stats, inventory, 26 checklist goals, stability and read budget"

@@ -296,6 +296,19 @@ export function readingTables(tables,aliases){
  return {lookup,multi};
 }
 
+// The bridge confirms positive counters across two revisions. A partial list
+// cannot establish a negative or tell us which item was just picked up.
+function viseCounters(s){
+ const rows=s.collectibles;
+ if(s.ramValid||s.baseline||!Array.isArray(rows)||!rows.length||rows.length>1800)return;
+ const keys=new Set();
+ for(const h of rows){
+   if(typeof h!=='string'||!/^[0-9a-f]{8}$/.test(h)||h==='00000000'||h==='ffffffff')return;
+   keys.add(String(parseInt(h,16)));
+ }
+ if(keys.size===rows.length)return keys;
+}
+
 // The visible set includes manual marks and confirmed tracker entries.
 // Only an authoritative negative from the source that supplied a mark can retract it.
 export function makeProgressSync(disk,found,canonical,tables,available,collect){
@@ -331,6 +344,11 @@ export function makeProgressSync(disk,found,canonical,tables,available,collect){
    const done=new Set(s.done||[]);
    const observed=collect({...s,found:raw},tables,available);
    const current=new Set([...observed].map(canonical));
+   const counters=viseCounters(s);
+   if(counters)for(const h of counters){
+     const id=tables.lookup[h];
+     if(available.has(id))current.add(canonical(id));
+   }
    // Event-only matches retain their hash so they survive subsequent event-free polls.
    const eventIds=new Map();
    if(s.ramValid)for(const e of s.events){
@@ -356,7 +374,8 @@ export function makeProgressSync(disk,found,canonical,tables,available,collect){
    for(const id of current){
      if(manual.has(id)||excluded.has(id))continue;
      const eventKey=eventIds.get(id);
-     const keys=eventKey?[eventKey]:(sources.get(id)||[]).filter(k=>k[0]==='r'?raw[k.slice(1)]:done.has(k.slice(1)));
+     const keys=eventKey?[eventKey]:(sources.get(id)||[]).filter(k=>k[0]==='r'?
+        raw[k.slice(1)]||counters?.has(k.slice(1)):done.has(k.slice(1)));
      if(!keys.length)continue;
      owned.set(id,keys);
      if(!found.has(id)){

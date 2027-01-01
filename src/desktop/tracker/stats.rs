@@ -28,6 +28,34 @@ pub(super) struct Stats {
     pub checked: Option<Vec<String>>,
     pub goals: Option<Goals>,
     pub valuables: Option<Vec<[String; 3]>>,
+    pub collectibles: Option<Vec<String>>,
+}
+
+// VISE publishes a single [revision, positives] pair after two matching
+// sweeps. Missing or malformed data cannot attest to any collected item.
+fn collectibles(json: &Value) -> Option<(u64, Vec<String>)> {
+    let raw = json.get("collectibles_json")?.as_str()?;
+    if raw.len() > 32_768 {
+        return None;
+    }
+    let (revision, ids): (u64, Vec<String>) = serde_json::from_str(raw).ok()?;
+    if revision == 0 || ids.len() > 1800 {
+        return None;
+    }
+    let mut seen = std::collections::HashSet::with_capacity(ids.len());
+    for id in &ids {
+        if id.len() != 8
+            || !id
+                .bytes()
+                .all(|c| c.is_ascii_hexdigit() && !c.is_ascii_uppercase())
+            || id == "00000000"
+            || id == "ffffffff"
+            || !seen.insert(id)
+        {
+            return None;
+        }
+    }
+    Some((revision, ids))
 }
 
 // Each tuple was observed twice in the running game. Reject the whole
@@ -83,6 +111,7 @@ fn goals(json: &Value) -> Option<Goals> {
 pub(super) struct StatsFeed {
     session: Option<SystemTime>,
     revision: Option<u64>,
+    collectible_revision: Option<u64>,
     confirmed: Option<(SystemTime, Goals)>,
 }
 
@@ -142,6 +171,15 @@ impl StatsFeed {
             .and_then(|s| s.parse::<u64>().ok())
             .filter(|n| *n > 0);
         let fresh = now.duration_since(modified).ok()? <= MAX_AGE;
+        // The collectible sweep has its own heartbeat, independent of goals
+        // and inventory. A restart, cleared field or pause needs a new pair.
+        let sweep = collectibles(&json);
+        let previous = self.collectible_revision;
+        self.collectible_revision = sweep.as_ref().map(|(revision, _)| *revision);
+        let collectibles = sweep.and_then(|(revision, ids)| {
+            (fresh && self.session == Some(start) && previous.is_some_and(|old| revision > old))
+                .then_some(ids)
+        });
         let current = if fresh && checked.is_some() && rev.is_some() {
             goals(&json)
         } else {
@@ -174,6 +212,7 @@ impl StatsFeed {
             checked,
             goals,
             valuables,
+            collectibles,
         })
     }
 }
@@ -304,6 +343,97 @@ mod tests {
             data["valuables_json"] = json!(rows.to_string());
             assert!(valuables(&data).is_none());
         }
+    }
+
+    #[test]
+    fn collectible_heartbeat_is_independent_of_goals_and_only_fires_once() {
+        let mut feed = StatsFeed::default();
+        let mut data = sample(1);
+        assert!(poll(&mut feed, &data, 2).collectibles.is_none());
+        data["collectibles_json"] = json!(r#"[7,["6ba59690"]]"#);
+        assert!(poll(&mut feed, &data, 3).collectibles.is_none());
+        data["goals_rev"] = json!("2");
+        let other = poll(&mut feed, &data, 4);
+        assert!(other.collectibles.is_none() && other.goals.is_some());
+        data["goals_rev"] = Value::Null;
+        data["verified_json"] = json!("[]");
+        data["collectibles_json"] = json!(r#"[8,["6ba59690","a37bf492"]]"#);
+        let hit = poll(&mut feed, &data, 5);
+        assert_eq!(hit.collectibles.unwrap(), ["6ba59690", "a37bf492"]);
+        assert_eq!(hit.done, ["a8151ff9"]);
+        assert!(hit.checked.is_none() && hit.goals.is_none());
+        assert!(poll(&mut feed, &data, 6).collectibles.is_none());
+        data["collectibles_json"] = json!(r#"[8,["a37bf492"]]"#);
+        assert!(poll(&mut feed, &data, 7).collectibles.is_none());
+    }
+
+    #[test]
+    fn collectible_restarts_pauses_and_stale_snapshots_need_new_evidence() {
+        let mut feed = StatsFeed::default();
+        let sample = |rev| {
+            let sweep = json!([rev, ["6ba59690"]]);
+            json!({"done_json":"[]","collectibles_json":sweep.to_string()})
+        };
+        assert!(poll(&mut feed, &sample(5), 2).collectibles.is_none());
+        assert!(poll(&mut feed, &sample(1), 3).collectibles.is_none());
+        let old = sample(2).to_string();
+        assert!(feed
+            .decode(old.as_bytes(), time(1), time(4), time(45))
+            .unwrap()
+            .collectibles
+            .is_none());
+        assert!(poll(&mut feed, &sample(2), 46).collectibles.is_none());
+        let fresh = sample(3).to_string();
+        assert!(feed
+            .decode(fresh.as_bytes(), time(1), time(47), time(87))
+            .unwrap()
+            .collectibles
+            .is_some());
+        let restarted = sample(4).to_string();
+        assert!(feed
+            .decode(restarted.as_bytes(), time(88), time(89), time(89))
+            .unwrap()
+            .collectibles
+            .is_none());
+        assert!(poll(&mut feed, &sample(5), 90).collectibles.is_none());
+        for (active, baseline) in [(false, false), (true, true)] {
+            assert!(feed
+                .read(Path::new(""), Some(time(1)), active, baseline)
+                .is_none());
+            assert!(poll(&mut feed, &sample(6), 91).collectibles.is_none());
+            assert!(poll(&mut feed, &sample(7), 92).collectibles.is_some());
+        }
+        let cleared = json!({"done_json":"[]", "collectibles_json":"[]"});
+        assert!(poll(&mut feed, &cleared, 93).collectibles.is_none());
+        assert!(poll(&mut feed, &sample(8), 94).collectibles.is_none());
+    }
+
+    #[test]
+    fn invalid_collectible_sweeps_are_rejected_as_a_unit() {
+        let mut data = sample(1);
+        for raw in [
+            "[]",
+            "[0,[]]",
+            r#"["1",[]]"#,
+            r#"[1,["6ba59690","6ba59690"]]"#,
+            r#"[1,["6ba59690","abcdefg1"]]"#,
+            r#"[1,["6BA59690"]]"#,
+            r#"[1,["00000000"]]"#,
+            r#"[1,["ffffffff"]]"#,
+            r#"[1,["1234567"]]"#,
+            r#"[1,[12345678]]"#,
+            r#"[1,[],[]]"#,
+        ] {
+            data["collectibles_json"] = json!(raw);
+            assert!(collectibles(&data).is_none(), "{raw}");
+        }
+        let ids = (1..=1801).map(|i| format!("{i:08x}")).collect::<Vec<_>>();
+        data["collectibles_json"] = json!(json!([1, &ids[..1800]]).to_string());
+        assert_eq!(collectibles(&data).unwrap().1.len(), 1800);
+        data["collectibles_json"] = json!(json!([2, ids]).to_string());
+        assert!(collectibles(&data).is_none());
+        let mut feed = StatsFeed::default();
+        assert_eq!(poll(&mut feed, &data, 2).done, ["a8151ff9"]);
     }
 
     #[test]
