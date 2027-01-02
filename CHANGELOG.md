@@ -4,7 +4,7 @@
 
 ### Update from the app
 
-Open **Settings → General → Check application**. When a new version is available, select **Update and restart**. ViceMeridian downloads only the new executable, verifies its SHA-256 checksum, saves your progress and restarts. Your maps, photos and profiles stay in place. The previous executable stays in the app folder for rollback.
+Open **Settings → General → Check updates**. When a new version is available, select **Update and restart**. ViceMeridian downloads only the new executable, verifies its SHA-256 checksum, saves your progress and restarts. Your maps, photos and profiles stay in place. The previous executable stays in the app folder for rollback.
 
 ### Route planning moves to Rust · Up to 9.9× faster
 

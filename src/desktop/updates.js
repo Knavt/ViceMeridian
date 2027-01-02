@@ -120,7 +120,7 @@ function markerPanel(){
  function draw(){
    drawDatabase();
    appHeading.textContent=vt(vmTypes.app)+' · '+vmApp.release;
-   appCheck.textContent=t('Check application','Проверить приложение','检查应用','Comprobar aplicación');
+   appCheck.textContent=t('Check updates','Проверить обновления','检查更新','Buscar actualizaciones');
    appCheck.setAttribute('aria-label',appCheck.textContent);
    appGet.textContent=t('Update and restart','Обновить и перезапустить','更新并重启','Actualizar y reiniciar');
    appApply.textContent=t('Apply','Применить','应用','Aplicar');

@@ -76,7 +76,7 @@ assert.equal(root.children.length,2);
 const check=get('vm-app-check'),getApp=get('vm-app-get'),apply=get('vm-app-apply');
 const db=get('vm-database-check'),reload=get('vm-database-apply');
 assert.deepEqual(calls,[]);
-assert.equal(check['aria-label'],'Проверить приложение');
+assert.equal(check['aria-label'],'Проверить обновления');
 assert.equal(db['aria-label'],'Проверить базу');
 assert.equal(check.textContent,check['aria-label']);
 assert.equal(db.textContent,db['aria-label']);
@@ -97,9 +97,16 @@ feeds.translations={...feeds.translations,version:2};
 await check.onclick();
 assert(!getApp.hidden&&!apply.hidden);
 assert(!writes.length);
-for(const [lang,label] of Object.entries({en:'Update and restart',zh:'更新并重启',es:'Actualizar y reiniciar',ru:'Обновить и перезапустить'})){
+for(const [lang,checkLabel,installLabel] of [
+  ['en','Check updates','Update and restart'],
+  ['zh','检查更新','更新并重启'],
+  ['es','Buscar actualizaciones','Actualizar y reiniciar'],
+  ['ru','Проверить обновления','Обновить и перезапустить']
+]){
   language.lang=lang;language.change();
-  assert.equal(getApp.textContent,label);
+  assert.equal(check.textContent,checkLabel);
+  assert.equal(check['aria-label'],checkLabel);
+  assert.equal(getApp.textContent,installLabel);
 }
 const prepare=['prepare_app_update',{version:app.version+1}],install=['install_app_update',{version:app.version+1}];
 const status=()=>get('vm-app-status').textContent;
@@ -139,7 +146,7 @@ await get('vm-database-check').onclick();
 assert(!get('vm-database-apply').hidden);
 assert.equal(get('vm-database-status').textContent,'Обновится при следующем запуске');
 language.lang='en';language.change();
-assert.equal(get('vm-app-check')['aria-label'],'Check application');
+assert.equal(get('vm-app-check')['aria-label'],'Check updates');
 assert.equal(get('vm-database-check')['aria-label'],'Check database');
 await get('vm-database-apply').onclick();
 assert.equal(saved,2);
