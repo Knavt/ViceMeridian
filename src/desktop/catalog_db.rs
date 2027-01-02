@@ -256,10 +256,17 @@ fn download(blob: bool, limit: usize) -> ResultDb<Vec<u8>> {
     public_download(path, limit)
 }
 
-// All paths are compiled into the application. Only the official release asset
-// needs GitHub's HTTPS redirects. Raw data still rejects all redirects.
+// Only release assets need GitHub's HTTPS redirects. Raw data rejects redirects.
 pub(super) fn public_download(path: &'static str, limit: usize) -> ResultDb<Vec<u8>> {
-    let release = path == RELEASE_MANIFEST;
+    download_https(path, limit, path == RELEASE_MANIFEST, 45)
+}
+
+pub(super) fn release_download(tag: &str, name: &str, limit: usize) -> ResultDb<Vec<u8>> {
+    let path = format!("/Knavt/ViceMeridian/releases/download/v{tag}/{name}");
+    download_https(&path, limit, true, if name == "ViceMeridian.exe" { 300 } else { 45 })
+}
+
+fn download_https(path: &str, limit: usize, release: bool, timeout: u64) -> ResultDb<Vec<u8>> {
     let host = if release {
         "github.com"
     } else {
@@ -268,7 +275,7 @@ pub(super) fn public_download(path: &'static str, limit: usize) -> ResultDb<Vec<
     let started = Instant::now();
     unsafe {
         let session = Handle::new(WinHttpOpen(
-            wide("ViceMeridian/2").as_ptr(),
+            wide(concat!("ViceMeridian/", env!("CARGO_PKG_VERSION"))).as_ptr(),
             WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
             null(),
             null(),
@@ -331,7 +338,7 @@ pub(super) fn public_download(path: &'static str, limit: usize) -> ResultDb<Vec<
         let mut buf = [0u8; 16384];
         loop {
             let mut count = 0u32;
-            if started.elapsed() > Duration::from_secs(45)
+            if started.elapsed() > Duration::from_secs(timeout)
                 || WinHttpReadData(req.0, buf.as_mut_ptr().cast(), buf.len() as u32, &mut count)
                     == 0
             {

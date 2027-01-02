@@ -72,6 +72,8 @@ The map follows the running game across compatible launchers, including Tequila 
 3. For live GPS and statistics, start the game with VISE and open **Settings → Game**. Check the folder and install or update the scripts there. If detection fails, choose the game executable or the VISE folder manually. For the panel, enable **VISE connection** and **Controls**. In-game markers are optional.
 4. To sync with [ViceNav](https://vicenav.ru/), sign in under **Settings → Account** and link the current playthrough to a web profile.
 
+To update, open **Settings → General → Check application**. If a newer release is available, click **Update and restart**. ViceMeridian verifies the new executable, saves progress and keeps the previous executable in the app folder. The offline map stays in place.
+
 After updating the app, update the VISE scripts from **Settings → Game**. Enable in-game markers to see **Pin colours**. Choose **Match ViceMeridian** for the framed eye on WAiNK scans and the same flag for all mini-golf locations. If VISE cannot draw a custom icon, the game uses a built-in one. **GTA palette** uses the game’s own icons and colours.
 
 > **Upgrading?** Close the app and copy your profile folder first. Portable uses `profile` beside the EXE. Setup uses `%APPDATA%\ViceMeridian`. The standalone EXE is for installations that already have the `data` folder. For a fresh install choose Setup or Portable. The GitHub source archives omit map assets.

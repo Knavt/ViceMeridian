@@ -2,6 +2,10 @@
 
 ## 3.0.0 · Windows x64
 
+### Update from the app
+
+Open **Settings → General → Check application**. When a new version is available, select **Update and restart**. ViceMeridian downloads only the new executable, verifies its SHA-256 checksum, saves your progress and restarts. Your maps, photos and profiles stay in place. The previous executable stays in the app folder for rollback.
+
 ### Route planning moves to Rust · Up to 9.9× faster
 
 **A 596-stop route took 46.3 ms to calculate, down from 458.5 ms.** The order of stops, distances and route geometry matched the previous planner.

@@ -1668,12 +1668,14 @@ fn last_vise_stats(state: State<'_, Arc<SharedApp>>) -> Result<String, String> {
 }
 
 mod geometry;
+mod app_update;
 mod marker_feed;
 mod catalog_db;
 mod open_save;
 mod vicenav;
 include!("screens.inc");
 fn main() {
+    app_update::wait_for_previous_instance();
     let app_data_dir = resolve_app_data_dir();
     let data_dir = resolve_data_dir();
     let _ = fs::create_dir_all(&app_data_dir);
@@ -1760,6 +1762,8 @@ fn main() {
             preview_status,
             is_marker_preview,
             catalog_db::check_database,
+            app_update::prepare_app_update,
+            app_update::install_app_update,
             marker_feed::marker_state,
             marker_feed::save_marker_state,
             marker_feed::fetch_markers,

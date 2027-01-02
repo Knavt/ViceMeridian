@@ -71,8 +71,7 @@ function markerPanel(){
  for(const button of [appCheck,appGet,appApply,refresh,activate]){button.type='button';button.className='sm-btn'}
  let appPhase='',available=null,extras=[],failed=[];
  let pending=null,phase='idle',ready=false;
- const github=()=>invoke('open_external_url',{url:'https://github.com/Knavt/ViceMeridian/releases/latest'}).catch(vmError);
- const busy=()=>appPhase==='applying'||phase==='applying';
+ const busy=()=>['applying','downloading','saving','restarting'].includes(appPhase)||phase==='applying';
  function databaseText(){
    if(phase==='checking')return t('Checking…','Проверяем…','正在检查…','Comprobando…');
    if(phase==='applying')return t('Applying…','Применяем…','正在应用…','Aplicando…');
@@ -92,9 +91,10 @@ function markerPanel(){
    notice.classList.toggle('bad',['incompatible','failed','saveFailed'].includes(phase));
    refresh.textContent=t('Check database','Проверить базу','检查数据库','Comprobar base de datos');
    refresh.setAttribute('aria-label',refresh.textContent);
-   activate.textContent=phase==='incompatible'?t('Download','Скачать','下载','Descargar'):t('Apply','Применить','应用','Aplicar');
-   activate.hidden=!ready&&phase!=='incompatible';
-   refresh.disabled=activate.disabled=phase==='checking'||busy();
+   activate.textContent=t('Apply','Применить','应用','Aplicar');
+   activate.hidden=!ready||phase==='incompatible';
+   refresh.disabled=phase==='checking'||busy();
+   activate.disabled=refresh.disabled||appPhase==='checking';
  }
  // The native command stages a complete snapshot for the next load. Never
  // reload the map or replace the current session's data in the background.
@@ -112,9 +112,7 @@ function markerPanel(){
  };
  refresh.onclick=checkDatabase;
  activate.onclick=async()=>{
-   if(busy()||pending)return;
-   if(phase==='incompatible')return github();
-   if(!ready)return;
+   if(activate.disabled||activate.hidden||pending)return;
    phase='applying';draw();
    try{await flushProgress();location.reload()}
    catch{phase='saveFailed';draw()}
@@ -124,12 +122,21 @@ function markerPanel(){
    appHeading.textContent=vt(vmTypes.app)+' · '+vmApp.release;
    appCheck.textContent=t('Check application','Проверить приложение','检查应用','Comprobar aplicación');
    appCheck.setAttribute('aria-label',appCheck.textContent);
-   appGet.textContent=t('Download','Скачать','下载','Descargar');
+   appGet.textContent=t('Update and restart','Обновить и перезапустить','更新并重启','Actualizar y reiniciar');
    appApply.textContent=t('Apply','Применить','应用','Aplicar');
    appGet.hidden=!available;appApply.hidden=!extras.length;
-   appCheck.disabled=appApply.disabled=appGet.disabled=appPhase==='checking'||busy();
+   appCheck.disabled=appPhase==='checking'||busy();
+   appApply.disabled=appGet.disabled=appCheck.disabled||phase==='checking';
    const statuses=[];
    if(appPhase==='checking')statuses.push(t('Checking…','Проверяем…','正在检查…','Comprobando…'));
+   else if(appPhase==='saving')statuses.push(t('Saving progress…','Сохраняем прогресс…','正在保存进度…','Guardando el progreso…'));
+   else if(appPhase==='downloading')statuses.push(t('Downloading and verifying…','Загружаем и проверяем…','正在下载并验证…','Descargando y verificando…'));
+   else if(appPhase==='restarting')statuses.push(t('Restarting…','Перезапускаем…','正在重启…','Reiniciando…'));
+   else if(appPhase==='saveFailed')statuses.push(t('Could not save progress','Не удалось сохранить прогресс','无法保存进度','No se pudo guardar el progreso'));
+   else if(appPhase==='write')statuses.push(t('Check write access to the app folder and free space.','Проверь права на запись в папку приложения и место на диске.','请检查应用文件夹的写入权限和可用空间。','Comprueba los permisos de escritura y el espacio libre.'));
+   else if(appPhase==='verify')statuses.push(t('Update verification failed.','Файл обновления не прошёл проверку.','更新文件未通过验证。','No se pudo verificar la actualización.'));
+   else if(appPhase==='stale')statuses.push(t('Release changed. Check again.','Версия изменилась. Повтори проверку.','版本已变更，请重新检查。','La versión ha cambiado. Vuelve a comprobar.'));
+   else if(appPhase==='installFailed')statuses.push(t('Update failed. Check again.','Обновить не удалось. Повтори проверку.','更新失败，请重新检查。','Error al actualizar. Vuelve a comprobar.'));
    else if(appPhase==='applying')statuses.push(t('Applying…','Применяем…','正在应用…','Aplicando…'));
    else if(appPhase==='error')statuses.push(t('Could not apply','Не удалось применить','无法应用','No se pudo aplicar'));
    else if(appPhase==='done'){
@@ -142,9 +149,25 @@ function markerPanel(){
      if(!statuses.length)statuses.push(t('Up to date','Приложение актуально','已是最新版本','Al día'));
    }
    appStatus.textContent=statuses.join(' · ');
-   appStatus.classList.toggle('bad',appPhase==='error'||failed.length>0);
+   appStatus.classList.toggle('bad',['error','saveFailed','installFailed','write','verify','stale'].includes(appPhase)||(appPhase==='done'&&failed.length>0));
  }
- appGet.onclick=github;
+ appGet.onclick=async()=>{
+   if(!available||appGet.disabled)return;
+   const version=available.version;
+   appPhase='downloading';draw();
+   try{
+     await invoke('prepare_app_update',{version});
+     // Include progress made during the download before handing off to Windows.
+     appPhase='saving';draw();
+     await flushProgress();
+     appPhase='restarting';draw();
+     await invoke('install_app_update',{version});
+   }catch(error){
+     appPhase=appPhase==='saving'?'saveFailed':['write','verify','stale'].includes(error)?error:'installFailed';
+     if(appPhase==='stale')available=null;
+     draw();
+   }
+ };
  appCheck.onclick=async()=>{
    if(appCheck.disabled)return;
    appPhase='checking';available=null;extras=[];failed=[];draw();
