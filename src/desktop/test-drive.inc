@@ -9,8 +9,24 @@
  el('lm-splash')?.dispatchEvent(new PointerEvent('pointerdown'));
  let captured='';
  window.addEventListener('error',e=>captured=e.message+' at '+e.lineno);
+ // Exercise both native commands directly. A browser fallback must not hide
+ // a missing command or a mismatched IPC argument in the packaged app.
+ const roof=await invoke('surface_height',{x:-4763.9,y:5973.4});
+ ensure(roof===251.163,'terrain '+roof);out.terrain=roof;
+ const native=await invoke('plan_route',{ticket:++routeTicket,start:null,
+   stops:[{x:-2250,y:-5612},{x:-2239,y:-5604}],ordered:false,snapshot:null});
+ ensure(native.legs.length===2&&native.legs[0].origin&&native.legs[1].path.length>=4&&native.network,'native streets');
+ out.nativeRoute=true;
  const I=window.LEONIDA_I18N;
- for(const name of ['game','album','tools','story','filters','imports']){vmOpen(name);await tick();ensure(!vmDlg.querySelector('main .bad')&&vmDlg.querySelector('main').textContent.length>10,'beta '+name+' '+(vmDlg.querySelector('.bad')?.textContent||''));vmDlg.close()}
+ for(const name of ['setup','album','tools','story','filters','imports']){
+   vmOpen(name);await tick();
+   // An offline test has no live game feed. Hollow VISE indicators are
+   // expected here, but setup errors and errors on every other page fail.
+   const error=[...vmDlg.querySelectorAll('main .bad')].find(e=>
+     !(name==='setup'&&e.matches('b')&&e.textContent.startsWith('○ ')));
+   ensure(!error&&vmDlg.querySelector('main').textContent.length>10,name+' '+(error?.textContent||''));
+   vmDlg.close();
+ }
  vmReport(poiItems[0]);ensure(vmPage==='report'&&vmDlg.querySelector('main textarea')&&vmDlg.querySelector('main button.accent'),'report form');vmDlg.close();out.report=true;
  out.beta=true;
  const betaFrame=vmBetaSnapshot();ensure(betaFrame.total>10000&&betaFrame.cars===0,'beta counters '+betaFrame.total);out.catalogue=betaFrame.total;

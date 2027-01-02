@@ -11,6 +11,7 @@ if(app.release==='2.2.3')assert.equal(app.version,22008);
 if(app.release==='2.2.4')assert.equal(app.version,22009);
 if(app.release==='2.2.5')assert.equal(app.version,22010);
 if(app.release==='2.2.6')assert.equal(app.version,22011);
+if(app.release==='3.0.0')assert.equal(app.version,30000);
 const config=JSON.parse(read('tauri.conf.json'));
 assert.equal(config.version,app.release);
 assert.equal(read('Cargo.lock').match(/^name = "leonida-knavt"\r?\nversion = "([^"]+)"/m)?.[1],app.release);

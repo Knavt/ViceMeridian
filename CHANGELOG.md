@@ -1,5 +1,11 @@
 # ViceMeridian
 
+## 3.0.0 · Windows x64
+
+- Windows now plans routes in Rust. It keeps the road network in memory between trips and cancels outdated calculations when you change stops or filters.
+- Manual GPS corrections now calculate the terrain height in a background Rust task. The height used to draw a pin stays separate from the altitude sent to the game.
+- The map keeps its 2D and 3D views, controls and existing profiles. Paired phones can still calculate routes in the browser.
+
 ## 2.2.18 · Windows x64
 
 - Reviewed 46 disputed markers. Corrected positions or heights for 37 of them and aligned four related markers. The two Manatee parking entrances now have distinct labels and GPS heights.

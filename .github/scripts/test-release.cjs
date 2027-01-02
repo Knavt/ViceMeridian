@@ -4,7 +4,9 @@ assert.deepEqual(versionFor(1), {release:'2.1.1',version:3});
 assert.deepEqual(versionFor(2), {release:'2.1.2',version:4});
 assert.deepEqual(versionFor(23), {release:'2.1.23',version:25});
 assert.deepEqual(versionFor(38), {release:'2.2.14',version:22019});
-assert.deepEqual(versionFor(10024), {release:'2.3.0',version:32005});
+assert.deepEqual(versionFor(43), {release:'3.0.0',version:30000});
+assert.deepEqual(versionFor(44), {release:'3.0.1',version:30001});
+assert.deepEqual(versionFor(10043), {release:'3.1.0',version:40000});
 
 const repo = 'Knavt/ViceMeridian';
 const url = 'https://github.com/' + repo;
@@ -56,8 +58,17 @@ for (const [patch, details] of expected.entries()) {
   assert(body.includes('### Installation and updates'));
   assert(body.includes('Microsoft Edge WebView2'));
 }
-const fallback = releaseNotes(repo, 'v2.3.0', 'abcdef12', 10024);
-assert(fallback.includes('/blob/v2.3.0/CHANGELOG.md'));
+const native = releaseNotes(repo, 'v3.0.0', 'abcdef12', 43);
+assert(newerThan('v3.0.0','v2.2.18'));
+assert(!newerThan('v2.2.18','v3.0.0'));
+assert(native.includes('### What’s new in 3.0.0'));
+assert(native.includes('Rust') && native.includes('terrain'));
+assert.doesNotMatch(native, /2\.2\.\d+/);
+for(const file of ['ViceMeridian-3.0.0-Setup.exe','ViceMeridian-3.0.0-Portable.zip','ViceMeridian.exe','SHA256SUMS.txt']){
+  assert(native.includes(url + '/releases/download/v3.0.0/' + file));
+}
+const fallback = releaseNotes(repo, 'v3.1.0', 'abcdef12', 10043);
+assert(fallback.includes('/blob/v3.1.0/CHANGELOG.md'));
 assert.doesNotMatch(fallback, /2\.2\.\d+/);
 assert.throws(() => versionFor(0));
 assert(newerThan('v2.1.1', undefined));

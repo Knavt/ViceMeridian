@@ -2,6 +2,8 @@ import {portalOrder,portalStep,routePoint} from './portal.js';
 
 // The user's planned stops, custom map pins and collection progress are separate.
 let routeRoads=[],tripUi=null,trip=null,tripWorker=null,tripRev=0;
+// Monotonic across map reloads as well as quick changes to a single trip.
+let routeTicket=Date.now()*1000;
 const tripPins=new Set();
 const tripText=(...words)=>words[languageIndex[window.LEONIDA_I18N.lang]];
 function tripName(p){return p.id?placeTitle(p):p.name}
@@ -194,22 +196,44 @@ function initTrips(){
    busy=true;update();
    const id=generation;
    const fail=()=>{if(id!==generation)return;stop();message=t('Route unavailable','Ошибка расчёта','路线不可用','Ruta no disponible');update()};
-   try{
-     const worker=tripWorker=new Worker('./road-worker.js',{type:'module'});
-     worker.onmessage=({data})=>{
-       if(worker!==tripWorker||id!==generation)return;
-       if(data.error)return fail();
-       worker.terminate();tripWorker=null;busy=false;
-       for(const leg of data.legs)leg.stop=stops[leg.index];
-       const origin=data.legs[0].stop;
-       const start=departure||{x:origin.x,y:origin.y,z:origin.mapZ??origin.z,gps:false};
-       itinerary=data.legs.map(l=>l.stop);
-       trip={...data,start};tripRev++;update();markRenderDirty();
-       if(permit||requested)sendTarget(permit||requested,id).catch(console.error);
-     };
-     worker.onerror=fail;
-     worker.postMessage({start:departure,stops:stops.map(routePoint),roads:routeRoads,ordered:!!permit});
-   }catch{fail()}
+   const input={start:departure,stops:stops.map(routePoint),ordered:!!permit};
+   function complete(data){
+     if(id!==generation)return;
+     tripWorker=null;busy=false;
+     for(const leg of data.legs)leg.stop=stops[leg.index];
+     const origin=data.legs[0].stop;
+     const start=departure||{x:origin.x,y:origin.y,z:origin.mapZ??origin.z,gps:false};
+     itinerary=data.legs.map(l=>l.stop);
+     trip={...data,start};tripRev++;update();markRenderDirty();
+     if(permit||requested)sendTarget(permit||requested,id).catch(console.error);
+   }
+   // Paired phones and a map whose exact street snapshot has since been
+   // replaced on disk can always route against the roads already in memory.
+   function browserRoute(){
+     if(id!==generation)return;
+     try{
+       const worker=tripWorker=new Worker('./road-worker.js',{type:'module'});
+       worker.onmessage=({data})=>{
+         if(worker!==tripWorker||id!==generation)return;
+         if(data.error)return fail();
+         worker.terminate();complete(data);
+       };
+       worker.onerror=fail;
+       worker.postMessage({...input,roads:routeRoads});
+     }catch{fail()}
+   }
+   if(window.vmLan||!window.__TAURI__?.core?.invoke)return browserRoute();
+   const ticket=++routeTicket;
+   tripWorker={terminate(){invoke('cancel_route',{ticket}).catch(()=>{})}};
+   databaseInfo.then(({remote,digest})=>{
+     if(id!==generation)return;
+     return invoke('plan_route',{ticket,...input,snapshot:remote?digest:null});
+   }).then(data=>{
+     if(id!==generation)return;
+     if(!Array.isArray(data?.legs)||data.legs.length!==stops.length||
+        !data.legs.every(leg=>Number.isInteger(leg.index)&&stops[leg.index]))return browserRoute();
+     complete(data);
+   },browserRoute);
  }
  function gpsTicket(){return {ticket:++paintTicket,wp:wpRequest,session:vmGameSession}}
  async function sendTarget(proof,id){

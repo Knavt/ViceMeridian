@@ -1814,7 +1814,7 @@ dependencies = [
 
 [[package]]
 name = "leonida-knavt"
-version = "2.2.18"
+version = "3.0.0"
 dependencies = [
  "base64 0.22.1",
  "brotli",

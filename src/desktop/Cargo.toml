@@ -1,6 +1,7 @@
 [package]
 name = "leonida-knavt"
-version = "2.2.18"
+version = "3.0.0"
+authors = ["Knavt"]
 edition = "2021"
 build = "build.rs"
 [[bin]]

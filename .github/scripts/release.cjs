@@ -8,8 +8,10 @@ function versionFor(run) {
   assert(Number.isSafeInteger(run) && run > 0, 'Invalid workflow run number');
   // The last 2.1 build was run 23. Keep the update code above every 2.2 preview.
   if (run <= 23) return {release: `2.1.${run}`, version: run + 2};
-  const offset = run - 24;
-  return {release: `2.${2 + Math.floor(offset / 10000)}.${offset % 10000}`, version: 22005 + offset};
+  if (run <= 42) return {release: `2.2.${run - 24}`, version: 22005 + run - 24};
+  // Run 42 published 2.2.18. Re-running a job keeps the same release and code.
+  const offset = run - 43;
+  return {release: `3.${Math.floor(offset / 10000)}.${offset % 10000}`, version: 30000 + offset};
 }
 
 function prepare({release, version}) {

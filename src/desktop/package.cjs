@@ -20,16 +20,12 @@ if(fs.existsSync(loader))copy(loader,'WebView2Loader.dll');
 for(const f of ['leonida_stats.luau','leonida_tracker.luau','vicemeridian_safes.luau'])copy('../../mod/'+f,'Tracker/'+f);
 write('payload/vm-installed.flag',release);
 const text=p=>fs.readFileSync(p,'utf8');
-write('payload/NOTICE.txt',[`ViceMeridian ${release} | Windows x64 | WebView2 required`,
-'For GPS and full statistics, install the optional Tracker scripts in your VISE scripts folder. Back up existing scripts before replacing them.',
-'Map and reference media redistribution pending clearance.',
-'WebView2 Loader | Microsoft Corporation | https://aka.ms/webview2',
-'Three.js r160 | Copyright 2010-2023 Three.js Authors | MIT license reproduced below.',
-'Additional marker data from Open GTA 6 Map (fbritoferreira) https://github.com/fbritoferreira/gta6',
-'CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ - Marker reconciliation and coordinate adjustments.',
-'Game labels for places, streets, characters and inventory: https://github.com/psviethoa/gta6-text-lang (Xbox 1.0.2.1, dump by CyberLeek).',
-text('COLLECTIONS.md'),text('tracker/LICENSE'),text('tracker/THIRD_PARTY_NOTICES.md'),
-'Safe hints: https://jeanropke.github.io/GTAVIMap/locales/en.json and Open GTA 6 Map'].join('\r\n'));
+const sources=text('COLLECTIONS.md').split(/^## Sources\s*$/m)[1]?.split(/^## /m)[0].trim();
+if(!sources)throw Error('Missing Sources section in COLLECTIONS.md');
+const credits=sources.replace(/\[([^\]]+)\]\(([^)]+)\)/g,(_,label,url)=>url.startsWith('https://')?label+' ('+url+')':label);
+write('payload/NOTICE.txt',[`ViceMeridian ${release} by Knavt | Windows x64 | WebView2 required`,
+ 'Sources and licenses',credits,text('tracker/LICENSE').trim(),text('tracker/THIRD_PARTY_NOTICES.md').trim()
+].join('\n\n').replace(/\r?\n/g,'\r\n'));
 const remove=[],dirs=new Set();
 function data(file,from=path.join(source,file)){
  if(!/^[a-zA-Z0-9_ .()\/-]+$/.test(file)||file.includes('..'))throw Error(file);

@@ -15,7 +15,7 @@ const log=require('./beta-journal.cjs')(read('journal.js')).split('function vmSt
 const settled=()=>new Promise(r=>setImmediate(r));
 const configs=[];
 function check(name,fn){configs.push([name,fn])}
-async function route({fromPlayer=true,auto=true,hideFound=false,points,personal=false,offline=false}={}){
+async function route({fromPlayer=true,auto=true,hideFound=false,points,personal=false,offline=false,native,remote=false,lan=false}={}){
  const stops=points||['A','B','C','D'].map((id,i)=>({id,x:(i+1)*100,y:0,gameZ:i+2,c:'shop'}));
  let now=10000,pending=[],saved=Promise.resolve(),errors=[],workers=[];
  const sent=[],elements=new Map();
@@ -43,6 +43,12 @@ async function route({fromPlayer=true,auto=true,hideFound=false,points,personal=
    hideFound,foundSet:new Set(),wpRequest:0,placeTitle:p=>p.id,canonical:s=>s,
    setGameWaypoint(x,y,z,label,liveOnly){sent.push({x,y,z,label,liveOnly});c.wpRequest++},
    flushProgress:()=>saved,writeProgress(){},vmBetaFound(){},markRenderDirty(){}});
+ if(native){
+   c.invoke=native;
+   c.window.__TAURI__={core:{invoke:native}};
+   c.window.vmLan=lan;
+   c.databaseInfo=Promise.resolve({remote,digest:'active'});
+ }
  const ui=vm.runInContext(source+'\n'+log+'\ninitTrips();vmPrevious=new Set(foundSet);tripUi;',c);
  const current=()=>vm.runInContext('trip',c);
  if(stops.some(p=>p.cardKey)){
@@ -293,6 +299,53 @@ check('rebuild replaces pending pickup, waits for fresh GPS',async()=>{
  r.c.player.x=430;r.get('plan').onclick();await settled();
  assert.equal(r.sent.length,0);r.live(true);await r.tick();
  assert.deepEqual(r.sent.map(p=>p.label),['D']);
+});
+check('Windows routes use the session graph and do not resend streets',async()=>{
+ for(const remote of [true,false]){
+   const calls=[];
+   const r=await route({remote,native:async(cmd,args)=>{
+     calls.push([cmd,args]);
+     return plan(args.start,args.stops,[],args.ordered);
+   }});
+   r.find('A');await settled();
+   assert.equal(r.workers.length,0);
+   assert.deepEqual(calls.map(([cmd])=>cmd),['plan_route','plan_route']);
+   assert(calls[1][1].ticket>calls[0][1].ticket);
+   assert.equal(calls[1][1].snapshot,remote?'active':null);
+   assert(!('roads' in calls[0][1]));
+   assert.equal(calls[1][1].ordered,true);
+   assert.deepEqual(r.sent.map(p=>p.label),['B']);
+ }
+});
+check('only latest Rust result can change the GPS or route',async()=>{
+ const cancelled=[],jobs=[];
+ const r=await route({native:async(cmd,args)=>{
+   if(cmd==='cancel_route'){cancelled.push(args.ticket);return}
+   const result=plan(args.start,args.stops,[],args.ordered);
+   if(!jobs.length){jobs.push(args);return result}
+   return new Promise(resolve=>jobs.push({...args,finish:()=>resolve(result)}));
+ }});
+ r.get('plan').onclick();await settled();
+ r.c.player.x=430;r.get('plan').onclick();await settled();
+ assert.deepEqual(cancelled,[jobs[1].ticket]);
+ jobs[2].finish();await settled();
+ jobs[1].finish();await settled();
+ assert.equal(r.current().legs[0].stop.id,'D');
+ assert.deepEqual(r.sent.map(p=>p.label),['D']);
+ assert.equal(r.workers.length,0);
+ r.get('plan').onclick();await settled();r.get('stop').onclick();jobs[3].finish();await settled();
+ assert.equal(r.current(),null);
+ assert.deepEqual(cancelled,[jobs[1].ticket,jobs[3].ticket]);
+ assert.equal(r.sent.length,1);
+});
+check('phone and changed street files use browser roads',async()=>{
+ for(const lan of [true,false]){
+   let calls=0;
+   const r=await route({lan,remote:true,native:async()=>{calls++;throw Error('snapshot changed')}});
+   assert.equal(calls,lan?0:1);
+   assert.equal(r.workers.length,1);
+   assert.equal(r.current().legs[0].stop.id,'A');
+ }
 });
 check('new manual GPS wins before a worker returns',async()=>{
  const r=await route();r.get('plan').onclick();r.c.wpRequest++;await settled();

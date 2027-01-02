@@ -3,6 +3,9 @@
 mod tracker;
 mod launcher;
 mod pause_map;
+mod routing;
+mod route_commands;
+mod terrain;
 use base64::Engine;
 use serde::{Deserialize, Serialize};
 use std::fs::{self, File};
@@ -1747,6 +1750,9 @@ fn main() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            route_commands::plan_route,
+            route_commands::cancel_route,
+            terrain::surface_height,
             pause_map::pause_binding,
             pause_map::pause_layout,
             beta::beta_widget,

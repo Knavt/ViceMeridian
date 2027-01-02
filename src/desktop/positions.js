@@ -113,8 +113,10 @@ function positionControls(p){
     try{
       const data=sample(await invoke('get_live_state'));
       if(!data){msg.textContent=T('Sin posición GPS actual','No fresh GPS position');return;}
-      const mapZ=await surfaceAt(data.x,data.y,manifest.base.concat(manifest.bld),loadSurface);
-      if(mapZ===null)throw Error(T('Sin superficie','No map surface'));
+      const mapZ=window.vmLan
+        ? await surfaceAt(data.x,data.y,manifest.base.concat(manifest.bld),loadSurface)
+        : await invoke('surface_height',{x:data.x,y:data.y});
+      if(!Number.isFinite(mapZ))throw Error(T('Sin superficie','No map surface'));
       msg.textContent=positionDetails({...data,mapZ});
       if(!disk.editPosition||!capture.isConnected||selectedPoi!==p)return;
       accept.hidden=false;

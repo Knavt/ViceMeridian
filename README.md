@@ -59,21 +59,9 @@ For phone access, open **Settings → Wi-Fi**, start sharing and scan the QR cod
 
 VISE scripts can update supported pickups, deliveries and counters as you play. Driving past a pin doesn’t collect it. Manual corrections survive a repeated sync. **Settings → Saves** previews JSAV v3 and supported JSON files. Protected ASAV saves require live tracking.
 
-**In 2.2.18** we [reviewed 46 disputed markers](docs/marker-review-2.2.18.tsv) and corrected positions or heights for 37. New links take you from stores to safes, from landmarks to scans and from the parking garage mural to its photo spot.
-
-**In 2.2.17** the map corrects 17 reading locations and distinguishes titles on nearby shelves. VISE imports now include confirmed cards. The chapter filter covers all 99 main missions, and search includes secondary categories and door codes.
-
-**In 2.2.16** open markers reflect tracker and phone updates while you type. The map also handles rapid GPS changes, protects personal pins during sync and fixes score detection at three basketball hoops.
-
 The tracker can recover missed collectibles through VISE when Windows blocks access to game memory. Update the scripts in **Settings → Game**. After two matching scans, the map adds confirmed finds without changing manual marks or exclusions.
 
 The map follows the running game across compatible launchers, including Tequila Classic and Native. The game and the map can start in either order. Open **Settings → Game** to check the detected process and VISE folder. Automatic detection keeps your saved folder preference.
-
-**In 2.2.13** all seven book swaps use their own save keys. The tracker can correct earlier automatic marks from stored game codes while keeping your manual marks and exclusions. We moved 32 markers and merged 50 duplicates in [the latest map review](docs/coordinates-20.tsv). The VISE script shows safe codes as you approach.
-
-**In 2.2.12** the Burg safe holds meteorite 092. Look for 326 and 327 by the same rock on the seabed and tick 327 manually. Its save key is ambiguous. The map now separates the floor box and wall phone box in the blue building by the basketball court. [Map changes](docs/marker-updates.md)
-
-**Version 2.2.11** fixes 109 of the 112 Ahol scan assignments. When you open a playthrough, ViceMeridian moves an automatic mark only if its saved game key identifies the correct object. Manual marks, exclusions and entries without a key stay where they are.
 
 [Tracking coverage](docs/progress.md) · [Save formats](docs/save-import.md) · [Album sources](docs/album.md)
 
@@ -105,6 +93,6 @@ After updating the app, update the VISE scripts from **Settings → Game**. Enab
 
 These are the defaults. Check **Settings → Game → Game map** to view or change panel shortcuts. The pink book beside **More** opens **Album**.
 
-[Route planning](docs/routes.md) · [Build and test](src/desktop/README.md) · [Changes](CHANGELOG.md) · [Credits and licensing](docs/NOTICE.md)
+[Route planning](docs/routes.md) · [Build and test](src/desktop/README.md) · [Changes](CHANGELOG.md) · [Sources and licenses](src/desktop/COLLECTIONS.md#sources)
 
-ViceMeridian is an independent fan project.
+ViceMeridian is an independent fan project by [Knavt](https://github.com/Knavt).
