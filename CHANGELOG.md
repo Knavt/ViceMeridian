@@ -2,7 +2,19 @@
 
 ## 3.0.0 · Windows x64
 
-- Windows now plans routes in Rust. It keeps the road network in memory between trips and cancels outdated calculations when you change stops or filters.
+### Route planning moves to Rust · Up to 9.9× faster
+
+**A 596-stop route took 46.3 ms to calculate, down from 458.5 ms.** The order of stops, distances and route geometry matched the previous planner.
+
+| Stops | JavaScript | Rust | Speedup |
+| ---: | ---: | ---: | ---: |
+| 14 | 71.1 ms | 16.5 ms | **4.3×** |
+| 120 | 296.4 ms | 77.7 ms | **3.8×** |
+| 596 | 458.5 ms | 46.3 ms | **9.9×** |
+
+Each time is the median of seven runs after two warm-ups using the same stops and 27,546 road segments. These timings cover route calculation only. They exclude rendering and communication with the interface.
+
+- Windows keeps the road network in memory between trips and cancels outdated calculations when you change stops or filters.
 - Manual GPS corrections now calculate the terrain height in a background Rust task. The height used to draw a pin stays separate from the altitude sent to the game.
 - The map keeps its 2D and 3D views, controls and existing profiles. Paired phones can still calculate routes in the browser.
 
