@@ -129,18 +129,18 @@ function unpack(b){
  await press('#vm-jump-references');
  assert.equal(await total('jump_reference'),'153');
  for(const [id,term] of [['og6_hidden-package-139','Грибы'],['og6_meteorite-156','Фрагмент метеорита']]){
-   await page.locator('#search').fill('у бревна предмет');
+   await page.locator('#search').fill('зона поиска у бревна');
    const hit=page.locator('#search-results .sr-item').filter({hasText:term});
    assert.equal(await hit.count(),1,id);
    await hit.click();
-   assert.match(await page.locator('#info-card').innerText(),/Место не подтверждено/);
+   assert.match(await page.locator('#info-card').innerText(),/у бревна.+US-628/);
    assert.doesNotMatch(await page.locator('#info-card').innerText(),/грузовик/i);
    assert.equal(await page.locator('#ic-set-wp').isDisabled(),true);
    await page.keyboard.press('Escape');
  }
  await press('#vm-jump-references');
  assert.equal(await page.locator('.fd-cat[data-cat=jump_reference]').count(),0);
- await page.locator('#search').fill('у бревна предмет');
+ await page.locator('#search').fill('зона поиска у бревна');
  assert.equal(await page.locator('#search-results .sr-item:visible').count(),0);
  await page.locator('#search').fill('');
  await press('.fd-category-actions button:nth-child(2)');
@@ -492,6 +492,13 @@ async function checkReviewedLinks(page){
  const saved=await page.evaluate(()=>JSON.parse(sessionStorage.testProfile));
  assert.deepEqual(saved.found,[]);
  for(const id of Object.keys(notes))assert.equal(saved.notes[id],id);
+ await page.locator('#search').fill('Брошенный автомобиль');
+ const car=page.locator('#search-results .sr-item:visible').filter({hasText:'Брошенный автомобиль'});
+ await car.first().click();
+ const text=await page.locator('#info-card').innerText();
+ assert.match(text,/Sweetbay Rd/);
+ assert.doesNotMatch(text,/метка указывает|не подтверждено|НЛО/i);
+ await page.keyboard.press('Escape');
  console.log('PASS two-way store, safe, garage, mural and scan links with independent notes and marks');
 }
 
