@@ -47,7 +47,7 @@ function resolveText(p,field){
  if(textRow)return textRow[languageIndex[window.LEONIDA_I18N.lang]];
  if(p?.lookout&&field==='d')return p.lookout.notes[languageIndex[window.LEONIDA_I18N.lang]];
  if(p?.shirley&&field==='d')return shirleyDetails(p.shirley).notes[languageIndex[window.LEONIDA_I18N.lang]];
- if(p?.forestEstimate&&field==='d')return vt('Unconfirmed location. The item could not be found by the log.|Место не подтверждено. У бревна предмет не нашли.|位置未确认。在原木附近未找到物品。|Ubicación sin confirmar. No se encontró el objeto junto al tronco.');
+ if(p?.forestEstimate&&field==='d')return vt('Approximate search area near the log southeast of US-628.|Примерная зона поиска у бревна к юго-востоку от US-628.|搜索范围在 US-628 东南方的原木附近。|Zona de búsqueda aproximada junto al tronco al sureste de la US-628.');
  const s=p?.[field];
  if(!s)return '';
  const id=p.safeLabel?.id??(p.alt&&s===p.alt[field]?p.alt.id:p.id);

@@ -346,7 +346,7 @@ add(["og6_easter-egg-074"],{
   notes:["After examining the photo, head to the small island northwest of the lighthouse. Force the door open and read the log by the fireplace.","Осмотрите фото у маяка и плывите на островок к северо-западу от него. Выломайте дверь дома и пролистайте журнал у камина.","查看照片后，前往灯塔西北方的小岛。破门进入屋内，翻阅壁炉旁的日志。","Tras examinar la foto, ve al islote al noroeste del faro. Derriba la puerta de la casa y hojea el diario junto a la chimenea."],
 });
 add(["og6_easter-egg-075"],{
-  notes:["The marker shows where to look out to sea. After recovering the Cursed Knife, return to the top of the lighthouse at night. Look east and northeast with binoculars.","Метка указывает направление взгляда с маяка. Заберите Проклятый нож и ночью вернитесь на вершину маяка. Осмотрите в бинокль море на востоке и северо-востоке.","标记指向海面。拿到诅咒刀后，夜里回到灯塔顶部，用望远镜查看东面和东北面的海域。","La marca indica hacia dónde mirar. Tras recoger el cuchillo maldito, vuelve de noche a lo alto del faro. Mira al este y al noreste con los prismáticos."],
+  notes:["After recovering the Cursed Knife, return to the top of the lighthouse at night. Use binoculars to scan the sea to the east and northeast.","Заберите Проклятый нож и ночью вернитесь на вершину маяка. Осмотрите в бинокль море на востоке и северо-востоке.","拿到诅咒刀后，夜里回到灯塔顶部，用望远镜查看东面和东北面的海域。","Tras recoger el cuchillo maldito, vuelve de noche a lo alto del faro. Mira hacia el este y el noreste con los prismáticos."],
 });
 add(["og6_easter-egg-093"],{
   notes:["Walk into the sugarcane field before dawn. If you hear a child calling, follow the voice.","Зайдите в поле сахарного тростника перед рассветом. Если услышите зов ребёнка, идите на голос.","黎明前走进甘蔗田。如果听到孩子呼喊，就循声前进。","Entra en el cañaveral antes del amanecer. Si oyes que te llama un niño, sigue su voz."],
@@ -376,7 +376,7 @@ add(["og6_easter-egg-257"],{
   notes:["After reading the note, follow the black cat to the pet cemetery. At night, look among the graves for the last unlit candle and light it.","Прочитайте записку и идите за чёрной кошкой на кладбище домашних животных. Ночью найдите среди могил последнюю незажжённую свечу и зажгите её.","读完纸条后，跟随黑猫前往宠物墓地。夜里在墓碑间找到最后一支没点燃的蜡烛，点燃它。","Lee la nota y sigue al gato negro hasta el cementerio de mascotas. De noche, busca entre las tumbas la última vela apagada y enciéndela."],
 });
 add(["og6_easter-egg-287"],{
-  notes:["In The Final Flush, enter the chamber after the doctor to boost stamina. Players have reported getting the same bonus by returning as the other character.","В «Последнем смыве» войдите в камеру после доктора, чтобы повысить выносливость. По сообщениям игроков, за тем же бонусом сюда можно вернуться другим персонажем.","在“最后一冲”中，跟在医生之后进入舱内可提高耐力。有玩家换另一位角色回来，也获得了同样的奖励。","En «La cisterna final», entra en la cámara después del médico para aumentar la resistencia. Hay jugadores que consiguieron la misma mejora al volver con el otro personaje."],
+  notes:["In The Final Flush, enter the chamber after the doctor to boost stamina. Try returning with the other character for the same bonus.","В «Последнем смыве» войдите в камеру вслед за доктором, чтобы повысить выносливость. Попробуйте вернуться за тем же бонусом другим персонажем.","在《最后的冲洗》中，跟着医生进入舱室以提高耐力。可以换另一名角色回来试试。","En The Final Flush, entra en la cámara después del médico para mejorar tu resistencia. Prueba a volver con el otro personaje para conseguir la misma mejora."],
 });
 add(["og6_easter-egg-298"],{
   notes:["Three raccoons were spotted behind the building at 8:35 pm, gathered around a dark stain.","За зданием видели трёх енотов у тёмного пятна. Их заметили в 20:35.","有人在20:35看到三只浣熊围在楼后的一处深色污迹旁。","A las 20:35 se vieron tres mapaches reunidos en torno a una mancha oscura detrás del edificio."],
@@ -388,7 +388,7 @@ add(["og6_fishing-007"],{
   names:["Fishing · Sea Rock Bass","Рыбалка · Каменный окунь","钓鱼 · Sea Rock Bass","Pesca · Sea Rock Bass"],
 });
 add(["og6_fishing-012"],{
-  notes:["An angler reported catching a catfish here with a medium freshwater lure. The species is unconfirmed.","Здесь сообщали об улове сома на среднюю пресноводную приманку. Вид рыбы не подтверждён.","有玩家称用中型淡水鱼饵在这里钓到过鲶鱼，鱼种尚未核实。","Un pescador dijo haber capturado aquí un siluro con un señuelo mediano de agua dulce. La especie está por confirmar."],
+  notes:["Try a medium freshwater lure for catfish.","Попробуйте ловить сома на среднюю пресноводную приманку.","试试用中型淡水鱼饵钓鲶鱼。","Prueba un señuelo mediano de agua dulce para pescar siluros."],
   names:["Fishing spot","Место для рыбалки","钓鱼点","Punto de pesca"],
 });
 add(["og6_fishing-015"],{
@@ -477,7 +477,7 @@ add(["og6_hunting-060"],{
   notes:["An albino alligator was spotted in this lake at dawn.","В этом озере на рассвете видели аллигатора-альбиноса.","有人在黎明时分于这片湖里见过白化短吻鳄。","Se ha visto un aligátor albino en este lago al amanecer."],
 });
 add(["og6_hunting-074"],{
-  notes:["Two manatees were seen in the water at 11:30. This was a sighting, not a schedule.","Здесь видели двух ламантинов около 11:30. Точное время появления неизвестно.","有人在 11:30 左右看到了两头海牛，出没时间尚未确定。","Se vieron dos manatíes en el agua hacia las 11:30. Se desconoce si tienen un horario fijo."],
+  notes:["Try looking for a pair of manatees around 11:30 a.m.","Поищите в воде пару ламантинов около 11:30.","上午 11:30 左右，留意水里的一对海牛。","Busca una pareja de manatíes hacia las 11:30 de la mañana."],
   names:["Manatees","Ламантины","海牛","Manatíes"],
 });
 add(["og6_hunting-083"],{
@@ -765,7 +765,7 @@ add(["og6_random-event-202"],{
   notes:["As Jason, approach the wooden crate on the beach. A dart can trigger a kidnapping encounter.","Играя за Джейсона, подойдите к деревянному ящику на пляже. Попадание дротика может запустить сцену похищения.","使用杰森靠近海滩上的木箱。被吹箭击中后可能触发绑架事件。","Con Jason, acércate a la caja de madera de la playa. Un dardo puede iniciar una escena de secuestro."],
 });
 add(["og6_random-event-233"],{
-  notes:["A ghost encounter was reported here. To look for the UFO, check the road northwest of the Starlet Motel after 2 am.","Здесь сообщали о встрече с призраком. Для встречи с НЛО после 02:00 проверьте дорогу к северо-западу от мотеля «Старлет».","有人在这里遇到过幽灵。想找飞碟，可在凌晨2点后去星光汽车旅馆西北方的道路查看。","Se ha visto un fantasma aquí. Para buscar el ovni, visita la carretera al noroeste del Starlet Motel después de las 02:00."],
+  notes:["Look for the ghost east of I-404. For the UFO, check the road northwest of the Starlet Motel after 2 a.m.","Поищите призрака к востоку от I-404. За НЛО отправляйтесь после двух ночи на дорогу к северо-западу от мотеля «Старлет».","在 I-404 以东找幽灵。要找飞碟，凌晨两点后去星光汽车旅馆西北方的道路查看。","Busca al fantasma al este de la I-404. Para ver el ovni, busca en la carretera al noroeste del motel Starlet después de las dos de la madrugada."],
 });
 add(["og6_random-event-261"],{
   notes:["Check the road north of this marker at night. Flickering headlights and a stalled engine can signal a ghost encounter.","Ночью проверьте дорогу к северу от метки. Если начнут мигать фары и заглохнет двигатель, поблизости может появиться призрак.","夜里查看标记北边的道路。车灯闪烁、发动机熄火时，附近可能出现幽灵。","Explora la carretera al norte de la marca de noche. Si parpadean los faros y se cala el motor, puede aparecer un fantasma."],
@@ -1017,7 +1017,7 @@ add(["og6_weapon-spawn-056"],{
   notes:["Contents may vary: a member found a shotgun in it.","Здесь находили дробовик. Содержимое может отличаться.","内容可能不同:成员在其中发现了猎枪.","El contenido puede variar: un miembro encontró una escopeta en él."],
 });
 add(["og6_weapon-spawn-140"],{
-  notes:["A revolver was reported on the bottom after the explosion in the stunt mission. It is unclear whether it appears beforehand.","После взрыва в задании каскадёра здесь находили револьвер на дне. Неизвестно, можно ли забрать его до задания.","有人在特技任务的爆炸后在水底找到左轮手枪，尚不确定任务前能否拿到。","Se encontró un revólver en el fondo tras la explosión de la misión de acrobacias. No se sabe si aparece antes."],
+  notes:["After the explosion in the stunt mission, dive down and look for the revolver on the bottom.","После взрыва в задании каскадёра нырните за револьвером. Ищите его на дне.","特技任务中发生爆炸后，潜到水底找左轮手枪。","Tras la explosión en la misión de acrobacias, bucea y busca el revólver en el fondo."],
 });
 add(["og6_weapon-spawn-145"],{
   names:["Fortune & Son Gorse 425 · June Warehouse","Fortune & Son Gorse 425 · склад «Джун»","福穹金雀花425 · June Warehouse","Fortune & Son Gorse 425 · June Warehouse"],
@@ -2059,7 +2059,7 @@ add(["flt_2192675947_1132_3255"],{
 });
 add(["og6_yellow-loot-box-219"],{
   names:["Old report · basketball court","Старая метка у баскетбольной площадки","篮球场旁的旧标记","Marca antigua junto a la cancha"],
-  notes:["Two boxes are marked in the blue building. A third box has not been confirmed here.","В синем здании отдельно отмечены ящик на полу и телефонный ящик на стене. Третий ящик здесь не подтверждён.","蓝色建筑里已标出地上的箱子和墙上的电话箱。此处尚未确认第三个箱子。","En el edificio azul están marcadas la caja del suelo y la del teléfono en la pared. No se ha confirmado una tercera caja."],
+  notes:["In the blue building, check the box on the floor and the phone box on the wall.","В синем здании осмотрите ящик на полу и телефонный ящик на стене.","进入蓝色建筑，检查地上的箱子和墙上的电话箱。","En el edificio azul, revisa la caja del suelo y la del teléfono en la pared."],
 });
 add(["og6_yellow-loot-box-172"],{
   names:["Yellow box · electrical panels","Жёлтый ящик · у электрощитов","黄色箱子 · 配电柜旁","Caja amarilla · cuadros eléctricos"],
@@ -2287,7 +2287,7 @@ add(["ec_bareknuckle_fight_01_-3063_4026"],{
 });
 add(["ec_abandoned_car_ufo01_-4374_-2447"],{
   names:["Abandoned car","Брошенный автомобиль","废弃汽车","Coche abandonado"],
-  notes:["The marker points to the car. A UFO sighting here is unconfirmed.","Метка указывает на машину. Появление НЛО здесь не подтверждено.","标记指向汽车。尚未证实此处会出现飞碟。","El marcador indica el coche. No se ha confirmado ningún ovni aquí."],
+  notes:["Head east from the bridge on Sweetbay Rd. At the first turn, look for the car on the left.","Езжайте от моста по Sweetbay Rd на восток. На первом повороте ищите машину слева от дороги.","沿 Sweetbay Rd 从桥头向东走，在第一个转弯处往路左侧找车。","Desde el puente, sigue Sweetbay Rd hacia el este. En la primera curva, busca el coche a la izquierda."],
 });
 add(["ec_backyard_wrestling_l_-2824_-3345"],{
   notes:["Turn off Grisette Ave in Hamlet and look for the B.A.M. sign in the yard.","В Гамлете сверните с Grisette Ave во двор с вывеской B.A.M.","在哈姆雷特从 Grisette Ave 转入有 B.A.M. 招牌的院子。","En Hamlet, sal de Grisette Ave y busca el cartel de B.A.M. en el patio."],
@@ -2318,6 +2318,97 @@ add(["og6_luxury-watch-048"],{
 });
 add(["og6_luxury-watch-049"],{
   names:["B&G Ark Royal Ashore · beach bushes","B&G Ark Royal Ashore · кусты на пляже","B&G Ark Royal Ashore · 海滩灌木丛","B&G Ark Royal Ashore · arbustos de la playa"],
+});
+add(["v_0x299521c5_-1365_-378"],{
+  notes:["Garage for sale near SW 7th Ave.","Гараж у SW 7th Ave можно купить.","SW 7th Ave 附近的车库可供购买。","Garaje en venta cerca de SW 7th Ave."],
+});
+add(["v_0x0c91daf5_-2349_-3426"],{
+  notes:["Garage for sale just north of Palmetto Ave.","Гараж к северу от Palmetto Ave можно купить.","Palmetto Ave 北侧的车库可供购买。","Garaje en venta al norte de Palmetto Ave."],
+});
+add(["miss_cap3_pete_plane"],{
+  notes:["Start The Last Mile at Sundown Private Airfield. Pete’s Dodo appears during the mission.","Задание «Последняя миля» начинается на частном аэродроме Сандаун. Dodo Пита появится по ходу задания.","在日落私人机场开始“最后一英里”任务。皮特的 Dodo 会在任务中出现。","Empieza La última milla en el aeródromo privado de Sundown. El Dodo de Pete aparece durante la misión."],
+});
+add(["og6_random-event-511"],{
+  notes:["Try visiting around 6 p.m. in Chapter 1 after Unwanted Attention. A local asks Jason for a cigarette, explains how to recognize M7 tattoos and graffiti, and suggests seeing Osmin at New Crop Market by the speedway.","Загляните сюда около 18:00 после «Ненужного внимания» в первой главе. Местный попросит у Джейсона сигарету, расскажет о татуировках и граффити M7 и посоветует найти Осмина на рынке New Crop у автодрома.","第一章完成“不必要的关注”后，试着在傍晚六点左右来这里。当地人会向杰森要一支烟，介绍 M7 的纹身和涂鸦，并让他到赛车场旁的 New Crop 市场找奥斯明。","Prueba a venir sobre las 18:00 tras Atención indeseada en el capítulo 1. Un vecino le pide un cigarrillo a Jason, le explica cómo reconocer los tatuajes y grafitis de M7 y le recomienda visitar a Osmin en New Crop Market, junto al circuito."],
+});
+add(["og6_easter-egg-273"],{
+  notes:["As Jason, photograph the ledger on Mattia’s yacht and send the photo to Cal.","Играя за Джейсона, сфотографируйте бухгалтерскую книгу на яхте Маттиа и отправьте снимок Кэл.","用杰森在马蒂亚的游艇上拍下账本，把照片发给卡尔。","Con Jason, fotografía el libro de cuentas en el yate de Mattia y envía la foto a Cal."],
+});
+add(["og6_hunting-017"],{
+  notes:["Look for mutant American crocodiles in this area.","Поищите здесь американских крокодилов-мутантов.","在这一带寻找变异美洲鳄。","Busca cocodrilos americanos mutantes por esta zona."],
+});
+add(["og6_vehicle-request-001"],{
+  notes:["Chapter 2. Enter 2727 at the side door of the garage to reach the Vamos for Moses.","Во второй главе введите 2727 у боковой двери гаража, чтобы забрать Vamos для Мозеса.","第二章在车库侧门输入 2727，取走摩西要的 Vamos。","En el capítulo 2, introduce 2727 en la puerta lateral del garaje para recoger el Vamos de Moses."],
+});
+add(["og6_vehicle-spawn-279"],{
+  notes:["Look for race car No. 13 with Buckin Bay and Alpha Connect logos. Estimated sale price $4,400, registration $14,750.","Ищите гоночную машину № 13 с логотипами Buckin Bay и Alpha Connect. Ориентировочная цена продажи — 4 400 $, регистрация — 14 750 $.","找带有 Buckin Bay 和 Alpha Connect 标志的 13 号赛车。预计售价 4,400 美元，登记费 14,750 美元。","Busca el coche de carreras n.º 13 con los logotipos de Buckin Bay y Alpha Connect. Venta estimada en 4400 $ y registro en 14 750 $."],
+});
+add(["og6_nightclub-002"],{
+  notes:["Cabaret near Glenwood Ave in Port Gellhorn.","Кабаре в Порт-Геллхорне у Glenwood Ave.","盖尔霍恩港 Glenwood Ave 附近的歌舞厅。","Cabaré cerca de Glenwood Ave en Port Gellhorn."],
+});
+add(["og6_landmark-014"],{
+  notes:["The northern of the two curved towers near Bayside Dr on Tequesta Retreat.","Северная из двух изогнутых башен у Bayside Dr на Текеста-Ритрит.","特克斯塔静居区 Bayside Dr 旁两座弧形塔楼中的北塔。","La torre norte de las dos torres curvas junto a Bayside Dr en Tequesta Retreat."],
+});
+add(["og6_landmark-015"],{
+  notes:["The southern of the two curved towers near Bayside Dr on Tequesta Retreat.","Южная из двух изогнутых башен у Bayside Dr на Текеста-Ритрит.","特克斯塔静居区 Bayside Dr 旁两座弧形塔楼中的南塔。","La torre sur de las dos torres curvas junto a Bayside Dr en Tequesta Retreat."],
+});
+add(["og6_public-transport-006"],{
+  names:["Ambrosia Station","Вокзал Амброзии","安柏西亚 Station","Ambrosía Station"],
+  notes:["Look around SR-27.","Ищите в районе SR-27.","在 SR-27 附近寻找。","Busca en los alrededores de SR-27."],
+});
+add(["og6_public-transport-008"],{
+  names:["Catalan Blvd Metromover Station","Станция Metromover · Каталанский бульвар","加泰罗尼亚大道 Metromover Station","Catalan Boulevard Metromover Station"],
+  notes:["Look around Catalan Blvd.","Ищите в районе Catalan Blvd.","在 Catalan Blvd 附近寻找。","Busca en los alrededores de Catalan Blvd."],
+});
+add(["og6_public-transport-009"],{
+  names:["Vice City International Airport Metromover Station","Станция Metromover · аэропорт Вайс-Сити","罪恶城 International Airport Metromover Station","Vice City International Airport Metromover Station"],
+  notes:["Look around VCIA Circular.","Ищите в районе VCIA Circular.","在 VCIA Circular 附近寻找。","Busca en los alrededores de VCIA Circular."],
+});
+add(["og6_public-transport-010"],{
+  notes:["Look around NW 1st Ave.","Ищите в районе NW 1st Ave.","在 NW 1st Ave 附近寻找。","Busca en los alrededores de NW 1st Ave."],
+});
+add(["og6_public-transport-011"],{
+  notes:["Look around Sycamore Ave.","Ищите в районе Sycamore Ave.","在 Sycamore Ave 附近寻找。","Busca en los alrededores de Sycamore Ave."],
+});
+add(["og6_public-transport-016"],{
+  notes:["Look around Boundary Rd.","Ищите в районе Boundary Rd.","在 Boundary Rd 附近寻找。","Busca en los alrededores de Boundary Rd."],
+});
+add(["og6_public-transport-017"],{
+  names:["Leonard County Airfield","Аэродром округа Леонард","伦纳德郡 Airfield","Condado de Leonard Airfield"],
+  notes:["Look about 200 m northwest of US-70.","Ищите примерно в 200 м к северо-западу от US-70.","在 US-70 西北约 200 米处寻找。","Busca a unos 200 m al noroeste de la US-70."],
+});
+add(["og6_public-transport-020"],{
+  notes:["Look around East Buckley Dr.","Ищите в районе East Buckley Dr.","在 East Buckley Dr 附近寻找。","Busca en los alrededores de East Buckley Dr."],
+});
+add(["og6_public-transport-021"],{
+  notes:["Look around US-70.","Ищите в районе US-70.","在 US-70 附近寻找。","Busca en los alrededores de US-70."],
+});
+add(["og6_public-transport-022"],{
+  notes:["Look around Chestnut Dr.","Ищите в районе Chestnut Dr.","在 Chestnut Dr 附近寻找。","Busca en los alrededores de Chestnut Dr."],
+});
+add(["og6_public-transport-023"],{
+  names:["Redhill Train Station","Вокзал Редхилла","Redhill Train Station","Redhill Train Station"],
+  notes:["Look around US-628.","Ищите в районе US-628.","在 US-628 附近寻找。","Busca en los alrededores de US-628."],
+});
+add(["og6_public-transport-024"],{
+  notes:["Look around Del Rio Blvd.","Ищите в районе Del Rio Blvd.","在 Del Rio Blvd 附近寻找。","Busca en los alrededores de Del Rio Blvd."],
+});
+add(["og6_public-transport-025"],{
+  names:["Vice-Dale County Train Station","Вокзал округа Вайс-Дейл","罪恶戴尔郡 Train Station","Condado de Vice-Dale Train Station"],
+  notes:["Look around Cargo Rd.","Ищите в районе Cargo Rd.","在 Cargo Rd 附近寻找。","Busca en los alrededores de Cargo Rd."],
+});
+add(["og6_public-transport-026"],{
+  names:["Lummox County Train Station","Вокзал округа Ламмокс","鲁莫科斯郡 Train Station","Condado de Lummox Train Station"],
+  notes:["Look around SR-45.","Ищите в районе SR-45.","在 SR-45 附近寻找。","Busca en los alrededores de SR-45."],
+});
+add(["og6_cinema-001"],{
+  notes:["Look about 130 m southeast of Moonstone Hwy.","Ищите примерно в 130 м к юго-востоку от Moonstone Hwy.","在 Moonstone Hwy 东南约 130 米处寻找。","Busca a unos 130 m al sureste de Moonstone Hwy."],
+});
+add(["og6_hospital-003"],{
+  notes:["Look around NW 6th Ave.","Ищите в районе NW 6th Ave.","在 NW 6th Ave 附近寻找。","Busca en los alrededores de NW 6th Ave."],
+});
+add(["og6_marina-010"],{
+  notes:["Look about 90 m southeast of Queen Palm Ave.","Ищите примерно в 90 м к юго-востоку от Queen Palm Ave.","在 Queen Palm Ave 东南约 90 米处寻找。","Busca a unos 90 m al sureste de Queen Palm Ave."],
 });
 // Navigation only. Opening a related location never completes a task.
 function connect(a,b,toB,toA){
