@@ -1669,6 +1669,7 @@ fn last_vise_stats(state: State<'_, Arc<SharedApp>>) -> Result<String, String> {
 
 mod geometry;
 mod app_update;
+mod window_shape;
 mod marker_feed;
 mod catalog_db;
 mod open_save;
@@ -1737,6 +1738,9 @@ fn main() {
             });
         })
         .setup(move |app| {
+            if let Some(window) = app.get_webview_window("main") {
+                window_shape::attach(&window);
+            }
             // Sync only when the optional phone is installed. Leave script changes to the installer.
             let scripts_dir = shared_for_setup.source.lock().unwrap().dir.join("scripts");
             write_phone_sync(&shared_for_setup.app_data_dir, &scripts_dir);

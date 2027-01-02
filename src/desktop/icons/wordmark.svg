@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 258 74" fill="none">
+  <title>ViceMeridian</title>
+  <defs>
+    <linearGradient id="enamel" x1="0" y1="0" x2=".06" y2="1">
+      <stop stop-color="#ffd2e6"/><stop offset=".4" stop-color="#fff6fd"/>
+      <stop offset=".57" stop-color="#ffacd7"/><stop offset=".71" stop-color="#ffe4f5"/>
+      <stop offset="1" stop-color="#a3d8ff"/>
+    </linearGradient>
+    <path id="letters" d="M5 27 Q30 3 28 20 L19 48 Q16 58 24 49 Q43 29 52 10
+      M50 31 Q31 62 57 40
+      M68 34 C76 20 54 30 54 44 Q54 55 75 38
+      M74 40 C95 31 85 21 76 33 C65 49 77 54 96 35
+      M90 28 Q104 13 112 13 L96 50 Q118 19 131 12 Q118 43 120 47 L151 12 Q130 49 139 47 L149 39
+      M148 40 C169 31 159 21 150 32 C140 47 151 54 169 31 L171 28 Q159 58 167 43 Q178 27 182 29 L179 36
+      M192 29 Q172 61 197 40
+      M210 32 C207 22 191 42 196 46 Q200 51 211 31 L223 10 Q196 61 222 39
+      M229 28 Q210 61 235 40
+      M246 32 C241 23 228 44 232 46 Q236 50 247 29 Q234 58 257 31
+      M263 29 L254 46 Q276 18 270 34 Q258 56 288 36
+      M54 22 l2 -3 M196 21 l2 -3 M233 20 l2 -3"/>
+  </defs>
+  <g transform="translate(3 12) rotate(-3) scale(.855 1)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M65 62 Q161 45 264 53 Q179 52 65 62Z" fill="#ff62a8"/>
+    <path d="M90 63 Q177 51 223 57" stroke="#93d8ff" stroke-width="1.6"/>
+    <use href="#letters" stroke="#191338" stroke-width="7" y="2.8"/>
+    <use href="#letters" stroke="#77639b" stroke-width="5.1" y="1.7"/>
+    <use href="#letters" stroke="url(#enamel)" stroke-width="4.8"/>
+  </g>
+</svg>

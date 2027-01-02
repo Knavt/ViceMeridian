@@ -64,6 +64,12 @@ assert(!newerThan('v2.2.18','v3.0.0'));
 assert(native.includes('### What’s new in 3.0.0'));
 assert(native.includes('Rust') && native.includes('terrain'));
 assert(native.includes('Update and restart') && native.includes('SHA-256 checksum'));
+assert(native.includes('Check updates') && native.includes('rounded corners'));
+assert(native.includes('480 trading cards') && native.includes('57 native GTA VI icons'));
+for (const file of ['route', 'album1', 'night']) {
+  assert(native.includes('https://raw.githubusercontent.com/' + repo + '/abcdef12/docs/gallery/' + file + '.jpg'));
+}
+assert(!releaseNotes(repo,'v3.0.0','abcdef12').includes('/actions/runs/'));
 assert.doesNotMatch(native, /2\.2\.\d+/);
 for(const file of ['ViceMeridian-3.0.0-Setup.exe','ViceMeridian-3.0.0-Portable.zip','ViceMeridian.exe','SHA256SUMS.txt']){
   assert(native.includes(url + '/releases/download/v3.0.0/' + file));

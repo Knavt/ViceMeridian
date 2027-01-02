@@ -76,10 +76,42 @@ function unpack(b){
  });
  const builtin=fs.readFileSync(path.join(ui,'index.html'),'utf8').match(/const vmBuiltin=([^;]+);/);
  await page.addInitScript(digest=>{window.testDatabase=digest},JSON.parse(builtin[1]).digest);
+ await page.addInitScript(()=>{
+   window.captionCalls=[];
+   let maximized=false;
+   const frame={
+     isMaximized:async()=>maximized,
+     minimize:async()=>window.captionCalls.push('minimize'),
+     toggleMaximize:async()=>{maximized=!maximized;window.captionCalls.push('toggleMaximize')},
+     close:async()=>window.captionCalls.push(sessionStorage.getItem('testProfile')?'saved-close':'close')
+   };
+   window.__TAURI__.window={getCurrentWindow:()=>frame};
+ });
+ if(process.env.VM_FRAME_SHOTS){
+   await page.setViewportSize({width:1380,height:840});
+   await page.addInitScript(()=>sessionStorage.setItem('testProfile',JSON.stringify({
+     lang:'ru',onboarded:true,todMode:'day',cats:['armas_unicas','saltos_base','guaridas','veh_raros']
+   })));
+ }
  await page.goto('http://vm.localhost/index.html');
  await page.waitForFunction(()=>window.receivers['vm-pause-map']!==undefined||document.body.innerText.startsWith('ReferenceError')||document.body.innerText.startsWith('TypeError'));
  const category=page.locator('.fd-cat[data-cat=og6_card]');
  await category.waitFor({state:'attached'});
+ await testWindowFrame(page);
+ if(process.env.VM_FRAME_SHOTS){
+   await page.evaluate(()=>document.getElementById('lm-splash')?.dispatchEvent(new PointerEvent('pointerdown')));
+   await page.waitForTimeout(4400);
+   await page.screenshot({path:path.join(process.env.VM_FRAME_SHOTS,'map.png')});
+   await page.locator('#btn-settings').click();
+   await page.waitForTimeout(400);
+   await page.screenshot({path:path.join(process.env.VM_FRAME_SHOTS,'settings.png')});
+   await page.keyboard.press('Escape');
+   await page.setViewportSize({width:375,height:680});
+   await page.waitForTimeout(400);
+   await page.screenshot({path:path.join(process.env.VM_FRAME_SHOTS,'narrow.png')});
+   assert.deepEqual(errors,[]);
+   return;
+ }
  assert.equal(await page.locator('.fd-cat[data-cat=og6_other]').count(),0);
  assert.equal(await page.locator('.fd-catalog b').textContent(),'12159');
  assert.match(await page.locator('.fd-catalog p').textContent(),/946.*593.*480/);
@@ -763,4 +795,53 @@ async function checkMenus(page){
  await page.evaluate(()=>{window.mockSession=null;window.waitForAuth=false});
  await press('.vmx nav [data-page=general]');
  console.log('PASS 12 main tabs, 10 album/mission tabs, filters, layers, route and help in four languages, sign-in and account switching');
+}
+
+async function testWindowFrame(page){
+ const issues=await page.evaluate(async()=>{
+   const problems=[],language=window.LEONIDA_I18N,original=language.lang;
+   const probe=document.createElement('iframe');
+   probe.style.cssText='position:fixed;left:-4000px;top:0;height:420px;visibility:hidden;border:none';
+   document.body.append(probe);
+   const doc=probe.contentDocument;
+   for(const s of document.querySelectorAll('style'))doc.head.append(s.cloneNode(true));
+   const box=s=>doc.querySelector(s).getBoundingClientRect();
+   for(const [lang,labels] of Object.entries({
+     ru:['Свернуть','Развернуть','Восстановить','Закрыть'],
+     en:['Minimize','Maximize','Restore','Close'],
+     zh:['最小化','最大化','还原','关闭'],
+     es:['Minimizar','Maximizar','Restaurar','Cerrar']
+   })){
+     language.setLang(lang);
+     const header=document.getElementById('topbar'),[min,max,close]=header.querySelectorAll('#vm-caption button');
+     if(min.title!==labels[0]||max.title!==labels[1]||close.title!==labels[3])problems.push([lang,'titles']);
+     await max.onclick();
+     if(max.title!==labels[2]||!max.classList.contains('restore'))problems.push([lang,'restore']);
+     await max.onclick();
+     doc.body.replaceChildren(header.cloneNode(true));
+     doc.getElementById('live-txt').textContent='GPS · Richard Barebone State Park · 135 km/h';
+     for(const width of [280,320,375,460,540,620,621,760,900,901,970,1024,1160,1180,1280,1351,1380,1600,1920,2560]){
+       probe.style.width=width+'px';
+       const items=['.vm-brand','#clock','#live-pill','#nav-tabs','#vm-route','#vm-caption','#mob-menu-btn'].map(s=>[s,box(s)]).filter(([,r])=>r.width);
+       for(const [name,r] of items){
+         if(r.left<0||r.right>width+.5||r.top<0||r.bottom>box('#topbar').bottom+.5)problems.push([lang,width,name,'bounds']);
+         for(const [key,v] of items){
+           if(key<name&&r.top<v.bottom&&v.top<r.bottom&&r.left<v.right&&v.left<r.right)problems.push([lang,width,name,key,'overlap']);
+         }
+       }
+       if(box('#vm-close-window').width<26||box('#live-pill').width<22||
+          width>620&&(box('#nav-tabs>div').left<0||box('#nav-tabs>div:last-child').right>width))
+         problems.push([lang,width,'clipped']);
+     }
+   }
+   probe.remove();language.setLang(original);
+   window.captionCalls.length=0;
+   await document.getElementById('vm-minimize').onclick();
+   await document.getElementById('vm-close-window').onclick();
+   if(window.captionCalls.join()!=='minimize,saved-close')problems.push(window.captionCalls);
+   document.getElementById('vm-close-window').disabled=false;
+   return problems;
+ });
+ assert.deepEqual(issues,[]);
+ console.log('PASS native caption commands, 4 languages and 20 window widths');
 }

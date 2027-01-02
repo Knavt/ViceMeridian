@@ -109,12 +109,13 @@
    pick('#live-txt').textContent='GPS · '+districtName('Richard Barebone State Park')+' · 135 km/h';
    for(const width of [280,375,540,621,760,900,901,970,1024,1160,1161,1280,1380,1600,1920,2560]){
      probe.style.width=width+'px';
-     const nav=box('#nav-tabs'),left=box('#live-pill'),clock=box('#clock'),right=box('#vm-route'),field=box('#search');
-     if(nav.width&&Math.abs((nav.left+nav.right)/2-width/2)>1||left.left<clock.right||right.right>field.left||field.right>width+1||field.width<78||clock.left<0||
+     const nav=box('#nav-tabs'),left=box('#live-pill'),clock=box('#clock'),right=box('#vm-route'),frame=box('#vm-caption');
+     if(nav.width&&Math.abs((nav.left+nav.right)/2-width/2)>1||left.left<clock.right||frame.right>width||frame.width<96||clock.left<0||
+       width>620&&right.right>frame.left||width<=620&&left.right>right.left||
        width>900&&(left.right+6>nav.left||nav.right+6>right.left)||
-       width<=900&&width>620&&(nav.top<left.bottom||nav.top<field.bottom||left.right>right.left)||
+       width<=900&&width>620&&(nav.top<left.bottom||nav.top<frame.bottom||left.right>right.left)||
        width>620&&(!nav.width||box('#nav-tabs>div:last-child').right>width||box('#nav-tabs>div').left<0))
-         layoutErrors.push([lang,width,...[nav.left,nav.right,clock.right,left.left,left.right,right.left,right.right,field.left,field.width].map(Math.round)]);
+         layoutErrors.push([lang,width,...[nav.left,nav.right,clock.right,left.left,left.right,right.left,right.right,frame.left,frame.width].map(Math.round)]);
    }
  }
  out.layoutErrors=layoutErrors.slice(0,4);out.nLayout=layoutErrors.length;probe.remove();

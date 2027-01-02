@@ -17,8 +17,9 @@
         "minHeight": 220,
         "center": true,
         "resizable": true,
-        "decorations": true,
-        "shadow": true
+        "decorations": false,
+        "shadow": false,
+        "backgroundColor": "#0b0d20"
       }
     ],
     "security": {
@@ -31,7 +32,13 @@
           ],
           "permissions": [
             "core:event:allow-listen",
-            "core:event:allow-unlisten"
+            "core:event:allow-unlisten",
+            "core:window:allow-start-dragging",
+            "core:window:allow-internal-toggle-maximize",
+            "core:window:allow-is-maximized",
+            "core:window:allow-minimize",
+            "core:window:allow-toggle-maximize",
+            "core:window:allow-close"
           ]
         }
       ]

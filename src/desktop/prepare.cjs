@@ -151,6 +151,20 @@ replace('if(shown.has(p))continue;', 'if(shown.has(p)||!vmAllows(p))continue;');
 replace("searchRes.querySelectorAll('.sr-item').forEach(el => {","searchRes.querySelectorAll('.sr-item').forEach(el => {\n    el.vmPoint=matches[+el.dataset.i]?.poi;");
 replace('searchEl.value = m.name;vmRemember(q);','vmRemember(q);drawerPick(m.poi);');
 html=html.replaceAll('\n        saveFound();','\n        saveFound(false,false);');
+// Paired browsers have their own window controls. Fork before embedding the Windows frame.
+require('./lan-mobile.cjs')(output,html);
+const frameFile=name=>fs.readFileSync(path.join(__dirname,name),'utf8').replaceAll('\r\n','\n');
+replace('</head>','<style>'+frameFile('window-frame.css')+'</style></head>');
+replace('<div id="topbar">','<div id="topbar" data-tauri-drag-region="deep">'+
+  frameFile('window-frame.html').replace(/(?:meridian|wordmark)\.svg/g,name=>
+    'data:image/svg+xml;base64,'+Buffer.from(frameFile('icons/'+name)).toString('base64')));
+replace('<div class="nav-tabs" id="nav-tabs">','<div class="nav-tabs" id="nav-tabs" data-tauri-drag-region="false">');
+replace("districtName('Leonida').toUpperCase()","districtName('Leonida')");
+replace("liveTxt.textContent = T('ESPERANDO JUEGO', 'WAITING FOR GAME');",
+  "liveTxt.textContent=vt('Waiting for game|Ожидание игры|等待游戏|Esperando el juego');");
+replace("return districtName(co.name).replace(/^(округ |condado de )| county$|[县郡]$/ig,'').toUpperCase();",
+  "return districtName(co.name).replace(/^(округ |condado de )| county$|[县郡]$/ig,'');");
+replace('function vmError(e){',frameFile('window-frame.js')+'\nfunction vmError(e){');
 // Validate the assembled scripts too. Build-time fragments may be valid individually.
 for(const [,type,body] of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)){
  if(type.includes('importmap')||!body.trim())continue;
@@ -158,7 +172,6 @@ for(const [,type,body] of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)
  if(check.status!==0)throw check.error||Error(check.stderr);
 }
 fs.writeFileSync(path.join(output,"index.html"),html);
-require('./lan-mobile.cjs')(output);
 const db=loadJSON(path.join(output,'pois.json'));
 if(db.total!==db.items.length||new Set(db.items.map(i=>i.id)).size!==db.total)throw Error('POI integrity');
 console.log(db.total,'markers',db.categories.length,'categories');

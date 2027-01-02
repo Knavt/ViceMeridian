@@ -57,6 +57,8 @@ function releaseNotes(repo, tag, sha, runId) {
   const section = fs.readFileSync(path.resolve(__dirname, '../../CHANGELOG.md'), 'utf8')
     .replaceAll('\r\n', '\n').split(/^## /m).find(s => s.startsWith(heading));
   const notes = section?.slice(heading.length).trim()
+    .replace(/(!\[[^\]]*\]\()(docs\/gallery\/[^)\s]+)\)/g, (_, alt, image) =>
+      alt + 'https://raw.githubusercontent.com/' + repo + '/' + sha + '/' + image + ')')
     .replace(/\]\(((?:docs|mod)\/[^)\s]+)\)/g, (_, file) => '](' + files + '/' + file + ')');
   const links = [];
   if (newerThan(tag, 'v2.2.8')) links.push('[Screenshots](' + files + '/docs/gallery/README.md)');
@@ -70,9 +72,11 @@ function releaseNotes(repo, tag, sha, runId) {
     tag === 'v2.2.0' ? '![ViceMeridian · Map and search](https://raw.githubusercontent.com/' + repo + '/' + sha + '/docs/screens/atlas-22.jpg)' : '',
     links.join(' · '),
     '### Installation and updates',
-    'Close ViceMeridian and back up your profile. Run Setup or extract the entire Portable ZIP to a writable folder. If you already have the map and its `data` folder, you can update just [ViceMeridian.exe](' + download + '/ViceMeridian.exe).',
+    (newerThan(tag, 'v3.0.0') ? 'For future releases, use **Settings → General → Check updates**.\n\n' : '') +
+      'For a fresh install, run Setup or extract the entire Portable ZIP to a writable folder. To update manually, back up your profile and close ViceMeridian. If you already have the `data` folder, replace just [ViceMeridian.exe](' + download + '/ViceMeridian.exe).',
     'Update the VISE scripts under **Settings → Game**. Microsoft Edge WebView2 is required. The binaries are unsigned.',
-    '[First run](' + files + '/README.md#first-run) · [Russian guide](' + files + '/docs/start-ru.md) · [Commit ' + sha.slice(0,8) + '](' + url + '/commit/' + sha + ') · [Build and tests](' + url + '/actions/runs/' + runId + ')'
+    '[First run](' + files + '/README.md#first-run) · [Russian guide](' + files + '/docs/start-ru.md) · [Commit ' + sha.slice(0,8) + '](' + url + '/commit/' + sha + ')' +
+      (runId ? ' · [Build and tests](' + url + '/actions/runs/' + runId + ')' : '')
   ].filter(Boolean).join('\n\n');
 }
 

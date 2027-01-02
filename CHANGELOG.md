@@ -2,13 +2,25 @@
 
 ## 3.0.0 · Windows x64
 
-### Update from the app
+### A new view of Vice City
 
-Open **Settings → General → Check updates**. When a new version is available, select **Update and restart**. ViceMeridian downloads only the new executable, verifies its SHA-256 checksum, saves your progress and restarts. Your maps, photos and profiles stay in place. The previous executable stays in the app folder for rollback.
+The county tabs, route planner and window controls now share one slim title bar. Pink and indigo carry through the filters, journal and settings. The window has rounded corners on the desktop and fills the screen edge to edge when maximized.
 
-### Route planning moves to Rust · Up to 9.9× faster
+![A 10.7 km route to nine trading cards in Vice City](docs/gallery/route.jpg)
 
-**A 596-stop route took 46.3 ms to calculate, down from 458.5 ms.** The order of stops, distances and route geometry matched the previous planner.
+### The cards and icons you know from GTA VI
+
+Track **480 trading cards across 18 sets** in the album. Each card uses its in-game ID, so picking it up at any of its locations fills the same slot. Choose a missing edition to see where to look next.
+
+The map includes **57 native GTA VI icons**, from the gold trading card to the meteorite. With VISE, choose **GTA palette** for the game’s own icons and colours or **Match ViceMeridian** to carry the desktop markers into the game.
+
+| Trading card album | Vice City after dark |
+| --- | --- |
+| ![Card sets and pickup photos](docs/gallery/album1.jpg) | ![Native map icons on the night map](docs/gallery/night.jpg) |
+
+### 596 stops in 46.3 ms
+
+The new Rust planner calculated our longest test route **9.9× faster**. It chose the same roads and the same order of stops. Change a filter mid-route and ViceMeridian drops the old calculation, keeping the road network ready for the next trip.
 
 | Stops | JavaScript | Rust | Speedup |
 | ---: | ---: | ---: | ---: |
@@ -16,11 +28,15 @@ Open **Settings → General → Check updates**. When a new version is available
 | 120 | 296.4 ms | 77.7 ms | **3.8×** |
 | 596 | 458.5 ms | 46.3 ms | **9.9×** |
 
-Each time is the median of seven runs after two warm-ups using the same stops and 27,546 road segments. These timings cover route calculation only. They exclude rendering and communication with the interface.
+*Median of seven runs after two warm-ups on the same 27,546 road segments. Times cover route calculation only.*
 
-- Windows keeps the road network in memory between trips and cancels outdated calculations when you change stops or filters.
-- Manual GPS corrections now calculate the terrain height in a background Rust task. The height used to draw a pin stays separate from the altitude sent to the game.
-- The map keeps its 2D and 3D views, controls and existing profiles. Paired phones can still calculate routes in the browser.
+Move a GPS destination by hand and ViceMeridian checks the terrain height in the background. The marker stays visible on the 3D map without changing the altitude sent to the game.
+
+### Update from the map
+
+Open **Settings → General → Check updates**. When a new version is available, select **Update and restart**. ViceMeridian downloads just the app, verifies its SHA-256 checksum and saves your progress before restarting. Your offline map, photos and profiles stay in place. The previous executable stays in the app folder for rollback.
+
+If you installed the first build of 3.0.0, run the refreshed Setup or replace the standalone EXE once. Both builds share the same version number.
 
 ## 2.2.18 · Windows x64
 

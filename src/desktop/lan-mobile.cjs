@@ -1,9 +1,9 @@
 // Build a browser client from the same rendered map as the Windows app.
 // Never serve the Tauri entry point or assume an external copy of mobile_ui.html.
 const fs=require('node:fs'),path=require('node:path');
-module.exports=function buildMobile(output){
+module.exports=function buildMobile(output, template){
  const file=name=>path.join(output,name);
- let html=fs.readFileSync(file('index.html'),'utf8').replaceAll('\r\n','\n');
+ let html=template.replaceAll('\r\n','\n');
  function cut(start,end,value=''){
    const a=html.indexOf(start),b=html.indexOf(end,a+start.length);
    if(a<0||b<0)throw Error('LAN template: '+start);

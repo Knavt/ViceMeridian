@@ -1,21 +1,35 @@
 <div align="center">
-  <img src="src/desktop/icons/meridian.svg" width="84" alt="ViceMeridian">
-  <h1>ViceMeridian</h1>
-  <p><strong>Offline GTA VI map and progress tracker for Windows.</strong><br>
-  Find collectibles in Leonida, plan a route and keep a checklist for each save.</p>
+  <img src="src/desktop/icons/wordmark.svg" width="320" alt="ViceMeridian">
+  <h1>ViceMeridian 3.0.0</h1>
+  <p><strong>An offline map of Leonida for GTA VI on Windows.</strong><br>
+  Pick a card set, hide the ones you own and plot a drive through Vice City.<br>
+  Keep a separate map and journal for each save.</p>
   <p><a href="https://github.com/Knavt/ViceMeridian/releases/latest"><strong>Download for Windows x64</strong></a> · <a href="#first-run">First run</a> · <a href="#controls">Controls</a> · <a href="docs/start-ru.md"><strong>Инструкция на русском</strong></a></p>
   <p>English &nbsp; / &nbsp; Русский &nbsp; / &nbsp; 简体中文 &nbsp; / &nbsp; Español</p>
-  <p>💗 <strong>Support me · Поддержите меня · 支持我 · Apóyame</strong><br>
-  <a href="https://app.lava.top/vicemeridian">Lava.top ↗</a> &nbsp; · &nbsp; <a href="https://hipolink.net/vicemeridian">Hipolink ↗</a></p>
 </div>
 
-[![A nine-stop trading card route through Vice City. The next leg is highlighted in mint and the full itinerary is on the right.](docs/gallery/route.jpg)](docs/gallery/route.jpg)
+[![A 10.7 km drive through Vice City to collect nine trading cards](docs/gallery/route.jpg)](docs/gallery/route.jpg)
 
-[Browse all 57 images](docs/gallery/README.md) · Demo profiles, simulated GPS and an [icon preview](docs/gallery/icons.png).
+[View the gallery](docs/gallery/README.md) · [What’s new in 3.0.0](CHANGELOG.md) · [Open ViceNav in your browser](https://vicenav.ru/)
+
+## A new window on Leonida
+
+The district tabs, route planner and Windows controls share a single title bar. A pink highlight keeps your current district in view. Drag the bar to move the map to a second monitor, or double-click it to fill the screen.
+
+The Rust route planner keeps the roads in memory between trips. Our [596-stop benchmark](CHANGELOG.md) dropped from **458.5 ms to 46.3 ms** with the same stops and roads.
 
 | 12,159 map locations | 11,100 progress goals | 480 card editions | 67 standard categories |
 | --- | --- | --- | --- |
 | Search names, addresses and safe codes | Track each playthrough separately | Collect all 18 sets | Save combinations of layers and filters |
+
+## Trading cards and map icons
+
+The album follows GTA VI’s **18 card sets**. Each edition uses its in-game ID, so a card with several pickup spots fills one slot. Select a missing card to check the photo and jump to the map.
+
+| **Trading card album** | **57 native GTA VI icons** |
+| --- | --- |
+| [![Trading cards grouped by set with pickup photos](docs/gallery/album1.jpg)](docs/gallery/album1.jpg) | [![Trading cards and landmarks on the Vice City night map](docs/gallery/night.jpg)](docs/gallery/night.jpg) |
+| Filter the album by set or show just the cards you still need. | Recognize the same gold card on the map. With VISE, pick the original game colours or match ViceMeridian. |
 
 ## Routes and filters
 
@@ -33,10 +47,10 @@ Add stops to **My route** to plan a trip on the road network. With VISE connecte
 
 ## Map views
 
-| **3D terrain** | **Night mode** |
+| **3D terrain** | **Map layers** |
 | --- | --- |
-| [![Downtown buildings, bridges and collectibles along the river](docs/gallery/city.jpg)](docs/gallery/city.jpg) | [![Vice City streets and selected layers at night](docs/gallery/night.jpg)](docs/gallery/night.jpg) |
-| Tilt the map to check the approach. If the entrance is around the corner, save it as a separate GPS destination. | Click the clock to switch between automatic, day and night lighting. |
+| [![Downtown buildings, bridges and collectibles along the river](docs/gallery/city.jpg)](docs/gallery/city.jpg) | [![Vice City streets with the map filters open](docs/gallery/map.jpg)](docs/gallery/map.jpg) |
+| Tilt the map to check the approach. If the entrance is around the corner, save it as a separate GPS destination. | Switch layers as you go. Click the clock to cycle through automatic, day and night lighting. |
 
 ### In-game panel and phone
 
@@ -46,7 +60,9 @@ Press **Alt + M** with game controls enabled to open a compact panel over a wind
 
 For phone access, open **Settings → Wi-Fi**, start sharing and scan the QR code. Keep the app running on the PC. Use a trusted network because the connection uses local HTTP. Stopping the session resets pairing.
 
-[Phone map](docs/gallery/phone-map.jpg) · [Wi-Fi sync](docs/gallery/phone-sync.jpg) · [ViceNav in your browser](https://vicenav.ru/)
+You can also use [ViceNav](https://vicenav.ru/) · [Mirror](https://vicenav.online/). Sign in to keep your finds in sync across the desktop and mobile maps.
+
+[![ViceNav in a browser, with the Vice City street map at night](docs/gallery/01-city.png)](docs/gallery/01-city.png)
 
 ## Collections and progress
 
@@ -74,6 +90,10 @@ The map follows the running game across compatible launchers, including Tequila 
 
 To update, open **Settings → General → Check updates**. If a newer release is available, click **Update and restart**. ViceMeridian verifies the new executable, saves progress and keeps the previous executable in the app folder. The offline map stays in place.
 
+If you have the original 3.0.0 with the Windows title bar, install the [refreshed 3.0.0](https://github.com/Knavt/ViceMeridian/releases/tag/v3.0.0) once. Both builds use the same version number.
+
+[![General settings with Check updates](docs/gallery/panel-general.jpg)](docs/gallery/panel-general.jpg)
+
 After updating the app, update the VISE scripts from **Settings → Game**. Enable in-game markers to see **Pin colours**. Choose **Match ViceMeridian** for the framed eye on WAiNK scans and the same flag for all mini-golf locations. If VISE cannot draw a custom icon, the game uses a built-in one. **GTA palette** uses the game’s own icons and colours.
 
 > **Upgrading?** Close the app and copy your profile folder first. Portable uses `profile` beside the EXE. Setup uses `%APPDATA%\ViceMeridian`. The standalone EXE is for installations that already have the `data` folder. For a fresh install choose Setup or Portable. The GitHub source archives omit map assets.
@@ -98,3 +118,5 @@ These are the defaults. Check **Settings → Game → Game map** to view or chan
 [Route planning](docs/routes.md) · [Build and test](src/desktop/README.md) · [Changes](CHANGELOG.md) · [Sources and licenses](src/desktop/COLLECTIONS.md#sources)
 
 ViceMeridian is an independent fan project by [Knavt](https://github.com/Knavt).
+
+**Support me · Поддержите меня · 支持我 · Apóyame** · [Lava.top](https://app.lava.top/vicemeridian) · [Hipolink](https://hipolink.net/vicemeridian)

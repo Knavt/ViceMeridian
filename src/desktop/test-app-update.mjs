@@ -18,6 +18,15 @@ assert.equal(read('Cargo.lock').match(/^name = "leonida-knavt"\r?\nversion = "([
 assert.equal(config.identifier,'com.knavt.vicemeridian');
 assert.equal(config.productName,'ViceMeridian');
 assert.equal(config.app.windows[0].title,'ViceMeridian');
+assert.equal(config.app.windows[0].decorations,false);
+assert.equal(config.app.windows[0].shadow,false);
+assert.equal(config.app.windows[0].resizable,true);
+for(const action of ['start-dragging','toggle-maximize','internal-toggle-maximize','minimize','close','is-maximized']){
+  assert(config.app.security.capabilities[0].permissions.includes('core:window:allow-'+action),action);
+}
+assert.match(html,/<div id="topbar" data-tauri-drag-region="deep">/);
+assert.match(html,/id="nav-tabs" data-tauri-drag-region="false"/);
+assert.doesNotMatch(read('ui/lan-mobile.html'),/data-tauri-drag-region|vm-close-window|vm-maximize|vm-minimize/);
 assert.match(html,/Ctrl\s*\+\s*Shift\s*\+\s*M\b/);
 assert.doesNotMatch(html,/Ctrl\s*\+\s*Shift\s*\+\s*B\b|ViceMeridian Beta|β/);
 assert.equal(read('Cargo.toml').match(/^version = "(.+)"$/m)[1],app.release);

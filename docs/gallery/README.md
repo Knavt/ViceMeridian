@@ -1,32 +1,30 @@
-# ViceMeridian · ViceNav
+# ViceMeridian 3.0.0 · ViceNav
 
-[Windows](../../README.md) · [Инструкция](../start-ru.md) · [ViceNav](https://vicenav.ru/)
+[Download for Windows](https://github.com/Knavt/ViceMeridian/releases/latest) · [English guide](../../README.md) · [Инструкция](../start-ru.md) · [ViceNav](https://vicenav.ru/) · [Mirror](https://vicenav.online/)
 
-The screenshots use demo profiles and simulated GPS. Select an image to open it at full size.
+Start in downtown Vice City, choose a card set and follow a route through the islands. The English screenshots use demo profiles. Select any view to open it at full size.
 
-Для съёмки использованы демонстрационные профили и тестовые координаты. Нажмите на изображение, чтобы открыть его в полном размере.
+На скриншотах показан английский интерфейс с демонстрационными профилями. Нажмите на изображение, чтобы рассмотреть его в полном размере.
 
-## Locations and game icons · Места и значки в игре
+[![Vice City in 3D · Вайс-Сити в 3D](city.jpg)](city.jpg)
+
+## Trading cards and icons · Карточки и значки
 
 | Brianna Blue · Брианна Блю | Waterwheel · Опора у водяного колеса |
 | --- | --- |
 | [![Pink card by the chair](brianna.png)](brianna.png) | [![Map link to the table](pillar.png)](pillar.png) |
 
-The left icon in each pair is the map drawing. The right icon shows the pixels sent to VISE before rendering in GTA.
+The album follows all 18 in-game sets. Each of the 480 card editions counts once. The map includes 57 native GTA VI icons. In this comparison, the map icon is on the left and the image sent to VISE is on the right.
 
-В каждой паре слева показан значок на карте, справа — изображение, которое приложение передаёт в VISE до отрисовки в игре.
+В альбоме 480 карточек из 18 игровых коллекций. На карте 57 оригинальных значков GTA VI. В каждой паре слева показан значок на карте, справа — изображение для VISE.
 
 [![Map and VISE icons · Сравнение значков](icons.png)](icons.png)
 
 ## Map · Карта
 
-| Street map · Город | 3D terrain · Рельеф и здания |
+| Street map · Город | Night mode · Ночной режим |
 | --- | --- |
-| [![Street map · Город](map.jpg)](map.jpg) | [![3D terrain · Рельеф и здания](city.jpg)](city.jpg) |
-
-| Night mode · Ночной режим | Layers · Слои |
-| --- | --- |
-| [![Night mode · Ночной режим](night.jpg)](night.jpg) | [![Layers · Слои](layers.jpg)](layers.jpg) |
+| [![Street map · Город](map.jpg)](map.jpg) | [![Night mode · Ночной режим](night.jpg)](night.jpg) |
 
 | Story chapters and side missions · Главы и побочные задания | Saved filters · Наборы фильтров |
 | --- | --- |
@@ -54,23 +52,19 @@ The left icon in each pair is the map drawing. The right icon shows the pixels s
 | --- | --- |
 | [![Building entrance · Вход в здание](entrance.jpg)](entrance.jpg) | [![Report a correction · Предложить правку](correction.jpg)](correction.jpg) |
 
-## Game and phone · Игра и телефон
+## Game and Wi-Fi · Игра и Wi-Fi
 
-| VISE connection · Связь с игрой | GPS and nearby items · GPS и находки рядом |
+| VISE connection · Связь с игрой | Wi-Fi sharing · Локальная сеть |
 | --- | --- |
-| [![VISE connection · Связь с игрой](panel-setup.jpg)](panel-setup.jpg) | [![GPS and nearby items · GPS и находки рядом](gps.jpg)](gps.jpg) |
+| [![VISE connection · Связь с игрой](panel-setup.jpg)](panel-setup.jpg) | [![Wi-Fi sharing · Локальная сеть](panel-host.jpg)](panel-host.jpg) |
 
 | Alt + M · Панель карты | Mission filters · Группы заданий на панели |
 | --- | --- |
 | [![Alt + M · Панель карты](overlay.jpg)](overlay.jpg) | [![Mission filters · Группы заданий на панели](overlay-layers.jpg)](overlay-layers.jpg) |
 
-| Wi-Fi sharing · Локальная сеть | Phone map · Карта на телефоне |
+| Map layers · Слои | Alerts · Оповещения |
 | --- | --- |
-| [![Wi-Fi sharing · Локальная сеть](panel-host.jpg)](panel-host.jpg) | <a href="phone-map.jpg"><img src="phone-map.jpg" width="250" alt="Phone map · Карта на телефоне"></a> |
-
-| Send progress to PC · Синхронизация с ПК | Alerts · Оповещения |
-| --- | --- |
-| <a href="phone-sync.jpg"><img src="phone-sync.jpg" width="250" alt="Send progress to PC · Синхронизация с ПК"></a> | [![Alerts · Оповещения](panel-tools.jpg)](panel-tools.jpg) |
+| [![Map layers · Слои](layers.jpg)](layers.jpg) | [![Alerts · Оповещения](panel-tools.jpg)](panel-tools.jpg) |
 
 ## Journal · Журнал
 
@@ -122,11 +116,9 @@ The left icon in each pair is the map drawing. The right icon shows the pixels s
 | --- | --- |
 | [![Language and updates · Язык и обновления](panel-general.jpg)](panel-general.jpg) | [![Help · Справка](help.jpg)](help.jpg) |
 
-| Shortcuts · Клавиши |
-| --- |
-| [![Shortcuts · Клавиши](shortcuts.jpg)](shortcuts.jpg) |
-
 ## ViceNav · Сайт
+
+[Open the map](https://vicenav.ru/) · [Открыть зеркало](https://vicenav.online/)
 
 | City map · Карта города | Routes · Маршруты |
 | --- | --- |
